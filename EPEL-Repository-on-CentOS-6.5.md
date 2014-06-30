@@ -39,5 +39,5 @@ Alternatively, you can edit and enable or disable EPEL channels by editing epel.
 Additional reading:
 yum-plugin-priorities
 ```
-NEED TO UPDATE
+https://github.com/rharmonson/techwiki/wiki/Yum-Priorities-on-CentOS-6.5
 ```
