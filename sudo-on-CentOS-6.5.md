@@ -1,10 +1,10 @@
-sudo on CentOS 6.5
+# sudo on CentOS 6.5
 
 Sudo is used to provide a layer of security by permitting user access to execute privileged commands as root without access to root's password. It is far from a perfect solution and requires careful management of sudo's configuration and reviewing /var/logs/security, periodically.
 
 The instructions, below, are intended to get you up and running and disable root ssh access, nothing more. I will provide 'Further Reading' so you can investigate strategies on how to best utilize sudo for you or your organization's requirements.
 
-Installation
+## Installation
 1. Create user 'john' or use an existing user account 
 ```
 # useradd john --password <password>
@@ -42,7 +42,7 @@ For the changes to take effect immediately, or you can wait until next system re
 $ sudo service sshd restart
 ```
 
-Suggestions
+## Suggestions
 In use, I would suggest the following:
 
 Use groups, not users
