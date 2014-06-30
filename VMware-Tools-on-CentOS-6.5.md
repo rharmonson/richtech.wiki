@@ -2,9 +2,8 @@
 
 ## Install repository keys
 
-```# rpm --import http://packages.vmware.com/tools/keys/VMWARE-PACKAGING-GPG-DSA-KEY.pub```
-
-```# rpm --import http://packages.vmware.com/tools/keys/VMWARE-PACKAGING-GPG-RSA-KEY.pub```
+```rpm --import http://packages.vmware.com/tools/keys/VMWARE-PACKAGING-GPG-DSA-KEY.pub
+rpm --import http://packages.vmware.com/tools/keys/VMWARE-PACKAGING-GPG-RSA-KEY.pub```
 
 ## Create repository file
 Execute the following to create a repo file.
@@ -15,7 +14,7 @@ Execute the following to create a repo file.
 
 Using cat, you can review the results
 
-```# cat /etc/yum.repos.d/vmware-tools.repo
+```cat /etc/yum.repos.d/vmware-tools.repo
 
 [vmware-tools]
 name=VMware Tools
@@ -26,13 +25,13 @@ gpgcheck=1```
 Install VMware Tools
 In my case I am installing on a server without X11 graphical interface so this is the minimum install:
 
-```# yum -y install vmware-tools-esx-nox```
+```yum -y install vmware-tools-esx-nox```
 
 If you are installing on a workstation or server with X11 installed and would like the VMware display adapter and mouse drivers loaded use this command:
 
-```# yum -y install vmware-tools-esx```
+```yum -y install vmware-tools-esx```
 
 ## Done!
 Reboot the system to utilize the new drivers.
 
-```# reboot```
+```reboot```
