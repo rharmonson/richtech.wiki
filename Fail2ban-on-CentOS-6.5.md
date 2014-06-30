@@ -4,7 +4,7 @@ Fail2Ban is used to monitor logs for inappropriate activity and update iptables 
 
 Prior to installing Fail2ban, the EPEL repository needs to install. See the article below for EPEL installation instructions.
 ```
-NEED TO UPDATE
+https://github.com/rharmonson/techwiki/wiki/EPEL-Repository-on-CentOS-6.5
 ```
 
 ##Install Fail2ban and dependencies
