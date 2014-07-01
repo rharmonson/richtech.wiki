@@ -673,7 +673,7 @@ Alternatively, You can simply create an action specifying a new context and new 
  ;)  Enjoy!
 
 
-#Other Considerations
+##12. Other Considerations
 
 ##SELinux Passenger module
 The process that follows can be used for creating security modules for SELinux. Alternatively, you can disable SELinux, but that would be unwise.
