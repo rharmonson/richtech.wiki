@@ -229,7 +229,4 @@ http://hyperpolyglot.org/text-mode-editors
 http://vimregex.com/
 ```
 
-8. VIM & Buffers
-```
-http://vim.wikia.com/wiki/Vim_buffer_FAQ
-```
+8. [vim & Buffers](http://vim.wikia.com/wiki/Vim_buffer_FAQ)
