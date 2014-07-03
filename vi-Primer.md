@@ -191,42 +191,14 @@ U | undo all changes to line
 I hope you found this article to be useful. It should be more than sufficient for casual vi use, but if you need further information and want to visit more advance topics such as buffers or regular expressions, see the references provided below.
 
 Further Reading
-1. Visual Keyboard Reference
-Tutorial and Cheatsheet
-```
-http://www.viemu.com/a_vi_vim_graphical_cheat_sheet_tutorial.html
-```
+
 ![vicheatsheet](http://www.viemu.com/cheatsheet256.gif)
 
-2. VI Complete Key Binding List
-```
-http://hea-www.harvard.edu/~fine/Tech/vi.html
-```
-
-3. Mapping Keys in VIM
-```
-http://vim.wikia.com/wiki/Mapping_keys_in_Vim_-_Tutorial_%28Part_1%29
-```
-
-4. Showing ASCII
-```
-http://vim.wikia.com/wiki/Showing_the_ASCII_value_of_the_current_character
-```
-
-5. Comprehensive VI Tutorial
-```
-http://www.emerson.emory.edu/services/editors/vi/vi.html
-```
-
-6. Text Editors Commands / Comparison
-Excellent resource if you want to compare vim, emacs, and nano.
-```
-http://hyperpolyglot.org/text-mode-editors
-```
-
-7. VIM & Regular Expressions
-```
-http://vimregex.com/
-```
-
-8. [vim & Buffers](http://vim.wikia.com/wiki/Vim_buffer_FAQ)
+1. [Visual Keyboard Reference](http://www.viemu.com/a_vi_vim_graphical_cheat_sheet_tutorial.html)
+1. [vi Complete Key Binding List](http://hea-www.harvard.edu/~fine/Tech/vi.html)
+1. [Mapping Keys in vim](http://vim.wikia.com/wiki/Mapping_keys_in_Vim_-_Tutorial_%28Part_1%29)
+1. [Showing ASCII](http://vim.wikia.com/wiki/Showing_the_ASCII_value_of_the_current_character)
+1. [Comprehensive vi Tutorial](http://www.emerson.emory.edu/services/editors/vi/vi.html)
+1. [Text Editers Commands / Comparison](http://hyperpolyglot.org/text-mode-editors)
+1. [vim & Regular Expressions](http://vimregex.com/)
+1. [vim & Buffers](http://vim.wikia.com/wiki/Vim_buffer_FAQ)
