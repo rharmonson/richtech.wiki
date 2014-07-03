@@ -2,7 +2,7 @@
 
 > vi /ˈviːˈaɪ/ is a screen-oriented text editor originally created for the Unix operating system. The portable subset of the behavior of vi and programs based on it, and the ex editor language supported within these programs, is described by (and thus standardized by) the Single Unix Specification and POSIX.
 
-source: https://en.wikipedia.org/wiki/Vi[/quote]
+source: https://en.wikipedia.org/wiki/Vi
 
 ##Purpose
 vi is a text editor found on most Unix-like operating systems. Alternatively, vim or vi improved is used by many distributions as a replacement. Basic operations remains the same for both vi and vim--CentOS uses vim. The intent of this guide or primer is to provide the most basic use to new Linux users. At the conclusion of this article, additional references will be provided.
@@ -52,7 +52,7 @@ Input | Output
 ##Navigation
 When editing a document, you will need to navigate. While in command and text mode, page up, page down, arrow keys, home, and end keys work as expected. No surprises there, but as you advance further in your use and exploration of vi, you will find yourself less reliant on aforementioned keys for they are inefficient.
 
-Line navigation
+###Line navigation
   
 Input | Output
 :--------- | :---------
