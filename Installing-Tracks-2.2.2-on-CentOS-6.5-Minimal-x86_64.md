@@ -525,10 +525,9 @@ $ passenger-install-apache2-module
 
 	Don't worry if anything goes wrong. This installer will advise you on how to
 	solve any problems.
-```
 
-If you have met the requirements, everything should be green. Accept the defaults to compile which takes quite some time. The installation should complete with the following. 
-```
+        If you have met the requirements, everything should be green. Accept the defaults 
+        to compile which takes quite some time. The installation should complete with the following. 
 	--------------------------------------------
 	Almost there!
 
