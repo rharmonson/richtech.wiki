@@ -174,7 +174,7 @@ The following are must haves or just cool.
 
 Input | Output
 :--------- | :---------
-!!<program> | replace line with the output from <program>
+:read !program | replace line with the output from program, e.g. :read ping -c 5 www.google.com.
 ~ | toggle upper or lower case
 J | join lines
 nJ | joins the next n lines together
