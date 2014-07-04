@@ -85,8 +85,8 @@ w | next word
 W | next WORD
 
 Definition:
-* WORD consists of a sequence of non-blank characters, separated with white space; 192.168.1.111 = single WORD
-* word consists of a sequence of letters, digits and underscores; 192.168.1.111 = seven words.
+* WORD consists of a sequence of non-blank characters, separated with white space, e.g. 192.168.1.111 = single WORD
+* word consists of a sequence of letters, digits and underscores, e.g. 192.168.1.111 = seven words.
 
 ##File navigation
  
