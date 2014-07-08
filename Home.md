@@ -1,5 +1,5 @@
 Welcome to the richtech wiki!
 
-Wiki for technology articles ranging from Linux to Windows and providing brief howtos to in depth build guides.
+Wiki for technology articles ranging from brief howtos to in depth build guides for Linux, Windows, hardware, and anything else that captures my fancy.
 
 Enjoy!
