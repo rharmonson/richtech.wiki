@@ -19,7 +19,7 @@ Install Browser
 
 Install Developer Tools:
 ```
-yum groupinstall "Development Tools"
+# yum groupinstall "Development Tools"
 ```
 
 Install LAMP stack
