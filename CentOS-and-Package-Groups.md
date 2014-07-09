@@ -1,4 +1,4 @@
-#CentOS Package Groups
+#CentOS and Package Groups
 
 ##List Package Groups
 ```
