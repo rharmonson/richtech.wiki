@@ -28,6 +28,7 @@ Install LAMP stack
 ```
 
 ##Additional Package Groups
+```
 # yum -y groupinstall "Graphical Administration Tools"
 
 # yum -y groupinstall "General Purpose Desktop"
@@ -35,3 +36,4 @@ Install LAMP stack
 # yum -y groupinstall "Office Suite and Productivity"
 
 # yum -y groupinstall "Graphics Creation Tools"
+```
