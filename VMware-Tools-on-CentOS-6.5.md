@@ -8,7 +8,7 @@ Install repository keys
 
 ##Create repository file
 ```
-# echo -e "[vmware-tools]\nname=VMware Tools\nbaseurl=http://packages.vmware.com\ /tools/esx/5.5latest/rhel6/\$basearch\nenabled=1\ngpgcheck=1" > /etc/yum.repos.d\ /vmware-tools.repo
+echo -e "[vmware-tools]\nname=VMware Tools\nbaseurl=http://packages.vmware.com/tools/esx/5.5latest/rhel6/\$basearch\nenabled=1\ngpgcheck=1" > /etc/yum.repos.d/vmware-tools.repo
 ```
 
 Using cat, you can review the results
