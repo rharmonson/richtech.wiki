@@ -150,7 +150,7 @@ Execute the iptables text user interface to permit http or web access to Joomla.
 ```
 
 ##Test
-Open a browser and enter the URL to your host which should be http://<ip address>/ and will show apache2's default web page.
+Open a browser and enter the URL to your host which should be `http://<ip address>/` and will show apache2's default web page.
 ```
 It works!
 
@@ -168,7 +168,7 @@ At the time of the installation, Joomla 3.3.0 was the most current version. Upda
 # cp /var/www/html/htaccess.txt /var/www/html/.htaccess
 ```
 
-Browse to https://<ip address>/joomla/ to continue with Joomla CMS configuration.
+Browse to `https://<ip address>/joomla/` to continue with Joomla CMS configuration.
 
 Note! United Kingdom English is the default language. Before removing the installation folder, install your preferred language(s).
 
@@ -176,11 +176,11 @@ Note! United Kingdom English is the default language. Before removing the instal
 Global Configuration:
 http://docs.joomla.org/J3.3:Global_configuration
 
-Security Checklist
+Security Checklist:
 http://docs.joomla.org/Security_Checklist
 
-Search Engine Optimization
+Search Engine Optimization:
 http://docs.joomla.org/Portal:Search_Engine_Optimisation
 
-Joomla Forums
+Joomla Forums:
 http://forum.joomla.org/
