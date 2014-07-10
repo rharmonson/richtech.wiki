@@ -114,7 +114,7 @@ Enable mysqld to start on boot.
 ##PHP Configuration
 Update php.ini to meet Joomla's requirements. Values may vary, but use the one below or research each to determine what will work best for you.
 ```
-vi /etc/php.ini
+# vi /etc/php.ini
 ```
 
 Below are the values I use, however, your mileage may vary. The post_max_size and upload_max_filesize are initially set to values too low to permit installing third party addons much less permit users to upload files. The upload_tmp_dir must be owned by the web service, i.e. apache.
