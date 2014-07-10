@@ -159,7 +159,26 @@ This is the default web page for this server.
 The web server software is running but no content has been added, yet.
 ```
 
+##Joomla Installation
+17. wget http://joomlacode.org/gf/download/frsrelease/19393/158832/Joomla_3.3.0-Stable-Full_Package.zip
+18. unzip <package> -d /var/www/html/
+19. chown -R apache.apache /var/www/html
+	cp /var/www/html/htaccess.txt /var/www/html/.htaccess
+20. Installation Done!
 
+Browse to https://IP/joomla/ to continue with Joomla CMS configuration.
 
+Remember! Install English-US before removing installation folder.
 
 ##Other considerations
+Global Configuration:
+http://docs.joomla.org/J3.3:Global_configuration
+
+Security Checklist
+http://docs.joomla.org/Security_Checklist
+
+Search Engine Optimization
+http://docs.joomla.org/Portal:Search_Engine_Optimisation
+
+Joomla Forums
+http://forum.joomla.org/
