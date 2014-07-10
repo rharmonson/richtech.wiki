@@ -6,5 +6,5 @@ Complete your base operating system installation or you can follow my guide by s
 ##[EPEL Repository](https://github.com/rharmonson/richtech/wiki/EPEL-Repository-on-CentOS-6.5)
 Add the Extra Packages for Enterprise Linux repository.
 
-##REMI
+##[REMI Repository](https://github.com/rharmonson/richtech/wiki/REMI-Repository-on-CentOS-6.5)
 Add Remi Collet's repository for more current versions of PHP.
