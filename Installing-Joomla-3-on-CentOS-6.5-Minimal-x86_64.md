@@ -100,6 +100,7 @@ Start mysqld
 ```
 
 Configure MySQL
+
 Respond with `y`es for each option. Don't forget the root password!
 ```
 # /usr/bin/mysql_secure_installation
