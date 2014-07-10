@@ -94,11 +94,72 @@ Total download size: 24 M
 
 ##MySQL Configuration
 
+Start mysqld
+```
+# service mysqld start
+```
+
+Configure MySQL
+Respond with `y`es for each option. Don't forget the root password!
+```
+# /usr/bin/mysql_secure_installation
+```
+
+Enable mysqld to start on boot.
+```
+# chkconfig mysqld on
+```
 
 ##PHP Configuration
+Update php.ini to meet Joomla's requirements. Values may vary, but use the one below or research each to determine what will work best for you.
+```
+vi /etc/php.ini
+```
+
+Below are the values I use, however, your mileage may vary. The post_max_size and upload_max_filesize are initially set to values too low to permit installing third party addons much less permit users to upload files. The upload_tmp_dir must be owned by the web service, i.e. apache.
+```
+output_buffering = Off
+upload_tmp_dir = /var/www/html/temp
+post_max_size = 30M
+upload_max_filesize = 30M
+```
+
+##Apache2 (httpd) Configuration
+Minor changes to Apache2 to reduce the ease of fingerprinting. Not a requirement, but advisable.
+```
+# vi /etc/httpd/conf/httpd.conf
+```
+
+Update the following:
+```
+ServerSignature Off
+ServerTokens Prod
+```
+
+Lastly, enable apache2 to start on boot, test httpd.conf, then start httpd.
+```
+# chkconfig httpd on
+# service httpd configtest
+# service httpd start
+```
+
+##Firewall
+Execute the iptables text user interface to permit http or web access to Joomla.
+```
+# system-config-firewall-tui
+```
+
+##Test
+Open a browser and enter the URL to your host which should be http://<ip address>/ and will show apache2's default web page.
+```
+It works!
+
+This is the default web page for this server.
+
+The web server software is running but no content has been added, yet.
+```
 
 
-##Apache2 Configuration
 
 
 ##Other considerations
