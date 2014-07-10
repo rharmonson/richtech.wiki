@@ -8,7 +8,7 @@ http://blog.famillecollet.com/pages/Config-en
 ##Installation
 Use of REMI repository requires installation and configuration of the [EPEL repository](https://github.com/rharmonson/richtech/wiki/EPEL-Repository-on-CentOS-6.5).
 
-Install Remi Collet's repo by executing the two lines below.
+Install Remi Collet's repo for CentOS 6.x by executing the two lines below. If using a different distribution or version, see the reference given above.
 ```
 # rpm --import http://rpms.famillecollet.com/RPM-GPG-KEY-remi
 # rpm -ivh http://rpms.famillecollet.com/enterprise/remi-release-6.rpm
