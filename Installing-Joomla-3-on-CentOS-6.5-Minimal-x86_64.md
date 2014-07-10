@@ -1,4 +1,4 @@
-#Joomla 3 on CentOS 6.5 Minimal x86_64
+#Install Joomla 3 on CentOS 6.5 Minimal x86_64
 
 ##[CentOS 6.5 base installation guide](https://github.com/rharmonson/richtech/wiki/CentOS-6.5-Minimal-x86_64-Base-Installation-Guide)
 Complete your base operating system installation or you can follow my guide by selecting this section's title. When following my guide, hold off on executing yum updates until after Yum Priorities plugin is installed and configured.
@@ -160,15 +160,17 @@ The web server software is running but no content has been added, yet.
 ```
 
 ##Joomla Installation
-17. wget http://joomlacode.org/gf/download/frsrelease/19393/158832/Joomla_3.3.0-Stable-Full_Package.zip
-18. unzip <package> -d /var/www/html/
-19. chown -R apache.apache /var/www/html
-	cp /var/www/html/htaccess.txt /var/www/html/.htaccess
-20. Installation Done!
+At the time of the installation, Joomla 3.3.0 was the most current version. Update the URL below to reflect the version you want to install.
+```
+# wget http://joomlacode.org/gf/download/frsrelease/19393/158832/Joomla_3.3.0-Stable-Full_Package.zip
+# unzip Joomla_3.3.0-Stable-Full_Package.zip -d /var/www/html/
+# chown -R apache.apache /var/www/html
+# cp /var/www/html/htaccess.txt /var/www/html/.htaccess
+```
 
-Browse to https://IP/joomla/ to continue with Joomla CMS configuration.
+Browse to https://<ip address>/joomla/ to continue with Joomla CMS configuration.
 
-Remember! Install English-US before removing installation folder.
+Note! United Kingdom English is the default language. Before removing the installation folder, install your preferred language(s).
 
 ##Other considerations
 Global Configuration:
