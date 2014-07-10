@@ -61,13 +61,14 @@ Total download size: 33 M
 Installed size: 104 M
 ```
 
-##Update from REMI
-Joomla's PHP requirements are not met if only using CentOS and EPEL repos, thus upgrade from REMI.
+##Upgrade PHP
+Joomla's PHP requirements are not met if only using CentOS and EPEL repos, thus upgrade from REMI. As a side effect, MySQL is updated as well. Note you can update using remi-php55 or remi-php56.
 ```
 # yum --disablerepo="*" --enablerepo="remi" upgrade
 ```
 
 Results:
+```
 ================================================================================
  Package               Arch          Version                  Repository   Size
 ================================================================================
@@ -91,3 +92,13 @@ Upgrade       8 Package(s)
 Total download size: 24 M
 ```
 
+##MySQL Configuration
+
+
+##PHP Configuration
+
+
+##Apache2 Configuration
+
+
+##Other considerations
