@@ -1,7 +1,7 @@
 #VMware Workstation 10 & gtk2 Errors
 
 ##Error
-When executing the vmware workstation bundle, the following gtk2 errors are displayed.
+When executing the vmware workstation bundle, the following gtk2 errors are displayed:
 ```
 Extracting VMware Installer...done.
 Gtk-Message: Failed to load module "pk-gtk-module": libpk-gtk-module.so: cannot open shared object file: No such file or directory
@@ -17,4 +17,4 @@ Create a gtk2 configuration file and reload libraries.
 ```
 
 ##Done
-The installer should run without gtk2 errors
+The installer should run without gtk2 errors.
