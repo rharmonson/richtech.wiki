@@ -1,7 +1,10 @@
 #Install Joomla 3 on CentOS 6.5 Minimal x86_64
 
-##[CentOS 6.5 base installation guide](https://github.com/rharmonson/richtech/wiki/CentOS-6.5-Minimal-x86_64-Base-Installation-Guide)
-Complete your base operating system installation or you can follow my guide by selecting this section's title. When following my guide, hold off on executing yum updates until after configuring EPEL and REMI repositories.
+##CentOS 6.5 base installation guide
+Complete your base operating system installation or you can follow my guide found at the URL below. When following my guide, hold off on executing yum updates until after configuring EPEL and REMI repositories.
+```
+https://github.com/rharmonson/richtech/wiki/CentOS-6.5-Minimal-x86_64-Base-Installation-Guide
+```
 
 ##EPEL Repository
 Add the Extra Packages for Enterprise Linux repository. This is required to meet REMI repository requirements. See my guide here:
