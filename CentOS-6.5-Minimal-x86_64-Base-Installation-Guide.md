@@ -415,6 +415,13 @@ Once connected, these packages are my priority for installation. They are time s
 yum install system-config-network-tui system-config-firewall-tui
 ```
 
+###SUDO
+To improve security, you may want to disable root access via SSH. If so, see my howto on the basics of configuring and using sudo. It intent is to get you up and running with sudo, remove root ssh access, and nothing more. Google is your friend for more subtle uses of visudo.
+```
+https://github.com/rharmonson/richtech/wiki/sudo-on-CentOS-6.5
+```
+
+
 ###SELinux
 Quit frequently, SELinux is a pain and the tendency is for admins to disable it and forget to revisit.  See my brief howto below. It may provide an alternative to disabling SELinux.
 ```
