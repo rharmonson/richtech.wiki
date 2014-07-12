@@ -27,7 +27,7 @@ Edit ifcfg-eth0
 # vi /etc/sysconfig/network-scripts/ifcfg-eth0
 ```
 
-and remove references to old interface.
+and remove references to the old interface.
 ```
 HWADDR=
 UUID=
