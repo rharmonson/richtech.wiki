@@ -399,3 +399,17 @@ Restart to utilize the new packages and drivers.
 ```
 # reboot
 ```
+
+##Done
+Done! Essentially, you are ready to install your application prerequisites and application. I, typically, install a small number of packages for ease of administration. See the section below titled <Packages> for my list of damn useful packages.
+
+##Other considerations
+
+###Packages
+The objective was to install a small, efficient, and, relatively, maintenance free CentOS base operating system using the <Minimal> distribution. However, there are few packages I install on most if not all my hosts. 
+
+Network & Firewall TUIs
+Once connected, these packages are my priority for installation. They are time savers!
+```
+yum install system-config-network-tui system-config-firewall-tui
+```
