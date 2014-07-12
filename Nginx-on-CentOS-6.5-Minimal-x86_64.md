@@ -1,0 +1,28 @@
+#Nginx on CentOS 6.5 Minimal x86_64 (DRAFT)
+
+##CentOS 6.5 Minimal x86_64 Base Installtion Guide
+https://github.com/rharmonson/richtech/wiki/CentOS-6.5-Minimal-x86_64-Base-Installation-Guide
+
+##EPEL Repository
+https://github.com/rharmonson/richtech/wiki/EPEL-Repository-on-CentOS-6.5
+
+##Nginx Repository
+To add the Nginx repository, create a file named /etc/yum.repos.d/nginx.repo and paste the configurations below:
+
+[nginx]
+name=nginx repo
+baseurl=http://nginx.org/packages/centos/$releasever/$basearch/
+gpgcheck=0
+enabled=1
+
+Logoff then login may be required for changes to take affect.
+
+##Install Nginx
+```
+# yum install nginx
+```
+
+Results with:
+```
+Installed: nginx.x86_64 0:1.4.7-1.el6.ngx
+```
