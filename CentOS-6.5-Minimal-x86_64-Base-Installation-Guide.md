@@ -415,7 +415,7 @@ Once connected, these packages are my priority for installation. They are time s
 yum install system-config-network-tui system-config-firewall-tui
 ```
 
-SELinux
+###SELinux
 Quit frequently, SELinux is a pain and the tendency is for admins to disable it and forget to revisit.  See my brief howto below. It may provide an alternative to disabling SELinux.
 ```
 In draft at this time; July 12, 2014.
