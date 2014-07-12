@@ -13,7 +13,7 @@ Device eth0 does not seem to be present, delaying initialization
 ```
 
 ##Fix
-There are a number of different methods and strategies to resolve the issue. Below is one method of many methods. I do not purport this as the ideal solution and continue to seek a better one.
+There are a number of different methods and strategies to resolve the issue. Below is one of many methods. I do not purport this as the ideal solution and continue to seek a better one.
 
 Prior to completing the master template build, do the following:
 
