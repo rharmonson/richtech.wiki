@@ -6,7 +6,7 @@ https://www.centos.org/docs/5/html/Virtualization-en-US/ch19s20.html
 ```
 
 ##Virtualization & Network Interfaces
-After cloning a CentOS virtual machine, you may observe the following error at boot due to the manual or automatic (vCenter) removal and installation of a new network interface and/or new UUID and MAC address. Note I am using ifup to reproduce after boot.
+After cloning a CentOS virtual machine, you may observe the following error at boot due to the manual or automatic (vCenter) removal and installation of a new network interface and/or new UUID and MAC address. Note I am using `ifup` to reproduce after boot.
 ```
 # ifup eth0
 Device eth0 does not seem to be present, delaying initialization
