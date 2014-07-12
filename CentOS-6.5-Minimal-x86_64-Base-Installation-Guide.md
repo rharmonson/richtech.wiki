@@ -401,7 +401,8 @@ Restart to utilize the new packages and drivers.
 ```
 
 ##Done
-Done! Essentially, you are ready to install your application prerequisites and application. I, typically, install a small number of packages for ease of administration. See the section below titled <Packages> for my list of damn useful packages.
+Done!? Maybe.
+Essentially, you are ready to install your application prerequisites and application. I, typically, install a small number of packages for ease of administration. See the section below titled "Packages" for my list of damn useful packages.
 
 ##Other considerations
 
@@ -412,4 +413,10 @@ Network & Firewall TUIs
 Once connected, these packages are my priority for installation. They are time savers!
 ```
 yum install system-config-network-tui system-config-firewall-tui
+```
+
+SELinux
+Quit frequently, SELinux is nothing but a pain, for uncommon applications, it has a tendancy to step on processes without communicated to admins. True, it is much more transparent then in its beginnings, but it still has a long way to go before being called "admin friendly." See my brief howto below. It may provide an alternative to disable SELinux.
+```
+https://github.com/rharmonson/richtech/wiki/sudo-on-CentOS-6.5
 ```
