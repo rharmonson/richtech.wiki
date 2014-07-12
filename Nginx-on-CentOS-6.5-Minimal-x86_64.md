@@ -8,12 +8,13 @@ https://github.com/rharmonson/richtech/wiki/EPEL-Repository-on-CentOS-6.5
 
 ##Nginx Repository
 To add the Nginx repository, create a file named /etc/yum.repos.d/nginx.repo and paste the configurations below:
-
+```
 [nginx]
 name=nginx repo
 baseurl=http://nginx.org/packages/centos/$releasever/$basearch/
 gpgcheck=0
 enabled=1
+```
 
 Logoff then login may be required for changes to take affect.
 
