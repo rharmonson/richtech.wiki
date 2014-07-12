@@ -1,6 +1,6 @@
-#(DRAFT) Nginx on CentOS 6.5 Minimal x86_64
+#(DRAFT) Installing Nginx on CentOS 6.5 Minimal x86_64
 
-##CentOS 6.5 Minimal x86_64 Base Installtion Guide
+##CentOS 6.5 Minimal x86_64 Base Installation Guide
 https://github.com/rharmonson/richtech/wiki/CentOS-6.5-Minimal-x86_64-Base-Installation-Guide
 
 ##EPEL Repository
