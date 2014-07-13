@@ -1,4 +1,4 @@
-#(DRAFT) Installing Nginx on CentOS 6.5 Minimal x86_64
+#Installing Nginx on CentOS 6.5 Minimal x86_64
 
 ##CentOS 6.5 Minimal x86_64 Base Installation Guide
 Complete a base build to your preference or you can follow my guide found here:
@@ -44,7 +44,7 @@ Installed: nginx.x86_64 0:1.4.7-1.el6.ngx
 ```
 
 ##Done
-At this point, nginx is install but not configured. I use nginx, primarily, as a reverse proxy, but it is a very efficient general web server. Under the section titled "Other Consideration" I provide references to helpful resources.
+At this point, nginx is install but not configured. I use nginx, primarily, as a reverse proxy, but it is a very efficient general web server. Under the section titled "Other Considerations," I provide references to helpful resources.
 
 ##Other Considerstions
 
