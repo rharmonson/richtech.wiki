@@ -38,7 +38,37 @@ echo -e "[nginx]\nname=nginx repo\nbaseurl=http://nginx.org/packages/centos/\$re
 # yum install nginx
 ```
 
-Results with:
+Results with installing the current stable binaries for CentOS. At the time of my initial install, nginx 1.4 was the stable version, but at the time of this writing version 1.6 is now available.
 ```
 Installed: nginx.x86_64 0:1.4.7-1.el6.ngx
+```
+
+##Done
+At this point, nginx is install but not configured. I use nginx, primarily, as a reverse proxy, but it is a very efficient general web server. Under the section titled "Other Consideration" I provide references to helpful resources.
+
+##Other Considerstions
+
+Nginx Beginner's guide
+```
+http://nginx.org/en/docs/beginners_guide.html
+```
+
+Book: Nginx HTTP Server
+```
+https://www.packtpub.com/nginx-http-server-for-web-applications/book
+```
+
+Top 20 Nginx WebServer Best Security Practices
+```
+http://www.cyberciti.biz/tips/linux-unix-bsd-nginx-webserver-security.html
+```
+
+NGINX HTTP(S) Reverse Proxy with ModSecurity Protection
+```
+http://www.stan.gr/2014/02/nginx-reverse-proxy-with-modsecurity.html
+```
+
+Nginx Pitfalls
+```
+http://wiki.nginx.org/Pitfalls
 ```
