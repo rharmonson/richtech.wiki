@@ -1,4 +1,4 @@
-#VMware Workstation 10 & gtk2 Errors
+#VMware Workstation 10 & gtk Errors
 
 ##Error
 When executing the vmware workstation bundle, the following gtk2 errors are displayed:
