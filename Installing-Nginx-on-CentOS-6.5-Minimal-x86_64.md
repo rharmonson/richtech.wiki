@@ -13,6 +13,12 @@ https://github.com/rharmonson/richtech/wiki/EPEL-Repository-on-CentOS-6.5
 ```
 
 ##Nginx Repository
+
+Reference:
+```
+http://wiki.nginx.org/Install#Official_Red_Hat.2FCentOS_packages
+```
+
 To add the Nginx repository, create a file named /etc/yum.repos.d/nginx.repo and paste the configurations below:
 ```
 [nginx]
