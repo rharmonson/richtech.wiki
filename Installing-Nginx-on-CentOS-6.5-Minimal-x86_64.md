@@ -16,6 +16,11 @@ gpgcheck=0
 enabled=1
 ```
 
+alternatively, you can use this one-liner:
+```
+echo -e "[nginx]\nname=nginx repo\nbaseurl=http://nginx.org/packages/centos/\$releasever/\$basearch\nenabled=1\ngpgcheck=0" > /etc/yum.repos.d/nginx.repo
+``
+
 Logoff then login may be required for changes to take affect.
 
 ##Install Nginx
