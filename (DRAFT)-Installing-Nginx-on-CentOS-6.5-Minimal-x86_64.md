@@ -43,16 +43,27 @@ Results with installing the current stable binaries for CentOS. At the time of m
 Installed: nginx.x86_64 0:1.4.7-1.el6.ngx
 ```
 
+Nginx to auto-start and shutdown with host reboots.
+```
+chkconfig nginx on
+```
+
 ##SELinux
 By default SELinux is enforcing. Initially, let's change it to permissive.
 ```
 # vi /etc/selinux/conf
+```
 
 Update the value of SELINUX to permissive, then save.
 
 Next log off then on or execute the following set SELinux in permissive mode for this session.
 ```
 # setenforce 0
+```
+
+See my guide given below for an example on how to create a SELinux module.
+```
+https://github.com/rharmonson/richtech/wiki/Installing-Tracks-2.2.2-on-CentOS-6.5-Minimal-x86_64#selinux-passenger-module
 ```
 
 ##Firewall
@@ -62,7 +73,7 @@ Execute the iptables text user interface to permit http or web access to Nginx.
 ```
 
 ##Done
-At this point, nginx is install but not configured. I use nginx, primarily, as a reverse proxy, but it is a very efficient general web server. Under the section titled "Other Considerations," I provide references to helpful resources.
+At this point, nginx is installed but not configured. I use nginx, primarily, as a reverse proxy, but it is a very efficient web server. Under the section titled "Other Considerations," I provide references to helpful resources in addition to a very simple setup for a static host and a second using dynamic content.
 
 ##Other Considerstions
 
