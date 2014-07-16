@@ -4,7 +4,7 @@ When installing pfSense on the Alix APU1C4 using a sdcard, the boot loader will 
 
 1. boot using 9600 baud and interrupt to boot:
 2. boot: set kern.cam.boot_delay="10000"
-3. boot: set vfs.root.mountfrom.options=rw. No idea which really permitted me to make the changes.
+3. boot: set vfs.root.mountfrom.options=rw
 4. boot: /boot/loader
 5. # /etc/rc.conf_mount_rw
 6. create a new file to avoid overwrites during updates, versus using loader.conf
