@@ -8,7 +8,9 @@ When installing pfSense on the Alix APU1C4 using a sdcard, the boot loader will 
 4. `boot: /boot/loader`
 5. `# /etc/rc.conf_mount_rw`
 6. create a new file to avoid overwrites during updates, versus using loader.conf
-`# vi /boot/loader.conf.local`
-7. Add kern.cam.boot_delay="10000"
+```
+# vi /boot/loader.conf.local
+```
+7. Add `kern.cam.boot_delay="10000"`
 7. `# /etc/rc.conf_mount_ro`
 8. `# exit`
