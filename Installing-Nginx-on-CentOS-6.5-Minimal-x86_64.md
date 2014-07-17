@@ -147,7 +147,7 @@ server {
         }
 
         ### Deny Administrator Backend
-        location /administrator/ {
+        location /webadmin/ {
         deny all;
         }
 
