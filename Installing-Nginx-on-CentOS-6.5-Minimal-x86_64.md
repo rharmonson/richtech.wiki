@@ -96,7 +96,9 @@ Execute the iptables text user interface to permit http and https or you custom 
 ##Done
 At this point, nginx is installed but is not configured. Under `/etc/nginx/conf.d` you will find a default.conf and example_ssl.conf as references for building a `nginx.conf` for use of nginx as a web server. Alternatively, nginx can use as a reverse proxy and I provide a sample of a revised and working nginx.conf. Also, you will find under the section titled "Other Considerations" references that may be helpful.
 
-##Reverse Proxy nginx.conf example
+###Reverse Proxy nginx.conf example
+Below is intended as an example only. 
+
 ```
 worker_processes        4;
 #work process = cpu cores
@@ -154,7 +156,6 @@ server {
         ### CMS on Apache2
         location / {
                 index index.php;
-                auth_basic "off";
                 client_max_body_size 30M;
 
         ## Set Headers
@@ -173,29 +174,6 @@ server {
         location ~ ^\.(htaccess|htpasswd)$ {
                 deny all;
                 access_log on;
-        }
-
-        ### Serve an empty 1x1 gif _OR_ an error 204 (No Content) for favicon.ico
-        location = /favicon.ico {
-        #empty_gif;
-        return 204;
-        }
-
-### Security Related Stuff
-        ## Block download agenta
-        if ($http_user_agent ~* LWP::Simple|wget|libwww-perl) {
-                return 403;
-        }
-
-        ## Block some nasty robots
-        # research shodan, ie shodanhq; research.
-        if ($http_user_agent ~ (msnbot|Purebot|Baiduspider|Lipperhey|Mail.Ru|scrapbot|Nikto) ) {
-                return 403;
-        }
-
-## Deny referal spam
-        if ( $http_referer ~* (jewelry|viagra|nude|girl|nudit|casino|poker|porn|sex|teen|babes) ) {
-                return 403;
         }
 
 }
