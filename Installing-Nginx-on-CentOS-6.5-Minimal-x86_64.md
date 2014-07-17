@@ -1,4 +1,4 @@
-#(DRAFT) Installing Nginx on CentOS 6.5 Minimal x86_64
+#Installing Nginx on CentOS 6.5 Minimal x86_64
 
 ##CentOS 6.5 Minimal x86_64 Base Installation Guide
 Complete a base operating system build to your preference or you can follow my guide found here:
@@ -34,11 +34,12 @@ echo -e "[nginx]\nname=nginx repo\nbaseurl=http://nginx.org/packages/centos/\$re
 ```
 
 ##Install Nginx
+Once the Nginx repo is setup, use yum to install the nginx package.
 ```
 # yum install nginx
 ```
 
-Results with installing the current stable binaries for CentOS. At the time of my initial install, nginx 1.4 was the stable version, but at the time of this writing version 1.6 is now available.
+Results with installing the current stable binaries for CentOS.
 ```
 Setting up Install Process
 Resolving Dependencies
@@ -71,12 +72,12 @@ chkconfig nginx on
 ##SELinux
 By default SELinux is enforcing. Initially, let's change it to permissive.
 ```
-# vi /etc/selinux/conf
+# vi /etc/selinux/config
 ```
 
 Update the value of SELINUX to permissive, then save.
 
-Next log off then on or execute the following set SELinux in permissive mode for this session.
+Next log off then on or execute the following set SELinux in permissive mode for the current session.
 ```
 # setenforce 0
 ```
@@ -87,7 +88,7 @@ https://github.com/rharmonson/richtech/wiki/Installing-Tracks-2.2.2-on-CentOS-6.
 ```
 
 ##Firewall
-Execute the iptables text user interface to permit http or web access to Nginx.
+Execute the iptables text user interface to permit http and https or you custom ports to Nginx.
 ```
 # system-config-firewall-tui
 ```
