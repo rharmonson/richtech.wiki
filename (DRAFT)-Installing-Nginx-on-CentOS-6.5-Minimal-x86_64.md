@@ -1,13 +1,13 @@
 #(DRAFT) Installing Nginx on CentOS 6.5 Minimal x86_64
 
 ##CentOS 6.5 Minimal x86_64 Base Installation Guide
-Complete a base build to your preference or you can follow my guide found here:
+Complete a base operating system build to your preference or you can follow my guide found here:
 ```
 https://github.com/rharmonson/richtech/wiki/CentOS-6.5-Minimal-x86_64-Base-Installation-Guide
 ```
 
 ##EPEL Repository
-As a standard, I use the Extra Packages for Enterprise Linux, e.g. open-vm-tools.
+As a standard, I use the Extra Packages for Enterprise Linux, e.g. open-vm-tools and ntfs-3g. With this specific build, EPEL is not a requirement but advisable.
 ```
 https://github.com/rharmonson/richtech/wiki/EPEL-Repository-on-CentOS-6.5
 ```
@@ -40,7 +40,27 @@ echo -e "[nginx]\nname=nginx repo\nbaseurl=http://nginx.org/packages/centos/\$re
 
 Results with installing the current stable binaries for CentOS. At the time of my initial install, nginx 1.4 was the stable version, but at the time of this writing version 1.6 is now available.
 ```
-Installed: nginx.x86_64 0:1.4.7-1.el6.ngx
+Setting up Install Process
+Resolving Dependencies
+--> Running transaction check
+---> Package nginx.x86_64 0:1.6.0-2.el6.ngx will be installed
+--> Finished Dependency Resolution
+
+Dependencies Resolved
+
+================================================================================
+ Package        Arch            Version                    Repository      Size
+================================================================================
+Installing:
+ nginx          x86_64          1.6.0-2.el6.ngx            nginx          336 k
+
+Transaction Summary
+================================================================================
+Install       1 Package(s)
+
+Total download size: 336 k
+Installed size: 826 k
+Is this ok [y/N]:
 ```
 
 Nginx to auto-start and shutdown with host reboots.
