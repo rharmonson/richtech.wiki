@@ -1,4 +1,4 @@
-# Alix APU1C4 & pfSense - SDCard & boot delay
+# Alix APU1C4 & pfSense: sdcard boot delay
 
 When installing pfSense on the Alix APU1C4 using a sdcard, the boot loader will fail to mount and load from the boot partition. To correct the fault, use a kernel parameter to 'delay' mounting the sdcard.
 
@@ -9,5 +9,5 @@ When installing pfSense on the Alix APU1C4 using a sdcard, the boot loader will 
 5. `# /etc/rc.conf_mount_rw`
 6. create a new file to avoid overwrites during updates, versus using loader.conf, `# vi /boot/loader.conf.local`
 7. Add `kern.cam.boot_delay="10000"`
-7. `# /etc/rc.conf_mount_ro`
-8. `# exit`
+8. `# /etc/rc.conf_mount_ro`
+9. `# exit`
