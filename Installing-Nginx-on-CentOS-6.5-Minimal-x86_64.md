@@ -94,7 +94,12 @@ Execute the iptables text user interface to permit http and https or you custom 
 ```
 
 ##Done
-At this point, nginx is installed but not configured. I use nginx, primarily, as a reverse proxy, but it is a very efficient web server. Under the section titled "Other Considerations," I provide references to helpful resources in addition to a very simple setup for a static host and a second using dynamic content.
+At this point, nginx is installed but is not configured. Under `/etc/nginx/conf.d` you will find a default.conf and example_ssl.conf as references for building a `nginx.conf` for use of nginx as a web server. Alternatively, nginx can use as a reverse proxy and I provide a sample of a revised and working nginx.conf. Also, you will find under the section titled "Other Considerations," references that may be helpful.
+
+##Reverse Proxy nginx.conf example
+```
+PASTE HERE
+```
 
 ##Other Considerstions
 
