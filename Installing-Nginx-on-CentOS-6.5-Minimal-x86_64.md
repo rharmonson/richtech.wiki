@@ -97,11 +97,11 @@ Execute the iptables text user interface to permit http and https or you custom 
 At this point, nginx is installed but is not configured. Under `/etc/nginx/conf.d` you will find a default.conf and example_ssl.conf as references for building a `nginx.conf` for use of nginx as a web server. Alternatively, nginx can use as a reverse proxy and I provide a sample of a revised and working nginx.conf. Also, you will find under the section titled "Other Considerations" references that may be helpful.
 
 ###Reverse Proxy nginx.conf example
-Below is intended as an example only. 
+Below `/etc/nginx/nginx.conf` is intended as an example only. 
 
 ```
+#work processes = cpu cores
 worker_processes        4;
-#work process = cpu cores
 worker_priority         15;
 
 events {
@@ -167,7 +167,6 @@ server {
         ## CMS Backend
                 proxy_pass https://192.168.1.111/;
                 proxy_redirect off;
-
         }
 
         ### Explicitly deny and log for .htaccess & .htpasswd
@@ -181,7 +180,7 @@ server {
 
 ```
 
-##Other Considerstions
+##Other Considerations
 
 Nginx Beginner's guide
 ```
