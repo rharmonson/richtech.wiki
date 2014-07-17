@@ -66,7 +66,7 @@ Is this ok [y/N]:
 
 Nginx to auto-start and shutdown with host reboots.
 ```
-chkconfig nginx on
+# chkconfig nginx on
 ```
 
 ##SELinux
