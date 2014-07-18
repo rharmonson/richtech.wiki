@@ -1,5 +1,7 @@
 #VMware Tools on CentOS 6.5
 
+The purpose of this guide is provide instructions for installing vmware tools for CentOS 6.5 Minimal.
+
 Install repository keys
 ```
 # rpm --import http://packages.vmware.com/tools/keys/VMWARE-PACKAGING-GPG-DSA-KEY.pub
@@ -23,14 +25,8 @@ gpgcheck=1
 ```
 
 ##Install VMware Tools
-In my case I am installing on a server without X11 graphical interface so this is the minimum install:
 ```
 # yum -y install vmware-tools-esx-nox
-```
-
-If you are installing on a workstation or server with X11 installed and would like the VMware display adapter and mouse drivers loaded use this command:
-```
-# yum -y install vmware-tools-esx
 ```
 
 ##Done!
