@@ -7,5 +7,5 @@
 
 ##Install package
 ```
-# rpm --install http://dl.atrpms.net/all/atrpms-repo-6-7.el6.x86_64.rpm
+# rpm -ivh http://dl.atrpms.net/all/atrpms-repo-6-7.el6.x86_64.rpm
 ```
