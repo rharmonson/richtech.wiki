@@ -2,7 +2,7 @@
 
 The purpose of this guide is provide instructions for installing vmware tools for CentOS 6.5 Minimal.
 
-Install repository keys
+##Install repository keys
 ```
 # rpm --import http://packages.vmware.com/tools/keys/VMWARE-PACKAGING-GPG-DSA-KEY.pub
 # rpm --import http://packages.vmware.com/tools/keys/VMWARE-PACKAGING-GPG-RSA-KEY.pub
