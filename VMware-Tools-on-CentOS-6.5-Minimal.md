@@ -1,4 +1,4 @@
-#VMware Tools on CentOS 6.5
+#VMware Tools on CentOS 6.5 Minimal
 
 The purpose of this guide is provide instructions for installing vmware tools for CentOS 6.5 Minimal.
 
