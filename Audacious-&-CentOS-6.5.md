@@ -1,5 +1,5 @@
 #Audacious & CentOS 6.5
-Unfortunately, CentOS nor EPEL repositories provide Audacious. Using ATrpms repository, you can install Audacious and dependencies, but be warned that I have experienced conflicts between EPEL and ATrpms. As a consequence, I install then disable the EPEL and ATrpms repositories from updates and use `yum --enablerepo` to install Audacious. This provides more control.
+Unfortunately, neither CentOS nor EPEL repositories provide Audacious. Using ATrpms repository, you can install Audacious and dependencies, but be warned that I have experienced conflicts between EPEL and ATrpms. As a consequence, I install then disable the EPEL and ATrpms repositories and use `yum --enablerepo` to install Audacious. This provides more control.
 
 ##ATrpms Repository
 
