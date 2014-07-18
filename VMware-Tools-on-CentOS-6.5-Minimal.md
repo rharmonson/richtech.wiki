@@ -29,6 +29,11 @@ gpgcheck=1
 # yum -y install vmware-tools-esx-nox
 ```
 
+alternatively, if using xorg's desktop GUI
+```
+# yum -y install vmware-tools-esx
+```
+
 ##Done!
 Reboot the system to utilize the new drivers.
 ```
