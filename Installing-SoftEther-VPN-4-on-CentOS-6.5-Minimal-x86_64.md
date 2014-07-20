@@ -16,18 +16,18 @@ https://github.com/rharmonson/richtech/wiki/CentOS-6.5-Minimal-x86_64-Base-Insta
 
 >The following software and libraries are required to install VPN Server to a Linux operating system. Check that the following software and libraries are installed to the system and are enabled. (If the recommended environment distribution is installed using the method specified in 7.3.1, these libraries are also installed.)
 
-gcc software
-binutils software
-tar, gzip or other software for extracting package files
-chkconfig system utility
-cat, cp or other basic file operation utility
-EUC-JP, UTF-8 or other code page table for use in a Japanese language environment
-libc (glibc) library
-zlib library
-openssl library
-readline library
-ncurses library
-pthread library
+* gcc software
+* binutils software
+* tar, gzip or other software for extracting package files
+* chkconfig system utility
+* cat, cp or other basic file operation utility
+* EUC-JP, UTF-8 or other code page table for use in a Japanese language environment
+* libc (glibc) library
+* zlib library
+* openssl library
+* readline library
+* ncurses library
+* pthread library
 
 To meet the requirements, you can complete a group installation.
 ```
@@ -39,7 +39,7 @@ Alternatively, you can install only what is needed which is advisable for a peri
 # yum install gcc zlib-devel openssl-devel readline-devel ncurses-devel
 ```
 
-Note: libpcap is cited from a number of different buld examples from third parties. I successfully build without it.
+Note: libpcap is cited from a number of different buld examples from third parties. I successfully built without it.
 
 Results with:
 ```
