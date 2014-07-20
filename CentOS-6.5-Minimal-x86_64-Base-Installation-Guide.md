@@ -425,5 +425,5 @@ https://github.com/rharmonson/richtech/wiki/sudo-on-CentOS-6.5
 ###SELinux
 Quit frequently, SELinux is a pain and the tendency is for admins to disable it and forget to revisit.  See my brief howto below. It may provide an alternative to disabling SELinux.
 ```
-In draft at this time; July 12, 2014.
+https://github.com/rharmonson/richtech/wiki/SELinux-&-Building-Security-Modules
 ```
