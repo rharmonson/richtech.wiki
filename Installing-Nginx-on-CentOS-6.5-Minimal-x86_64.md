@@ -1,6 +1,6 @@
 #Installing Nginx on CentOS 6.5 Minimal x86_64
 
-##CentOS 6.5 Minimal x86_64 Base Installation Guide
+##CentOS 6.5 Minimal x86_64
 Complete a base operating system build to your preference or you can follow my guide found here:
 ```
 https://github.com/rharmonson/richtech/wiki/CentOS-6.5-Minimal-x86_64-Base-Installation-Guide
