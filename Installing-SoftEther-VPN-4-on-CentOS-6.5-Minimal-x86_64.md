@@ -12,12 +12,6 @@ Complete a base operating system build to your preference or you can follow my g
 https://github.com/rharmonson/richtech/wiki/CentOS-6.5-Minimal-x86_64-Base-Installation-Guide
 ```
 
-##EPEL Repository
-As a standard, I use the Extra Packages for Enterprise Linux, e.g. open-vm-tools and ntfs-3g.
-```
-https://github.com/rharmonson/richtech/wiki/EPEL-Repository-on-CentOS-6.5
-```
-
 ##Install Requirements
 
 >The following software and libraries are required to install VPN Server to a Linux operating system. Check that the following software and libraries are installed to the system and are enabled. (If the recommended environment distribution is installed using the method specified in 7.3.1, these libraries are also installed.)
