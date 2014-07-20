@@ -272,7 +272,7 @@ For some ungodly reason, the permissions are set to 777 for all files and direct
 chmod -R 744 /usr/local/vpnserver
 ```
 
-###Compile SoftEther
+##Compile SoftEther
 Time to compile or make SoftEther. 
 ```
 # cd /usr/local/vpnserver
@@ -366,7 +366,7 @@ Use `system-config-network-tui` to configure interfaces or edit the network conf
 
 Did you enable the firewall? Don't forget `chkconfig iptables on` and use `system-config-firewall-tui` to open the appropriate ports.
 
-Disable root ssh access utilzie sudo.
+Disable root ssh access utilzing sudo.
 ```
 https://github.com/rharmonson/richtech/wiki/sudo-on-CentOS-6.5
 ```
