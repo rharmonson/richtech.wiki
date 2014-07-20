@@ -19,9 +19,9 @@ SELinux must be set to permissive mode versus disabled to log Phusion Passenger 
 $ sudo vi /etc/selinux/config
 ```
 
-Update the SELinux value to permissive
+Update the SELINUX value to permissive
 ```
-SELinux = permissive
+SELINUX = permissive
 ```
 
 For this session set SELinux to permissive or reboot.
@@ -60,7 +60,7 @@ $ sudo vi /etc/selinux/config
 
 Update the SELinux value to enforce
 ```
-SELinux = enforce
+SELINUX = enforce
 ```
 
 For this session set SELinux to enforce or reboot.
@@ -69,4 +69,4 @@ $ sudo setenforce 1
 ```
 
 ##Done
-In theory, you should have SELinux enforcing security policies and a working application. If not, review SELinux log, `/var/log/audit/audit.log`.
+In theory, you should have SELinux enforcing security policies and a working application. If not, review SELinux's log, `/var/log/audit/audit.log`.
