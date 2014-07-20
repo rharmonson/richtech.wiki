@@ -1,4 +1,4 @@
-# Alix APU1C4 & pfSense 2: sdcard boot delay
+# Alix APU1C4 & pfSense 2.1.3: sdcard boot delay
 
 Reference:
 ```
