@@ -412,7 +412,7 @@ The objective was to install a small, efficient, and, relatively, maintenance fr
 Network & Firewall TUIs
 Once connected, these packages are my priority for installation. They are time savers!
 ```
-yum install system-config-network-tui system-config-firewall-tui
+# yum install system-config-network-tui system-config-firewall-tui
 ```
 
 ###SUDO
