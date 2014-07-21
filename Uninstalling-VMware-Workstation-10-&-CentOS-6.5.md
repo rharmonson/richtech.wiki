@@ -4,3 +4,10 @@ I keep forgetting the syntax and googling results with the ridiculous manual uni
 ```
 vmware-installer -u vmware-workstation
 ```
+
+notes:
+---
+Removing nouveau video driver.
+```
+http://www.tecmint.com/install-nvidia-drivers-in-linux/
+```
