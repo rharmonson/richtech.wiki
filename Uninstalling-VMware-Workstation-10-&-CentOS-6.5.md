@@ -2,5 +2,5 @@
 
 I keep forgetting the syntax and googling results with the ridiculous manual uninstall from ages ago.
 ```
-vmware-installer -u vmware workstation
+vmware-installer -u vmware-workstation
 ```
