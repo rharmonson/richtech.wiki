@@ -1,4 +1,4 @@
-#Yum & Exclude Kernel Updates
+#Yum Exclude Kernel Updates
 
 How exclude updating the kernel permanently?
 
