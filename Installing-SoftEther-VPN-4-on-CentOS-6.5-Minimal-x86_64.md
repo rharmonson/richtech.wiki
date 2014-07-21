@@ -205,7 +205,6 @@ Reference:
 ```
 https://www.centos.org/docs/5/html/5.2/Deployment_Guide/sec-sel-enable-disable.html
 https://www.centos.org/docs/5/html/5.2/Deployment_Guide/sec-sel-enable-disable-enforcement.html
-
 ```
 
 Initially, we want to change the default from enforcing to permissive.
@@ -354,7 +353,7 @@ https://www.softether.org/4-docs/2-howto/1.VPN_for_On-premise/2.Remote_Access_VP
 
 ##Other Considerations
 
-How many interfaces to use? My personal preference is to use two physical or logical interfaces. The separation will not only improve security--done correctly, it makes for much easier administration. The only real challenge is understanding routing and routing tables if something breaks. 
+How many interfaces to use? My personal preference is to use two physical or logical interfaces. The separation will not only improve security--done correctly, it makes for much easier administration. The only real challenge is understanding routing and routing tables. 
 ```
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/s1-networkscripts-static-routes.html
 https://www.centos.org/docs/5/html/5.2/Deployment_Guide/s1-networkscripts-static-routes.html
@@ -364,9 +363,9 @@ http://wingloon.com/2013/09/13/how-to-add-persistent-or-static-routes-to-centos-
 
 Use `system-config-network-tui` to configure interfaces or edit the network configuration files directly.
 
-Did you enable the firewall? Don't forget `chkconfig iptables on` and use `system-config-firewall-tui` to open the appropriate ports.
+Did you enable the firewall? Don't forget `chkconfig iptables on` or use `system-config-firewall-tui` enable the firewall and to open the appropriate ports.
 
-Disable root ssh access utilzing sudo.
+Disable root ssh access utilizing sudo.
 ```
 https://github.com/rharmonson/richtech/wiki/sudo-on-CentOS-6.5
 ```
