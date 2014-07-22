@@ -1,30 +1,55 @@
-#DRAFT
+#CentOS 6.5, nVidia, kernel & VMware Workstation
 
-base install
-update, including kernel, kernel-headers, kernel-devel
-before installing NVIDIA drivers, you need to know your driver product type by using following command.
+##Install and Update
+Complete CentOS 6.5 base operating system installation.
+Configure repositories, i.e. EPEL.
+Update everything including kernel using `yum update`.
+Install kernel-headers, kernel-devel, gcc, and dependencies.
+
+##VMware Workstation
+Complete VMware Workstation 10 installation.
+Reboot, hit escape at the CentOS loading screen, and verify VMware services start without issue.
+Lauch VMware Workstation to verify it starts without errors and close. Note if you attempt to launch virtual machines (VM)Vusing the 3D display option, VMware Workstation or xorg may crash out. Wait until nVidia is installed to test VMs.
+
+##Display Driver
+
+###Identify Display
+Before installing nVidia drivers, you need to know your product type by using following command.
 ```
 # lspci -nn | grep VGA
 ```
-remove nouveau display driver; follow tutorial below very carefully.
+
+###Blacklist Nouveau Driver
+Next, we need to remove the nouveau display driver. Warning! If you do not recompile initramfs, you may not be able to boot. Follow the instructions.
+
 resource:
 ```
 http://www.tecmint.com/install-nvidia-drivers-in-linux/
 ```
-Disable Nouveau Driver
 
-open `/etc/modprobe.d/blacklist.conf` in your favourite editor and add “blacklist nouveau”, ofcourse without double-quotes.
+Edit `/etc/modprobe.d/blacklist.conf` in your favorite editor and add “blacklist nouveau."
+```
+# vi /etc/modprobe.d/blacklist.conf
+```
+
+Update to include:
 ```
 blacklist nouveau
 ```
 
-Next create a new `initramfs` file and taking backup of existing.
+###Create New initramfs
+
+Backup `initramfs`.
 ```
-# mv /boot/initramfs-$(uname -r).img /boot/initramfs-$(uname -r).img.bak  
+# mv /boot/initramfs-$(uname -r).img /boot/initramfs-$(uname -r).img.bak
+```
+
+Create new `initramfs`.
+```
 # dracut -v /boot/initramfs-$(uname -r).img $(uname -r)
 ```
 
-Reboot the machine. Login into command mode using Alt+F4 / ALT+F5 as root.
+Reboot the machine to init mode 3 or use alt+f4 / alt+f5.
 ```
 # reboot
 ```
