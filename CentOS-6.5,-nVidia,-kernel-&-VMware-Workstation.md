@@ -75,10 +75,10 @@ Now switch to X Window as root.
 startx
 ```
 
-Launch NVIDIA configuration window and set the resolution, manually, and at last click on ‘Save to X Configuration File‘ and quit.
+nVidia should now be installed and ready for configuration.
 
 ##Exclude Kernel Updates
-If you `yum update` and update the kernel, it breaks VMware Workstation. I am not advising not updating the kernel, but it going to require careful consideration and a bit a planning.
+If you `yum update` and update the kernel, it breaks VMware services. I am not advising not updating the kernel, but it is going to require careful consideration and a bit a planning.
 ```
 # vi /etc/yum.conf
 ```
