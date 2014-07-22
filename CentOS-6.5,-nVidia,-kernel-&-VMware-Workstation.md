@@ -19,7 +19,7 @@ Before installing nVidia drivers, you need to know your product type by using fo
 # lspci -nn | grep VGA
 ```
 
-If you have not already obtained the nVidia driver from the machine's manufacture or nVidia web site, use the information above to identify and download the driver bundle. Remember where you saved the file.
+If you have not already obtained the nVidia driver from the machine's manufacture or nVidia's web site, use the information above to identify and download the driver bundle. Remember where you saved the file.
 
 ###Blacklist Nouveau Driver
 Next, we need to remove the nouveau display driver. Warning! If you do not recompile initramfs, you may not be able to boot. Follow the instructions.
