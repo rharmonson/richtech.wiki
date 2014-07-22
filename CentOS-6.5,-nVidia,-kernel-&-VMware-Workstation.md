@@ -78,7 +78,7 @@ startx
 nVidia should now be installed and ready for configuration.
 
 ##Exclude Kernel Updates
-If you `yum update` and update the kernel, it breaks VMware services. I am not advising not updating the kernel, but it is going to require careful consideration and a bit a planning.
+If you `yum update` and update the kernel, it breaks VMware services.
 ```
 # vi /etc/yum.conf
 ```
@@ -87,6 +87,8 @@ Add the following:
 ```
 exclude=kernel*
 ```
+
+In addition, monitor updates for xorg or any update that may make changes to xorg.conf. I am not advising not updating the kernel or xorg, but it may require careful consideration and a bit a planning.
 
 ##Done!
 
