@@ -19,6 +19,8 @@ Before installing nVidia drivers, you need to know your product type by using fo
 # lspci -nn | grep VGA
 ```
 
+If you have not already obtained the nVidia driver from the machine's manufacture or nVidia web site, use the information above to identify and download the driver bundle. Remember where you saved the file.
+
 ###Blacklist Nouveau Driver
 Next, we need to remove the nouveau display driver. Warning! If you do not recompile initramfs, you may not be able to boot. Follow the instructions.
 
@@ -27,7 +29,7 @@ resource:
 http://www.tecmint.com/install-nvidia-drivers-in-linux/
 ```
 
-Edit `/etc/modprobe.d/blacklist.conf` in your favorite editor and add “blacklist nouveau."
+Edit blacklist.conf in your favorite editor and blacklist.
 ```
 # vi /etc/modprobe.d/blacklist.conf
 ```
@@ -39,50 +41,54 @@ blacklist nouveau
 
 ###Create New initramfs
 
-Backup `initramfs`.
+Backup initramfs.
 ```
 # mv /boot/initramfs-$(uname -r).img /boot/initramfs-$(uname -r).img.bak
 ```
 
-Create new `initramfs`.
+Create new initramfs.
 ```
 # dracut -v /boot/initramfs-$(uname -r).img $(uname -r)
 ```
 
-Reboot the machine to init mode 3 or use alt+f4 / alt+f5.
+Reboot the host to init mode 3 by updating inittab or use alt+f4 / alt+f5 during boot.
 ```
 # reboot
 ```
 
-startx
-install vmware workstation
-reboot
-validate services run
-install nvidia driver
-Once you in command line mode, next go to the folder where you’ve downloaded NVIDIA driver and run the script as show. If any dependency, you need to Yum the required packages.
+##Install nVidia Driver
+Once you are at the command line, go to the folder where you’ve downloaded nVidia driver and run the script as show. If any dependency are reported, use `yum install` to meet the requirements.
 ```
-./NVIDIA-Linux*.run
+chmod 700 NVIDIA-*
+./NVIDIA-*.run
 ```
 
-Once installation is complete, generate xorg.conf file using following command.
+Complete the installation, including, the creation of a new xorg.conf file. Alternatively, you may execute the following to create the file.
 ```
 # X -configure
+# mv /etc/X11/xorg.conf /etc/X11/xorg.conf.bak
+# cp xorg.conf.new /etc/X11/xorg.conf
 ```
 
-Copy xorg.conf.new as /etc/X11/xorg.conf.
+Now switch to X Window as root.
 ```
-# cp /root/xorg.conf.new /etc/X11/xorg.conf
+startx
 ```
 
-Now switch to X Window as root user by typing.
+Launch NVIDIA configuration window and set the resolution, manually, and at last click on ‘Save to X Configuration File‘ and quit.
 
-# init 5
+##Exclude Kernel Updates
+If you `yum update` and update the kernel, it breaks VMware Workstation. I am not advising not updating the kernel, but it going to require careful consideration and a bit a planning.
+```
+# vi /etc/yum.conf
+```
 
-Launch NVIDIA configuration window and set the Resolution, manually, and at last click on ‘Save to X Configuration File‘ and quit. For reference, follow the screen shot added below.
+Add the following:
+```
+exclude=kernel*
+```
 
+##Done!
 
-reboot
-verify services and startx
-verify vmware workstation
-vi /etc/yum.conf and exclude=kernel*
-done
+##Other Considerations
+Need to compare the xorg.conf file between VMware Workstation installation and nVidia driver installation. What is the difference? 
