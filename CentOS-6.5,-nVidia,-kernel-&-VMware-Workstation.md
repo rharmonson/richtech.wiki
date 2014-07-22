@@ -57,7 +57,7 @@ Reboot the host to init mode 3 by updating inittab or use alt+f4 / alt+f5 during
 ```
 
 ##Install nVidia Driver
-Once you are at the command line, go to the folder where you’ve downloaded nVidia driver and run the script as show. If any dependency are reported, use `yum install` to meet the requirements.
+Once you are at the command line, go to the folder where you’ve downloaded nVidia driver and run the script as show. If missing dependencies are reported, use `yum install` to meet the requirements.
 ```
 chmod 700 NVIDIA-*
 ./NVIDIA-*.run
