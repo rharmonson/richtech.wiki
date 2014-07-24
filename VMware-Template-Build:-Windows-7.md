@@ -9,12 +9,12 @@
 1. Install operating system updates.
 1. Review device manager and disable devices if appropriate.
 1. CP, Display properties, Adjust resolution: 1366x768
-1. CP, Display properties, Adjust resolutoin, Advanced Settings, Troubleshoot, Change Settings: Verify "Full" Hardare acceleration.
+1. CP, Display properties, Adjust resolution, Advanced Settings, Troubleshoot, Change Settings: Verify "Full" Hardare acceleration.
 1. CP, Personalization properties: use basic theme.
 1. CP, Personalization properties: Desktop background to solid color.
 1. CP, Personalization properties: no screen saver.
 1. CP, Performance Information and Tools, Adjust visual effects: Adjust for best performance.
-1. CP, Programs, Turn Windows features on or off: turn off Windows Godget Platform, Tablet PC Components, Windows Search(?), media features (DVD Maker, Media Center, Media Player), Print and Document Services, ..
+1. CP, Programs, Turn Windows features on or off: turn off Windows Gadget Platform, Tablet PC Components, Windows Search(?), media features (DVD Maker, Media Center, Media Player), Print and Document Services, ..
 1. If using Media Player, open and accept the default settings.
 1. CP, Services: Disable Windows Defender (step not needed if previous step was done).
 1. CP, Windows Updates, Turn automatic updating on or off, Never check for updates, deselect "Give me recommended updates.." and "Allow all user..".
@@ -27,7 +27,7 @@
 verify hardware acceleration is enabled.
 1. Sound properties, Sounds: Sound scheme to "No Sounds"
 1. Power Options: Use "High performance" and change power plan setting to "Never" Turn off the display.
-1. Troubleshooting properties, Change settings: Computer maintance to Off.
+1. Troubleshooting properties, Change settings: Computer maintenance to Off.
 1. Run Disk Cleanup, cleanmgr.exe, to remove temporary files, empty the Recycle Bin, and remove system files and other items that are no longer needed.
 1. Run Disk Defragmenter, `dfrgui.exe`, to rearrange fragmented data.
 1. Delete any hidden uninstall folders in C:\Windows, such $NtUninstallKB893756$.
