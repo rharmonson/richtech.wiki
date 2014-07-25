@@ -28,6 +28,7 @@ verify hardware acceleration is enabled.
 1. Sound properties, Sounds: Sound scheme to "No Sounds"
 1. Power Options: Use "High performance" and change power plan setting to "Never" Turn off the display.
 1. Troubleshooting properties, Change settings: Computer maintenance to Off.
+1. Install applications; bginfo, rsat, 7z, ccleaner, notepadpp, sumatrapdf, etc.
 1. Run Disk Cleanup, cleanmgr.exe, to remove temporary files, empty the Recycle Bin, and remove system files and other items that are no longer needed.
 1. Run Disk Defragmenter, `dfrgui.exe`, to rearrange fragmented data.
 1. Delete any hidden uninstall folders in C:\Windows, such $NtUninstallKB893756$.
@@ -37,7 +38,6 @@ wevtutil el | Foreach-Object {wevtutil cl "$_"}
 ```
 1. Task Scheduler (`taskschd.msc`), Microsoft, Windows, Defrag: Disable, Windows Defender: Disable, Application Experience: Disable (all) Customer Experience: Disable (all), Registry: Disable, SystemRestore: Disable ..
 1. Disable IPv6.
-1. Install applications; bginfo, rsat, ccleaner, notepadpp, sumatrapdf, etc.
 1. Use the File System Utility, `fsutil`, command to disable the setting that keeps track of the last time a file was accessed.
 ```
 fsutil behavior set disablelastaccess 1
