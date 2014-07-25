@@ -39,6 +39,13 @@ wevtutil el | Foreach-Object {wevtutil cl "$_"}
 ```
 1. Task Scheduler (`taskschd.msc`), Microsoft, Windows, Defrag: Disable, Windows Defender: Disable, Application Experience: Disable (all) Customer Experience: Disable (all), Registry: Disable, SystemRestore: Disable ..
 1. Disable IPv6.
+1. bginfo: update registry for windows 7+ to run at logon.
+```
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Run]
+"BGInfo"="c:\\install\\bginfo\\bginfo.cmd"
+```
 1. Use the File System Utility, `fsutil`, command to disable the setting that keeps track of the last time a file was accessed.
 ```
 fsutil behavior set disablelastaccess 1
