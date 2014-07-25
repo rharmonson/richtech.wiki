@@ -1,6 +1,7 @@
 #(DRAFT) VMware Template Build: Windows 7
 
 ##Optimize Windows Virtual Machine Performance (General)
+1. Create a new virtual machine using hardware version 9 for portability and management via vsphere client. You can always upgrade the hardware version to 10, but there is no downgrade option; it can be done but it is a nuisance.
 1. At creation, remove unwanted devices; reduces cpu overhead.
 1. Boot to VM bios and disable unwanted devices including 1394, serial, parrallel, and floppy if not needed.
 1. Is a boot delay desired? If so, edit vmx and add bios.bootDelay = "10000" where 10000 is the max value and 10 secs.
