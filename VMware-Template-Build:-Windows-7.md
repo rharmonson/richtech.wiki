@@ -8,6 +8,7 @@
 1. Install VMware Tools (Complete) or View agent or ..
 1. Install operating system updates.
 1. Review device manager and disable devices if appropriate.
+1. Explore.exe, Organize, View, deselect "Hide empty drives.." and "Hide extensions.."
 1. CP, Display properties, Adjust resolution: 1366x768
 1. CP, Display properties, Adjust resolution, Advanced Settings, Troubleshoot, Change Settings: Verify "Full" Hardare acceleration.
 1. CP, Personalization properties: use basic theme.
