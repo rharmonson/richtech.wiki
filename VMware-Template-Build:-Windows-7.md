@@ -37,6 +37,7 @@ wevtutil el | Foreach-Object {wevtutil cl "$_"}
 ```
 1. Task Scheduler (`taskschd.msc`), Microsoft, Windows, Defrag: Disable, Windows Defender: Disable, Application Experience: Disable (all) Customer Experience: Disable (all), Registry: Disable, SystemRestore: Disable ..
 1. Disable IPv6.
+1. Install applications; bginfo, rsat, ccleaner, notepadpp, sumatrapdf, etc.
 1. Use the File System Utility, `fsutil`, command to disable the setting that keeps track of the last time a file was accessed.
 ```
 fsutil behavior set disablelastaccess 1
