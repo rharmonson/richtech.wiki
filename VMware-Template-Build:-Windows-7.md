@@ -57,6 +57,14 @@ Windows Registry Editor Version 5.00
 "EnableSuperfetch"=dword:00000000
 "EnablePrefetcher"=dword:00000000
 ```
+1. Prevent removal of VMware Tools; specifically mouse.
+```
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\Sysprep\Settings\sppnp]
+"DoNotCleanUpNonPresentDevices"=dword:00000000
+"PersistAllDeviceInstalls"=dword:00000001
+```
 1. Server Does Not Use All Bandwidth Available When Streaming Files with Bit Rates over 100 Kbps.
 ```
 http://support.microsoft.com/kb/235257/en-us
