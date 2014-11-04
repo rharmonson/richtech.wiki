@@ -117,7 +117,7 @@ Installed:
 Complete!
 
 ```
-Assign Mercurial <user>
+Assign Mercurial `<user>`
 ```
 echo "[ui]" > ~/.hgrc
 echo "username = John Doe <john.doe@freeradius.local>" >> ~/.hgrc
