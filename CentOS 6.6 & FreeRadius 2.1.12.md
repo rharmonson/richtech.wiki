@@ -119,10 +119,11 @@ Complete!
 ```
 Assign Mercurial `<user>`
 ```
-echo "[ui]" > ~/.hgrc
-echo "username = John Doe <john.doe@freeradius.local>" >> ~/.hgrc
-
+# echo "[ui]" > ~/.hgrc
+# echo "username = John Doe <john.doe@freeradius.local>" >> ~/.hgrc
+```
 Next, configure `/etc/raddb` for commitments.
+
 ```
 # cd /etc/raddb
 # hg init
@@ -130,6 +131,7 @@ Next, configure `/etc/raddb` for commitments.
 # hg commit
 
 ```
+
 Enter a description of the commit then `wq`
 
 To recover:
