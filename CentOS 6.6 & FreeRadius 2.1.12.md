@@ -82,6 +82,7 @@ Above: Answer appropriate to your installation, but, typically, respond "y" to e
 
 ==========
 Optional: Mercurial
+Installing Mercurial permits commiting and reverting configuration changes for specified files.
 ```
 # yum install mercurial
 ```
@@ -116,4 +117,24 @@ Installed:
 Complete!
 
 ```
+Assign Mercurial <user>
+```
+echo "[ui]" > ~/.hgrc
+echo "username = John Doe <john.doe@freeradius.local>" >> ~/.hgrc
 
+Next, configure `/etc/raddb` for commitments.
+```
+# cd /etc/raddb
+# hg init
+# hg add
+# hg commit
+
+```
+Enter a description of the commit then `wq`
+
+To recover:
+```
+# hg revert
+
+```
+==========
