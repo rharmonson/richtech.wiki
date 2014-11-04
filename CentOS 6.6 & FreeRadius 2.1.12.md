@@ -1,5 +1,6 @@
 #CentOS 6.6 & FreeRadius 2.1.12
 
+##Package Installations
 ```
 # yum install freeradius freeradius-mysql freeradius-utils freeradius-krb5 freeradius-ldap mysql-server php php-mysql php-gd php-pear-DB
 ```
@@ -122,7 +123,7 @@ To recover to a commit:
 
 ```
 
-##MySQL
+##MySQL Installation
 Initial MySQL Setup
 
 Enable MySQL Daemon
