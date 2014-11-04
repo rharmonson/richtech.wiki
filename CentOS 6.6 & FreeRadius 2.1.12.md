@@ -61,28 +61,10 @@ Dependency Installed:
 Complete!
 
 ```
+##Mercurial
+Per FreeRadius HowTo, Setting up FreeRadius for the first time, we are going to install and utilize Mercurial for backup and recover of configuraiton changes to FreeRadius.
 
-Initial mySQL Setup
-
-Enable mySQL Daemon
-```
-# chkconfig mysqld on
-```
-
-Start mySQL Daemon
-```
-# service mysqld start
-```
-
-Complete Initial mySQL Setup
-```
-# /usr/bin/mysql_secure_installation
-```
-Above: Answer appropriate to your installation, but, typically, respond "y" to each question.
-
-==========
-Optional: Mercurial
-Installing Mercurial permits commiting and reverting configuration changes for specified files.
+Installing Mercurial
 ```
 # yum install mercurial
 ```
@@ -134,9 +116,28 @@ Next, configure `/etc/raddb` for commitments.
 
 Enter a description of the commit then `wq`
 
-To recover:
+To recover to a commit:
 ```
 # hg revert
 
 ```
-==========
+
+##MySQL
+Initial MySQL Setup
+
+Enable MySQL Daemon
+```
+# chkconfig mysqld on
+```
+
+Start MySQL Daemon
+```
+# service mysqld start
+```
+
+Complete Initial MySQL Setup
+```
+# /usr/bin/mysql_secure_installation
+```
+Above: Answer appropriate to your installation, but, typically, respond "y" to each question.
+
