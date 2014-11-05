@@ -2,7 +2,7 @@
 
 ##Package Installations
 ```
-# yum install freeradius freeradius-mysql freeradius-utils freeradius-krb5 freeradius-ldap mysql-server php php-mysql php-gd php-pear-DB
+# yum install freeradius freeradius-mysql freeradius-utils freeradius-krb5 freeradius-ldap mysql-server php php-mysql php-gd php-pear-DB samba
 ```
 
 results:
@@ -120,6 +120,19 @@ Enter a description of the commit then `wq`
 To recover to a commit:
 ```
 # hg revert
+
+```
+
+##FreeRadius & PAP
+Validate basic FreeRadius operation using PAP using the instruction found here:
+```
+http://deployingradius.com/documents/configuration/pap.html
+```
+
+Enable and start radiusd service. This may be a good time to cleanup or revert as described above using Mercurial.
+```
+# chkconfig radiusd on
+# service radiusd start
 
 ```
 
