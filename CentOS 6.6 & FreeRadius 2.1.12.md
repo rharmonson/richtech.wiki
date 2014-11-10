@@ -6,6 +6,10 @@ Proof of concept to use Freeradius to integrate Active Directory and Google Auth
 ##Architecture
 Single host provides all services for integration with Active Directory domain "twofactor.net" and Google Authenticator. Identified components of aformentioned host as of November 10, 2014, are freeradius, samba, mysql, apache, php, mercurial, daloradius, ..
 
+Active Directory Domain, Server 2008 R2: twofactor.net
+Active Directly Directory Service or Domain Controller, Server 2008 R2: ds1 & ds2
+FreeRadius, CentOS 6.5 host: rad1
+
 ##Package Installations
 Below is the complete list of packages for installation.
 ```
@@ -162,23 +166,33 @@ Complete Initial MySQL Setup
 ```
 Above: Answer appropriate to your installation, but, typically, respond "y" to each question.
 
-##Samba Configuration
+##Samba Configuration for Authentication with Active Directory
+Primary source is from FreeRadius. It is incomplete!
+```
+http://deployingradius.com/documents/configuration/active_directory.html
+```
+
 Samba is used for integration with Microsoft Active Directory. Advisable to use the same process for /etc/samba as completed for /etc/raddb utilizing mercurial. Follow the instructions, but `cd /etc/samba` versus `cd /etc/raddb`.
 
 Update smb.conf
 ```
-# vi /etc/samba/smb.con
+# vi /etc/samba/smb.conf
 ```
 
-Under the "Global Settings" look for and begin by revising "workgroup" and add the following:
+Under the "Global Settings" look for and begin by revising "workgroup"
 ```
         workgroup = TWOFACTOR
         server string = Samba Server Version %v
-        realm = TWOFACTOR.NET
-        security = ADS
 ```
 
-Enable Samba services.
+Next, scroll down to "Domain Members Options" revise to
+```
+        security = ADS
+        realm = TWOFACTOR.NET
+        password server = ds1.twofactor.net ds2.twofactor.net
+```
+
+Enable Samba and related services.
 ```
 # chkconfig smb on
 # chkconfig nmb on
@@ -187,6 +201,25 @@ Enable Samba services.
 # service nmb start
 # service winbind start
 ```
+
+##Join FreeRadius host to AD domain
+
+```
+# net join -U Administrator
+
+```
+
+results with:
+```
+Using short domain name -- TWOFACTOR
+Joined 'RAD1' to dns domain 'twofactor.net'
+```
+
+Utilizing the freeradius guide given above, it does not cite the need for winbind prior to joining the FreeRadius host. If you receive an error that mentions either failed lookup, PDC, or logon failure, verify winbind service is running, eg `service winbind status`.
+
+
+Add the 
+
 ugh ugh ugh
 
-http://itscblog.tamu.edu/joining-samba-to-a-windows-2008-r2-domain/
+http://itscblog.tamu.edu/joining-samba-to-a-windows-2008-r2-domain/serv
