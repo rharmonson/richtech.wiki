@@ -162,3 +162,10 @@ Complete Initial MySQL Setup
 ```
 Above: Answer appropriate to your installation, but, typically, respond "y" to each question.
 
+##Samba Configuration
+Samba is used for integration with Microsoft Active Directory. Advisable to use the same process for /etc/samba as completed for /etc/raddb utilizing mercurial. Follow the instructions, but `cd /etc/samba` versus `cd /etc/raddb`.
+
+Update smb.conf
+```
+# vi /etc/samba/smb.con
+```
