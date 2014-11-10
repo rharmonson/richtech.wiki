@@ -1,8 +1,15 @@
-#CentOS 6.6 & FreeRadius 2.1.12
+#(DRAFT) CentOS 6.6 & FreeRadius 2.1.12
+
+##Overview
+Proof of concept to use Freeradius to integrate Active Directory and Google Authenticator as a multifactor authentication solution for use with a VPN solutions supporting radius as an authentication realm.
+
+##Architecture
+Single host provides all services for integration with Active Directory and Google Authenticator. Identified components of aformentioned host as of November 10, 2014, are freeradius, samba, mysql, apache, php, mercurial, daloradius, ..
 
 ##Package Installations
+Below is the complete list of packages for installation.
 ```
-# yum install freeradius freeradius-mysql freeradius-utils freeradius-krb5 freeradius-ldap mysql-server php php-mysql php-gd php-pear-DB samba
+# yum install freeradius freeradius-mysql freeradius-utils freeradius-krb5 freeradius-ldap mysql-server php php-mysql php-gd php-pear-DB samba mercurial
 ```
 
 results:
