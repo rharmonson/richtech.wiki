@@ -235,7 +235,7 @@ Enable Samba and related services.
 # service winbind start
 ```
 
-##Join FreeRadius host to AD domain
+##Join FreeRadius host to twofactor domain & Test
 ```
 # net join -U Administrator
 Using short domain name -- TWOFACTOR
@@ -254,6 +254,8 @@ ntlm_auth --request-nt-key --domain=TWOFACTOR --username=Administrator --passwor
 NT_STATUS_OK: Success (0x0)
 
 ```
+
+
 
 ***********
 http://itscblog.tamu.edu/joining-samba-to-a-windows-2008-r2-domain/serv
