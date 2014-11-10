@@ -192,6 +192,39 @@ Next, scroll down to "Domain Members Options" revise to
         password server = ds1.twofactor.net ds2.twofactor.net
 ```
 
+##Kerberos Configuration
+Update krb5.conf
+```
+# vi /etc/krb5.conf
+```
+
+results:
+```
+[logging]
+ default = FILE:/var/log/krb5libs.log
+ kdc = FILE:/var/log/krb5kdc.log
+ admin_server = FILE:/var/log/kadmind.log
+
+[libdefaults]
+ default_realm = TWOFACTOR.NET
+ dns_lookup_realm = false
+ dns_lookup_kdc = false
+ ticket_lifetime = 24h
+ renew_lifetime = 7d
+ forwardable = true
+
+[realms]
+ TWOFACTOR.NET = {
+  kdc = ds1.twofactor.net 
+  kdc = ds2.twofactor.net
+ }
+
+[domain_realm]
+ .twofactor.net = TWOFACTOR.NET
+ twofactor.net = TWOFACTOR.NET
+
+```
+
 Enable Samba and related services.
 ```
 # chkconfig smb on
@@ -203,23 +236,24 @@ Enable Samba and related services.
 ```
 
 ##Join FreeRadius host to AD domain
-
 ```
 # net join -U Administrator
-
-```
-
-results with:
-```
 Using short domain name -- TWOFACTOR
 Joined 'RAD1' to dns domain 'twofactor.net'
 ```
 
-Utilizing the freeradius guide given above, it does not cite the need for winbind prior to joining the FreeRadius host. If you receive an error that mentions either failed lookup, PDC, or logon failure, verify winbind service is running, eg `service winbind status`.
+In addition, verify 'trust secret' for the domain:
+```
+# wbinfo -t
+checking the trust secret for domain TWOFACTOR via RPC calls succeeded
+```
 
+Next, let's verify NTLM authentication using 'ntlm_auth'
+```
+ntlm_auth --request-nt-key --domain=TWOFACTOR --username=Administrator --password=<password>
+NT_STATUS_OK: Success (0x0)
 
-Add the 
+```
 
-ugh ugh ugh
-
+***********
 http://itscblog.tamu.edu/joining-samba-to-a-windows-2008-r2-domain/serv
