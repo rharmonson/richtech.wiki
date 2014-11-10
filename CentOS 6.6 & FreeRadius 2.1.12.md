@@ -4,7 +4,7 @@
 Proof of concept to use Freeradius to integrate Active Directory and Google Authenticator as a multifactor authentication solution for use with a VPN solutions supporting radius as an authentication realm.
 
 ##Architecture
-Single host provides all services for integration with Active Directory and Google Authenticator. Identified components of aformentioned host as of November 10, 2014, are freeradius, samba, mysql, apache, php, mercurial, daloradius, ..
+Single host provides all services for integration with Active Directory domain "twofactor.net" and Google Authenticator. Identified components of aformentioned host as of November 10, 2014, are freeradius, samba, mysql, apache, php, mercurial, daloradius, ..
 
 ##Package Installations
 Below is the complete list of packages for installation.
@@ -110,7 +110,7 @@ Complete!
 Assign Mercurial `<user>`
 ```
 # echo "[ui]" > ~/.hgrc
-# echo "username = John Doe <john.doe@freeradius.local>" >> ~/.hgrc
+# echo "username = John Doe <john.doe@twofactor.net>" >> ~/.hgrc
 ```
 Next, configure `/etc/raddb` for commitments.
 
@@ -169,3 +169,22 @@ Update smb.conf
 ```
 # vi /etc/samba/smb.con
 ```
+
+Under the "Global Settings" look for and begin by revising "workgroup" and add the following:
+```
+        workgroup = TWOFACTOR
+        server string = Samba Server Version %v
+        realm = TWOFACTOR.NET
+        security = ADS
+```
+
+Enable Samba services.
+```
+# chkconfig smb on
+# chkconfig nmb on
+# service smb start
+# service nmb start
+```
+ugh ugh ugh
+
+http://itscblog.tamu.edu/joining-samba-to-a-windows-2008-r2-domain/
