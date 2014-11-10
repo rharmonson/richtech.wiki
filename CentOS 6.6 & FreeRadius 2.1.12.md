@@ -182,8 +182,10 @@ Enable Samba services.
 ```
 # chkconfig smb on
 # chkconfig nmb on
+# chkconfig winbind on
 # service smb start
 # service nmb start
+# service winbind start
 ```
 ugh ugh ugh
 
