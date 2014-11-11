@@ -230,7 +230,7 @@ Enable Samba and related services.
 # chkconfig smb on
 # chkconfig nmb on
 # chkconfig winbind on
-# service smb start
+# service smb startrad
 # service nmb start
 # service winbind start
 ```
