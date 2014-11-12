@@ -257,6 +257,9 @@ NT_STATUS_OK: Success (0x0)
 
 ```
 
+```
+usermod -G wbpriv radius
+```
 
 
 ***********
