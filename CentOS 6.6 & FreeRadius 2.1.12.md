@@ -250,6 +250,14 @@ In addition, verify 'trust secret' for the domain:
 checking the trust secret for domain TWOFACTOR via RPC calls succeeded
 ```
 
+```
+wbinfo -a administrator%Password1
+Could not authenticate user administrator with plaintext password
+Enter administrator's password"
+challenge/response password authentication succeeded
+```
+The plaintext password authentication error is expected as no plain-text passwords are stored in Active Directory.
+
 Next, let's verify NTLM authentication using 'ntlm_auth'
 ```
 ntlm_auth --request-nt-key --domain=TWOFACTOR --username=Administrator --password=<password>
@@ -257,9 +265,12 @@ NT_STATUS_OK: Success (0x0)
 
 ```
 
+Permit user radiusd to access to `/var/lib/samba/winbindd_privileged` by adding it to the current group wbpriv then restart service radiusd.
 ```
-usermod -G wbpriv radius
+usermod -G wbpriv radiusd
 ```
+
+
 
 
 ***********
