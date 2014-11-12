@@ -167,9 +167,10 @@ Complete Initial MySQL Setup
 Above: Answer appropriate to your installation, but, typically, respond "y" to each question.
 
 ##Samba Configuration for Authentication with Active Directory
-Primary source is from FreeRadius. It is incomplete!
+Primary sources are from FreeRadius. It is incomplete!
 ```
 http://deployingradius.com/documents/configuration/active_directory.html
+http://wiki.freeradius.org/guide/FreeRADIUS-Active-Directory-Integration-HOWTO
 ```
 
 Samba is used for integration with Microsoft Active Directory. Advisable to use the same process for /etc/samba as completed for /etc/raddb utilizing mercurial. Follow the instructions, but `cd /etc/samba` versus `cd /etc/raddb`.
@@ -258,4 +259,6 @@ NT_STATUS_OK: Success (0x0)
 
 
 ***********
+http://deployingradius.com/documents/configuration/active_directory.html
+wiki.freeradius.org/guide/FreeRADIUS-Active-Directory-Integration-HOWTO
 http://itscblog.tamu.edu/joining-samba-to-a-windows-2008-r2-domain/serv
