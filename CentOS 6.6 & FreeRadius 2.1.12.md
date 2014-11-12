@@ -171,6 +171,7 @@ Primary sources are from FreeRadius. It is incomplete!
 ```
 http://deployingradius.com/documents/configuration/active_directory.html
 http://wiki.freeradius.org/guide/FreeRADIUS-Active-Directory-Integration-HOWTO
+http://confluence.diamond.ac.uk/display/PAAUTH/Using+Active+Directory+as+authentication+source
 ```
 
 Samba is used for integration with Microsoft Active Directory. Advisable to use the same process for /etc/samba as completed for /etc/raddb utilizing mercurial. Follow the instructions, but `cd /etc/samba` versus `cd /etc/raddb`.
