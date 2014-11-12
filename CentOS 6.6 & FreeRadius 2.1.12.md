@@ -252,8 +252,8 @@ checking the trust secret for domain TWOFACTOR via RPC calls succeeded
 
 ```
 wbinfo -a administrator%Password1
+plaintext password authentication failed
 Could not authenticate user administrator with plaintext password
-Enter administrator's password"
 challenge/response password authentication succeeded
 ```
 The plaintext password authentication error is expected as no plain-text passwords are stored in Active Directory.
