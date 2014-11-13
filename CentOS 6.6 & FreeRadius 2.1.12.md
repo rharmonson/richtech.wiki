@@ -275,6 +275,21 @@ need to review test and clean up. also, there must be a better guide on how to s
 
 radtest administrator Password1 localhost 0 testing123
 
+
+##Juniper
+Edit `/etc/raddb/clients.conf`
+```
+client vpn.twofactor.net {
+        ipaddr = 192.168.50.111
+        secret = secret123
+        shortname = vpn
+        require_message_authenticator = no
+        nastype = other
+}
+
+```
+
+
 ***********
 http://deployingradius.com/documents/configuration/active_directory.html
 wiki.freeradius.org/guide/FreeRADIUS-Active-Directory-Integration-HOWTO
