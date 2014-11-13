@@ -270,8 +270,10 @@ Permit user radiusd to access to `/var/lib/samba/winbindd_privileged` by adding 
 usermod -G wbpriv radiusd
 ```
 
+***configuring freeradius to use ntlm_auth***
+need to review test and clean up. also, there must be a better guide on how to setup for longterm use or better option. unclear.
 
-
+radtest administrator Password1 localhost 0 testing123
 
 ***********
 http://deployingradius.com/documents/configuration/active_directory.html
