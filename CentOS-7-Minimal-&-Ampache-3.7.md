@@ -53,7 +53,7 @@ Install  1 Package
 
 ```
 
-##Virtual Machine
+###Virtual Machine
 If using a virtual machine, it is advisable to install Open VM Tools. You may receive a "power-on script" error unless `ifconfig` is installed which, oddly, is not installed by default with CentOS 7 Minimal, thus "net-tools" as part of the yum installation.
 ```
 # yum -y install open-vm-tools net-tools; reboot
@@ -80,7 +80,7 @@ Install  2 Packages (+2 Dependent packages)
 
 ```
 
-##Update
+###Update
 Before moving forward with installation solution specific packages, update the operating system.
 ```
 # yum -y update; reboot
