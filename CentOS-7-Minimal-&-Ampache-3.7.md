@@ -19,6 +19,106 @@ Results:
 Dependencies Resolved
 
 ================================================================================
+ Package                   Arch   Version                         Repository
+                                                                           Size
+================================================================================
+Installing:
+ kernel                    x86_64 3.10.0-123.13.2.el7             updates  29 M
+Updating:
+ NetworkManager            x86_64 1:0.9.9.1-29.git20140326.4dba720.el7_0
+                                                                  updates 1.4 M
+ NetworkManager-glib       x86_64 1:0.9.9.1-29.git20140326.4dba720.el7_0
+                                                                  updates 370 k
+ NetworkManager-tui        x86_64 1:0.9.9.1-29.git20140326.4dba720.el7_0
+                                                                  updates 191 k
+ bash                      x86_64 4.2.45-5.el7_0.4                updates 1.0 M
+ bind-libs-lite            x86_64 32:9.9.4-14.el7_0.1             updates 711 k
+ bind-license              noarch 32:9.9.4-14.el7_0.1             updates  79 k
+ ca-certificates           noarch 2014.1.98-70.0.el7_0            updates 387 k
+ centos-release            x86_64 7-0.1406.el7.centos.2.5         updates  21 k
+ dhclient                  x86_64 12:4.2.5-27.el7.centos.2        updates 276 k
+ dhcp-common               x86_64 12:4.2.5-27.el7.centos.2        updates 170 k
+ dhcp-libs                 x86_64 12:4.2.5-27.el7.centos.2        updates 126 k
+ dracut                    x86_64 033-161.el7_0.173               updates 297 k
+ dracut-config-rescue      x86_64 033-161.el7_0.173               updates  42 k
+ dracut-network            x86_64 033-161.el7_0.173               updates  79 k
+ ethtool                   x86_64 2:3.8-4.el7_0                   updates 108 k
+ glibc                     x86_64 2.17-55.el7_0.5                 updates 3.6 M
+ glibc-common              x86_64 2.17-55.el7_0.5                 updates  11 M
+ gnutls                    x86_64 3.1.18-10.el7_0                 updates 609 k
+ initscripts               x86_64 9.49.17-1.el7_0.1               updates 422 k
+ iwl100-firmware           noarch 39.31.5.1-35.el7_0              updates 143 k
+ iwl1000-firmware          noarch 1:39.31.5.1-35.el7_0            updates 207 k
+ iwl105-firmware           noarch 18.168.6.1-35.el7_0             updates 228 k
+ iwl135-firmware           noarch 18.168.6.1-35.el7_0             updates 237 k
+ iwl2000-firmware          noarch 18.168.6.1-35.el7_0             updates 230 k
+ iwl2030-firmware          noarch 18.168.6.1-35.el7_0             updates 239 k
+ iwl3160-firmware          noarch 22.0.7.0-35.el7_0               updates 507 k
+ iwl3945-firmware          noarch 15.32.2.9-35.el7_0              updates  82 k
+ iwl4965-firmware          noarch 228.61.2.24-35.el7_0            updates  95 k
+ iwl5000-firmware          noarch 8.83.5.1_1-35.el7_0             updates 288 k
+ iwl5150-firmware          noarch 8.24.2.2-35.el7_0               updates 140 k
+ iwl6000-firmware          noarch 9.221.4.1-35.el7_0              updates 160 k
+ iwl6000g2a-firmware       noarch 17.168.5.3-35.el7_0             updates 303 k
+ iwl6000g2b-firmware       noarch 17.168.5.2-35.el7_0             updates 304 k
+ iwl6050-firmware          noarch 41.28.5.1-35.el7_0              updates 236 k
+ iwl7260-firmware          noarch 22.0.7.0-35.el7_0               updates 532 k
+ json-c                    x86_64 0.11-4.el7_0                    updates  31 k
+ kernel-tools              x86_64 3.10.0-123.13.2.el7             updates 683 k
+ kernel-tools-libs         x86_64 3.10.0-123.13.2.el7             updates 622 k
+ kexec-tools               x86_64 2.0.4-32.el7.centos.5           updates 321 k
+ libdb                     x86_64 5.3.21-17.el7_0.1               updates 718 k
+ libdb-utils               x86_64 5.3.21-17.el7_0.1               updates 101 k
+ libertas-sd8686-firmware  noarch 20140804-0.1.git6bce2b0.el7_0   updates 107 k
+ libertas-sd8787-firmware  noarch 20140804-0.1.git6bce2b0.el7_0   updates 311 k
+ libertas-usb8388-firmware noarch 2:20140804-0.1.git6bce2b0.el7_0 updates 107 k
+ libgcc                    x86_64 4.8.2-16.2.el7_0                updates  86 k
+ libgomp                   x86_64 4.8.2-16.2.el7_0                updates 119 k
+ libgudev1                 x86_64 208-11.el7_0.6                  updates  48 k
+ libpcap                   x86_64 14:1.5.3-3.el7_0.1              updates 137 k
+ libstdc++                 x86_64 4.8.2-16.2.el7_0                updates 288 k
+ libtasn1                  x86_64 3.3-5.el7_0                     updates 316 k
+ libxml2                   x86_64 2.9.1-5.el7_0.1                 updates 664 k
+ linux-firmware            noarch 20140804-0.1.git6bce2b0.el7_0   updates  21 M
+ lzo                       x86_64 2.06-6.el7_0.2                  updates  59 k
+ mariadb-libs              x86_64 1:5.5.40-2.el7_0                updates 753 k
+ microcode_ctl             x86_64 2:2.1-7.1.el7_0.2               updates 490 k
+ nspr                      x86_64 4.10.6-1.el7_0                  updates 125 k
+ nss                       x86_64 3.16.2.3-2.el7_0                updates 826 k
+ nss-softokn               x86_64 3.16.2.3-1.el7_0                updates 299 k
+ nss-softokn-freebl        x86_64 3.16.2.3-1.el7_0                updates 191 k
+ nss-sysinit               x86_64 3.16.2.3-2.el7_0                updates  50 k
+ nss-tools                 x86_64 3.16.2.3-2.el7_0                updates 474 k
+ nss-util                  x86_64 3.16.2.3-1.el7_0                updates  70 k
+ openssl                   x86_64 1:1.0.1e-34.el7_0.7             updates 706 k
+ openssl-libs              x86_64 1:1.0.1e-34.el7_0.7             updates 942 k
+ policycoreutils           x86_64 2.2.5-11.el7_0.1                updates 801 k
+ rpm                       x86_64 4.11.1-18.el7_0                 updates 1.1 M
+ rpm-build-libs            x86_64 4.11.1-18.el7_0                 updates 100 k
+ rpm-libs                  x86_64 4.11.1-18.el7_0                 updates 268 k
+ rpm-python                x86_64 4.11.1-18.el7_0                 updates  75 k
+ rsyslog                   x86_64 7.4.7-7.el7_0                   updates 556 k
+ selinux-policy            noarch 3.12.1-153.el7_0.13             updates 341 k
+ selinux-policy-targeted   noarch 3.12.1-153.el7_0.13             updates 3.8 M
+ systemd                   x86_64 208-11.el7_0.6                  updates 2.6 M
+ systemd-libs              x86_64 208-11.el7_0.6                  updates 154 k
+ systemd-sysv              x86_64 208-11.el7_0.6                  updates  36 k
+ tuned                     noarch 2.3.0-11.el7_0.3                updates 145 k
+ tzdata                    noarch 2014j-1.el7_0                   updates 434 k
+ wpa_supplicant            x86_64 1:2.0-13.el7_0                  updates 801 k
+ yum-plugin-fastestmirror  noarch 1.1.31-25.el7_0                 updates  28 k
+
+Transaction Summary
+================================================================================
+Install   1 Package
+Upgrade  79 Packages
+
+```
+Results:
+```
+Dependencies Resolved
+
+================================================================================
  Package            Arch         Version   Repository                      Size
 ================================================================================
 Installing:
