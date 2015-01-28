@@ -197,9 +197,9 @@ https://github.com/ampache/ampache#requirements
         lighttpd
         nginx
         IIS
-
+>
     PHP 5.4 or greater.
-
+>
     PHP modules:
         PDO
         PDO_MYSQL
@@ -208,6 +208,5 @@ https://github.com/ampache/ampache#requirements
         json
         simplexml (This is not strictly necessary, but may result in a better experience.)
         curl (This is not strictly necessary, but may result in a better experience.)
-
-    MySQL 5.x
 >
+    MySQL 5.x
