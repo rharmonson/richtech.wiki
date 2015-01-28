@@ -1,4 +1,4 @@
-#(DRAFT)CentOS 7 Minimal & Ampache 3.7
+# (DRAFT)CentOS 7 Minimal & Ampache 3.7
 
 
 1. Complete CentOS 7.0 Minimal installation
