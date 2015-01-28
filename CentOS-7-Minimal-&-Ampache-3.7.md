@@ -79,3 +79,9 @@ Transaction Summary
 Install  2 Packages (+2 Dependent packages)
 
 ```
+
+##Update
+Before moving forward with installation solution specific packages, update the operating system.
+```
+# yum update
+```
