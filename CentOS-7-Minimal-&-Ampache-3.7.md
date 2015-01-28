@@ -210,3 +210,34 @@ receives the most testing:
     * curl (This is not strictly necessary, but may result in a better experience.)
 >
 * MySQL 5.x
+
+MySQL Database 5.x:
+I am going to use MariaDB. An in place replacement for MySQL. 
+* mariadb
+*mariadb-server  
+
+Web Services:
+* httpd (aka Apache)
+
+PHP 5.4:
+* php
+* php-mcrypt
+* php-pdo
+* php-cli
+* php-mysql
+* php-gd
+* php-xml
+
+Encryption:
+* mcrypt
+* mhash
+
+(de)codec/r:
+* ffmpeg
+
+Note that curl and libxml2 are installed by default for CentOS 7 Minimal installation.
+
+Execute the following:
+```
+# yum -y install mariadb mariadb-server httpd php php-mycrypt php-pdo php-cli php-mysql php-gd php-xml mcrypt mhash ffmpeg
+```
