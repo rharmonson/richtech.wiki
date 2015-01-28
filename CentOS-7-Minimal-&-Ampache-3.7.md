@@ -482,10 +482,21 @@ Clone ampache from github
 ```
 # git clone https://github.com/ampache/ampache.git
 ```
+Results:
+```
+Cloning into 'ampache'...
+remote: Counting objects: 46403, done.
+remote: Compressing objects: 100% (109/109), done.
+remote: Total 46403 (delta 39), reused 0 (delta 0)
+Receiving objects: 100% (46403/46403), 96.63 MiB | 827.00 KiB/s, done.
+Resolving deltas: 100% (33300/33300), done.
+
+
+```
 
 Grant the web server privileges to the ampache directory.
 ```
-# chown -R apache. ampache
+# chown -R apache.ampache
 ```
 (above should I set a sticky bit for group?)
 (selinux going to jack me? probably but need to test. If so change to permissive until module can be build from log entries.)
