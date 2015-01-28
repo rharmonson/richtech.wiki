@@ -1,4 +1,4 @@
-# (DRAFT)CentOS 7 Minimal & Ampache 3.7
+# CentOS 7 Minimal & Ampache 3.7
 Building Ampache 3.7 on CentOS 7 using MariaDB, Apache (or NGINX?), and PHP5
 
 ## Base OS Installation, Repos, and Configuration
