@@ -496,7 +496,7 @@ Resolving deltas: 100% (33300/33300), done.
 
 Grant the web server privileges to the ampache directory.
 ```
-# chown -R apache.ampache
+# chown -R apache.apache ampache/
 ```
 (above should I set a sticky bit for group?)
 (selinux going to jack me? probably but need to test. If so change to permissive until module can be build from log entries.)
