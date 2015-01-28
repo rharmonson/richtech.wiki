@@ -244,3 +244,132 @@ Execute the following:
 # yum -y install mariadb mariadb-server httpd php php-common php-mcrypt php-pdo php-cli php-mysql php-gd php-xml libmcrypt ffmpeg
 ```
 
+Results:
+```
+Dependencies Resolved
+
+================================================================================
+ Package                 Arch   Version                        Repository  Size
+================================================================================
+Installing:
+ ffmpeg                  x86_64 2.3.4-1.el7.nux                nux-dextop 1.5 M
+ httpd                   x86_64 2.4.6-19.el7.centos            updates    2.7 M
+ libmcrypt               x86_64 2.5.8-13.el7                   epel        99 k
+ mariadb                 x86_64 1:5.5.40-2.el7_0               updates    8.9 M
+ mariadb-server          x86_64 1:5.5.40-2.el7_0               updates     11 M
+ php                     x86_64 5.4.16-23.el7_0.3              updates    1.3 M
+ php-cli                 x86_64 5.4.16-23.el7_0.3              updates    2.7 M
+ php-common              x86_64 5.4.16-23.el7_0.3              updates    561 k
+ php-gd                  x86_64 5.4.16-23.el7_0.3              updates    124 k
+ php-mcrypt              x86_64 5.4.16-2.el7                   epel        19 k
+ php-mysql               x86_64 5.4.16-23.el7_0.3              updates     97 k
+ php-pdo                 x86_64 5.4.16-23.el7_0.3              updates     95 k
+ php-xml                 x86_64 5.4.16-23.el7_0.3              updates    122 k
+Installing for dependencies:
+ SDL                     x86_64 1.2.15-11.el7                  base       204 k
+ apr                     x86_64 1.4.8-3.el7                    base       103 k
+ apr-util                x86_64 1.5.2-6.el7                    base        92 k
+ enca                    x86_64 1.14-1.el7                     epel       106 k
+ ffmpeg-libs             x86_64 2.3.4-1.el7.nux                nux-dextop 4.8 M
+ flac-libs               x86_64 1.3.0-4.el7                    base       169 k
+ fontconfig              x86_64 2.10.95-7.el7                  base       228 k
+ fontpackages-filesystem noarch 1.44-8.el7                     base       9.9 k
+ fribidi                 x86_64 0.19.4-6.el7                   base        63 k
+ graphite2               x86_64 1.2.2-5.el7                    base        81 k
+ gsm                     x86_64 1.0.13-11.el7                  base        30 k
+ harfbuzz                x86_64 0.9.20-3.el7                   base       144 k
+ httpd-tools             x86_64 2.4.6-19.el7.centos            updates     78 k
+ lame-libs               x86_64 3.99.5-2.el7                   nux-dextop 339 k
+ libICE                  x86_64 1.0.8-7.el7                    base        63 k
+ libSM                   x86_64 1.2.1-7.el7                    base        38 k
+ libX11                  x86_64 1.6.0-2.1.el7                  base       605 k
+ libX11-common           noarch 1.6.0-2.1.el7                  base       181 k
+ libXau                  x86_64 1.0.8-2.1.el7                  base        29 k
+ libXdamage              x86_64 1.1.4-4.1.el7                  base        20 k
+ libXext                 x86_64 1.3.2-2.1.el7                  base        38 k
+ libXfixes               x86_64 5.0.1-2.1.el7                  base        18 k
+ libXi                   x86_64 1.7.2-2.1.el7                  base        39 k
+ libXpm                  x86_64 3.5.10-5.1.el7                 base        52 k
+ libXtst                 x86_64 1.2.2-2.1.el7                  base        20 k
+ libXv                   x86_64 1.0.9-2.1.el7                  base        18 k
+ libXxf86vm              x86_64 1.1.3-2.1.el7                  base        17 k
+ libaio                  x86_64 0.3.109-12.el7                 base        24 k
+ libass                  x86_64 0.12.0-1.el7                   epel        78 k
+ libasyncns              x86_64 0.8-7.el7                      base        26 k
+ libcdio                 x86_64 0.92-1.el7                     base       235 k
+ libcdio-paranoia        x86_64 10.2+0.90-11.el7               base        70 k
+ libdc1394               x86_64 2.2.2-3.el7                    epel       121 k
+ libjpeg-turbo           x86_64 1.2.90-5.el7                   base       134 k
+ libogg                  x86_64 2:1.3.0-7.el7                  base        24 k
+ libpng                  x86_64 2:1.5.13-5.el7                 base       212 k
+ libraw1394              x86_64 2.1.0-2.el7                    base        63 k
+ libsndfile              x86_64 1.0.25-9.el7                   base       149 k
+ libtheora               x86_64 1:1.1.1-8.el7                  base       136 k
+ libusbx                 x86_64 1.0.15-4.el7                   base        50 k
+ libv4l                  x86_64 0.9.5-4.el7                    base       194 k
+ libva                   x86_64 1.2.1-3.el7                    epel        68 k
+ libvdpau                x86_64 0.9-1.el7                      epel        32 k
+ libvorbis               x86_64 1:1.3.3-8.el7                  base       204 k
+ libxcb                  x86_64 1.9-5.el7                      base       169 k
+ libxslt                 x86_64 1.1.28-5.el7                   base       242 k
+ libzip                  x86_64 0.10.1-8.el7                   base        48 k
+ mailcap                 noarch 2.1.41-2.el7                   base        31 k
+ mesa-filesystem         x86_64 9.2.5-6.20131218.el7_0         updates     22 k
+ mesa-libEGL             x86_64 9.2.5-6.20131218.el7_0         updates     69 k
+ mesa-libGL              x86_64 9.2.5-6.20131218.el7_0         updates    142 k
+ mesa-libgbm             x86_64 9.2.5-6.20131218.el7_0         updates     30 k
+ mesa-libglapi           x86_64 9.2.5-6.20131218.el7_0         updates     34 k
+ openal-soft             x86_64 1.16.0-2.el7                   epel       282 k
+ openjpeg-libs           x86_64 1.5.1-9.el7                    base        84 k
+ opus                    x86_64 1.0.2-6.el7                    base       630 k
+ orc                     x86_64 0.4.17-5.el7                   base       164 k
+ perl                    x86_64 4:5.16.3-283.el7               base       8.0 M
+ perl-Carp               noarch 1.26-244.el7                   base        19 k
+ perl-Compress-Raw-Bzip2 x86_64 2.061-3.el7                    base        32 k
+ perl-Compress-Raw-Zlib  x86_64 1:2.061-4.el7                  base        57 k
+ perl-DBD-MySQL          x86_64 4.023-5.el7                    base       140 k
+ perl-DBI                x86_64 1.627-4.el7                    base       802 k
+ perl-Data-Dumper        x86_64 2.145-3.el7                    base        47 k
+ perl-Encode             x86_64 2.51-7.el7                     base       1.5 M
+ perl-Exporter           noarch 5.68-3.el7                     base        28 k
+ perl-File-Path          noarch 2.09-2.el7                     base        26 k
+ perl-File-Temp          noarch 0.23.01-3.el7                  base        56 k
+ perl-Filter             x86_64 1.49-3.el7                     base        76 k
+ perl-Getopt-Long        noarch 2.40-2.el7                     base        56 k
+ perl-HTTP-Tiny          noarch 0.033-3.el7                    base        38 k
+ perl-IO-Compress        noarch 2.061-2.el7                    base       260 k
+ perl-Net-Daemon         noarch 0.48-5.el7                     base        51 k
+ perl-PathTools          x86_64 3.40-5.el7                     base        82 k
+ perl-PlRPC              noarch 0.2020-14.el7                  base        36 k
+ perl-Pod-Escapes        noarch 1:1.04-283.el7                 base        49 k
+ perl-Pod-Perldoc        noarch 3.20-4.el7                     base        87 k
+ perl-Pod-Simple         noarch 1:3.28-4.el7                   base       216 k
+ perl-Pod-Usage          noarch 1.63-3.el7                     base        27 k
+ perl-Scalar-List-Utils  x86_64 1.27-248.el7                   base        36 k
+ perl-Socket             x86_64 2.010-3.el7                    base        49 k
+ perl-Storable           x86_64 2.45-3.el7                     base        77 k
+ perl-Text-ParseWords    noarch 3.29-4.el7                     base        14 k
+ perl-Time-Local         noarch 1.2300-2.el7                   base        24 k
+ perl-constant           noarch 1.27-2.el7                     base        19 k
+ perl-libs               x86_64 4:5.16.3-283.el7               base       686 k
+ perl-macros             x86_64 4:5.16.3-283.el7               base        42 k
+ perl-parent             noarch 1:0.225-244.el7                base        12 k
+ perl-podlators          noarch 2.5.1-3.el7                    base       112 k
+ perl-threads            x86_64 1.87-4.el7                     base        49 k
+ perl-threads-shared     x86_64 1.43-6.el7                     base        39 k
+ pulseaudio-libs         x86_64 3.0-22.el7                     base       555 k
+ schroedinger            x86_64 1.0.11-4.el7                   epel       291 k
+ soxr                    x86_64 0.1.1-3.el7                    epel        77 k
+ speex                   x86_64 1.2-0.19.rc1.el7               base        98 k
+ t1lib                   x86_64 5.1.2-14.el7                   base       166 k
+ x264-libs               x86_64 0.142-7.20140728gitaf8e768.el7.nux
+                                                               nux-dextop 568 k
+ xvidcore                x86_64 1.3.2-5.el7.nux                nux-dextop 258 k
+
+Transaction Summary
+================================================================================
+Install  13 Packages (+98 Dependent packages)
+
+```
+
+x
