@@ -490,7 +490,7 @@ public (default, active)
 ```
 
 ##SELinux
-Update selinux's configuration file from enforcing to permissive.
+Update selinux's configuration file from enforcing to permissive. If selinux is set for enforcing, ampache.cfg.php will not be writable. Setting selinux to permissive will permit ampache.cfg.php during initial setup via ampache portal.
 ```
 # setenforce permissive
 ```
@@ -510,6 +510,8 @@ Policy deny_unknown status:     allowed
 Max kernel policy version:      28
 
 ```
+
+***Once setup and basic configuraition is complete, advise updating using `setenforce enforcing` to not permit unauthorized changes to ampache.cfg.php.***
 
 ## Ampache Installation
 Enter the web server root directory
