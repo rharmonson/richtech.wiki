@@ -211,29 +211,29 @@ receives the most testing:
 >
 * MySQL 5.x
 
-MySQL Database 5.x:
+* MySQL Database 5.x:
 A bit of a departure, but I am going to use MariaDB versus MySQL. MariaDB is in-place replacement for MySQL. 
-* mariadb
-* mariadb-server  
+    * mariadb
+    * mariadb-server  
 
-Web Services:
-* httpd (aka Apache)
+* Web Services:
+    * httpd (aka Apache)
 
-PHP 5.4:
-* php
-* php-mcrypt
-* php-pdo
-* php-cli
-* php-mysql
-* php-gd
-* php-xml
+* PHP 5.4:
+    * php
+    * php-mcrypt
+    * php-pdo
+    * php-cli
+    * php-mysql
+    * php-gd
+    * php-xml
 
-Encryption:
-* mcrypt
-* mhash
+* Encryption:
+    * mcrypt
+    * mhash
 
-(de)codec/r:
-* ffmpeg
+* (de)codec/r:
+    * ffmpeg
 
 Note that curl and libxml2 are installed by default for CentOS 7 Minimal installation.
 
