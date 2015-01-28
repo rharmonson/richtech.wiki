@@ -488,6 +488,16 @@ public (default, active)
   icmp-blocks:
   rich rules:
 ```
+
+##SELinux
+Edit the selinux configuration file to change its behavior from enforcing to permissive.
+```
+# vi /etc/selinux/config
+
+SELINUX=permissive
+
+```
+
 ## Ampache Installation
 Enter the web server root directory
 ```
