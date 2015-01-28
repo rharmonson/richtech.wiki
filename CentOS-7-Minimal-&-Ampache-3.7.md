@@ -214,7 +214,7 @@ receives the most testing:
 MySQL Database 5.x:
 A bit of a departure, but I am going to use MariaDB versus MySQL. MariaDB is in-place replacement for MySQL. 
 * mariadb
-*mariadb-server  
+* mariadb-server  
 
 Web Services:
 * httpd (aka Apache)
