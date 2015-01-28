@@ -235,13 +235,16 @@ A bit of a departure, but I am going to use MariaDB versus MySQL. MariaDB is in-
 * (de)codec/r:
     * ffmpeg
 
+* Utility:
+    * git
+
 Note: curl, json, and libxml2 are installed by default for CentOS 7 Minimal installation.
 Note: php-common provides many of the requirements including but not limited to php-hash and php-session.
 Note: many of the packages below are inter-dependent but for clarity, I specify them.
 
 Execute the following:
 ```
-# yum -y install mariadb mariadb-server httpd php php-common php-mcrypt php-pdo php-cli php-mysql php-gd php-xml libmcrypt ffmpeg
+# yum -y install mariadb mariadb-server httpd php php-common php-mcrypt php-pdo php-cli php-mysql php-gd php-xml libmcrypt ffmpeg git
 ```
 
 Results:
@@ -372,4 +375,28 @@ Install  13 Packages (+98 Dependent packages)
 
 ```
 
-x
+##Firewall
+After install, we are using firewalld not iptables.  If you prefer to use iptalbes, excellent instructions to remove firewalld and install iptables is found here under sections 4.5.9 and 4.5.10: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Security_Guide/sec-Using_Firewalls.html
+
+I am going to be adventuresome and use firewalld.
+
+List existing firewall rules for public the default zone.
+```
+firewall-cmd --zone=public --list-all
+```
+
+Add rules to permit http and https traffic.
+```
+firewall-cmd --permanent --zone=public --add-service=http --add-service=https
+```
+
+Reload to apply the new rules.
+```
+firewall-cmd --reload
+```
+
+Check your work.
+```
+firewall-cmd --zone=public --list-all
+```
+
