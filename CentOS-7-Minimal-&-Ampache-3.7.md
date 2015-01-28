@@ -20,9 +20,10 @@ Setup yum repositories needed for this installation as of January 27, 2015.
 # yum -y install http://li.nux.ro/download/nux/dextop/el7/x86_64/nux-dextop-release-0-5.el7.nux.noarch.rpm
 ```
 
-If using a virtual machine, it is advisable to install Open VM Tools
+##Virtual Machine
+If using a virtual machine, it is advisable to install Open VM Tools. You recieve an "power-on script" error unless `ifconfig` is installed which, oddly, is not installed by default with CentOS 7 Minimal, thus "net-tools" as part of the installation.
 ```
-# yum -y install open-vm-tools; reboot
+# yum -y install open-vm-tools net-tools; reboot
 ```
 
 Results:
