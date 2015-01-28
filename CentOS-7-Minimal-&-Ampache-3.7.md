@@ -473,3 +473,19 @@ public (default, active)
   icmp-blocks:
   rich rules:
 ```
+## Ampache Installation
+Enter the web server root directory
+```
+# cd /var/www/html
+```
+Clone ampache from github
+```
+# git clone https://github.com/ampache/ampache.git
+```
+
+Grant the web server privileges to the ampache directory.
+```
+# chown -R apache. ampache
+```
+(above should I set a sticky bit for group?)
+(selinux going to jack me? probably but need to test. If so change to permissive until module can be build from log entries.)
