@@ -24,3 +24,19 @@ If using a virtual machine, it is advisable to install Open VM Tools
 ```
 # yum -y install open-vm-tools; reboot
 ```
+
+> 
+================================================================================
+ Package               Arch           Version                Repository    Size
+================================================================================
+Installing:
+ open-vm-tools         x86_64         9.4.0-3.el7            base         429 k
+Installing for dependencies:
+ libdnet               x86_64         1.12-13.1.el7          base          31 k
+ libicu                x86_64         50.1.2-11.el7          base         6.9 M
+
+Transaction Summary
+================================================================================
+Install  1 Package (+2 Dependent packages)
+
+> 
