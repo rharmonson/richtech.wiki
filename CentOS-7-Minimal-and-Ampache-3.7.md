@@ -3,10 +3,10 @@
 
 1. Complete CentOS 7.0 Minimal installation
 1. EPEL Repo
-'''
+```
 # rpm --import https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-7
 # yum -y install http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
-'''
+```
 1. nux-desktop Repo
 '''
 rpm --import http://li.nux.ro/download/nux/RPM-GPG-KEY-nux.ro
