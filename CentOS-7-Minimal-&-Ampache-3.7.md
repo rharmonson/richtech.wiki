@@ -25,7 +25,8 @@ If using a virtual machine, it is advisable to install Open VM Tools
 # yum -y install open-vm-tools; reboot
 ```
 
-> 
+Results:
+```
 ================================================================================
  Package               Arch           Version                Repository    Size
 ================================================================================
@@ -39,4 +40,4 @@ Transaction Summary
 ================================================================================
 Install  1 Package (+2 Dependent packages)
 
-> 
+```
