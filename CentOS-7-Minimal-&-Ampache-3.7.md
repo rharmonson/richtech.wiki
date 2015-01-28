@@ -190,23 +190,23 @@ Upgrade  79 Packages
 ## Ampache Requirements
 Requirements as described here:
 https://github.com/ampache/ampache#requirements
-
 >
-    A web server. All of the following have been used, though Apache receives the most testing:
-        Apache
-        lighttpd
-        nginx
-        IIS
+* A web server. All of the following have been used, though Apache
+receives the most testing:
+    * Apache
+    * lighttpd
+    * nginx
+    * IIS
 >
-    PHP 5.4 or greater.
+* PHP 5.4 or greater.
 >
-    PHP modules:
-        PDO
-        PDO_MYSQL
-        hash
-        session
-        json
-        simplexml (This is not strictly necessary, but may result in a better experience.)
-        curl (This is not strictly necessary, but may result in a better experience.)
+* PHP modules:
+    * PDO
+    * PDO_MYSQL
+    * hash
+    * session
+    * json
+	* simplexml (This is not strictly necessary, but may result in a better experience.)
+    * curl (This is not strictly necessary, but may result in a better experience.)
 >
-    MySQL 5.x
+* MySQL 5.x
