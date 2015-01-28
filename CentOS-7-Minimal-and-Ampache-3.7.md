@@ -4,7 +4,7 @@ Building Ampache 3.7 on CentOS 7 using MariaDB, Apache (or NGINX?), and PHP5
 ## Base OS Installation, Repos, and Configuration
 Complete the CentOS 7.0 Minimal installation
 
-Did you configure and/or enable the network interface during installation. If not, use 'nmtui'.
+Did you configure and/or enable the network interface during installation. If not, use `nmtui`.
 
 Setup yum repositories needed for this installation as of January 27, 2015.
 
@@ -16,8 +16,8 @@ Setup yum repositories needed for this installation as of January 27, 2015.
 
 ### nux-desktop Repo
 ```
-rpm --import http://li.nux.ro/download/nux/RPM-GPG-KEY-nux.ro
-yum -y install http://li.nux.ro/download/nux/dextop/el7/x86_64/nux-dextop-release-0-5.el7.nux.noarch.rpm
+# rpm --import http://li.nux.ro/download/nux/RPM-GPG-KEY-nux.ro
+# yum -y install http://li.nux.ro/download/nux/dextop/el7/x86_64/nux-dextop-release-0-5.el7.nux.noarch.rpm
 ```
 
 If using a virtual machine, it is advisable to install Open VM Tools
