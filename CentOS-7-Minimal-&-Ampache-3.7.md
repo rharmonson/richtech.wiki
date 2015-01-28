@@ -490,11 +490,24 @@ public (default, active)
 ```
 
 ##SELinux
-Edit the selinux configuration file to change its behavior from enforcing to permissive.
+Update selinux's configuration file from enforcing to permissive.
 ```
-# vi /etc/selinux/config
+# setenforce permissive
+```
 
-SELINUX=permissive
+Verify either by inspection using `# cat /etc/selinux/config` or executing
+```
+# sestatus
+
+SELinux status:                 enabled
+SELinuxfs mount:                /sys/fs/selinux
+SELinux root directory:         /etc/selinux
+Loaded policy name:             targeted
+Current mode:                   permissive
+Mode from config file:          permissive
+Policy MLS status:              enabled
+Policy deny_unknown status:     allowed
+Max kernel policy version:      28
 
 ```
 
