@@ -221,6 +221,7 @@ A bit of a departure, but I am going to use MariaDB versus MySQL. MariaDB is in-
 
 * PHP 5.4:
     * php
+    * php-common
     * php-mcrypt
     * php-pdo
     * php-cli
@@ -234,10 +235,12 @@ A bit of a departure, but I am going to use MariaDB versus MySQL. MariaDB is in-
 * (de)codec/r:
     * ffmpeg
 
-Note that curl and libxml2 are installed by default for CentOS 7 Minimal installation.
+Note: curl and libxml2 are installed by default for CentOS 7 Minimal installation.
+Note: php-common provides many of the requirements including but not limited to php-hash and php-session.
+Note: many of the packages below are inter-dependent but for clarity, I specify them.
 
 Execute the following:
 ```
-# yum -y install mariadb mariadb-server httpd php php-mcrypt php-pdo php-cli php-mysql php-gd php-xml ffmpeg
+# yum -y install mariadb mariadb-server httpd php php-common php-mcrypt php-pdo php-cli php-mysql php-gd php-xml libmcrypt ffmpeg
 ```
 
