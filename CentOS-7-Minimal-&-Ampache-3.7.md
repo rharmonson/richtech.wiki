@@ -417,6 +417,21 @@ Start Apache
 # systemctl start httpd  
 ```
 
+##PHP Configuration
+Increase your max upload, upload_max_filesize, size in /etc/php.ini to 20MB or more. The max post, post_max_size, must be more than the upload_max_filesize.
+```
+# vi /etc/php.ini
+
+upload_max_filesize = 20M  
+post_max_size = 40M  
+
+```
+
+Restart httpd to update with configuration changes.
+```
+# systemctl restart httpd 
+```
+
 ##Firewall
 After install of CentOS 7, we are using firewalld not iptables.  A departure from CentOS 6.x which is unsettling. If you prefer to use iptables, excellent instructions to remove firewalld and install iptables are found here under sections 4.5.9 and 4.5.10: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Security_Guide/sec-Using_Firewalls.html
 
