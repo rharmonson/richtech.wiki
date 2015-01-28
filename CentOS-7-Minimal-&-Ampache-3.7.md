@@ -229,8 +229,7 @@ A bit of a departure, but I am going to use MariaDB versus MySQL. MariaDB is in-
     * php-xml
 
 * Encryption:
-    * mcrypt
-    * mhash
+    * libmcrypt
 
 * (de)codec/r:
     * ffmpeg
@@ -239,6 +238,6 @@ Note that curl and libxml2 are installed by default for CentOS 7 Minimal install
 
 Execute the following:
 ```
-# yum -y install mariadb mariadb-server httpd php php-mycrypt php-pdo php-cli php-mysql php-gd php-xml mcrypt mhash ffmpeg
+# yum -y install mariadb mariadb-server httpd php php-mcrypt php-pdo php-cli php-mysql php-gd php-xml ffmpeg
 ```
 
