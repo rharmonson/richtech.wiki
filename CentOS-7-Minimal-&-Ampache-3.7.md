@@ -14,31 +14,68 @@ Setup yum repositories needed for this installation as of January 27, 2015.
 # yum -y install http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
 ```
 
+Results:
+```
+Dependencies Resolved
+
+================================================================================
+ Package            Arch         Version   Repository                      Size
+================================================================================
+Installing:
+ epel-release       noarch       7-5       /epel-release-7-5.noarch        24 k
+
+Transaction Summary
+================================================================================
+Install  1 Package
+
+```
+
 ### nux-desktop Repo
 ```
 # rpm --import http://li.nux.ro/download/nux/RPM-GPG-KEY-nux.ro
 # yum -y install http://li.nux.ro/download/nux/dextop/el7/x86_64/nux-dextop-release-0-5.el7.nux.noarch.rpm
 ```
 
+Results:
+```
+Dependencies Resolved
+
+================================================================================
+ Package        Arch   Version     Repository                              Size
+================================================================================
+Installing:
+ nux-dextop-release
+                noarch 0-5.el7.nux /nux-dextop-release-0-5.el7.nux.noarch 3.5 k
+
+Transaction Summary
+================================================================================
+Install  1 Package
+
+```
+
 ##Virtual Machine
-If using a virtual machine, it is advisable to install Open VM Tools. You recieve an "power-on script" error unless `ifconfig` is installed which, oddly, is not installed by default with CentOS 7 Minimal, thus "net-tools" as part of the installation.
+If using a virtual machine, it is advisable to install Open VM Tools. You may receive a "power-on script" error unless `ifconfig` is installed which, oddly, is not installed by default with CentOS 7 Minimal, thus "net-tools" as part of the yum installation.
 ```
 # yum -y install open-vm-tools net-tools; reboot
 ```
 
 Results:
 ```
+Dependencies Resolved
+
 ================================================================================
- Package               Arch           Version                Repository    Size
+ Package            Arch        Version                         Repository
+                                                                           Size
 ================================================================================
 Installing:
- open-vm-tools         x86_64         9.4.0-3.el7            base         429 k
+ net-tools          x86_64      2.0-0.17.20131004git.el7        base      304 k
+ open-vm-tools      x86_64      9.4.0-3.el7                     base      429 k
 Installing for dependencies:
- libdnet               x86_64         1.12-13.1.el7          base          31 k
- libicu                x86_64         50.1.2-11.el7          base         6.9 M
+ libdnet            x86_64      1.12-13.1.el7                   base       31 k
+ libicu             x86_64      50.1.2-11.el7                   base      6.9 M
 
 Transaction Summary
 ================================================================================
-Install  1 Package (+2 Dependent packages)
+Install  2 Packages (+2 Dependent packages)
 
 ```
