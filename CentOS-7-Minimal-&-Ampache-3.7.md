@@ -409,12 +409,12 @@ Apache works out of the box, so no initial configuration needed.
 
 Enable Apache
 ```
-systemctl enable httpd  
+# systemctl enable httpd  
 ```
 
 Start Apache
 ```
-systemctl start httpd  
+# systemctl start httpd  
 ```
 
 ##Firewall
