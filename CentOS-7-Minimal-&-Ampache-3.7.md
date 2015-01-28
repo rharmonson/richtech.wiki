@@ -537,5 +537,16 @@ Grant the web server privileges to the ampache directory.
 ```
 # chown -R apache.apache ampache/
 ```
-(above should I set a sticky bit for group?)
-(selinux going to jack me? probably but need to test. If so change to permissive until module can be build from log entries.)
+
+## Ampache Configuration
+In theory, Ampache is ready for configuration and testing. Open your browser and use the URL `http://<host name/IP>/ampache` and walk through the process to configure. If you run into challenges, check your work!
+
+===
+This document is a work in progress.
+
+Items for the author to expand upon:
+1. mounting shares.
+1. creating catalog.
+1. amapache configuration for trans-coding.
+1. last.fm
+1. testing process
