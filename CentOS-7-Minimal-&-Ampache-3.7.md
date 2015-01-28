@@ -412,21 +412,27 @@ Add rules to permit http and https traffic.
 # firewall-cmd --permanent --zone=public --add-service=http --add-service=https
 ```
 Results:
-> Success
+```
+Success
+```
 
 Reload to apply the new rules.
 ```
 # firewall-cmd --reload
 ```
-> Success
+Results:
+```
+Success
+```
 
 Check your work.
 ```
 # firewall-cmd --zone=public --list-all
 ```
->
->public (default, active)
->  interfaces: ens32
+Results:
+```
+public (default, active)
+  interfaces: ens32
   sources:
   services: dhcpv6-client http https ssh
   ports:
@@ -434,4 +440,4 @@ Check your work.
   forward-ports:
   icmp-blocks:
   rich rules:
->
+```
