@@ -376,7 +376,7 @@ Install  13 Packages (+98 Dependent packages)
 ```
 
 ##Firewall
-After install, we are using firewalld not iptables.  If you prefer to use iptalbes, excellent instructions to remove firewalld and install iptables is found here under sections 4.5.9 and 4.5.10: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Security_Guide/sec-Using_Firewalls.html
+After install of CentOS 7, we are using firewalld not iptables.  A departure from CentOS 6.x which is unsettling. If you prefer to use iptables, excellent instructions to remove firewalld and install iptables is found here under sections 4.5.9 and 4.5.10: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Security_Guide/sec-Using_Firewalls.html
 
 I am going to be adventuresome and use firewalld.
 
