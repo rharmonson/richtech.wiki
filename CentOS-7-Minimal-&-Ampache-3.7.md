@@ -396,7 +396,7 @@ List existing firewall rules for public the default zone.
 # firewall-cmd --zone=public --list-all
 ```
 Results:
->
+```
 public (default, active)
   interfaces: ens32
   sources:
@@ -406,6 +406,7 @@ public (default, active)
   forward-ports:
   icmp-blocks:
   rich rules:
+```
 
 Add rules to permit http and https traffic.
 ```
