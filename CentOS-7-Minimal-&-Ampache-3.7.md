@@ -206,7 +206,7 @@ receives the most testing:
     * hash
     * session
     * json
-	* simplexml (This is not strictly necessary, but may result in a better experience.)
+    * simplexml (This is not strictly necessary, but may result in a better experience.)
     * curl (This is not strictly necessary, but may result in a better experience.)
 >
 * MySQL 5.x
@@ -235,7 +235,7 @@ A bit of a departure, but I am going to use MariaDB versus MySQL. MariaDB is in-
 * (de)codec/r:
     * ffmpeg
 
-Note: curl and libxml2 are installed by default for CentOS 7 Minimal installation.
+Note: curl, json, and libxml2 are installed by default for CentOS 7 Minimal installation.
 Note: php-common provides many of the requirements including but not limited to php-hash and php-session.
 Note: many of the packages below are inter-dependent but for clarity, I specify them.
 
