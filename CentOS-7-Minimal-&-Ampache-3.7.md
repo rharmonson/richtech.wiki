@@ -425,8 +425,8 @@ Check your work.
 # firewall-cmd --zone=public --list-all
 ```
 >
-public (default, active)
-  interfaces: ens32
+>public (default, active)
+>  interfaces: ens32
   sources:
   services: dhcpv6-client http https ssh
   ports:
