@@ -212,7 +212,7 @@ receives the most testing:
 * MySQL 5.x
 
 MySQL Database 5.x:
-I am going to use MariaDB. An in place replacement for MySQL. 
+A bit of a departure, but I am going to use MariaDB versus MySQL. MariaDB is in-place replacement for MySQL. 
 * mariadb
 *mariadb-server  
 
@@ -241,3 +241,4 @@ Execute the following:
 ```
 # yum -y install mariadb mariadb-server httpd php php-mycrypt php-pdo php-cli php-mysql php-gd php-xml mcrypt mhash ffmpeg
 ```
+
