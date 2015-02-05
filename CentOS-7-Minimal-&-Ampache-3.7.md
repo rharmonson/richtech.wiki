@@ -553,5 +553,5 @@ Items for the author to expand upon:
 1. mounting shares.
 1. creating catalogs.
 1. amapache configuration for trans-coding.
-1. last.fm
-1. testing and trouble shooting
+1. last.fm integration.
+1. testing and trouble shooting.
