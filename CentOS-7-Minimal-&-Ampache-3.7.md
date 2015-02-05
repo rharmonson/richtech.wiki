@@ -1,5 +1,5 @@
 # CentOS 7 Minimal & Ampache 3.7
-Building Ampache 3.7 on CentOS 7 using MariaDB, Apache (or NGINX?), and PHP5
+Building Ampache 3.7 on CentOS 7 using MariaDB, Apache, and PHP5
 
 ## Base OS Installation, Repos, and Configuration
 Complete the CentOS 7.0 Minimal installation
@@ -81,7 +81,7 @@ Install  2 Packages (+2 Dependent packages)
 ```
 
 ###Update
-Before moving forward with installation solution specific packages, update the operating system.
+Before moving forward with installing solution specific packages, update the operating system.
 ```
 # yum -y update; reboot
 ```
@@ -239,9 +239,10 @@ A bit of a departure, but I am going to use MariaDB versus MySQL. MariaDB is in-
     * git; for obtaining ampache from github
     * links; for testing on ampache host, text web browser
 
-Note: curl, json, and libxml2 are installed by default for CentOS 7 Minimal installation.
-Note: php-common provides many of the requirements including but not limited to php-hash and php-session.
-Note: many of the packages below are inter-dependent but for clarity, I specify them.
+Notes:
+1. curl, json, and libxml2 are installed by default for CentOS 7 Minimal installation.
+1. php-common provides many of the requirements including but not limited to php-hash and php-session.
+1. many of the packages below are inter-dependent but for clarity, I specify them.
 
 Execute the following:
 ```
