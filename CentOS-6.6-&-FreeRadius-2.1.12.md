@@ -1,5 +1,5 @@
 #(DRAFT) CentOS 6.6 & FreeRadius 2.1.12
-**This article is dead. Frankly, I found the documentation to be pretty bad, worse than usual, and decided it was a waste of my time. Keeping it just in case I pick this project up in the future.**
+**February 4, 2015: This article is dead. Frankly, I found the available documentation to be pretty bad, worse than usual, and decided it was a waste of my time. Keeping this document just in case I pick this project up in the future.**
 
 ##Overview
 Proof of concept to use Freeradius to integrate Active Directory and Google Authenticator as a multifactor authentication solution for use with a VPN solutions supporting radius as an authentication realm.
