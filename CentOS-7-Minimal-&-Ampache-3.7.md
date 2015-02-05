@@ -6,7 +6,7 @@ Revised: February 4, 2015
 ## Base OS Installation, Repos, and Configuration
 Complete the CentOS 7.0 Minimal installation
 
-Did you configure and/or enable the network interface during installation? You can review you current interfaces using `ip addr`. If not, use `nmtui` to update IPv4, DNS, routes, etc.
+Did you configure and/or enable the network interface during installation? You can review your current interfaces using `ip addr`. If not, use `nmtui` to update IPv4, DNS, routes, etc.
 
 Setup yum repositories needed for this installation as of January 27, 2015.
 
