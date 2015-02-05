@@ -439,7 +439,7 @@ After install of CentOS 7, we are using firewalld not iptables.  A departure fro
 
 I am going to be adventuresome and use firewalld.
 
-List existing firewall rules for public the default zone.
+List existing firewall rules for public, the default zone.
 ```
 # firewall-cmd --zone=public --list-all
 ```
@@ -492,7 +492,7 @@ public (default, active)
 ```
 
 ##SELinux
-Update selinux's configuration file from enforcing to permissive. If selinux is set for enforcing, ampache.cfg.php will not be writable. Setting selinux to permissive will permit ampache.cfg.php during initial setup via ampache portal.
+Update selinux's configuration file from enforcing to permissive. If selinux is set for enforcing, ampache.cfg.php will not be writable. Setting selinux to permissive will permit writing to ampache.cfg.php during initial setup via ampache portal.
 ```
 # setenforce permissive
 ```
@@ -547,6 +547,7 @@ In theory, Ampache is ready for configuration and testing. Open your browser and
 This document is a work in progress.
 
 Items for the author to expand upon:
+
 1. mounting shares.
 1. creating catalog.
 1. amapache configuration for trans-coding.
