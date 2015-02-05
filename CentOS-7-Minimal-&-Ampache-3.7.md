@@ -240,6 +240,7 @@ A bit of a departure, but I am going to use MariaDB versus MySQL. MariaDB is in-
     * links; for testing on ampache host, text web browser
 
 Notes:
+
 1. curl, json, and libxml2 are installed by default for CentOS 7 Minimal installation.
 1. php-common provides many of the requirements including but not limited to php-hash and php-session.
 1. many of the packages below are inter-dependent but for clarity, I specify them.
