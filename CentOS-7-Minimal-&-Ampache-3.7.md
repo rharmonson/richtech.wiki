@@ -494,7 +494,7 @@ public (default, active)
 ```
 
 ##SELinux
-Update selinux's configuration file from enforcing to permissive. If selinux is set for enforcing, ampache.cfg.php will not be writable. Setting selinux to permissive will permit writing to ampache.cfg.php during initial setup via ampache portal.
+Update selinux's configuration file from enforcing to permissive. If selinux is set for enforcing, ampache.cfg.php will not be writable. Setting selinux to permissive will permit writing to ampache.cfg.php during initial setup via Ampache's portal.
 ```
 # setenforce permissive
 ```
