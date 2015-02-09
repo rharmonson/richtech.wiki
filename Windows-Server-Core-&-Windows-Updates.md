@@ -8,6 +8,9 @@ https://msdn.microsoft.com/en-us/library/windows/desktop/aa387102%28v=vs.85%29.a
 ```
 
 Execute using `cscript WUA_SearchDownloadInstall.vbs`
+
+NOTE: If using a virtual machine, you need to use more than 1 GB RAM, for TrustedInstaller will utilize more 1 GB RAM if a large number of updates are installing. For example, Server 2008 R2 SP1 and updates as of February 8, 2015 showed over 1.3+ memory used by TrustedInstaller.exe.
+
 ```
 Set updateSession = CreateObject("Microsoft.Update.Session")
 updateSession.ClientApplicationID = "MSDN Sample Script"
