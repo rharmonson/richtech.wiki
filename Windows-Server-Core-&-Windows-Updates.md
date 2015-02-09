@@ -9,6 +9,8 @@ https://msdn.microsoft.com/en-us/library/windows/desktop/aa387102%28v=vs.85%29.a
 
 Execute using `cscript WUA_SearchDownloadInstall.vbs`
 
+I have used this script for a number of years for Server 2008 and 2008 R2 core installation. Excellent script for building virtual machine templates or shotgun updates for any Windows Server host.
+
 NOTE: If using a virtual machine, you need to use more than 1 GB RAM, for TrustedInstaller will utilize more 1 GB RAM if a large number of updates are installing. For example, Server 2008 R2 SP1 and updates as of February 8, 2015 showed over 1.3+ GB of memory used by TrustedInstaller.exe.
 
 ```
@@ -134,7 +136,7 @@ End If
 ```
 
 ##Alternaive WUA_SearchDownloadInstall.vbs
-Alternative with the same name found here:
+Alternative with the same name found here at the URL below. I have not tested as of February 8, 2015.
 
 ```
 https://github.com/rafaelfoster/server-scripts/blob/master/windows/WUA_SearchDownloadInstall.vbs
