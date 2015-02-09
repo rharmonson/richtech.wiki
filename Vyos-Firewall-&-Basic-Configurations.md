@@ -9,7 +9,7 @@ unmount cdrom
 $ reboot
 
 init: id "to" respawning too fast: disabled for 5 minutes
-We are not using a console, thus:
+We are not using a console, thus `delete system console device ttyS0`.
 
 
 ```
