@@ -1,1 +1,0 @@
-`dcpromo /?:Promotion > promotion.txt`
