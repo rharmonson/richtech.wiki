@@ -19,11 +19,11 @@ The answer file that you use to install a domain controller from media must have
 Any account that has Read and Write privileges for the text editor application is the minimum required to complete this procedure. Review details about using the appropriate accounts and group memberships at Local and Domain Default Groups (http://go.microsoft.com/fwlink/?LinkId=83477).
 To create an answer file for installing a new domain controller
 
-    Open Notepad or any text editor.
+ 1. Open Notepad or any text editor.
 
-    On the first line, type [DCINSTALL], and then press ENTER.
+ 2. On the first line, type [DCINSTALL], and then press ENTER.
 
-    Create the following entries, one entry on each line. These options are the minimum options that are required for an additional domain controller installation with Domain Name System (DNS) and the global catalog installed and configured automatically.
+ 3. Create the following entries, one entry on each line. These options are the minimum options that are required for an additional domain controller installation with Domain Name System (DNS) and the global catalog installed and configured automatically.
 
     For a complete list of unattended installation options, including default values, allowed values, and descriptions, see Promotion Operation (http://go.microsoft.com/fwlink/?LinkID=120626).
 
@@ -51,7 +51,7 @@ To create an answer file for installing a new domain controller
 
     RebootOnCompletion=Yes if you want the domain controller to restart automatically following a successful installation, no if you want to restart the domain controller manually. If you do not want the domain controller to restart automatically and you do not want to be prompted, use the value NoAndNoPromptEither.
 
-    If you want to include application directory partitions in the answer file, add the following parameter:
+ 4. If you want to include application directory partitions in the answer file, add the following parameter:
 
     ApplicationPartitionsToReplicate=
 
