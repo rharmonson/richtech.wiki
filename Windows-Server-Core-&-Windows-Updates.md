@@ -7,7 +7,7 @@ Reference:
 https://msdn.microsoft.com/en-us/library/windows/desktop/aa387102%28v=vs.85%29.aspx
 ```
 
-Execute using `cscript WUA_SearchDownloadInstall.vbs'
+Execute using `cscript WUA_SearchDownloadInstall.vbs`
 ```
 Set updateSession = CreateObject("Microsoft.Update.Session")
 updateSession.ClientApplicationID = "MSDN Sample Script"
