@@ -136,7 +136,7 @@ End If
 ```
 
 ##Alternaive WUA_SearchDownloadInstall.vbs
-Alternative with the same name found here at the URL below. I have not tested as of February 8, 2015.
+Alternative with the same name found at the URL below. I have not tested as of February 8, 2015.
 
 ```
 https://github.com/rafaelfoster/server-scripts/blob/master/windows/WUA_SearchDownloadInstall.vbs
