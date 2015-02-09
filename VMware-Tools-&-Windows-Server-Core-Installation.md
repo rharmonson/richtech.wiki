@@ -1,1 +1,1 @@
-D:> setup64.exe /S /v"/qn REBOOT=Y"
+`D:> setup64.exe /S /v"/qn REBOOT=Y"`
