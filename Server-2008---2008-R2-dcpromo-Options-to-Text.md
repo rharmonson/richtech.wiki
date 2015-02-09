@@ -5,9 +5,19 @@ Instructions and required fields can be found here:
 https://technet.microsoft.com/en-us/library/cc816873%28v=ws.10%29.aspx
 ```
 
+```
+Updated: December 2, 2012
 
->
+Applies To: Windows Server 2008, Windows Server 2008 R2
 
+You can use this procedure to create a text file that you can use as the answer file for an unattended installation of an additional domain controller. Use the answer file to install Active Directory Domain Services (AD DS) on either a full installation of Windows Server 2008 or a Server Core installation of Windows Server 2008. The answer file contains sensitive information, and it should be kept in a secure location.
+noteNote
+The answer file that you use to install an additional domain controller in an existing domain must have the /ReplicaOrNewDomain and /ReplicaDomainDNSName parameters specified.
+
+The answer file that you use to install a domain controller from media must have the /ReplicationSourcePath parameter specified.
+
+Any account that has Read and Write privileges for the text editor application is the minimum required to complete this procedure. Review details about using the appropriate accounts and group memberships at Local and Domain Default Groups (http://go.microsoft.com/fwlink/?LinkId=83477).
+To create an answer file for installing a new domain controller
 
     Open Notepad or any text editor.
 
@@ -53,4 +63,5 @@ https://technet.microsoft.com/en-us/library/cc816873%28v=ws.10%29.aspx
         ApplicationPartitionsToReplicate="dc=app1,dc=contoso,dc=com dc=app2,dc=contoso,dc=com"
 
     Save the answer file to the location on the installation server from which it is to be called by Dcpromo, or save the file to a network shared folder or removable media for distribution.
->
+
+```
