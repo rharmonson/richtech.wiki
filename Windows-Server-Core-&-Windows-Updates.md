@@ -11,8 +11,7 @@ Execute using `cscript WUA_SearchDownloadInstall.vbs`
 
 I have used this script for a number of years for Server 2008 and 2008 R2 core installation. Excellent script for building virtual machine templates or shotgun updates for any Windows Server host.
 
-NOTE: If using a virtual machine, you need to use more than 1 GB RAM, for TrustedInstaller will utilize more 1 GB RAM if a large number of updates are installing. For example, Server 2008 R2 SP1 and updates as of February 8, 2015 showed over 1.3+ GB of memory used by TrustedInstaller.exe.
-
+NOTE: If using a virtual machine, you may experience slowness or halting due to "TrustedInstaller.exe" utilizing all available memory. Use task manager to verify and bump up the RAM. For example, while building Server 2008 R2 SP1 Core and applying all available updates, I had to provide more than 2 GB of available memory. I would advise starting with 2 CPU and 4 GB RAM (2:4), then cut it back to 1:1 prior to creating a template. I commonly use 1:2 for Server GUI installations but with Server Core, 1:1, generally, is fine. YMMV.
 ```
 Set updateSession = CreateObject("Microsoft.Update.Session")
 updateSession.ClientApplicationID = "MSDN Sample Script"
