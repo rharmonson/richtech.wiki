@@ -3,7 +3,7 @@
 ##Command-line
 For Server 2008 R2, use the `sconfig.cmd` for initial setup.
 
-##GUI
+##Graphic User Interface
 Below are GUI tools using powershell and .net to configure Server Core installations
 
 ###Server 2008 & 2008 R2
