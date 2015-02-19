@@ -35,3 +35,19 @@ $ save
 $ exit
 
 ```
+
+##DHCP Service
+(DRAFT)
+#we start the pool at 100 and stop at 199, but you can use more, like 50-250 or whatever.
+set service dhcp-server shared-network-name ETH1_POOL subnet 172.16.0.0/24 start 172.16.0.100 stop 172.16.0.199
+set service dhcp-server shared-network-name ETH1_POOL subnet 172.16.0.0/24 default-router 172.16.0.1
+#if you want to cache DNS and provide it from the router, use the next 2 lines
+set service dhcp-server shared-network-name ETH1_POOL subnet 172.16.0.0/24 dns-server 172.16.0.1
+set service dns forwarding listen-on eth1
+#if you dont want to cache DNS and provide it from the router, use the following 2 lines instead
+#uses Google DNS, but you could specify any DNS servers here, or internal ones even
+set service dhcp-server shared-network-name ETH1_POOL subnet 172.16.0.0/24 dns-server 8.8.8.8
+set service dhcp-server shared-network-name ETH1_POOL subnet 172.16.0.0/24 dns-server 8.8.4.4
+set service dhcp-server shared-network-name ETH1_POOL authoritative enable
+commit
+
