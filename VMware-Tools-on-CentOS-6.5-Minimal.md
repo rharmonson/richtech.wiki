@@ -34,13 +34,6 @@ alternatively, if using xorg's desktop GUI
 # yum -y install vmware-tools-esx
 ```
 
-Execute the installation script found here:
-```
-# /usr/lib/vmware-tools/moduleScripts/core/vmware-config.pl
-
-```
-
-
 ##Done!
 Reboot the system to utilize the new drivers.
 ```
