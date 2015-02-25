@@ -51,3 +51,5 @@ set service dhcp-server shared-network-name ETH1_POOL subnet 172.16.0.0/24 dns-s
 set service dhcp-server shared-network-name ETH1_POOL authoritative enable
 commit
 
+dhcp-server gateway
+set service dhcp-server shared-network-name <NAME-OF-NETWORK> subnet <SUBNET-ADDR/MASK> default-router <IP-ADDRESS>
