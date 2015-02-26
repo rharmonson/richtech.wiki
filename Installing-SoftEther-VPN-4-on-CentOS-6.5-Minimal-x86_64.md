@@ -1,4 +1,4 @@
-#(DRAFT) Installing SoftEther VPN 4 on CentOS 6.5 Minimal x86_64
+# Installing SoftEther VPN 4 on CentOS 6.5 Minimal x86_64
 
 >The purpose of SoftEther Project is to distribute SoftEther VPN, to conduct development of SoftEther VPN continuously, to promote academic researches around SoftEther VPN, and to support users of SoftEther VPN on the forum. The project is at University of Tsukuba, Japan, and constituted by student-members of the University.
 
