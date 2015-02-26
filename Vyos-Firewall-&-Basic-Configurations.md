@@ -1,4 +1,4 @@
-#Vyos Firewall & Basic Configurations
+# (DRAFT)Vyos Firewall & Basic Configurations
 
 1. vyos
 build vmx
@@ -53,3 +53,5 @@ commit
 
 dhcp-server gateway
 set service dhcp-server shared-network-name <NAME-OF-NETWORK> subnet <SUBNET-ADDR/MASK> default-router <IP-ADDRESS>
+
+http://www.rackspace.com/knowledge_center/article/configuring-interface-based-firewall-on-the-vyatta-network-appliance
