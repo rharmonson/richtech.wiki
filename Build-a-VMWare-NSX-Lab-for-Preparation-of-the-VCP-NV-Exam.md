@@ -38,7 +38,7 @@ http://best-windows.vlaurie.com/boot-disks.html#full
 
 ```
 
-Alternatively, you could use Server 2012 R2 and Windows 8.1, but in my opinion the Metro interface sucks so use "Classic Shell." 
+Alternatively, you could use Server 2012 R2 and Windows 8.1, but in my opinion the Metro interface sucks so use "Classic Shell" to remedy the interface. 
 ```
 http://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2012-r2
 http://www.microsoft.com/en-us/evalcenter/evaluate-windows-8-1-enterprise
