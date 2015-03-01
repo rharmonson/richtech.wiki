@@ -45,14 +45,13 @@ http://www.microsoft.com/en-us/evalcenter/evaluate-windows-8-1-enterprise
 
 ```
 
-Vyos Linux Router
-There is no requirement to use Vyos, specifically, but you do need a router to emulate a physical network.
+Regarding Vyos, there is no requirement to use Vyos, specifically, but you do need a router to emulate a physical network.
 ```
 http://vyos.net
 
 ```
 
-You can use a Linux host instead of Windows 7 as virtual machines for testing. My two favourites are CentOS and Mint. I would advise using CentOS minimal installation to conserve resources but the CentOS with a GUI or Mint are better if you have little to no Linux experience or just stick with Windows 7/8.1.
+You can use a Linux hosts instead of Windows 7 as virtual machines for testing. My two favourites are CentOS and Mint. I would advise using CentOS minimal installation to conserve resources but the CentOS with a GUI or Mint are better if you have little to no Linux experience or just stick with Windows 7/8.1.
 ```
 http://www.centos.org/download/
 http://www.linuxmint.com/download.php
