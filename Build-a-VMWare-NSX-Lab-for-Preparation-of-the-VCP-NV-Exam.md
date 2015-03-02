@@ -61,5 +61,31 @@ http://www.linuxmint.com/download.php
 # Installation & Configuration
 Due to the number of components, I will not cover in detail the configuration of each one. I will do most of them, however, and provide external references as available.
 
+Assumption is you have your laptop is installed with an operating system and the 500+ GB SSD installed and ready for virtual machines. I have two disk drives on my laptop, thus the SSD will be dedicated. Advise using an external USB hard drive for installation media to conserve space but not a requirement.
+
 ## VMware Workstation
 Initially, you will need to obtain and install VMware Workstation. After installation, we will need create our virtual-physical network topology. These component will represent physical network layer two and three devices.
+
+###Layer Two; Switch
+Using VMware Workstation, we will be creating three networks called management, virtual machine, and transport networks. The two former are self explanatory, however, transport will be used to support the VXLAN protocol.
+
+Our three networks or subnets will be 172.19.201.0/24, 172.19.202.0/24, and 172.19.203.0/24. The networks could be 10.x.x.x or 192.168.x.x and they are contiguous because that is my preference. They only need to be unique and, ideally, reserved for private use.
+
+Create the three networks using the Virtual Network Editor within VMware Workstation. Instructions on its use are found at the URL below. The three networks should be host-only with DHCP disabled.
+```
+http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=1018697
+
+```
+
+Once completed, we will have the following networks ready for use.
+```
+vmnet0 = DHCP = Internet (default)
+vmnet2 = 172.19.201.0/24 = Management
+vmnet3 = 172.19.202.0/24 = Virtual Machine
+vmnet4 = 172.19.203.0/24 = Transport
+
+```
+
+I am assuming your physical network interface is using DHCP and you can use a bridged vmnet0 versus NAT vmnet8. 
+
+###Layer Three; Vyos Router
