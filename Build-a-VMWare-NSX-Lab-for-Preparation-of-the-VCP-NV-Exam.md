@@ -93,4 +93,4 @@ You can install Vyos using an ISO or OVA appliance. The OVA at `http://vyos.net/
 
 ###Layer Three; Vyos Router
 
-test image
+![](https://cloud.githubusercontent.com/assets/7966126/6436487/5eb9584c-c065-11e4-874a-5fac9188015a.jpg)
