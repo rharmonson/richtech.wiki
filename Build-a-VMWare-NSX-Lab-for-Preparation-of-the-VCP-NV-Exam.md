@@ -92,3 +92,5 @@ I am assuming your physical network interface is using DHCP and you can use a br
 You can install Vyos using an ISO or OVA appliance. The OVA at `http://vyos.net/wiki/VMWare` gave me problems and, frankly, I don't have the patience to bug fix others VMware appliances. Installing using the 64 bit ISO, version 1.1.3 (current), was painless. Advise using BSD 64 bit, 512 MB RAM, 1 CPU, 2 GB hard disk, remove all the crude like audio, USB, printer, and enter the BIOS/firmware to disable floppy, serial, and parallel ports.
 
 ###Layer Three; Vyos Router
+
+test image
