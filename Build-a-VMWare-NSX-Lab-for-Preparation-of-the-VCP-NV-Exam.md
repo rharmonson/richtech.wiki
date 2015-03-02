@@ -51,7 +51,7 @@ http://vyos.net
 
 ```
 
-You can use a Linux hosts instead of Windows 7 as virtual machines for testing. My two favourites are CentOS and Mint. I would advise using CentOS minimal installation to conserve resources but the CentOS with a GUI or Mint are better if you have little to no Linux experience or just stick with Windows 7/8.1.
+You can use a Linux hosts instead of Windows 7 as virtual machines for testing. My two favourites are CentOS and Mint. I would advise using CentOS minimal installation to conserve resources but the CentOS with a GUI or Mint are better if you have little to no Linux experience.
 ```
 http://www.centos.org/download/
 http://www.linuxmint.com/download.php
@@ -59,9 +59,9 @@ http://www.linuxmint.com/download.php
 ```
 
 # Installation & Configuration
-Due to the number of components, I will not cover in detail the configuration of each one. I will do most of them, however, and provide external references as available.
+Due to the number of components, I will not cover in detail the configuration of each one. I will endeavor to provide external references to components I gloss over.
 
-Assumption is you have your laptop is installed with an operating system and the 500+ GB SSD installed and ready for virtual machines. I have two disk drives on my laptop, thus the SSD will be dedicated. Advise using an external USB hard drive for installation media to conserve space but not a requirement.
+My assumption is you have your laptop is installed with an operating system and the 500+ GB SSD installed and ready for virtual machines (VMs). I have two disk drives on my laptop, thus the SSD will be dedicated for virtual machine (VM) use. Advise using an external USB hard drive for installation media to conserve space but not a requirement.
 
 ## VMware Workstation
 Initially, you will need to obtain and install VMware Workstation. After installation, we will need create our virtual-physical network topology. These component will represent physical network layer two and three devices.
