@@ -45,7 +45,7 @@ http://www.microsoft.com/en-us/evalcenter/evaluate-windows-8-1-enterprise
 
 ```
 
-Regarding Vyos, there is no requirement to use Vyos, specifically, but you do need a router to emulate a physical network.
+Regarding Vyos, there is no requirement to use Vyos, specifically, but you do need a router to emulate a physical network. Download the 64 bit ISO from the URL below:
 ```
 http://vyos.net
 
