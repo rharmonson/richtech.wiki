@@ -57,3 +57,9 @@ http://www.centos.org/download/
 http://www.linuxmint.com/download.php
 
 ```
+
+# Installation & Configuration
+Due to the number of components, I will not cover in detail the configuration of each one. I will do most of them, however, and provide external references as available.
+
+## VMware Workstation
+Initially, you will need to obtain and install VMware Workstation. After installation, we will need create our virtual-physical network topology. These component will represent physical network layer two and three devices.
