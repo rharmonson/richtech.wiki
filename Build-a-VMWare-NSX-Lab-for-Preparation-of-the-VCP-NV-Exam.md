@@ -89,8 +89,9 @@ vmnet4 = 172.19.203.0/24 = Transport
 I am assuming your physical network interface is using DHCP and you can use a bridged vmnet0 versus NAT vmnet8. 
 
 ##Vyos
-You can install Vyos using an ISO or OVA appliance. The OVA at `http://vyos.net/wiki/VMWare` gave me problems and, frankly, I don't have the patience to bug fix others VMware appliances. Installing using the 64 bit ISO, version 1.1.3 (current), was painless. Advise using BSD 64 bit, 512 MB RAM, 1 CPU, 2 GB hard disk, remove all the crude like audio, USB, printer, and enter the BIOS/firmware to disable floppy, serial, and parallel ports.
+You can install Vyos using an ISO or OVA appliance. The OVA at `http://vyos.net/wiki/VMWare` gave me problems and, frankly, I don't have the patience to bug fix others VMware appliances. Installing using the 64 bit ISO, version 1.1.3 (current), was painless. Advise using BSD 64 bit, 512 MB RAM, 1 CPU, 2 GB hard disk, 4 network interfaces (vmnet0, vment2, vmnet3, and vmnet4), remove all the crude like audio, USB, printer, and enter the BIOS/firmware to disable floppy, serial, and parallel ports.
 
 ###Layer Three; Vyos Router
 
 ![](https://cloud.githubusercontent.com/assets/7966126/6436487/5eb9584c-c065-11e4-874a-5fac9188015a.jpg)
+RHarmonson
