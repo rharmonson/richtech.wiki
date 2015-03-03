@@ -45,9 +45,9 @@ $ sudo service sshd restart
 ## Suggestions
 In use, I would suggest the following:
 
-Use groups, not users
-Use whitelists versus blacklists
-Don't grant sudo unless required
+* Use groups, not users
+* Use whitelists versus blacklists
+* Don't grant sudo unless required
 
 
 Why do I feel blacklists should be avoided? Frankly, I am of the opinion it is impossible to use blacklists and prevent a determine user to circumvent restrictions. Best example I can think of is vi which permits executing commands and, potentially, circumventing your attempts to restrict privileged access.
