@@ -52,9 +52,11 @@ In use, I would suggest the following:
 
 Why do I feel blacklists should be avoided? Frankly, I am of the opinion it is impossible to use blacklists and prevent a determine user to circumvent restrictions. Best example I can think of is vi which permits executing commands and, potentially, circumventing your attempts to restrict privileged access.
 
-Additional Reading
+## Additional Reading
 Sudo Home
+```
 http://www.sudo.ws
+```
 
 Excellent rule of thumb article
 ```
