@@ -44,6 +44,7 @@ At this point, you may unmount the installation media.
 Login as Vyos and enter configuration mode
 ```
 $ configure
+[Edit]
 #
 ```
 
