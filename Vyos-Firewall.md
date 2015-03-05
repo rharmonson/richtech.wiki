@@ -132,6 +132,11 @@ If you are new to SSH, I would advise the venerable PuTTY for Windows users. In 
 ```
 http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html
 ```
+
+
+
+=============================
+below this point is garbage. it will be deleted on completion of the article.
 *****************************
 
 $ set interfaces ethernet eth1 address '192.168.101.1/24'
