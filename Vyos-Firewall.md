@@ -35,9 +35,7 @@ Accept the defaults until prompted with `This will destroy all data on /dev/sda.
 
 Continue the installation accepting the defaults and provide a new password for user 'vyos.'
 
-Installation completes with `Done!`
-
-then execute `reboot` and respond with `y` to reboot.
+Installation completes with `Done!` then execute `reboot` and respond with `y` to reboot.
 
 At this point, you may unmount the installation media.
 
