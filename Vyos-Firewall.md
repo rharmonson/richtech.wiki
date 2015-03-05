@@ -4,7 +4,7 @@ Vyos is a open source router, firewall, and VPN operating system based on Debian
 
 This article's context is the use of Vyos as a virtual firewall. I will be utilizing VMware Workstation 11, but the information should apply to ESXi, Hyper-v, KVM, etc. I will be using Vyos Helium, 1.1.3. 64 bit ISO.
 
-## Create Virtual Machine
+## Virtual Machine Creation
 After download of the installation ISO, create a new virtual machine specifying the following:
 * Linux BSD 6 64 bit
 * 1 CPU
@@ -41,8 +41,31 @@ At this point, you may unmount the installation media.
 
 ## Vyos Configuration
 
+Login as Vyos and enter configuration mode
+```
+$ configure
+#
+```
 
+You will see two indicators that you are in configuration mode. The most obvious is `[Edit]` and the second is the prompt has changed from `$` to `#`.
+
+## Disable TTyS0 (serial) Console
 ===============
+Before moving forward, let's get rid of the annoying "INIT: Id "TO" respawning too fast: disabled for 5 minutes." message on the console by disable TTyS0 then rebooting. Why would you want TTyS0? If you were installing Vyos on hardware without a VGA display, a serial communication port would be required to install and configure prior to having access via SSH.
+
+```
+[Edit]
+# delete system console device ttyS0
+# commit
+# save
+# exit
+$ reboot
+
+```
+
+
+
+
 
 1. vyos
 build vmx
