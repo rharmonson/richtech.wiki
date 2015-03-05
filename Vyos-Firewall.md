@@ -1,4 +1,29 @@
-# (DRAFT)Vyos Firewall & Basic Configurations
+# (DRAFT)Vyos Firewall
+
+Vyos is a open source router, firewall, and VPN operating system based on Debian. You can find additional information and downloads at `vyos.net`.
+
+This article's context is the use of Vyos as a virtual firewall. I will be utilizing VMware Workstation 11, but the information should apply to ESXi, Hyper-v, KVM, etc. I will be using Vyos Helium, 1.1.3. 64 bit ISO.
+
+## Virtual Machine Specifications
+After download of the installation ISO, create a new virtual machine specifying the following:
+* Linux BSD 6 64 bit
+* 1 CPU
+* 512 MB RAM
+* NAT or Bridge NIC
+* 2 GB, LSI Logic, SCSI Disk
+
+Due to the very small disk size, I preallocate, but its not required. In addition, customize hardware and remove the following:
+* USB Controller
+* Sound Card
+* Printer
+
+Next, power-on to firmware or BIOS and disable all unneeded devices. With VMware Workstation I disable floppy, then 
+
+
+
+
+
+===============
 
 1. vyos
 build vmx
