@@ -93,7 +93,6 @@ Configure DNS for the firewall. Execute the command for each DNS host. This comm
 ### Set Interface to DHCP
 ```
 [Edit]
-# 
 # set interfaces ethernet eth0 address dhcp
 # set interfaces ethernet eth0 description 'OUTSIDE'
 # show interfaces ethernet eth0
