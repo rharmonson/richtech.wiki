@@ -47,9 +47,9 @@ $ configure
 #
 ```
 
-You will see two indicators that you are in configuration mode. The most obvious is `[Edit]` and the second is the prompt has changed from `$` to `#`.
+You will see two indicators that you are in configuration mode. The most obvious is `[Edit]` and the second is the prompt has changed from `$` to `#`. Like previous network operating systems, command syntax is contextual and does not require typing the complete command for generally the first three character will suffice. In addition, hit [tab] for auto-completion or a display of available commands fitting your current context and typed text.
 
-## Disable TTyS0 (serial) Console
+### Disable TTyS0 (serial) Console
 ===============
 Before moving forward, let's get rid of the annoying "INIT: Id "TO" respawning too fast: disabled for 5 minutes." message on the console by disable TTyS0 then rebooting. Why would you want TTyS0? If you were installing Vyos on hardware without a VGA display, a serial communication port would be required to install and configure prior to having access via SSH.
 
@@ -63,30 +63,46 @@ $ reboot
 
 ```
 
-
-
-
-
-1. vyos
-build vmx
-boot from vyos iso
-user: vyos, password: vyos
-$ install image
-unmount cdrom
-$ reboot
-
-init: id "to" respawning too fast: disabled for 5 minutes
-We are not using a console, thus `delete system console device ttyS0`.
-
-
+### Set Host Name
+Configure firewall host name.
 ```
-$ configure
-$ delete system console device ttyS0
-$ set system-host-name host.domain.net
-$ set system name-server 8.8.8.8
-$ set system name-server 8.8.4.4
-$ set interfaces ethernet eth0 'dhcp'
-$ set interfaces ethernet eth0 description 'Outside'
+[Edit]
+# set system host-name myfw.mydomain.net
+# show system host-name
+>host-name myfw.mydomain.net
+# commit
+# save
+```
+### Set Name Server
+Configure DNS for the firewall. Execute the command for each DNS host. This command is additive.
+```
+[Edit]
+# set system name-server 8.8.8.8
+# show system name-server
++name-server 8.8.8.8
+# commit
+# save
+```
+
+### Set Interface to DHCP
+```
+[Edit]
+# 
+# set interfaces ethernet eth0 'dhcp'
+# set interfaces ethernet eth0 description 'OUTSIDE'
+# show interfaces ethernet eth0
++description OUTSIDE
++dhcipv6-options {
++}
+ duplex auto
+ hw-id ##:##:##:##:##:##
+ smp_affinity auto
+ speed auto
+# commit
+# save
+```
+
+
 $ set interfaces ethernet eth1 address '192.168.101.1/24'
 $ set interfaces ethernet eth1 description 'Inside' (or Mgmt)
 $ set nat source rule 999 outbound-interface 'eth0'
