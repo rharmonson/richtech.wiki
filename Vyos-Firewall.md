@@ -88,20 +88,45 @@ Configure DNS for the firewall. Execute the command for each DNS host. This comm
 ```
 [Edit]
 # 
-# set interfaces ethernet eth0 'dhcp'
+# set interfaces ethernet eth0 address dhcp
 # set interfaces ethernet eth0 description 'OUTSIDE'
 # show interfaces ethernet eth0
++address dhcp
 +description OUTSIDE
-+dhcipv6-options {
-+}
  duplex auto
  hw-id ##:##:##:##:##:##
  smp_affinity auto
  speed auto
 # commit
+[ interfaces ethernet eth0 address dhcp ]
+Starting DHCP client on eth0 ...
+# save
+# ip addr
+```
+
+The last command `ip addr` should result with eth0 having an inet address provided by DHCP. If not, backup and review the instruction or verify you virtual machine network interface settings.
+
+### Set Service SSH
+To effectively manage the firewall, it is time to enable SSH. Besides, you may not have had copy and past functionality up to this point. SSH will simplify moving forward with this tutorial.
+```
+[Edit]
+# set service ssh
+# show service
++ssh {
++}
+# commit
+[ service ssh ]
+Restarting OpenBSD Secure Shell server: ssh.
 # save
 ```
 
+If you didn't note eth0's IP address, execute `ip addr` and jot down its inet (IP) address. Open you favorite SSH client, specify the IP address, and provide the credentials to login. When done, `exit` to close the SSH session.
+
+If you are new to SSH, I would advise the venerable PuTTY for Windows users. In Linux, just use the built-in client. PuTTY and its checksums can be found at the authors website given below. I would not advise downloading from other sources.
+```
+http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html
+```
+*****************************
 
 $ set interfaces ethernet eth1 address '192.168.101.1/24'
 $ set interfaces ethernet eth1 description 'Inside' (or Mgmt)
