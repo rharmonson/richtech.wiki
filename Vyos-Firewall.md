@@ -12,7 +12,7 @@ After download of the installation ISO, create a new virtual machine specifying 
 * NAT or Bridge NIC
 * 2 GB, LSI Logic, SCSI Disk
 
-Note: Creating a 'New Virtual Machine' in VMware Workstation 11 using 'Typical' will use the specifications above with the exception you will need to specify 2 GB versus 20 GB disk size.
+Note: Creating a 'New Virtual Machine' in VMware Workstation 11 using 'Typical' will use the specifications above with the exception you will need to specify 2 GB versus 20 GB disk size. Also, when using VMware Workstation and selecting an initial network interface card, I would advise either select NAT or Bridged. I prefer Bridged if I expect to be connecting outside of the lab. If using a hypervisor, eg. ESXi, the decision is unnecessary.
 
 Due to the very small disk size, I preallocate, but it is not required. In addition, customize hardware and remove the following:
 * USB Controller
