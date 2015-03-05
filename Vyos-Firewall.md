@@ -19,14 +19,29 @@ Due to the very small disk size, I preallocate, but it is not required. In addit
 * Sound Card
 * Printer
 
-If you did not mount the Vyos installation media during the creation of the virtual machine, do so before the next step.
+If you did not mount the Vyos installation media during the creation of the virtual machine, do so before moving to the next step.
 
-Next, power-on to firmware or BIOS and disable all unneeded devices. With VMware Workstation I disable Legacy Floppy A, then under 'Advanced' and 'I/O Device Configuration' disable all items; serial ports, parallel port, and floppy controller. Exit saving changes.
+Next, power-on to firmware or BIOS and disable all unneeded devices. With VMware Workstation I disable Legacy Floppy A, then under 'Advanced' and 'I/O Device Configuration' disable all items; serial ports, parallel port, and floppy controller. Exit saving changes. After the power cycle, Vyos should load and execute from the ISO to complete with a login prompt "Welcome to Vyos - vyos tty1, vyos login:."
 
-## Install Vyos
+Note you may see an error being generated to the console "INIT: Id "TO" respawning too fast: disabled for 5 minutes." This can be safely ignored and we will correct below. Hit <enter> and login using user name `vyos` and password `vyos`.
 
+## Vyos Install
+After login using user `vyos` and password `vyos` we need to install Vyos to our virtual machine's disk.
+```
+$ install image
+```
 
+Accept the defaults until prompted with `This will destroy all data on /dev/sda. Continue? (Yes/No) [No]:` and respond with `y`
 
+Continue the installation accepting the defaults and provide a new password for user 'vyos.'
+
+Installation completes with `Done!`
+
+then execute `reboot` and respond with `y` to reboot.
+
+At this point, you may unmount the installation media.
+
+## Vyos Configuration
 
 
 ===============
