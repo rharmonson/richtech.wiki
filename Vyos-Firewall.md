@@ -28,7 +28,7 @@ Next, power-on to firmware or BIOS and disable all unneeded devices. With VMware
 
 Exit saving changes. After the power cycle, Vyos should load and execute from the ISO to complete with a login prompt "Welcome to Vyos - vyos tty1, vyos login:."
 
-Note you may see an error being generated to the console "INIT: Id "TO" respawning too fast: disabled for 5 minutes." This can be safely ignored and we will correct below. Hit <enter> and login using user name `vyos` and password `vyos`.
+Note you may see an error being generated to the console "INIT: Id "TO" respawning too fast: disabled for 5 minutes." This can be safely ignored and we will correct below. Hit [enter] if the message is displayed to login using user name `vyos` and password `vyos`.
 
 ## Vyos Install
 After login using user `vyos` and password `vyos` we need to install Vyos to our virtual machine's disk.
