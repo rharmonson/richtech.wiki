@@ -259,9 +259,93 @@ vyos@myfw# save
 Saving configuration to '/config/config.boot'...
 Done
 [edit]
+```
+
+### Set Service DHCP Server
+To configure DHCP services for DMZ, INTRANET, and ACCESS virtual networks, use the following:
+```
+[edit]
+vyos@myfw# set service dhcp-server shared-network-name ETH1_POOL subnet 172.19.201.0/24 start 172.19.201.192 stop 172.19.201.224
+[edit]
+vyos@myfw# set service dhcp-server shared-network-name ETH1_POOL subnet 172.19.201.0/24 default-router 172.19.201.254
+[edit]
+vyos@myfw# set service dhcp-server shared-network-name ETH1_POOL subnet 172.19.201.0/24 dns-server 8.8.8.8
+[edit]
+vyos@myfw# set service dhcp-server shared-network-name ETH1_POOL subnet 172.19.201.0/24 dns-server 8.8.4.4
+[edit]
+vyos@myfw# set service dhcp-server shared-network-name ETH2_POOL subnet 172.19.202.0/24 start 172.19.202.192 stop 172.19.202.224
+[edit]
+vyos@myfw# set service dhcp-server shared-network-name ETH2_POOL subnet 172.19.202.0/24 default-router 172.19.202.254
+[edit]
+vyos@myfw# set service dhcp-server shared-network-name ETH2_POOL subnet 172.19.202.0/24 dns-server 8.8.8.8
+[edit]
+vyos@myfw# set service dhcp-server shared-network-name ETH2_POOL subnet 172.19.202.0/24 dns-server 8.8.4.4
+[edit]
+vyos@myfw# set service dhcp-server shared-network-name ETH3_POOL subnet 172.19.203.0/24 start 172.19.203.192 stop 172.19.203.224
+[edit]
+vyos@myfw# set service dhcp-server shared-network-name ETH3_POOL subnet 172.19.203.0/24 default-router 172.19.203.254
+[edit]
+vyos@myfw# set service dhcp-server shared-network-name ETH3_POOL subnet 172.19.203.0/24 dns-server 8.8.8.8
+[edit]
+vyos@myfw# set service dhcp-server shared-network-name ETH3_POOL subnet 172.19.203.0/24 dns-server 8.8.4.4
+[edit]
+vyos@myfw# show service dhcp-server
++shared-network-name ETH1_POOL {
++    subnet 172.19.201.0/24 {
++        default-router 172.19.201.254
++        dns-server 8.8.8.8
++        dns-server 8.8.4.4
++        start 172.19.201.192 {
++            stop 172.19.201.224
++        }
++    }
++}
++shared-network-name ETH2_POOL {
++    subnet 172.19.202.0/24 {
++        default-router 172.19.202.254
++        dns-server 8.8.8.8
++        dns-server 8.8.4.4
++        start 172.19.202.192 {
++            stop 172.19.202.224
++        }
++    }
++}
++shared-network-name ETH3_POOL {
++    subnet 172.19.203.0/24 {
++        default-router 172.19.203.254
++        dns-server 8.8.8.8
++        dns-server 8.8.4.4
++        start 172.19.203.192 {
++            stop 172.19.203.224
++        }
++    }
++}
+[edit]
+```
 
 
-
+### Set Source NAT
+To permit DMZ, INTRANET, and ACCESS virtual networks to exit the OUTSIDE interface using source network address translation (NAT) execute the following:
+```
+[edit]
+vyos@myfw# set nat source rule 900 outbound-interface eth0
+[edit]
+vyos@myfw# set nat source rule 900 source address 172.19.0.0/16
+[edit]
+vyos@myfw# set nat source rule 900 translation address masquerade
+[edit]
+vyos@myfw# show nat source
++rule 900 {
++    outbound-interface eth0
++    source {
++        address 172.19.0.0/16
++    }
++    translation {
++        address masquerade
++    }
++}
+[edit]
+```
 
 
 =============================
@@ -283,6 +367,8 @@ $ save
 $ exit
 
 ```
+
+
 
 ##DHCP Service
 (DRAFT)
