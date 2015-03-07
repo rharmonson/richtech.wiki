@@ -143,7 +143,7 @@ Our network topology will consist of four networks.
 | INTRANET | 172.19.202.0/24 | eth2 | vmnet2 |
 | ACCESS | 172.19.203.0/24 | eth3 | vmnet3 |
 
-By default, your vyos virtual machine has one interface. Will will be adding three additional interfaces for DMZ, Intranet, and Access virtual network subnets. The interfaces will be host-only with DHCP disabled. Below is a video tutorial and intructions by VMware on how to use the Virtual Network Editor.
+By default, your vyos virtual machine has one interface. We will be adding three additional interfaces for DMZ, Intranet, and Access virtual network subnets. The interfaces will be host-only with DHCP disabled. Below is a video tutorial and intructions by VMware on how to use the Virtual Network Editor.
 ```
 http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=1018697
 ```
