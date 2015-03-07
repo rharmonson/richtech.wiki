@@ -179,6 +179,87 @@ vyos@myfw:~$
 ```
 
 ### Set Interfaces
+1. To set an address for an interface, the syntax is `set interfaces ethernet eth# address ###.###.###.###/##`
+1. To set a description for an interface, the syntax is `set interfaces ethernet eth# description 'STRING'`
+1. To set duplex for an interface, the syntax is `set interfaces ethernet eth1 duplex auto`
+1. To set the speed for an interface, the syntax is `set interfaces ethernet eth1 speed auto`
+
+For duplex, speed, and smp affinity the default value is "auto." For the purpose of demonstrating the syntax and resulting configuration, I will set them.
+
+```
+
+[edit]
+vyos@myfw# set interfaces ethernet eth1 description 'DMZ'
+[edit]
+vyos@myfw# set interfaces ethernet eth1 address 172.19.201.254/24
+[edit]
+vyos@myfw# set interfaces ethernet eth1 duplex auto
+[edit]
+vyos@myfw# set interfaces ethernet eth1 speed auto
+[edit]
+vyos@myfw# set interfaces ethernet eth1 smp_affinity auto
+[edit]
+vyos@myfw# set interfaces ethernet eth2 description 'INTRANET'
+[edit]
+vyos@myfw# set interfaces ethernet eth2 address 172.19.202.254/24
+[edit]
+vyos@myfw# set interfaces ethernet eth2 duplex auto
+[edit]
+vyos@myfw# set interfaces ethernet eth2 speed auto
+[edit]
+vyos@myfw# set interfaces ethernet eth2 smp_affinity auto
+[edit]
+vyos@myfw# set interfaces ethernet eth3 description 'ACCESS'
+[edit]
+vyos@myfw# set interfaces ethernet eth3 address 172.19.203.254/24
+[edit]
+vyos@myfw# set interfaces ethernet eth3 duplex auto
+[edit]
+vyos@myfw# set interfaces ethernet eth3 speed auto
+[edit]
+vyos@myfw# set interfaces ethernet eth3 smp_affinity auto
+[edit]
+vyos@myfw# show interfaces ethernet
+ ethernet eth0 {
+     address dhcp
+     description OUTSIDE
+     duplex auto
+     hw-id 00:0c:29:c4:fb:99
+     smp_affinity auto
+     speed auto
+ }
+ ethernet eth1 {
+     address 172.19.201.254/24
+     description DMZ
+     duplex auto
+     hw-id 00:0c:29:c4:fb:a3
+     smp_affinity auto
+     speed auto
+ }
+ ethernet eth2 {
+     address 172.19.202.254/24
+     description INTRANET
+     duplex auto
+     hw-id 00:0c:29:c4:fb:ad
+     smp_affinity auto
+     speed auto
+ }
+ ethernet eth3 {
+     address 172.19.203.254/24
+     description ACCESS
+     duplex auto
+     hw-id 00:0c:29:c4:fb:b7
+     smp_affinity auto
+     speed auto
+ }
+[edit]
+vyos@myfw# commit
+[edit]
+vyos@myfw# save
+Saving configuration to '/config/config.boot'...
+Done
+[edit]
+
 
 
 
