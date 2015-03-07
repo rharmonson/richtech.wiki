@@ -322,6 +322,12 @@ vyos@myfw# show service dhcp-server
 +    }
 +}
 [edit]
+vyos@myfw# commit
+[edit]
+vyos@myfw# save
+Saving configuration to '/config/config.boot'...
+Done
+[edit]
 ```
 
 
@@ -346,6 +352,12 @@ vyos@myfw# show nat source
 +    }
 +}
 [edit]
+vyos@myfw# commit
+[edit]
+vyos@myfw# save
+Saving configuration to '/config/config.boot'...
+Done
+[edit]
 ```
 
 
@@ -353,25 +365,12 @@ vyos@myfw# show nat source
 below this point is garbage. it will be deleted on completion of the article.
 *****************************
 
-$ set interfaces ethernet eth1 address '192.168.101.1/24'
-$ set interfaces ethernet eth1 description 'Inside' (or Mgmt)
-$ set nat source rule 999 outbound-interface 'eth0'
-$ set nat source rule 999 source address '192.168.101.0/24'
-$ set nat source rule 999 translation address masquerade
-$ set service ssh
+Alternative DNS configuration
 $ set service dns forwarding cache-size '0'
 $ set service dns forwarding listen-on 'eth1'
 $ set service dns forwarding name-server '8.8.8.8'
 $ set service dns forwarding name-server '8.8.4.4'
-$ commit
-$ save
-$ exit
-vyos@myfw# commit
-[edit]
-vyos@myfw# save
-Saving configuration to '/config/config.boot'...
-Done
-[edit]
+
 ```
 ======
 notes
