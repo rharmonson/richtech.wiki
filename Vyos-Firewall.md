@@ -132,7 +132,15 @@ If you are new to SSH, I would advise the venerable PuTTY for Windows users. In 
 http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html
 ```
 
+###Set Interfaces
 
+Our network topology will consist of four networks
+
+| Desc | IP Addr | int | vmnet |
+| OUTSIDE | DHCP | eth0 | vmnet |
+| DMZ | 172.19.201.0/24 | eth1 | vmnet |
+| INTRANET | 172.19.202.0/24 | eth2 | vmnet |
+| ACCESS | 172.19.203.0/24 | eth3 | vmnet |
 
 =============================
 below this point is garbage. it will be deleted on completion of the article.
