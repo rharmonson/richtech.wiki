@@ -183,6 +183,7 @@ vyos@myfw:~$
 1. To set a description for an interface, the syntax is `set interfaces ethernet eth# description 'STRING'`
 1. To set duplex for an interface, the syntax is `set interfaces ethernet eth1 duplex auto`
 1. To set the speed for an interface, the syntax is `set interfaces ethernet eth1 speed auto`
+1. To set the smp affinity for an interface, the syntax is `set interfaces ethernet eth1 smp_affinity auto`
 
 For duplex, speed, and smp affinity the default value is "auto." For the purpose of demonstrating the syntax and resulting configuration, I will set them.
 
@@ -365,7 +366,12 @@ $ set service dns forwarding name-server '8.8.4.4'
 $ commit
 $ save
 $ exit
-
+vyos@myfw# commit
+[edit]
+vyos@myfw# save
+Saving configuration to '/config/config.boot'...
+Done
+[edit]
 ```
 
 
