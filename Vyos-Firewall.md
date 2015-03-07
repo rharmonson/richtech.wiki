@@ -132,15 +132,56 @@ If you are new to SSH, I would advise the venerable PuTTY for Windows users. In 
 http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html
 ```
 
-###Set Interfaces
+###Create Interfaces
 
-Our network topology will consist of four networks
+Our network topology will consist of four networks.
 
-| Desc | IP Addr | int | vmnet |
-| OUTSIDE | DHCP | eth0 | vmnet |
-| DMZ | 172.19.201.0/24 | eth1 | vmnet |
-| INTRANET | 172.19.202.0/24 | eth2 | vmnet |
-| ACCESS | 172.19.203.0/24 | eth3 | vmnet |
+| Description | IP Address | Interface | vmnet |
+| --------- | ------------------------ | --------- | --------- |
+| OUTSIDE | DHCP | eth0 | vmnet0 |
+| DMZ | 172.19.201.0/24 | eth1 | vmnet1 |
+| INTRANET | 172.19.202.0/24 | eth2 | vmnet2 |
+| ACCESS | 172.19.203.0/24 | eth3 | vmnet3 |
+
+By default, your vyos virtual machine has one interface. Will will be adding three additional interfaces for DMZ, Intranet, and Access virtual network subnets. The interfaces will be host-only with DHCP disabled. Below is a video tutorial and intructions by VMware on how to use the Virtual Network Editor.
+```
+http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=1018697
+```
+
+Once you have completed, `poweroff` the vyos virtual machine and edit the virtual machine settings. Add three new network adapters, one for each host-only networks by specifying "Custom: Specific virtual network." Power on the machine, login, and execute `ip addr` which will result with:
+```
+vyos@myfw:~$ ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether 00:0c:29:c4:fb:99 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.1.223/24 brd 192.168.1.255 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::20c:29ff:fec4:fb99/64 scope link
+       valid_lft forever preferred_lft forever
+3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether 00:0c:29:c4:fb:a3 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::20c:29ff:fec4:fba3/64 scope link
+       valid_lft forever preferred_lft forever
+4: eth2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether 00:0c:29:c4:fb:ad brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::20c:29ff:fec4:fbad/64 scope link
+       valid_lft forever preferred_lft forever
+5: eth3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether 00:0c:29:c4:fb:b7 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::20c:29ff:fec4:fbb7/64 scope link
+       valid_lft forever preferred_lft forever
+vyos@myfw:~$
+```
+
+### Set Interfaces
+
+
+
 
 =============================
 below this point is garbage. it will be deleted on completion of the article.
