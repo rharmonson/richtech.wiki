@@ -360,19 +360,3 @@ Done
 [edit]
 ```
 
-
-=============================
-below this point is garbage. it will be deleted on completion of the article.
-*****************************
-
-Alternative DNS configuration
-$ set service dns forwarding cache-size '0'
-$ set service dns forwarding listen-on 'eth1'
-$ set service dns forwarding name-server '8.8.8.8'
-$ set service dns forwarding name-server '8.8.4.4'
-
-```
-======
-notes
-======
-http://www.rackspace.com/knowledge_center/article/configuring-interface-based-firewall-on-the-vyatta-network-appliance
