@@ -1,4 +1,4 @@
-# (DRAFT)Build a VMWare NSX Lab for Preparation of the VCP-NV Exam
+# (DRAFT)VMWare NSX Lab for the VCP NV Exam
 
 ## Materials List:
 
