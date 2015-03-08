@@ -127,7 +127,7 @@ Restarting OpenBSD Secure Shell server: ssh.
 
 If you didn't note eth0's IP address, execute `ip addr` and jot down its inet (IP) address. Open you favorite SSH client, specify the IP address, and provide the credentials to login. When done, `exit` to close the SSH session.
 
-If you are new to SSH, I would advise the venerable PuTTY for Windows users. In Linux, just use the built-in client. PuTTY and its checksums can be found at the authors website given below. I would not advise downloading from other sources.
+If you are new to SSH, I would advise using the venerable PuTTY for Windows. In Linux, just use the built-in client. PuTTY and its checksums can be found at the authors website given below. I would not advise downloading from other sources.
 ```
 http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html
 ```
