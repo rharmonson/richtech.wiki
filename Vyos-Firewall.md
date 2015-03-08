@@ -361,7 +361,7 @@ Done
 ```
 
 ## Next Steps
-At this point, build virtual machines with the appropriate vmnet network interface, set the Vyos interface for that virtual network as the virtual machines gateway. Use ping and traceroute for intitial testing and troubleshooting, but you should have function layer two (switching) and three (routing) communications.
+At this point, build virtual machines with the appropriate vmnet network interface, set the Vyos interface for that virtual network as the virtual machines gateway. Use ping and traceroute for intitial testing and troubleshooting, but you should have functioning layer two (switching) and three (routing) communications.
 
 ## Additional Reading
 (in progress)
