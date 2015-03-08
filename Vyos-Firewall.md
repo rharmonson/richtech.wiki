@@ -109,7 +109,7 @@ Starting DHCP client on eth0 ...
 # ip addr
 ```
 
-The last command `ip addr` should result with eth0 having an inet address provided by DHCP. If not, backup and review the instructions or verify you virtual machine network interface settings.
+The last command `ip addr` should result with eth0 having an inet address provided by DHCP. If not, backup and review the instructions or verify the virtual machine network interface settings.
 
 ### Set Service SSH
 To effectively manage the firewall, it is time to enable SSH. Besides, you may not have had copy and past functionality up to this point. SSH will simplify moving forward with this tutorial.
