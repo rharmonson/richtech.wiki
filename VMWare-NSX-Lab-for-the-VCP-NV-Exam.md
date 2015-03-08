@@ -448,8 +448,6 @@ vyos@myfw# save
 Saving configuration to '/config/config.boot'...
 Done
 [edit]
-```
-
 
 
 
