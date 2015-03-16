@@ -298,7 +298,7 @@ vyos@myfw# set interfaces ethernet eth1 speed auto
 [edit]
 vyos@myfw# set interfaces ethernet eth1 smp_affinity auto
 [edit]
-vyos@myfw# set interfaces ethernet eth2 description 'VIRTUALMACINE'
+vyos@myfw# set interfaces ethernet eth2 description 'VIRTUALMACHINE'
 [edit]
 vyos@myfw# set interfaces ethernet eth2 address 172.19.202.254/24
 [edit]
@@ -361,7 +361,7 @@ Done
 ```
 
 ### Set Service DHCP Server
-To configure DHCP services for MANGEMENT, VIRTUALMACHINE, and TRANSPORT virtual networks, use the following:
+To configure DHCP services for MANAGEMENT, VIRTUALMACHINE, and TRANSPORT virtual networks, use the following:
 ```
 [edit]
 vyos@myfw# set service dhcp-server shared-network-name ETH1_POOL subnet 172.19.201.0/24 start 172.19.201.192 stop 172.19.201.224
