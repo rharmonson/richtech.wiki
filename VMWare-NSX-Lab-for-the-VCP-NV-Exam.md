@@ -77,6 +77,8 @@ http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=display
 
 ```
 
+NOTE: Host-only virtual network by default use x.x.x.1 IP address to permit routing between the workstation and the host-only virtual network. Thus, you cannot use x.x.x.1 as the interface for your layer three device or router.
+
 Once completed, we will have the following networks ready for use.
 ```
 vmnet0 = bridged = DHCP = Internet (default)
@@ -229,9 +231,9 @@ Our network topology will consist of four networks.
 | Description | IP Address | Interface | vmnet |
 | --------- | ------------------------ | --------- | --------- |
 | OUTSIDE | DHCP | eth0 | vmnet0 |
-| DMZ | 172.19.201.0/24 | eth1 | vmnet1 |
-| INTRANET | 172.19.202.0/24 | eth2 | vmnet2 |
-| ACCESS | 172.19.203.0/24 | eth3 | vmnet3 |
+| MANAGEMENT| 172.19.201.0/24 | eth1 | vmnet1 |
+| VIRTUALMACHINE | 172.19.202.0/24 | eth2 | vmnet2 |
+| TRANSPORT | 172.19.203.0/24 | eth3 | vmnet3 |
 
 By default, your vyos virtual machine has one interface. We will be adding three additional interfaces for DMZ, Intranet, and Access virtual network subnets. The interfaces will be host-only with DHCP disabled. Below is a video tutorial and intructions by VMware on how to use the Virtual Network Editor.
 ```
@@ -277,10 +279,16 @@ vyos@myfw:~$
 
 For duplex, speed, and smp affinity the default value is "auto." For the purpose of demonstrating the syntax and resulting configuration, I will set them.
 
+*****
+***DANGER***
+*****
+You cannot configure the router interfaces using the virtual subnet IP address of x.x.x.1 for that IP address is reserved for use by VMware Workstation to route traffic between the host/workstation to the virtual subnet. If you do, the symptom is intermittent connectivity due to missing information in the router's ARP table.
+***
+
 ```
 
 [edit]
-vyos@myfw# set interfaces ethernet eth1 description 'DMZ'
+vyos@myfw# set interfaces ethernet eth1 description 'MANAGEMENT'
 [edit]
 vyos@myfw# set interfaces ethernet eth1 address 172.19.201.254/24
 [edit]
@@ -290,7 +298,7 @@ vyos@myfw# set interfaces ethernet eth1 speed auto
 [edit]
 vyos@myfw# set interfaces ethernet eth1 smp_affinity auto
 [edit]
-vyos@myfw# set interfaces ethernet eth2 description 'INTRANET'
+vyos@myfw# set interfaces ethernet eth2 description 'VIRTUALMACINE'
 [edit]
 vyos@myfw# set interfaces ethernet eth2 address 172.19.202.254/24
 [edit]
@@ -300,7 +308,7 @@ vyos@myfw# set interfaces ethernet eth2 speed auto
 [edit]
 vyos@myfw# set interfaces ethernet eth2 smp_affinity auto
 [edit]
-vyos@myfw# set interfaces ethernet eth3 description 'ACCESS'
+vyos@myfw# set interfaces ethernet eth3 description 'TRANSPORT'
 [edit]
 vyos@myfw# set interfaces ethernet eth3 address 172.19.203.254/24
 [edit]
@@ -321,7 +329,7 @@ vyos@myfw# show interfaces ethernet
  }
  ethernet eth1 {
      address 172.19.201.254/24
-     description DMZ
+     description MANAGEMENT
      duplex auto
      hw-id 00:0c:29:c4:fb:a3
      smp_affinity auto
@@ -329,7 +337,7 @@ vyos@myfw# show interfaces ethernet
  }
  ethernet eth2 {
      address 172.19.202.254/24
-     description INTRANET
+     description VIRTUALMACHINE
      duplex auto
      hw-id 00:0c:29:c4:fb:ad
      smp_affinity auto
@@ -337,7 +345,7 @@ vyos@myfw# show interfaces ethernet
  }
  ethernet eth3 {
      address 172.19.203.254/24
-     description ACCESS
+     description TRANSPORT
      duplex auto
      hw-id 00:0c:29:c4:fb:b7
      smp_affinity auto
@@ -353,7 +361,7 @@ Done
 ```
 
 ### Set Service DHCP Server
-To configure DHCP services for DMZ, INTRANET, and ACCESS virtual networks, use the following:
+To configure DHCP services for MANGEMENT, VIRTUALMACHINE, and TRANSPORT virtual networks, use the following:
 ```
 [edit]
 vyos@myfw# set service dhcp-server shared-network-name ETH1_POOL subnet 172.19.201.0/24 start 172.19.201.192 stop 172.19.201.224
@@ -421,8 +429,8 @@ Done
 ```
 
 
-### Set Source NAT
-To permit DMZ, INTRANET, and ACCESS virtual networks to exit the OUTSIDE interface using source network address translation (NAT) execute the following:
+### Set Source NAT <--NEED TO TEST
+To permit MANAGEMENT, VIRTUALMACHINE, and TRANSPORT virtual networks to exit the OUTSIDE interface using source network address translation (NAT) execute the following:
 ```
 [edit]
 vyos@myfw# set nat source rule 900 outbound-interface eth0
