@@ -145,7 +145,7 @@ Our network topology will consist of four networks.
 | VIRTUALMACHINE | 172.19.202.0/24 | eth2 | vmnet2 |
 | TRANSPORT | 172.19.203.0/24 | eth3 | vmnet3 |
 
-By default, your vyos virtual machine has one interface. We will be adding three additional interfaces for Management, Virtual Machines, and Transport virtual network subnets. The interfaces will be host-only with DHCP disabled. Below is a video tutorial and instructions by VMware on how to use the Virtual Network Editor.
+By default, your vyos virtual machine has one interface. We will be adding three additional interfaces for Management, Virtual Machine, and Transport virtual network subnets. The interfaces will be host-only with DHCP disabled. Below is a video tutorial and instructions by VMware on how to use the Virtual Network Editor.
 ```
 http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=1018697
 ```
