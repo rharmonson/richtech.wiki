@@ -1,5 +1,6 @@
+>[Table of Contents](https://github.com/rharmonson/richtech/wiki/VMWare-NSX-Lab-for-the-VCP-NV-Exam)
+
 # VMware NSX Lab Part 2: List of Building Materials
-[Table of Contents](https://github.com/rharmonson/richtech/wiki/VMWare-NSX-Lab-for-the-VCP-NV-Exam)
 
 ## List of Building Materials:
 
