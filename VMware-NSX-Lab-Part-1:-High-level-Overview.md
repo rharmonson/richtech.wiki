@@ -3,7 +3,7 @@
 # VMware VCP-NV Build
 
 ## Purpose
-Build an lab for the purpose of understanding NSX and/or studying for VMware's VCP-NV exam. Understanding network layers two (L2) and three (L3) are a big part of understanding why and how of NSX. If L2/L3 are new concepts to you, I would advise hitting any number of free resources on the Internet that discuss the basics of both.
+Build a lab for the purpose of understanding NSX and/or studying for VMware's VCP-NV exam. Understanding network layers two (L2) and three (L3) are a big part of understanding why and how of NSX. If L2/L3 are new concepts to you, I would advise hitting any number of free resources on the Internet that discuss the basics of both.
 
 ## System Specifications
 * CPU:  Intel 4th generation CPU i7 or Xeon supporting Intel vPro advance management
@@ -29,6 +29,7 @@ ESXi Hosts			?		?		?		?			Nested
 NSX Manager			4		12 GB	60 GB	1			Nested
 NSX Controller		4		4 GB	25 GB	3?			Nested
 NSX Edge			?		?		?		?			Nested							
+```
 
 ## Physical Network Topology
 Obviously, our network is not really physical for our lab, but in production these components would be represented by physical layer 2 and/or layer 3 hardware.
