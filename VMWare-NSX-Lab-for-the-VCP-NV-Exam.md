@@ -2,7 +2,7 @@
 
 ## Table of Contents
 
-1. Table of Contents
+1. [Table of Contents](https://github.com/rharmonson/richtech/wiki/VMWare-NSX-Lab-for-the-VCP-NV-Exam)
 1. High-level Overview
 1. [List of Building Materials](https://github.com/rharmonson/richtech/wiki/NSX-Lab-Part-2:-List-of-Building-Materials)
 1. [VMware Workstation](https://github.com/rharmonson/richtech/wiki/NSX-Lab-Part-3:-VMware-Workstation-11)
