@@ -9,5 +9,3 @@
 1. VMware ESXi Hosts
 1. VMware vCenter Server Appliance
 1. Part 8: ...
-
-[test](https://github.com/rharmonson/richtech/wiki/NSX-Lab-Part-4:-Vyos)
