@@ -349,7 +349,7 @@ Done
 ```
 
 
-### Set Source NAT <--NEED TO TEST
+### Set Source NAT
 To permit MANAGEMENT, VIRTUALMACHINE, and TRANSPORT virtual networks to exit the OUTSIDE interface using source network address translation (NAT) execute the following:
 ```
 [edit]
