@@ -1,4 +1,4 @@
-# VMWare NSX Lab for the VCP NV Exam: Part 3 - VMware Workstation 11
+# NSX Lab Part 3: VMware Workstation 11
 
 Installation & Configuration
 
