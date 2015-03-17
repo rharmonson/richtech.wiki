@@ -191,8 +191,8 @@ For duplex, speed, and smp affinity the default value is "auto." For the purpose
 
 *****
 ***WARNING***
-*****
-You cannot configure the router interfaces using the virtual subnet IP address of x.x.x.1 for that IP address is reserved for use by VMware Workstation to route traffic between the host/workstation to the virtual subnet. If you do, the symptom is intermittent connectivity due to missing information in the router's ARP table.
+
+You cannot configure the router interfaces using the virtual network IP address of x.x.x.1 for that IP address is reserved for use by VMware Workstation to route traffic between your laptop or workstation to the virtual network. If you do, the symptom is intermittent connectivity due to missing information in the router's ARP table.
 ***
 
 ```
@@ -227,6 +227,11 @@ vyos@myfw# set interfaces ethernet eth3 duplex auto
 vyos@myfw# set interfaces ethernet eth3 speed auto
 [edit]
 vyos@myfw# set interfaces ethernet eth3 smp_affinity auto
+
+```
+
+Results with
+```
 [edit]
 vyos@myfw# show interfaces ethernet
  ethernet eth0 {
@@ -297,6 +302,11 @@ vyos@myfw# set service dhcp-server shared-network-name ETH3_POOL subnet 172.19.2
 vyos@myfw# set service dhcp-server shared-network-name ETH3_POOL subnet 172.19.203.0/24 dns-server 8.8.8.8
 [edit]
 vyos@myfw# set service dhcp-server shared-network-name ETH3_POOL subnet 172.19.203.0/24 dns-server 8.8.4.4
+
+```
+
+Results with
+```
 [edit]
 vyos@myfw# show service dhcp-server
 +shared-network-name ETH1_POOL {
