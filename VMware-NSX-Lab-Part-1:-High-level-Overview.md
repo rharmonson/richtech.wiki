@@ -1,0 +1,60 @@
+>[Table of Contents](https://github.com/rharmonson/richtech/wiki/VMWare-NSX-Lab-for-the-VCP-NV-Exam)
+
+# VMware VCP-NV Build
+
+## Purpose
+Build an lab for the purpose of understanding NSX and/or studying for VMware's VCP-NV exam. Understanding network layers two (L2) and three (L3) are a big part of understanding why and how of NSX. If L2/L3 are new concepts to you, I would advise hitting any number of free resources on the Internet that discuss the basics of both.
+
+## System Specifications
+* CPU:  Intel 4th generation CPU i7 or Xeon supporting Intel vPro advance management
+* RAM: 32 GB
+* Disk: 500 GB SSD
+* VMware Workstation 11
+
+The above CPU could be the AMD equivalent. You may also use a standard hard drive, but not advisable due to poor performance; sub 100 IOPs. At this time, a 500+ GB SSD is less than the purchase of disks and/or a raid enclosure but if you have access to one, by all means save the money and use it.
+
+## High-level Topology
+We can build as many as three clusters referred by VMware as Compute, Management, and Edge clusters. I will utilize two clusters collapsing the Management and Edge clusters into one cluster referred as the "Management Cluster" moving forward.
+
+### High-level Components
+
+```
+Component			vCPU	Memory	Storage	Quantity	VM Type			Notes
+=======================================================================================
+WAN Router			1		512 MB	2 GB	1			Workstation		Using Vyos a fork of Vyatta
+Server 2008R2/12R2	1		2 GB	20 GB	1			Workstation		ADDS, ADCS, DNS
+Desktop W7/Linux	1		2 GB	20 GB	1			Workstation
+vCenter Appliance	2		8 GB	125 GB	1			Workstation
+ESXi Hosts			?		?		?		?			Nested
+NSX Manager			4		12 GB	60 GB	1			Nested
+NSX Controller		4		4 GB	25 GB	3?			Nested
+NSX Edge			?		?		?		?			Nested							
+
+## Physical Network Topology
+Obviously, our network is not really physical for our lab, but in production these components would be represented by physical layer 2 and/or layer 3 hardware.
+* Vyos to provide Layer 3 or routing service
+* VMware Workstation to provide layer 2 or switching service
+
+The network topology is comprised of the following host only VMware Workstation interfaces:
+
+| Description | IP Address | vmnet |
+| --------- | ------------------------ | --------- | --------- |
+| Outside Network | DHCP | vmnet0 |
+| Management Network| 172.19.201.0/24 | vmnet1 |
+| Virtual Machine Network | 172.19.202.0/24 | vmnet2 |
+| Transport Network | 172.19.203.0/24 | vmnet3 |
+
+## vSphere Clusters
+As previously stated we will be using only two clusters; Management and Compute Clusters.
+
+### Management Cluster
+Unless specified as a "nested" component, the component is built as a VMware Workstation virtual machine versus a virtual machine residing within the Management or Compute clusters.
+
+* One (1) ESXi Host with 8 vCPU, 8 GB RAM, 8 GB OS, 100 GB datastore
+* vCenter Appliance (2 vCPU, 8 GB RAM, 125 GB storage) <-- defaults from OVA
+* One (1) nested NSX Manager with 4 vCPU, 12 GB RAM, 60 GB storage
+* One (1) or three (3) if resources permit nested NSX Controllers with 4 vCPU, 4 GB RAM, 25 GB storage
+* One (1) nested Microsoft Windows Server 2012 R2 with 2 vCPU, 3 GB RAM, 40 GB storage
+
+### Compute Cluster
+* Three (3) ESXi Hosts with 4 vCPU, 4 GB RAM, 8 GB OS, 5 GB vSAN SSD storage, 25 GB vSAN HD storage
