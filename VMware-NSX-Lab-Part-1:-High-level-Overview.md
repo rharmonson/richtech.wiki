@@ -25,10 +25,11 @@ WAN Router			1		512 MB	2 GB	1			Workstation		Using Vyos a fork of Vyatta
 Server 2008R2/12R2	1		2 GB	20 GB	1			Workstation		ADDS, ADCS, DNS
 Desktop W7/Linux	1		2 GB	20 GB	1			Workstation
 vCenter Appliance	2		8 GB	125 GB	1			Workstation
-ESXi Hosts			?		?		?		?			Nested
-NSX Manager			4		12 GB	60 GB	1			Nested
-NSX Controller		4		4 GB	25 GB	3?			Nested
-NSX Edge			?		?		?		?			Nested							
+Managment ESXi Host	8		8 GB	100 GB	1			Nested
+Computer ESXi Hosts	4		4 GB	25 GB	3			Nested
+NSX Manager		4		12 GB	60 GB	1			Nested
+NSX Controller		4		4 GB	25 GB	3			Nested
+NSX Edge		?		?	?	?			Nested
 ```
 
 ## Physical Network Topology
