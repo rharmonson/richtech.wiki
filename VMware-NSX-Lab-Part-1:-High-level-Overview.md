@@ -1,6 +1,6 @@
 >[Table of Contents](https://github.com/rharmonson/richtech/wiki/VMWare-NSX-Lab-for-the-VCP-NV-Exam)
 
-# VMware VCP-NV Build
+# (DRAFT)VMware VCP-NV Build
 
 ## Purpose
 Build a lab for the purpose of understanding NSX and/or studying for VMware's VCP-NV exam. Understanding network layers two (L2) and three (L3) are a big part of understanding why and how of NSX. If L2/L3 are new concepts to you, I would advise hitting any number of free resources on the Internet that discuss the basics of both.
@@ -33,13 +33,14 @@ NSX Edge			?		?		?		?			Nested
 
 ## Physical Network Topology
 Obviously, our network is not really physical for our lab, but in production these components would be represented by physical layer 2 and/or layer 3 hardware.
-* Vyos to provide Layer 3 or routing service
-* VMware Workstation to provide layer 2 or switching service
 
-The network topology is comprised of the following host only VMware Workstation interfaces:
+* VMware Workstation to provide layer 2 or switching service
+* Vyos to provide Layer 3 or routing service
+
+The network topology is comprised of the following VMware Workstation virtual networks:
 
 | Description | IP Address | vmnet |
-| --------- | ------------------------ | --------- | --------- |
+| --------- | ------------------------ | --------- |
 | Outside Network | DHCP | vmnet0 |
 | Management Network| 172.19.201.0/24 | vmnet1 |
 | Virtual Machine Network | 172.19.202.0/24 | vmnet2 |
