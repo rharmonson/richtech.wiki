@@ -11,3 +11,6 @@
 1. VMware ESXi Hosts
 1. VMware vCenter Server Appliance
 1. Part 8: ...
+
+
+![RHarmonson](https://cloud.githubusercontent.com/assets/7966126/6436487/5eb9584c-c065-11e4-874a-5fac9188015a.jpg)
