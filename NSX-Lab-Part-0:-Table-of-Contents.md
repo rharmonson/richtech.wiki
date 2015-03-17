@@ -1,3 +1,5 @@
+# NSX Lab Part 0: Table of Contents
+
 * Part 0: Table of Contents
 * Part 1: High-level Overview
 * Part 2: List of Building Materials
