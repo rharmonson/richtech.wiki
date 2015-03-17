@@ -1,4 +1,4 @@
-# NSX Lab Part 2: List of Building Materials
+# VMware NSX Lab Part 2: List of Building Materials
 
 ## List of Building Materials:
 
