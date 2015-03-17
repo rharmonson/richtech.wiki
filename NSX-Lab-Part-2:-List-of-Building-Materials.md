@@ -1,4 +1,4 @@
-# VMWare NSX Lab for the VCP NV Exam
+# NSX Lab Part 2: List of Building Materials
 
 ## List of Building Materials:
 
