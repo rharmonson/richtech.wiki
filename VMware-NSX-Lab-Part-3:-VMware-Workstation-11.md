@@ -1,4 +1,4 @@
-# NSX Lab Part 3: VMware Workstation 11
+# VMware NSX Lab Part 3: VMware Workstation 11
 
 Installation & Configuration
 
