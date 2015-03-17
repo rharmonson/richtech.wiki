@@ -1,4 +1,6 @@
-# NSX Lab: Table of Contents
+# VMWare NSX Lab for the VCP NV Exam
+
+## Table of Contents
 
 1. Table of Contents
 1. High-level Overview
