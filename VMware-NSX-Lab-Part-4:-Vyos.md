@@ -1,4 +1,4 @@
-# NSX Lab Part 4: Vyos
+# VMware NSX Lab Part 4: Vyos
 
 Vyos is a open source router, firewall, and VPN operating system based on Debian. You can find additional information and downloads at `vyos.net`.
 
