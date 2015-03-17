@@ -190,7 +190,7 @@ vyos@myfw:~$
 For duplex, speed, and smp affinity the default value is "auto." For the purpose of demonstrating the syntax and resulting configuration, I will set them.
 
 *****
-***DANGER***
+***WARNING***
 *****
 You cannot configure the router interfaces using the virtual subnet IP address of x.x.x.1 for that IP address is reserved for use by VMware Workstation to route traffic between the host/workstation to the virtual subnet. If you do, the symptom is intermittent connectivity due to missing information in the router's ARP table.
 ***
