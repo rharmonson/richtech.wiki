@@ -34,8 +34,8 @@ We can build as many as three clusters referred by VMware as Compute, Management
 ## Physical Network Topology
 Obviously, our network is not really physical for our lab, but in production these components would be represented by physical layer 2 and/or layer 3 hardware.
 
-* VMware Workstation to provide layer 2 or switching service
-* Vyos to provide Layer 3 or routing service
+* VMware Workstation to provide layer 2 or switching services
+* Vyos to provide Layer 3 or routing services
 
 The network topology is comprised of the following VMware Workstation virtual networks:
 
@@ -52,11 +52,12 @@ As previously stated we will be using only two clusters; Management and Compute 
 ### Management Cluster
 Unless specified as a "nested" component, the component is built as a VMware Workstation virtual machine versus a virtual machine residing within the Management or Compute clusters.
 
-* One (1) ESXi Host with 8 vCPU, 8 GB RAM, 8 GB OS, 100 GB datastore
-* vCenter Appliance (2 vCPU, 8 GB RAM, 125 GB storage) <-- defaults from OVA
-* One (1) nested NSX Manager with 4 vCPU, 12 GB RAM, 60 GB storage
-* One (1) or three (3) if resources permit nested NSX Controllers with 4 vCPU, 4 GB RAM, 25 GB storage
-* One (1) nested Microsoft Windows Server 2012 R2 with 2 vCPU, 3 GB RAM, 40 GB storage
+* One (1) ESXi Host
+* vCenter Appliance
+* One (1) nested NSX Manager
+* Three (3) nested NSX Controllers
+* One (1) nested Microsoft Windows Server 2008 R2
 
 ### Compute Cluster
-* Three (3) ESXi Hosts with 4 vCPU, 4 GB RAM, 8 GB OS, 5 GB vSAN SSD storage, 25 GB vSAN HD storage
+* Three (3) ESXi Hosts
+* Three (3) or more Windows 7 or Linux Guests
