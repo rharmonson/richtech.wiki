@@ -21,7 +21,7 @@ The above CPU could be the AMD equivalent. You may also use a standard hard driv
 ## High-level Topology
 We can build as many as three clusters referred by VMware as Compute, Management, and Edge clusters. I will utilize two clusters collapsing the Management and Edge clusters into one cluster referred as the "Management Cluster" moving forward.
 
-### High-level Components
+## High-level Components
 
 
 | Component | CPU | Memory | Storage |	Quantity | VM Type | Notes |
