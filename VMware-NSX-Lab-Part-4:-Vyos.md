@@ -276,32 +276,27 @@ Done
 ```
 
 ### Set Service DHCP Server
-To configure DHCP services for MANAGEMENT, VIRTUALMACHINE, and TRANSPORT virtual networks, use the following:
+To configure DHCP services for MANAGEMENT, VIRTUALMACHINE, and TRANSPORT virtual networks, execute the commands below. Note the use of 172.19.201.10 for DNS. That is in preparation for building the Windows Server Directory Service and DNS.
+
 ```
 [edit]
 vyos@myfw# set service dhcp-server shared-network-name ETH1_POOL subnet 172.19.201.0/24 start 172.19.201.192 stop 172.19.201.224
 [edit]
 vyos@myfw# set service dhcp-server shared-network-name ETH1_POOL subnet 172.19.201.0/24 default-router 172.19.201.254
 [edit]
-vyos@myfw# set service dhcp-server shared-network-name ETH1_POOL subnet 172.19.201.0/24 dns-server 8.8.8.8
-[edit]
-vyos@myfw# set service dhcp-server shared-network-name ETH1_POOL subnet 172.19.201.0/24 dns-server 8.8.4.4
+vyos@myfw# set service dhcp-server shared-network-name ETH1_POOL subnet 172.19.201.0/24 dns-server 172.19.201.10
 [edit]
 vyos@myfw# set service dhcp-server shared-network-name ETH2_POOL subnet 172.19.202.0/24 start 172.19.202.192 stop 172.19.202.224
 [edit]
 vyos@myfw# set service dhcp-server shared-network-name ETH2_POOL subnet 172.19.202.0/24 default-router 172.19.202.254
 [edit]
-vyos@myfw# set service dhcp-server shared-network-name ETH2_POOL subnet 172.19.202.0/24 dns-server 8.8.8.8
-[edit]
-vyos@myfw# set service dhcp-server shared-network-name ETH2_POOL subnet 172.19.202.0/24 dns-server 8.8.4.4
+vyos@myfw# set service dhcp-server shared-network-name ETH2_POOL subnet 172.19.202.0/24 dns-server 172.19.201.10
 [edit]
 vyos@myfw# set service dhcp-server shared-network-name ETH3_POOL subnet 172.19.203.0/24 start 172.19.203.192 stop 172.19.203.224
 [edit]
 vyos@myfw# set service dhcp-server shared-network-name ETH3_POOL subnet 172.19.203.0/24 default-router 172.19.203.254
 [edit]
-vyos@myfw# set service dhcp-server shared-network-name ETH3_POOL subnet 172.19.203.0/24 dns-server 8.8.8.8
-[edit]
-vyos@myfw# set service dhcp-server shared-network-name ETH3_POOL subnet 172.19.203.0/24 dns-server 8.8.4.4
+vyos@myfw# set service dhcp-server shared-network-name ETH3_POOL subnet 172.19.203.0/24 dns-server 172.19.201.10
 
 ```
 
@@ -312,8 +307,7 @@ vyos@myfw# show service dhcp-server
 +shared-network-name ETH1_POOL {
 +    subnet 172.19.201.0/24 {
 +        default-router 172.19.201.254
-+        dns-server 8.8.8.8
-+        dns-server 8.8.4.4
++        dns-server 172.19.201.10
 +        start 172.19.201.192 {
 +            stop 172.19.201.224
 +        }
@@ -322,8 +316,7 @@ vyos@myfw# show service dhcp-server
 +shared-network-name ETH2_POOL {
 +    subnet 172.19.202.0/24 {
 +        default-router 172.19.202.254
-+        dns-server 8.8.8.8
-+        dns-server 8.8.4.4
++        dns-server 172.19.201.10
 +        start 172.19.202.192 {
 +            stop 172.19.202.224
 +        }
@@ -332,8 +325,7 @@ vyos@myfw# show service dhcp-server
 +shared-network-name ETH3_POOL {
 +    subnet 172.19.203.0/24 {
 +        default-router 172.19.203.254
-+        dns-server 8.8.8.8
-+        dns-server 8.8.4.4
++        dns-server 172.19.201.10
 +        start 172.19.203.192 {
 +            stop 172.19.203.224
 +        }
