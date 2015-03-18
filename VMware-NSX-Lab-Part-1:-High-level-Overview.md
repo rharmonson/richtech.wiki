@@ -1,6 +1,6 @@
 >[Table of Contents](https://github.com/rharmonson/richtech/wiki/VMWare-NSX-Lab-for-the-VCP-NV-Exam)
 
-# (DRAFT)VMware NSX Lab Part 1: High level Overview
+# VMware NSX Lab Part 1: High level Overview
 
 ## Purpose
 The purpose of the VMware NSX Lab articles is to provide instructions on building a lab for the purpose of understanding NSX and/or studying for VMware's VCP-NV exam. Understanding network layers two (L2) and three (L3) are a big part of understanding why and how of NSX. If L2/L3 are new concepts to you, I would advise hitting any number of free resources on the Internet that discuss the basics of both.
