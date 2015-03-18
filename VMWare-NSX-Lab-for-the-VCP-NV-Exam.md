@@ -1,5 +1,7 @@
 # VMWare NSX Lab for the VCP NV Exam
 
+This is a work in progress and is incomplete as of March 17, 2015.
+
 ## Table of Contents
 
 1. [Table of Contents](https://github.com/rharmonson/richtech/wiki/VMWare-NSX-Lab-for-the-VCP-NV-Exam)
