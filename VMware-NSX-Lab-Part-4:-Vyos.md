@@ -55,7 +55,7 @@ $ configure
 #
 ```
 
-You will see two indicators that you are in configuration mode. The most obvious is `[Edit]` and the second is the prompt has changed from `$` to `#`. Like previous network operating systems, command syntax is contextual and does not require typing the complete command for generally the first three character will suffice. In addition, hit [tab] for auto-completion or a display of available commands fitting your current context and typed text. Lastly, to exit configure mode use the `exit` command.
+You will see two indicators that you are in configuration mode. The most obvious is `[Edit]` and the second is the prompt has changed from `$` to `#`. Like previous network operating systems, command syntax is contextual and does not require typing the complete command for generally the first three character will suffice. In addition, hit [tab] for auto-completion or a display of available commands fitting your current context and typed text. To commit changes to the running configuration, use `commit`. After testing your committed changes, use `save` to save the change. Lastly, to exit configure mode use the `exit` command.
 
 ### Disable TTyS0 (serial) Console
 
