@@ -34,7 +34,7 @@ Next, power-on to firmware or BIOS and disable all unneeded devices. With VMware
 * Parallel port
 * Floppy controller
 
-Exit saving changes. After the power cycle, Windows Server 2008 R2 installation should begin. Complete the installation and reboot. Note to install Windows updates, a DNS host must be set, e.g. Google's DNS 8.8.8.8. Install updates then make any customizations including the host name and reboot as necessary. Lastly, you will need a static IP address, so configure using 172.19.201.10, 255.255.255.0, gateway of 172.19.201.254, and change DNS from 8.8.8.8 to 127.0.0.1. Advise a shutdown then 'snap' before proceeding.
+Exit saving changes. After the power cycle, Windows Server 2008 R2 installation should begin. Complete the installation and reboot. Note to install Windows updates, a DNS host must be set, e.g. Google's DNS 8.8.8.8. Install updates then make any customizations including the host name, I will be using 'ds,' and reboot as necessary. Lastly, you will need a static IP address, so configure using 172.19.201.10, 255.255.255.0, gateway of 172.19.201.254, and change DNS from 8.8.8.8 to 127.0.0.1. Advise a shutdown then 'snap' before proceeding.
 
 ## Installing Directory Services & DNS 
 To install Directory Services and DNS, enable the AD DS role which will also install DNS. Prior to the installation you will need to specify a domain. I am using host name 'ds' with the domain 'vcpnvlab.net.'
