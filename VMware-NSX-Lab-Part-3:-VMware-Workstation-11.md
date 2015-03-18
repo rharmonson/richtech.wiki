@@ -22,7 +22,7 @@ http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=display
 
 ```
 
-NOTE: Host-only virtual network by default use x.x.x.1 IP address to permit routing between the workstation and the host-only virtual network. Thus, you cannot use x.x.x.1 as the interface for your layer three device or router.
+NOTE: Host-only virtual network by default use x.x.x.1 IP address to permit swtiching between the workstation and the host-only virtual network. Thus, you cannot use x.x.x.1 as the interface for your layer three device or router.
 
 Once completed, we will have the following networks ready for use.
 ```
