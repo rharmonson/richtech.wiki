@@ -192,7 +192,7 @@ For duplex, speed, and smp affinity the default value is "auto." For the purpose
 *****
 ***WARNING***
 
-You cannot configure the router interfaces using the virtual network IP address of x.x.x.1 for that IP address is reserved for use by VMware Workstation to route traffic between your laptop or workstation to the virtual network. If you do, the symptom is intermittent connectivity due to missing information in the router's ARP table. You can verify by executing ipconfig /all and reviewing each VMware Virtual Ethernet Adapter.
+You cannot configure the router interfaces using the virtual network IP address of x.x.x.1 for that IP address is reserved for use by VMware Workstation to **switch** traffic between your laptop or workstation to the virtual network. If you do, the symptom is intermittent connectivity due conflicting IP addresses. You can verify my observations by executing ipconfig /all and reviewing each VMware Virtual Ethernet Adapter.
 ***
 
 ```
