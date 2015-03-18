@@ -7,17 +7,8 @@ The purpose of the VMware NSX Lab articles is to provide instructions on buildin
 
 While authoring these articles, I stumbled upon a couple documments, given below, that provide should be sufficient. The first is a great overview and the second is 145 pages and goes into far more detail than needed but if networking is new to you, read it! Reading is good for you. :smiling_imp: 
 
-* Layer 2, 3, & 4 Basics
-```
-http://ptgmedia.pearsoncmg.com/images/0131014684/samplechapter/0131014684_ch02.pdf
-```
-
-* In depth Discussion of Layer 2 & 3
-```
-https://www.ietf.org/edu/documents/82-RoutingBridgingSwitching-Perlman.pdf
-```
-
-
+* [Layer 2, 3, & 4 Basics](http://ptgmedia.pearsoncmg.com/images/0131014684/samplechapter/0131014684_ch02.pdf)
+* [Indepth Discussion of Layer 2 & 3](https://www.ietf.org/edu/documents/82-RoutingBridgingSwitching-Perlman.pdf)
 
 ## System Specifications
 * CPU:  Intel 4th generation CPU i7 or Xeon supporting Intel vPro advance management
