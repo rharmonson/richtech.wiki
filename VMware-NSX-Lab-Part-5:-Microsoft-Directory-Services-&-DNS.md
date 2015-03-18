@@ -1,6 +1,6 @@
 >[Table of Contents](https://github.com/rharmonson/richtech/wiki/VMWare-NSX-Lab-for-the-VCP-NV-Exam)
 
-# (DRAFT)VMware NSX Lab Part 5: Microsoft Directory Services & DNS
+# VMware NSX Lab Part 5: Microsoft Directory Services & DNS
 
 A DNS you manage is a requirement for vCenter and other components. Also, Directory Services provide security groups for ease of management of many of VMware's components.
 
