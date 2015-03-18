@@ -41,12 +41,12 @@ To install Directory Services and DNS, enable the AD DS role which will also ins
 
 Detailed instruction for Server 2008/R2 and 2012/R2 can be found below.
 
-Server 2008/R2 Directory Service Instructions
+* Server 2008/R2 Directory Service Instructions
 ```
 https://technet.microsoft.com/en-us/library/cc755059%28v=ws.10%29.aspx
 ```
 
-Server 2012/R2 Directory Service Instructions
+* Server 2012/R2 Directory Service Instructions
 ```
 https://technet.microsoft.com/en-us/library/hh472162.aspx
 ```
