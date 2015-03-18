@@ -2,7 +2,7 @@
 
 # VMware NSX Lab Part 5: Microsoft Directory Services & DNS
 
-A DNS you manage is a requirement for vCenter and other components. Also, Directory Services provide security groups for ease of management of many of VMware's components.
+DNS is a requirement for a number of different components. Also, Directory Services provide security groups for ease of management of many of VMware's components, thus the use of Windows Server.
 
 Before moving forward, you need to select either Server 2008 R2 or Server 2012 R2. For our purposes, both will work but you will find more documentation exists for Server 2008 R2. Also, Server 2012 R2 in the context of this lab provides no additional enhancements (to my knowledge). I will be using Server 2008 R2.
 
@@ -20,7 +20,7 @@ After download of the Server 2008 R2 installation ISO, create a new virtual mach
 * Host-only MANAGEMENT.
 * 40 GB, LSI Logic SAS, SCSI Disk
 
-Note: Creating a 'New Virtual Machine' in VMware Workstation 11 using 'Typical' will use the specifications above with the exception you need to specify the virtual network.
+Note when creating a 'New Virtual Machine' in VMware Workstation 11 using 'Typical' will use the specifications above with the exception that you need to specify the virtual network.
 
 In addition, customize hardware and remove the following:
 * USB Controller
@@ -41,16 +41,8 @@ To install Directory Services and DNS, enable the AD DS role which will also ins
 
 Detailed instruction for Server 2008/R2 and 2012/R2 can be found below.
 
-* Server 2008/R2 Directory Service Instructions
-```
-https://technet.microsoft.com/en-us/library/cc755059%28v=ws.10%29.aspx
-```
-
-* Server 2012/R2 Directory Service Instructions
-```
-https://technet.microsoft.com/en-us/library/hh472162.aspx
-```
-
+* [Server 2008/R2 Directory Service Instructions](https://technet.microsoft.com/en-us/library/cc755059%28v=ws.10%29.aspx)
+* [Server 2012/R2 Directory Service Instructions](https://technet.microsoft.com/en-us/library/hh472162.aspx)
 
 ## Tasks after Role Installation
 1. Create reverse lookup zones for 172.19.201.0, 172.19.202.0, and 172.19.203.0. Probably not required but I did not test without it.
