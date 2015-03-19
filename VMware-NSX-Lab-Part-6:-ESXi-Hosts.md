@@ -19,7 +19,7 @@ To start, create a new virtual machine using 'Typical' and select the installati
 
 Also, remove the checkmark for CD/DVD "Connect at power on"
 
-Next, power-on to firmware or BIOS and disable all unneeded devices. With VMware Workstation I disable Legacy Floppy A, then under 'Advanced' and 'I/O Device Configuration' disable all items:
+Next, power-on to firmware or BIOS and disable all unneeded devices. With VMware Workstation, I disable Legacy Floppy A, then under 'Advanced' and 'I/O Device Configuration' disable all items:
 * Serial ports
 * Parallel port
 * Floppy controller
