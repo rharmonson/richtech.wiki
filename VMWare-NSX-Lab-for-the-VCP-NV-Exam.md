@@ -11,7 +11,7 @@ This is a work in progress and is incomplete as of March 17, 2015.
 1. [Vyos](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-4:-Vyos)
 1. [Microsoft Directory Services & DNS](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-5:-Microsoft-Directory-Services-&-DNS)
 1. [ESXi Hosts](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-6:-ESXi-Hosts)
-1. vCenter Server Appliance
+1. [vCenter Server Appliance](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-7:-vCenter-Server-Appliance)
 1. Part 8: ...
 
 
