@@ -85,12 +85,13 @@ Did you create DNS records? If not, create DNS CNAME or host records for your ma
 If using a SSD, we need to tell ESXi that the non-SSD disk (slow or bulk storage) for use with vSAN is not SSD, thus a HD. Confusing? Yeah! This is accomplished using the DCUI disabling SSD for the device. In our case, this is the 25 GB disks on the Compute ESXi hosts.
 
 Enable console access (and SSH):
+
 1. Access the DCUI console of the ESXi host
-2. Press [F2] and authenticate
-3. Scroll and select "Troubleshoot Options"
-4. Select and [ENTER] for "Enable ESXi Shell" and "Enable SSH" to enable
-5. Exit to return to DCUI/original screen.
-6. Use [ALT+F1] to switch to ESXi Shell session and [ALT+F2] to return to the DCUI
+1. Press [F2] and authenticate
+1. Scroll and select "Troubleshoot Options"
+1. Select and [ENTER] for "Enable ESXi Shell" and "Enable SSH" to enable
+1. Exit to return to DCUI/original screen.
+1. Use [ALT+F1] to switch to ESXi Shell session and [ALT+F2] to return to the DCUI
 
 Using the vSphere client, browse to "Configuration", "Storage", and select "Devices" view. Note the identifier field for our target or device, eg. "mpx.vmhba1:C0:T2:L0".
 To set the device to non-SSD VM storage, execute the following on the ESXi host to be configured:
