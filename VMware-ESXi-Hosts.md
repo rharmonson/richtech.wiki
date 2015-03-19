@@ -64,6 +64,7 @@ http://www.mikelaverick.com/2013/10/back-to-basics-managing-vmware-esx-direct-us
 ```
 
 Configure each ESXi host as follows:
+
 | Host | vmnic | IP Address | Subnet Mask | Default Gateway |
 | ------ | ------ | ------ | ------ | ------ | 
 | esx-comp1	| vmnic0 | 172.19.201.111 | 255.255.255.0 | 172.19.201.254 |
