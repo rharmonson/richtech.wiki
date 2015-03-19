@@ -24,7 +24,7 @@ Next, power-on to firmware or BIOS and disable all unneeded devices. With VMware
 * Parallel port
 * Floppy controller
 
-Save the settings. A automatic reboot will occur, "Power Off" the virtual machine then enable the CD/DVD "Connect at power on" for the virtual machine settings.
+Save the settings. An automatic reboot will occur, "Power Off" the virtual machine then enable the CD/DVD "Connect at power on" for the virtual machine settings.
 
 Verify the settings then create two full clones; esx-comp2 and esx-comp3. 
 
