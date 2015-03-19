@@ -76,7 +76,7 @@ Configure each ESXi host as follows:
 | esx-comp3	| vmnic0 | 172.19.201.131 | 255.255.255.0 | 172.19.201.254 |
 | esx-comp3	| vmnic1 | 172.19.201.132 | 255.255.255.0 | 172.19.201.254 |
 
-In addition, use "DNS Configuration" to set the primary DNS to 172.19.201.10 and host name. Use 'DNS Suffixes' to specify vcpnvlab.net.
+In addition, use "DNS Configuration" to set the primary DNS to `172.19.201.10` and host name. Use " Custom DNS Suffixes" to add `vcpnvlab.net`.
 
 Did you create DNS records? If not, create DNS CNAME or host records for your management interfaces, e.g. esx-mgmt.vcpnvlab.net = 172.19.201.11 & 172.19.201.12.
 
