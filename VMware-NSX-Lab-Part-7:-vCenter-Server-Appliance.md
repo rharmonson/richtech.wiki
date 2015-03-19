@@ -4,4 +4,4 @@
 
 [vCenter Server Appliance Installation](http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2007619)
 
-[vCenter Server 5.5 Best Practices (not the aplliance)](http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2052334)
+[vCenter Server 5.5 Best Practices (not the appliance)](http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2052334)
