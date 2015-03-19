@@ -1,6 +1,6 @@
 >[Table of Contents](https://github.com/rharmonson/richtech/wiki/VMWare-NSX-Lab-for-the-VCP-NV-Exam)
 
-# (DRAFT)VMware ESXi Hosts
+# (DRAFT)VMware NSX Lab Part 6: ESXi Hosts
 
 A total of four ESXi hosts are needed with three hosts for the Compute Cluster and one for the Management Cluster. We will configure two virtual machines. An additional two virtual machines will be clones.
 
