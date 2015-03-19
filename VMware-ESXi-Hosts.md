@@ -78,7 +78,7 @@ Configure each ESXi host as follows:
 
 In addition, use DNS configuration to set the primary DNS to 172.19.201.10 and host name. Use DNS Suffixes to specify vcpnvlab.net. 
 
-## Configure SSD as 
+## Configure SSD as Non-SSD
 
 If using a SSD, we need to tell ESXi that the non-SSD disk (slow or bulk storage) for use with vSAN is not SSD, thus a HD. Confusing? Yeah! This is accomplished using the DCUI disabling SSD for the device. In our case, this is the 25 GB disks on the Compute ESXi hosts.
 
@@ -92,11 +92,11 @@ Enable console access (and SSH):
 
 Using the vSphere client, browse to "Configuration", "Storage", and select "Devices" view. Note the identifier field for our target or device, eg. "mpx.vmhba1:C0:T2:L0".
 To set the device to non-SSD VM storage, execute the following on the ESXi host to be configured:
-'''
+```
 # esxcli storage nmp satp rule add –-satp VMW_SATP_LOCAL –-device mpx.vmhba1:C0:T2:L0 –-option "enable_local disable_ssd"
 # esxcli storage core claiming reclaim -d mpx.vmhba1:C0:T2:L0
 
-'''
+```
 
 No restart is necessary and vSphere will now show device as non-SSD.
 
