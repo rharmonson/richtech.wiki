@@ -44,7 +44,7 @@ The last ESXi machine
 * - USB Controller can be deleted
 
 ***
-Interesting Fact
+***Interesting Fact***
 
 If installing on a SSD, "scratch" will be created in memory if the SSD is less than 8 GB. ESXi will install on 1 GB disk but a "scratch" will be created in RAM. If installing on a HD (not USB flash or SSD), a 4 GB "scratch" will be automatically created on the installation disk with a minimum disk size of 5.2. For simplicity sakes, I will be using 8 GB to conserve RAM for virtual machines. Alternatively, scratch can be configured after installation using the vSphere client and other methods. See "Additional Reading" for details.
 ***
