@@ -56,7 +56,7 @@ At this point, we are ready to install ESXi 5.5. VMware has provided an excellen
 http://kb.vmware.com/selfservice/search.do?cmd=displayKC&docType=kc&docTypeID=DT_KB_1_1&externalId=2052439
 ```
 
-After installation, you will need to update the management interface. Since we previously configured DHCP, you can open your browser, download the vSphere client, then use the vSphere client to update the interface.
+After installation, you will need to update the management interfaces. Since we previously configured DHCP, you can open your browser, download the vSphere client, then use the vSphere client to update the interface.
 
 My personal preference at this point in the build and an alternative is to use the Direct User Interface (DCUI). Mike Laverick has an excellent guide on how to use the DCUI found at the URL:
 ```
@@ -76,7 +76,7 @@ Configure each ESXi host as follows:
 | esx-comp3	| vmnic0 | 172.19.201.131 | 255.255.255.0 | 172.19.201.254 |
 | esx-comp3	| vmnic1 | 172.19.201.132 | 255.255.255.0 | 172.19.201.254 |
 
-In addition, use DNS configuration to set the primary DNS to 172.19.201.10 and host name. Use DNS Suffixes to specify vcpnvlab.net.
+In addition, use "DNS Configuration" to set the primary DNS to 172.19.201.10 and host name. Use 'DNS Suffixes' to specify vcpnvlab.net.
 
 Did you create DNS records? If not, create DNS CNAME or host records for your management interfaces, e.g. esx-mgmt.vcpnvlab.net = 172.19.201.11 & 172.19.201.12.
 
