@@ -6,8 +6,8 @@ DNS is a requirement for a number of different components. Also, Directory Servi
 
 Before moving forward, you need to select either Server 2008 R2 or Server 2012 R2. For our purposes, both will work but you will find more documentation exists for Server 2008 R2. Also, Server 2012 R2 in the context of this lab provides no additional enhancements (to my knowledge). I will be using Server 2008 R2.
 
-***
-NOTE
+*****
+***NOTE***
 
 The installations in this lab may not represent production installations. For example, installing and configuring Microsoft AD Directory Services or Certificate Services production environment requires significantly more planning and configuration. 
 ***
