@@ -23,7 +23,7 @@ Due to the very small disk size, I preallocate, but it is not required. In addit
 
 If you did not mount the Vyos installation media during the creation of the virtual machine, do so before moving to the next step.
 
-Next, power-on to firmware or BIOS and disable all unneeded devices. With VMware Workstation I disable Legacy Floppy A, then under 'Advanced' and 'I/O Device Configuration' disable all items:
+Next, power-on to firmware or BIOS and disable all unneeded devices. With VMware Workstation, I disable Legacy Floppy A, then under 'Advanced' and 'I/O Device Configuration' disable all items:
 * Serial ports
 * Parallel port
 * Floppy controller
