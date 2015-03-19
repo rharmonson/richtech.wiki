@@ -67,14 +67,14 @@ Configure each ESXi host as follows:
 
 | Host | vmnic | IP Address | Subnet Mask | Default Gateway |
 | ------ | ------ | ------ | ------ | ------ | 
+| esx-mgmt | vmnic0 | 172.19.201.11 | 255.255.255.0 | 172.19.201.254 |
+| esx-mgmt | vmnic1 | 172.19.201.12 | 255.255.255.0 | 172.19.201.254 |
 | esx-comp1	| vmnic0 | 172.19.201.111 | 255.255.255.0 | 172.19.201.254 |
 | esx-comp1 | vmnic1 | 172.19.201.112 | 255.255.255.0 | 172.19.201.254 |
 | esx-comp2	| vmnic0 | 172.19.201.121 | 255.255.255.0 | 172.19.201.254 |
 | esx-comp2	| vmnic1 | 172.19.201.122 | 255.255.255.0 | 172.19.201.254 |
 | esx-comp3	| vmnic0 | 172.19.201.131 | 255.255.255.0 | 172.19.201.254 |
 | esx-comp3	| vmnic1 | 172.19.201.132 | 255.255.255.0 | 172.19.201.254 |
-| esx-mgmt | vmnic0 | 172.19.201.11 | 255.255.255.0 | 172.19.201.254 |
-| esx-mgmt | vmnic1 | 172.19.201.12 | 255.255.255.0 | 172.19.201.254 |
 
 In addition, use DNS configuration to set the primary DNS to 172.19.201.10 and host name. Use DNS Suffixes to specify vcpnvlab.net. 
 
@@ -103,11 +103,17 @@ No restart is necessary and vSphere will now show device as non-SSD.
 ## Additional Reading
 
 * Installation requirements including disk size are found here:
+```
 https://pubs.vmware.com/vsphere-55/index.jsp?topic=%2Fcom.vmware.vsphere.install.doc%2FGUID-DEB8086A-306B-4239-BF76-E354679202FC.html
+```
 
 * Set Scratch with vSphere 5.5 client. <-- Woefully incomplete! The second URL is untested but to all appearances is useful.
+```
 http://pubs.vmware.com/vsphere-55/index.jsp#com.vmware.vsphere.install.doc/GUID-6A4FCA6C-498C-4080-BFE8-AB9911A4B033.html?resultof=%2522%2573%2565%2574%2522%2520%2522%2573%2563%2572%2561%2574%2563%2568%2522%2520
 http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=1033696
- 
+```
+
 * If using an non-SSD but you need a SSD for the purpose of utilizing vSAN
+```
 http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2013188
+```
