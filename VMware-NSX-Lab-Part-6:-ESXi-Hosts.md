@@ -110,7 +110,7 @@ Installation requirements including disk size are found here:
 https://pubs.vmware.com/vsphere-55/index.jsp?topic=%2Fcom.vmware.vsphere.install.doc%2FGUID-DEB8086A-306B-4239-BF76-E354679202FC.html
 ```
 
-Set Scratch with vSphere 5.5 client. <-- Woefully incomplete! The second URL is untested but to all appearances is useful.
+Set Scratch with vSphere 5.5 client. <-- Woefully incomplete! The second URL is untested but to all appearances is more useful.
 ```
 http://pubs.vmware.com/vsphere-55/index.jsp#com.vmware.vsphere.install.doc/GUID-6A4FCA6C-498C-4080-BFE8-AB9911A4B033.html?resultof=%2522%2573%2565%2574%2522%2520%2522%2573%2563%2572%2561%2574%2563%2568%2522%2520
 http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=1033696
