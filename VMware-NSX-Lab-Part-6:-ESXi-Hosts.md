@@ -56,7 +56,7 @@ At this point, we are ready to install ESXi 5.5. VMware has provided an excellen
 http://kb.vmware.com/selfservice/search.do?cmd=displayKC&docType=kc&docTypeID=DT_KB_1_1&externalId=2052439
 ```
 
-After installation, you will need to update the management interfaces. Since we previously configured DHCP, you can open your browser, download the vSphere client, then use the vSphere client to update the interface.
+After installation, you will need to update the management interfaces. Since we previously configured DHCP, you can open your browser, download the vSphere client, then use the vSphere client to update interfaces.
 
 My personal preference at this point in the build and an alternative is to use the Direct User Interface (DCUI). Mike Laverick has an excellent guide on how to use the DCUI found at the URL:
 ```
