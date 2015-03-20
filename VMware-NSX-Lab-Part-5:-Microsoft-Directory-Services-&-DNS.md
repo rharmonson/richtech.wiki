@@ -9,7 +9,7 @@ Before moving forward, you need to select either Server 2008 R2 or Server 2012 R
 *****
 ***NOTE***
 
-The installations in this lab may not represent production installations. For example, installing and configuring Microsoft AD Directory Services or Certificate Services production environment requires significantly more planning and configuration. 
+The installations in this lab may not represent production installations. For example, installing and configuring Microsoft AD Directory Services or Certificate Services in a production environment requires significantly more planning and configuration. 
 ***
 
 ## Virtual Machine Creation
