@@ -368,3 +368,5 @@ vyos@myfw# save
 Saving configuration to '/config/config.boot'...
 Done
 [edit]
+
+## Next: [Part 6 Microsoft Directory Services & DNS](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-5:-Microsoft-Directory-Services-&-DNS)
