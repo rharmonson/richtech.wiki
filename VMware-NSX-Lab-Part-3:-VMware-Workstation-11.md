@@ -34,3 +34,5 @@ vmnet4 = host-only = 172.19.203.0/24 = Transport
 ```
 
 I am assuming your physical network interface is bridged, vmnet0, and using DHCP. 
+
+## Next: [Part 4 Vyos](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-4:-Vyos)
