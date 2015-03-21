@@ -103,6 +103,8 @@ To set the device to non-SSD VM storage, execute the following on the ESXi host 
 
 No restart is necessary and vSphere will now show device as non-SSD.
 
+## Next: [Part 7: vCenter Server Appliance](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-7:-vCenter-Server-Appliance)
+
 ## Additional Reading
 
 Installation requirements including disk size are found here:
