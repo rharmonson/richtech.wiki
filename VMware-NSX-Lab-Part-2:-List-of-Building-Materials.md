@@ -65,3 +65,4 @@ http://www.linuxmint.com/download.php
 
 ```
 
+## Next: [Part 3 VMware Workstation 11](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-3:-VMware-Workstation-11)
