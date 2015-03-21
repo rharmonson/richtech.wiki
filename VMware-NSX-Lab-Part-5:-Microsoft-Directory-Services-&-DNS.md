@@ -49,3 +49,5 @@ Detailed instruction for Server 2008/R2 and 2012/R2 can be found below.
 2. Remember to create static records for all none domain members. Generally all Linux components including VMware components.
 3. Disable DNS root hints and configure something a bit more practical for lookups. Either the Vyos router--I did not provide those instructions (it's on my 2do list), or use Google's DNS hosts 8.8.8.8 and 8.8.4.4. Not required.
 4. Create an account and add it to domain admins to have a back door account if you forget the password or break 'administrator.'
+
+## Next: [ESXi Hosts](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-6:-ESXi-Hosts)
