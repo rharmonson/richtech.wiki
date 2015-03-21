@@ -5,7 +5,7 @@
 ## Purpose
 The purpose of the VMware NSX Lab articles is to provide instructions on building a lab for exploring NSX and/or studying for VMware's VCP-NV exam. Understanding network layers two (L2) and three (L3) are prerequisites to the why and how of NSX. If L2/L3 are new concepts to you, I would advise hitting any number of free resources on the Internet that discuss the basics of both.
 
-While authoring these articles, I stumbled upon a couple documments, given below, that provide should be sufficient. The first is a great overview and the second is 145 pages and goes into far more detail than needed but if networking is new to you, read it! Reading is good for you. :smiling_imp: 
+While authoring these articles, I stumbled upon a couple documents, given below, that provide information on network layers two and three. The first provides a great overview and the second is one hundred and forty-five pages.  It provides far more detail than needed but if networking is new to you, read it! Reading is good for you. :smiling_imp: 
 
 * [Layer 2, 3, & 4 Basics](http://ptgmedia.pearsoncmg.com/images/0131014684/samplechapter/0131014684_ch02.pdf)
 * [Indepth Discussion of Layer 2 & 3](https://www.ietf.org/edu/documents/82-RoutingBridgingSwitching-Perlman.pdf)
