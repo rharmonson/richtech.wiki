@@ -33,7 +33,7 @@ We can build as many as three clusters referred by VMware as Compute, Management
 | Management ESXi Host | 8 | 8 GB | 100 GB | 1 | Nested |
 | Compute ESXi Hosts | 4 | 4 GB | 25 GB | 3 | Nested |
 | NSX Manager | 1 | 12 GB | 60 GB | 1 | Nested |
-| NSX Controller | 4 | 4 GB | 25 GB | 3 | Nested |
+| NSX Controller | 3 | 4 GB | 25 GB | 3 | Nested |
 | NSX Edge | ? | ? | ? | ? | Nested |
 
 ## Physical Network Topology
