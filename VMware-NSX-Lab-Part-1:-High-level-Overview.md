@@ -32,7 +32,7 @@ We can build as many as three clusters referred by VMware as Compute, Management
 | vCenter Appliance | 2 | 8 GB | 125 GB | 1 | Workstation |
 | Management ESXi Host | 8 | 8 GB | 100 GB | 1 | Nested |
 | Compute ESXi Hosts | 4 | 4 GB | 25 GB | 3 | Nested |
-| NSX Manager | 4 | 12 GB | 60 GB | 1 | Nested |
+| NSX Manager | 1 | 12 GB | 60 GB | 1 | Nested |
 | NSX Controller | 4 | 4 GB | 25 GB | 3 | Nested |
 | NSX Edge | ? | ? | ? | ? | Nested |
 
