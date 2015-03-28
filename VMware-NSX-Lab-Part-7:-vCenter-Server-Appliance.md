@@ -13,7 +13,7 @@ The URL below provides an excellent tutorial and video for deploying vCenter Ser
 If following this guide, DHCP is configured and the deployment should be go smoothly, however, if you did not setup DHCP, advise doing so before moving forward. It can be an absolute nuisance otherwise. Not required but I do not cover the installation of vCSA without DHCP.
 
 ## Initial Configuration
-On connecting with your browser to the vCenter Server Appliance (vCSA) using `https://<hostname-or-IP:5480`, you will login with user: `root` and password: `vmware`. Next a EULA is present, accept then select next. At this point, cancel the "vCenter Server Setup" wizard. Otherwise you can continue to "Customer Experience Improvement Program," next, then "Configuration Options" to be presented with the following:
+On connecting with your browser to the vCenter Server Appliance (vCSA) using `https://<ip-address:5480`, you will login with user: `root` and password: `vmware`. Next a EULA is present, accept then select next. At this point, cancel the "vCenter Server Setup" wizard. Otherwise you can continue to "Customer Experience Improvement Program," next, then "Configuration Options" to be presented with the following:
 
 >To configure this virtual appliance with a static IP address, you must first configure the hostname. To do this, cancel this wizard, go to the network address settings. and enter the hostname. Once the hostname is configured, relaunch and complete this setup wizard.
 
