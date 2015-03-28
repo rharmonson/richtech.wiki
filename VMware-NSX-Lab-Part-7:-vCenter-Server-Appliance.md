@@ -22,3 +22,11 @@ On connecting with your browser to the vCenter Server Appliance (vCSA) using `ht
 Cancel the wizard.
 
 ### Configure Network Settings
+After exiting the wizard, you will be on the "vCenter" tab. Note the tab next to it, "Network."
+
+1. Select "Network" tab
+1. Select "Address" button
+1. Select the "IPv4 Address Type" drop down then select "Static"
+1. From top to bottom, for "Hostname" enter the FQDN `vc.vcpnvlab.net`
+1. For "IPv4 Default Gateway" enter `172.19.201.254`
+1. For "Preferred DNS Server" enter `172.19.201.11`
