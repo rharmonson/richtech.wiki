@@ -34,3 +34,18 @@ After exiting the wizard, you will be on the "vCenter" tab. Note the tab next to
 1. For "Netmask" enter `255.255.255.0`
 1. for IPv6 Address" accept the default `auto`
 1. Select "Save" button under "Actions"
+1. Note "Saving Network Settings" in the upper right hand corner. Eventually a dialogue will appear stating it cannot connect. This is a result of changing the IP address of the vCSA.
+1. Enter the new URL `https://172.19.201.11:5480` to reconnect.
+
+### vCenter Server Setup Wizard
+Next, we will be using the wizard to complete the initial configuration. 
+1. From the vCenter Server tab and Summary, select the "Launch" button next to "Setup Wizard"
+1. For "Customer Experience Improvement Program" select "Next"
+1. For "Configure Options" select "Set custom configuration" then "Next"
+1. For "Database settings" accept the default "embedded" then "Next"
+1. For "SSO settings" accept the default "embedded" but specify administrator@vsphere.local password then "Next"
+1. For "Active Directory settings" checkmark "Active Directory Enabled." Provide the domain, `vcpnvlab.net`  and the domain account `administrator` and password. Select "Next"
+1. For "Time synchronizing" select "Active Directory synchronization" then "Next"
+1. For "Review Settings" select "Start"
+
+
