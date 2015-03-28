@@ -543,7 +543,7 @@ Grant the web server privileges to the ampache directory.
 ```
 
 ## Ampache Configuration
-In theory, Ampache is ready for configuration and testing. Open your browser and use the URL `http://<host name/IP>/ampache` and walk through the process to configure. If you run into challenges, check your work!
+In theory, Ampache is ready for configuration and testing. Open your browser and use the URL `http://<IP-or-Hostname>/ampache` and walk through the process to configure. If you run into challenges, check your work!
 
 ===
 This document is a work in progress.
