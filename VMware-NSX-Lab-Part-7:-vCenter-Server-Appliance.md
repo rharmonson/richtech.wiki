@@ -44,7 +44,7 @@ Next, we will be using the wizard to complete the initial configuration.
 1. For "Customer Experience Improvement Program" select "Next"
 1. For "Configure Options" select "Set custom configuration" then "Next"
 1. For "Database settings" accept the default "embedded" then "Next"
-1. For "SSO settings" accept the default "embedded" but specify administrator@vsphere.local password then "Next"
+1. For "SSO settings" accept the default "embedded" but specify `administrator@vsphere.local` password then "Next"
 1. For "Active Directory settings" checkmark "Active Directory Enabled." Provide the domain, `vcpnvlab.net`  and the domain account `administrator` and password. Select "Next"
 1. For "Time synchronizing" select "Active Directory synchronization" then "Next"
 1. For "Review Settings" select "Start"
