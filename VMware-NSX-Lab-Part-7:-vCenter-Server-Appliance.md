@@ -39,6 +39,7 @@ After exiting the wizard, you will be on the "vCenter" tab. Note the tab next to
 
 ### vCenter Server Setup Wizard
 Next, we will be using the wizard to complete the initial configuration. 
+
 1. From the vCenter Server tab and Summary, select the "Launch" button next to "Setup Wizard"
 1. For "Customer Experience Improvement Program" select "Next"
 1. For "Configure Options" select "Set custom configuration" then "Next"
@@ -47,5 +48,5 @@ Next, we will be using the wizard to complete the initial configuration.
 1. For "Active Directory settings" checkmark "Active Directory Enabled." Provide the domain, `vcpnvlab.net`  and the domain account `administrator` and password. Select "Next"
 1. For "Time synchronizing" select "Active Directory synchronization" then "Next"
 1. For "Review Settings" select "Start"
-
+1. Once the vCenter Server Setup wizard is complete, select "Close"
 
