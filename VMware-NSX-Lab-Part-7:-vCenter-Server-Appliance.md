@@ -30,6 +30,7 @@ After exiting the wizard, you will be on the "vCenter" tab. Note the tab next to
 1. From top to bottom, for "Hostname" enter the FQDN `vc.vcpnvlab.net`
 1. For "IPv4 Default Gateway" enter `172.19.201.254`
 1. For "Preferred DNS Server" enter `172.19.201.10` which is our Windows DNS host.
-1. For "IPv4 Address" enter `172.19.201.11
+1. For "IPv4 Address" enter `172.19.201.11`
 1. For "Netmask" enter `255.255.255.0`
 1. for IPv6 Address" accept the default `auto`
+1. Select "Save" button under "Actions"
