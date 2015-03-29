@@ -67,7 +67,7 @@ Configure each ESXi host as follows:
 
 | Host | vmnic | IP Address | Subnet Mask | Default Gateway |
 | ------ | ------ | ------ | ------ | ------ | 
-| esx-mgmt | vmnic0 | 172.19.201.11 | 255.255.255.0 | 172.19.201.254 |
+| esx-mgmt | vmnic0 | 172.19.201.101 | 255.255.255.0 | 172.19.201.254 |
 | esx-comp1	| vmnic0 | 172.19.201.111 | 255.255.255.0 | 172.19.201.254 |
 | esx-comp2	| vmnic0 | 172.19.201.121 | 255.255.255.0 | 172.19.201.254 |
 | esx-comp3	| vmnic0 | 172.19.201.131 | 255.255.255.0 | 172.19.201.254 |
