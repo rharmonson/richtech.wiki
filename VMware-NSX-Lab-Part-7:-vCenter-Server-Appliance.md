@@ -13,7 +13,7 @@ The URL below provides an excellent tutorial and video for deploying vCenter Ser
 If following this guide, DHCP is configured and the deployment should be go smoothly, however, if you did not setup DHCP, advise doing so before moving forward. It can be an absolute nuisance otherwise. Not required but I do not cover the installation of vCSA without DHCP.
 
 ## Virtual Machine Settings
-After the deployment of the OVA and before power-on, you need to change the network adapter from the default to "Custom: VMnet1 (host-only)" then power-on the appliance.
+After the deployment of the OVA and before power-on, you need to change the network adapter from the default to the management virtual network, i.e. "Custom: VMnet1 (host-only)," then power-on the appliance.
 
 ## Initial Configuration
 On connecting with your browser to the vCenter Server Appliance (vCSA) using `https://<ip-address:5480`, you will login with user: `root` and password: `vmware`. Next a EULA is present, accept then select next. At this point, cancel the "vCenter Server Setup" wizard. Otherwise you can continue to "Customer Experience Improvement Program," next, then "Configuration Options" to be presented with the following:
