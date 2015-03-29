@@ -72,4 +72,14 @@ At this point, I would advise completing several tasks. Not required but advisab
 1. Create a DNS record for 'vc' with IP address `172.19.201.11`.
 
 ## Complete vCenter Configuration
-At this point, you need to make a decision. Are you going to use the vSphere Client or Web UI? Previously, I would have advised the use of the Web UI for several key features like management of virtual machines using hardware versions 10+ are absent from the vSphere client 5.x. In all fairness to VMware the previously sluggish Web UI is vastly improved in performance with version 5.5, but apparently VMware heard to cries of anguish of their customers and as of February 2015, I was told by an VMware employee that the vSphere Client 6 will support the missing features in 5.
+I will be using the vSphere thick client for it is my personal preference.
+
+### Install vSphere Client
+
+1. Connect to `https:\\172.19.201.11`
+1. Select to "Download vSphere Client"
+1. After download, complete the installation
+
+After installation, run the client and provide `172.19.201.11`, `root`, and password. You will be immediately be confronted with "VMware Evaluation Notice" and "Your evaluation license will expire within 60 days!" Select "OK" to close the dialogue.
+
+### Licenses
