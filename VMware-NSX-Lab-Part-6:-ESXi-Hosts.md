@@ -74,7 +74,7 @@ Configure each ESXi host as follows:
 
 In addition, use "DNS Configuration" to set the primary DNS to `172.19.201.10` and host name. Use "Custom DNS Suffixes" to add `vcpnvlab.net`.
 
-Did you create DNS records? If not, create DNS CNAME or host records for your management interfaces, e.g. esx-mgmt.vcpnvlab.net = 172.19.201.11.
+Did you create DNS records? If not, create DNS CNAME or host records for your management interfaces, e.g. esx-mgmt.vcpnvlab.net = 172.19.201.101.
 
 ## Configure SSD as Non-SSD
 
