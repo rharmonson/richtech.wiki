@@ -16,7 +16,7 @@ If following this guide, DHCP is configured and the deployment should be go smoo
 After the deployment of the OVA and before power-on, you need to change the network adapter from the default to the management virtual network, i.e. "Custom: VMnet1 (host-only)," then power-on the appliance.
 
 ## Initial Configuration
-On connecting with your browser to the vCenter Server Appliance (vCSA) using `https://<ip-address:5480`, you will login with user: `root` and password: `vmware`. Next a EULA is present, accept then select next. At this point, cancel the "vCenter Server Setup" wizard. Otherwise you can continue to "Customer Experience Improvement Program," next, then "Configuration Options" to be presented with the following:
+On connecting with your browser to the vCenter Server Appliance (vCSA) using `https://<ip-address:5480`, you will login with user: `root` and password: `vmware`. Next a EULA is present, accept then select next. At this point wait for the accept EULA process to complete (whirly-circle) then cancel the "vCenter Server Setup" wizard. Otherwise you can continue to "Customer Experience Improvement Program," next, then "Configuration Options" to be presented with the following:
 
 >To configure this virtual appliance with a static IP address, you must first configure the hostname. To do this, cancel this wizard, go to the network address settings. and enter the hostname. Once the hostname is configured, relaunch and complete this setup wizard.
 
@@ -32,18 +32,28 @@ After exiting the wizard, you will be on the "vCenter" tab. Note the tab next to
 1. Select the "IPv4 Address Type" drop down then select "Static"
 1. From top to bottom, for "Hostname" enter the FQDN `vc.vcpnvlab.net`
 1. For "IPv4 Default Gateway" enter `172.19.201.254`
-1. For "Preferred DNS Server" enter `172.19.201.10` which is our Windows DNS host.
+1. For "Preferred DNS Server" enter `172.19.201.10` which is our Windows DNS host
 1. For "IPv4 Address" enter `172.19.201.11`
 1. For "Netmask" enter `255.255.255.0`
 1. For IPv6 Address" accept the default `auto`
 1. Select "Save" button under "Actions"
-1. Note "Saving Network Settings" in the upper right hand corner. Eventually a dialogue will appear stating it cannot connect. This is a result of changing the IP address of the vCSA.
-1. Enter the new URL `https://172.19.201.11:5480` to reconnect.
+1. Note "Saving Network Settings" in the upper right hand corner. Eventually a dialogue will appear stating it cannot connect. This is a result of changing the IP address of the vCSA
+1. Enter the new URL `https://172.19.201.11:5480` to reconnect
+
+### Set Administrator Account
+The following is a preference not a requirement. Time to update the administrator account password.
+1. Select "Admin" tab
+1. For "Current administrator password" enter `vmware`
+1. For "New administrator password" enter a password
+1. For "Retype the new password" re-enter password
+1. For "Administrator password expires" select "No" unless you plan to setup a SMTP service
+1. Note the new password then select "Submit"
 
 ### vCenter Server Setup Wizard
 Next, we will be using the wizard to complete the initial configuration. 
 
-1. From the vCenter Server tab and Summary, select the "Launch" button next to "Setup Wizard"
+1. Select the vCenter Server tab and Summary
+1. Select the "Launch" button next to "Setup Wizard"
 1. For "Customer Experience Improvement Program" select "Next"
 1. For "Configure Options" select "Set custom configuration" then "Next"
 1. For "Database settings" accept the default "embedded" then "Next"
