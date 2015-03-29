@@ -64,3 +64,7 @@ Next, we will be using the wizard to complete the initial configuration.
 1. For "Review Settings" select "Start"
 1. Once the vCenter Server Setup wizard is complete, select "Close"
 
+## Administration Tasks
+At this point, I would advise shutting down vCSA and making a VMware Workstation snapshot. Also, create a DNS record for 'vc' with IP address `172.19.201.11`. The aforementioned are not requirements.
+
+## xxx
