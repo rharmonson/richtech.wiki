@@ -42,6 +42,7 @@ After exiting the wizard, you will be on the "vCenter" tab. Note the tab next to
 
 ### Set Administrator Account
 The following is a preference not a requirement. Time to update the administrator account password.
+
 1. Select "Admin" tab
 1. For "Current administrator password" enter `vmware`
 1. For "New administrator password" enter a password
@@ -59,7 +60,7 @@ Next, we will be using the wizard to complete the initial configuration.
 1. For "Database settings" accept the default "embedded" then "Next"
 1. For "SSO settings" accept the default "embedded" but specify `administrator@vsphere.local` password then "Next"
 1. For "Active Directory settings" checkmark "Active Directory Enabled." Provide the domain, `vcpnvlab.net`  and the domain account `administrator` and password. Select "Next"
-1. For "Time synchronizing" select "Active Directory synchronization" then "Next"
+1. If Active Directory was enabled successfully, "Time synchronization" settings will be skipped and set to use "Active Directory synchronization"
 1. For "Review Settings" select "Start"
 1. Once the vCenter Server Setup wizard is complete, select "Close"
 
