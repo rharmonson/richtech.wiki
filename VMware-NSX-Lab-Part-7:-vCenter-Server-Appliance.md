@@ -26,7 +26,7 @@ On connecting with your browser to the vCenter Server Appliance (vCSA) using `ht
 Cancel the wizard.
 
 ### Configure Network Settings
-After exiting the wizard, you will be on the "vCenter" tab. Note the tab next to it, "Network."
+After exiting the wizard, you will be on the "vCenter Server" tab. Note the tab next to it, "Network."
 
 1. Select "Network" tab
 1. Select "Address" button
@@ -54,7 +54,7 @@ The following is a preference not a requirement. Time to update the administrato
 ### vCenter Server Setup Wizard
 Next, we will be using the wizard to complete the initial configuration. 
 
-1. Select the vCenter Server tab and Summary
+1. Select the "vCenter Server" tab and "Summary"
 1. Select the "Launch" button next to "Setup Wizard"
 1. For "Customer Experience Improvement Program" select "Next"
 1. For "Configure Options" select "Set custom configuration" then "Next"
