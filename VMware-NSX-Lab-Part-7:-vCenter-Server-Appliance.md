@@ -3,17 +3,18 @@
 # (DRAFT)VMware NSX Lab Part 7: vCenter Server Appliance
 vCenter is the glue for most of VMware products and provides a number of enhancement for Enterprise users that are absent with the use of only ESXi and the vSphere client. It is, also, a prerequisite for VMware NSX.
 
-The URL below provides an excellent tutorial and video for deploying vCenter Server Appliance (vCSA). Prior to deploying, you may want to review the best practices in the second link. It provides details for both vCenter Server and vCenter Server Appliance so not all the information is applicable to the appliance.
-
-* [vCenter Server Appliance Installation](http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2007619)
-
-* [vCenter Server 5.5 Best Practices](http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2052334)
-
 ## DHCP?
 If following this guide, DHCP is configured and the deployment should be go smoothly, however, if you did not setup DHCP, advise doing so before moving forward. It can be an absolute nuisance otherwise. Not required but I do not cover the installation of vCSA without DHCP.
 
 ## Virtual Machine Settings
 After the deployment of the OVA and before power-on, you need to change the network adapter from the default to the management virtual network, i.e. "Custom: VMnet1 (host-only)," then power-on the appliance.
+
+## Deployment
+The URL below provides an excellent tutorial and video for deploying vCenter Server Appliance (vCSA). Prior to deploying, you may want to review the best practices in the second link. It provides details for both vCenter Server and vCenter Server Appliance so not all the information is applicable to the appliance.
+
+* [vCenter Server Appliance Installation](http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2007619)
+
+* [vCenter Server 5.5 Best Practices](http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2052334)
 
 ## Initial Configuration
 On connecting with your browser to the vCenter Server Appliance (vCSA) using `https://<ip-address:5480`, you will login with user: `root` and password: `vmware`. Next a EULA is present, accept then select next. At this point wait for the accept EULA process to complete (whirly-circle) then cancel the "vCenter Server Setup" wizard. Otherwise you can continue to "Customer Experience Improvement Program," next, then "Configuration Options" to be presented with the following:
