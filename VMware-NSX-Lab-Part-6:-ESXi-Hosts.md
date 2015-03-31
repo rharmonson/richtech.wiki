@@ -78,7 +78,7 @@ Did you create DNS records? If not, create DNS CNAME or host records for your ma
 
 ***
 ***WARNING***
-Do not use the VMware Workstation Guest power management scripts! For example, "Shut Down Guest" or "Reboot Guest." To all appearances they appear to work, but I found that configuration changes are lost unless you do it from the DCUI or vSphere clients.
+Do not use the VMware Workstation Guest power management scripts! For example, "Shut Down Guest" or "Reboot Guest." To all appearances they appear to work, but I found that configuration changes are lost unless you shut down or reboot from the DCUI or vSphere clients.
 ***
 
 
