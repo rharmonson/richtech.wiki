@@ -132,4 +132,4 @@ Create clusters "Management Cluster" and "Compute Cluster."
 
 Done!
 
-Note if you were using multiple physical ESXi hosts with varying architectures, you would need to enable EVC for Intel or AMD processors so vSphere DRS to successfully migrate guests.
+Note if you were using multiple physical ESXi hosts with varying architectures, you would need to enable EVC for Intel or AMD processors for vSphere DRS to successfully migrate guests.
