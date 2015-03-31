@@ -84,7 +84,7 @@ I will be using the vSphere thick client for it is my personal preference.
 After installation, run the client and provide `172.19.201.11`, `root`, and password. You will be immediately be confronted with "VMware Evaluation Notice" and "Your evaluation license will expire within 60 days!" Select "OK" to close the dialogue.
 
 ### Licenses
-In theory, you will be using the evaluation licenses, but if not, install as follows:
+In theory, you will be using the evaluation licenses. If not, use the instructions below to install.
 
 1. Select "Home" in the upper-left
 1. Under "Administration" select "Licensing"
