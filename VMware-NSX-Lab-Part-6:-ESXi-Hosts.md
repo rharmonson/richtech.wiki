@@ -76,6 +76,12 @@ In addition, use "DNS Configuration" to set the primary DNS to `172.19.201.10` a
 
 Did you create DNS records? If not, create DNS CNAME or host records for your management interfaces, e.g. esxmgmt.vcpnvlab.net = 172.19.201.101.
 
+***
+***WARNING***
+Do not use the VMware Workstation Guest power management scripts! For example, "Shut Down Guest" or "Reboot Guest." To all appearances they appear to work, but I found that configuration changes are lost unless you do it from the DCUI or vSphere clients.
+***
+
+
 ## Configure SSD as Non-SSD
 
 If using a SSD, we need to tell ESXi that the non-SSD disk (slow or bulk storage) for use with vSAN is not SSD, thus a HD. Confusing? Yeah! This is accomplished using the DCUI disabling SSD for the device. In our case, this is the 25 GB disks on the Compute ESXi hosts.
