@@ -91,3 +91,45 @@ If you have licenses, install as follows:
 1. Select "Manage vSphere Licenses..." upper-left
 1. Enter each key then a return
 1. Select "Add License Keys"
+
+### Create Datacenter
+Create a datacenter called "vcpnvlab datacenter."
+
+1. Connect using the vSphere client
+1. Right-mouse click the vCSA host in the upper left corner
+1. Select "New Datacenter"
+1. Enter `vcpnvlab datacenter`
+
+Done!
+
+### Create Management Cluster
+Create clusters "Management Cluster" and "Compute Cluster."
+
+1. Connect using the vSphere client
+1. Right-mouse click "vcpnvlab datacenter" in the upper left corner
+1. Select "New Cluster"
+1. Enter `management cluster`
+1. For "Cluster Features" accept the default then select "Next"
+1. For "VMware EVC" accept the default then select "Next"
+1. For "Virtual Machine Swapfile Location" accept the default then select "Next"
+1. For "Ready to Complete" review your setting then select "Finish"
+
+
+### Create Compute Cluster
+1. Connect using the vSphere client
+1. Right-mouse click "vcpnvlab datacenter" in the upper left corner
+1. Select "New Cluster"
+1. Enter `compute cluster`
+1. For "Cluster Features" enable "Turn on vSphere HA" and "Turn on vSphere DRS" then select "Next"
+1. For "vSphere DRS" accept the default "Fully automated" and select "Next"
+1. For "Power Management" accept the default "Off" and select "Next"
+1. For "vSphere HA" accept the defaults and select "Next"
+1. For "Virtual Machine Options" accept the defaults and select "Next"
+1. For "VM Monitoring" accept the defaults and select "Next"
+1. For "VMware EVC" accept the default then select "Next"
+1. For "Virtual Machine Swapfile Location" accept the default then select "Next"
+1. For "Ready to Complete" review your setting then select "Finish"
+
+Done!
+
+Note if you were using multiple physical ESXi hosts with varying architectures, you would need to enable EVC for Intel or AMD processors so vSphere DRS to successfully migrate guests.
