@@ -133,3 +133,17 @@ Create clusters "Management Cluster" and "Compute Cluster."
 Done!
 
 Note if you were using multiple physical ESXi hosts with varying architectures, you would need to enable EVC for Intel or AMD processors for vSphere DRS to successfully migrate guests.
+
+## Add ESXi Hosts
+It is time to add the ESXi hosts to the clusters.
+
+1. Connect using the vSphere client
+1. Right-mouse click "management cluster" in the upper left corner
+1. Select "Add Host"
+1. For "Connection Settings", enter `172.19.201.101`, `root`, and password then select "Next"
+1. A "Security Alert" will be display, accept the SHA1 thumbprint of the host's certificate
+1. For "Host Summary" select "Next"
+1. For "Assign License" accept the 'Evalution Mode: No LicenseKey' and select "Next"
+1. For "Configure Lockdown Mode" accept the default and select "Next"
+1. For "Destination the Destination Resource Pool" accept the default and select "Next"
+1. For "Ready to Complete" select "Finish"
