@@ -148,12 +148,14 @@ It is time to add the ESXi hosts to the clusters.
 1. Right-mouse click "management cluster" in the upper left corner
 1. Select "Add Host"
 1. For "Connection Settings", enter `172.19.201.101`, `root`, and password then select "Next"
-1. A "Security Alert" will be display, accept the SHA1 thumbprint of the host's certificate
+1. A "Security Alert" will be display, select "Yes" to accept the SHA1 thumbprint of the host's certificate
 1. For "Host Summary" select "Next"
 1. For "Assign License" accept the 'Evalution Mode: No LicenseKey' and select "Next"
 1. For "Configure Lockdown Mode" accept the default and select "Next"
-1. For "Destination the Destination Resource Pool" accept the default and select "Next"
+1. For "Choose the Destination Resource Pool" accept the default and select "Next"
 1. For "Ready to Complete" select "Finish"
+
+Monitor the task under "Recent Tasks" in the bottom pane. It should complete without errors.
 
 ### Compute Cluster
 
@@ -162,11 +164,11 @@ It is time to add the ESXi hosts to the clusters.
 1. Right-mouse click "compute cluster" in the upper left corner
 1. Select "Add Host"
 1. For "Connection Settings", enter `172.19.201.111`, `root`, and password then select "Next"
-1. A "Security Alert" will be display, accept the SHA1 thumbprint of the host's certificate
+1. A "Security Alert" will be display, select "Yes" to accept the SHA1 thumbprint of the host's certificate
 1. For "Host Summary" select "Next"
 1. For "Assign License" accept the 'Evalution Mode: No LicenseKey' and select "Next"
 1. For "Configure Lockdown Mode" accept the default and select "Next"
-1. For "Destination the Destination Resource Pool" accept the default and select "Next"
+1. For "Choose the Destination Resource Pool" accept the default and select "Next"
 1. For "Ready to Complete" select "Finish"
 
 Repeat for ESXi hosts `172.19.201.121` and `172.19.201.131`
