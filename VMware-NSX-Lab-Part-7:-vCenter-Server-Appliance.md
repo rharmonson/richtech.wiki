@@ -96,6 +96,7 @@ If you have licenses, install as follows:
 Create a datacenter called "vcpnvlab datacenter."
 
 1. Connect using the vSphere client
+1. Default view should be "Hosts & Clusters," otherwise, under "Inventory" select "Hosts & Clusters"
 1. Right-mouse click the vCSA host in the upper left corner
 1. Select "New Datacenter"
 1. Enter `vcpnvlab datacenter`
@@ -106,6 +107,7 @@ Done!
 Create clusters "Management Cluster" and "Compute Cluster."
 
 1. Connect using the vSphere client
+1. Under "Inventory" select "Hosts & Clusters"
 1. Right-mouse click "vcpnvlab datacenter" in the upper left corner
 1. Select "New Cluster"
 1. Enter `management cluster`
@@ -114,9 +116,11 @@ Create clusters "Management Cluster" and "Compute Cluster."
 1. For "Virtual Machine Swapfile Location" accept the default then select "Next"
 1. For "Ready to Complete" review your setting then select "Finish"
 
+Done!
 
 ### Create Compute Cluster
 1. Connect using the vSphere client
+1. Under "Inventory" select "Hosts & Clusters"
 1. Right-mouse click "vcpnvlab datacenter" in the upper left corner
 1. Select "New Cluster"
 1. Enter `compute cluster`
@@ -137,7 +141,10 @@ Note if you were using multiple physical ESXi hosts with varying architectures, 
 ## Add ESXi Hosts
 It is time to add the ESXi hosts to the clusters.
 
+### Management Cluster
+
 1. Connect using the vSphere client
+1. Under "Inventory" select "Hosts & Clusters"
 1. Right-mouse click "management cluster" in the upper left corner
 1. Select "Add Host"
 1. For "Connection Settings", enter `172.19.201.101`, `root`, and password then select "Next"
@@ -147,3 +154,21 @@ It is time to add the ESXi hosts to the clusters.
 1. For "Configure Lockdown Mode" accept the default and select "Next"
 1. For "Destination the Destination Resource Pool" accept the default and select "Next"
 1. For "Ready to Complete" select "Finish"
+
+### Compute Cluster
+
+1. Connect using the vSphere client
+1. Under "Inventory" select "Hosts & Clusters"
+1. Right-mouse click "compute cluster" in the upper left corner
+1. Select "Add Host"
+1. For "Connection Settings", enter `172.19.201.111`, `root`, and password then select "Next"
+1. A "Security Alert" will be display, accept the SHA1 thumbprint of the host's certificate
+1. For "Host Summary" select "Next"
+1. For "Assign License" accept the 'Evalution Mode: No LicenseKey' and select "Next"
+1. For "Configure Lockdown Mode" accept the default and select "Next"
+1. For "Destination the Destination Resource Pool" accept the default and select "Next"
+1. For "Ready to Complete" select "Finish"
+
+Repeat for ESXi hosts `172.19.201.121` and `172.19.201.131`
+
+Done!
