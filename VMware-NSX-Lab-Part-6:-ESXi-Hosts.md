@@ -107,7 +107,7 @@ To set the device to non-SSD VM storage, execute the following on the ESXi host 
 
 No restart is necessary and vSphere shows the device as non-SSD.
 
-If using a hard disk, we need to tell ESXi that the hard disk is a SSD for use with vSAN. See the URL for a guide.
+If you are using a hard disk versus a SSD, you need to tell ESXi that the hard disk is a SSD for use with vSAN. See the URL below for a guide.
 ```
 http://www.virtuallyghetto.com/2013/07/emulating-ssd-virtual-disk-in-vmware.html
 ```
