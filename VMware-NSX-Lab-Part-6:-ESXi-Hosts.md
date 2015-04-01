@@ -88,6 +88,7 @@ Do not use the VMware Workstation Guest power management scripts with ESXi neste
 If using a SSD, we need to tell ESXi that the non-SSD disk (slow or bulk storage) for use with vSAN is not SSD, thus a HD. Confusing? Yeah! This is accomplished using the DCUI disabling SSD for the device. In our case, this is the 25 GB disks on the Compute ESXi hosts.
 
 Enable console access (and SSH):
+I enable SSH out of habit for my labs but not for production. It is not a requirement.
 
 1. Access the DCUI console of the ESXi host
 1. Press [F2] and authenticate
@@ -97,14 +98,19 @@ Enable console access (and SSH):
 1. Use [ALT+F1] to switch to ESXi Shell session and [ALT+F2] to return to the DCUI
 
 Using the vSphere client, browse to "Configuration", "Storage", and select "Devices" view. Note the identifier field for our target or device, eg. "mpx.vmhba1:C0:T2:L0".
+
 To set the device to non-SSD VM storage, execute the following on the ESXi host to be configured:
 ```
 # esxcli storage nmp satp rule add –-satp VMW_SATP_LOCAL –-device mpx.vmhba1:C0:T2:L0 –-option "enable_local disable_ssd"
 # esxcli storage core claiming reclaim -d mpx.vmhba1:C0:T2:L0
-
 ```
 
 No restart is necessary and vSphere shows the device as non-SSD.
+
+If using a hard disk, we need to tell ESXi that the hard disk is a SSD for use with vSAN. See the URL for a guide.
+```
+http://www.virtuallyghetto.com/2013/07/emulating-ssd-virtual-disk-in-vmware.html
+```
 
 ## Next: [Part 7 vCenter Server Appliance](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-7:-vCenter-Server-Appliance)
 
