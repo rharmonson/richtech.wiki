@@ -275,17 +275,17 @@ Done
 [edit]
 ```
 
-### Jumbo Frames
+### Set MTU
 Configure interfaces eth1, eth2, and eth3 to a MTU of 9000.
-(***Need to revisit***)
+(***Need to revisit for doubtful all interfaces need to be set***)
 
 ```
 [edit]
-vyos@fw# set interfaces ethernet eth1 mtu 9000
+vyos@fw# set interfaces ethernet eth1 mtu 1600
 [edit]
-vyos@fw# set interfaces ethernet eth2 mtu 9000
+vyos@fw# set interfaces ethernet eth2 mtu 1600
 [edit]
-vyos@fw# set interfaces ethernet eth3 mtu 9000
+vyos@fw# set interfaces ethernet eth3 mtu 1600
 [edit]
 vyos@fw# commit
 [edit]
@@ -298,7 +298,7 @@ Results
 ```
 [edit]
 vyos@fw# show interfaces ethernet ethernet eth1 mut
- mtu 9000
+ mtu 1600
 ```
 
 ### Set Service DHCP Server
