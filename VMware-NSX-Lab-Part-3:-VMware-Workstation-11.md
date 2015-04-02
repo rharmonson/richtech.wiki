@@ -35,4 +35,18 @@ vmnet4 = host-only = 172.19.203.0/24 = Transport
 
 I am assuming your physical network interface is bridged, vmnet0, and using DHCP. 
 
+## Set MTU
+(***Need to Revisit for unlikely all interfaces need to be set***)
+
+Open a cmd shell as Administrator and execute `netsh int ipv4 show int` to display interfaces. Not the "Idx" values for "VMware Network Adapter VMnet1," "VMware Network Adapter VMnet2," and "VMware Network Adapter VMnet3." My installation of Windows 8.1 shows index 19, 20, and 21, respectively. Execute the following to set the MTU.
+
+```
+netsh int ipv4 set int 19 mtu=1600 store=persistent
+netsh int ipv4 set int 20 mtu=1600 store=persistent
+netsh int ipv4 set int 21 mtu=1600 store=persistent
+```
+
+Done!
+
+
 ## Next: [Part 4 Vyos](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-4:-Vyos)
