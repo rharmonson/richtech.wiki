@@ -276,8 +276,8 @@ Done
 ```
 
 ### Set MTU
-Configure interfaces eth1, eth2, and eth3 to a MTU of 9000.
-(***Need to revisit for doubtful all interfaces need to be set***)
+Configure interfaces eth1, eth2, and eth3 to a MTU of 1600.
+(***Need to revisit for it may be unnecessary for layer 3***)
 
 ```
 [edit]
