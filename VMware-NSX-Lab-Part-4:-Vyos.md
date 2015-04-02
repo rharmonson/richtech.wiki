@@ -297,7 +297,7 @@ Done
 Results
 ```
 [edit]
-vyos@fw# show interfaces ethernet ethernet eth1 mut
+vyos@fw# show interfaces ethernet ethernet eth1 mtu
  mtu 1600
 ```
 
