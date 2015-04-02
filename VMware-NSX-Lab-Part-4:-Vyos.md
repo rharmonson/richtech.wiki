@@ -275,6 +275,31 @@ Done
 [edit]
 ```
 
+### Jumbo Frames
+Configure interfaces eth1, eth2, and eth3 to a MTU of 9000. Total overkill, but..
+
+```
+[edit]
+vyos@fw# set interfaces ethernet eth1 mtu 9000
+[edit]
+vyos@fw# set interfaces ethernet eth2 mtu 9000
+[edit]
+vyos@fw# set interfaces ethernet eth3 mtu 9000
+[edit]
+vyos@fw# commit
+[edit]
+vyos@fw# save
+Saving configuration to '/config/config.boot'...
+Done
+```
+
+Results
+```
+[edit]
+vyos@fw# show interfaces ethernet ethernet eth1 mut
+ mtu 9000
+```
+
 ### Set Service DHCP Server
 To configure DHCP services for MANAGEMENT, VIRTUALMACHINE, and TRANSPORT virtual networks, execute the commands below. Note the use of 172.19.201.10 for DNS. That is in preparation for building the Windows Server Directory Service and DNS.
 
