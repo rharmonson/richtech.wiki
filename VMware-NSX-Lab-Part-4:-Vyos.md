@@ -276,7 +276,8 @@ Done
 ```
 
 ### Jumbo Frames
-Configure interfaces eth1, eth2, and eth3 to a MTU of 9000. Total overkill, but..
+Configure interfaces eth1, eth2, and eth3 to a MTU of 9000.
+(***Need to revisit***)
 
 ```
 [edit]
