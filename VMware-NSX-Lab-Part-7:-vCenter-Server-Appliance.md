@@ -124,12 +124,9 @@ Done!
 1. Right-mouse click "vcpnvlab datacenter" in the upper left corner
 1. Select "New Cluster"
 1. Enter `compute cluster`
-1. For "Cluster Features" enable "Turn on vSphere HA" and "Turn on vSphere DRS" then select "Next"
+1. For "Cluster Features" enable "Turn on vSphere DRS" then select "Next"
 1. For "vSphere DRS" accept the default "Fully automated" and select "Next"
 1. For "Power Management" accept the default "Off" and select "Next"
-1. For "vSphere HA" accept the defaults and select "Next"
-1. For "Virtual Machine Options" accept the defaults and select "Next"
-1. For "VM Monitoring" accept the defaults and select "Next"
 1. For "VMware EVC" accept the default then select "Next"
 1. For "Virtual Machine Swapfile Location" accept the default then select "Next"
 1. For "Ready to Complete" review your setting then select "Finish"
