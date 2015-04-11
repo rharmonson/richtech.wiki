@@ -36,7 +36,7 @@ vmnet4 = host-only = 172.19.203.0/24 = Transport
 I am assuming your physical network interface is bridged, vmnet0, and using DHCP. 
 
 ## Set MTU
-(***Need to revisit for unlikely all interfaces need to be set***)
+(***Need to revisit after testing to identify which interface(s) if any need MTU over 1500***)
 
 Open a cmd shell as Administrator and execute `netsh int ipv4 show int` to display interfaces. Not the "Idx" values for "VMware Network Adapter VMnet1," "VMware Network Adapter VMnet2," and "VMware Network Adapter VMnet3." My installation of Windows 8.1 shows index 19, 20, and 21, respectively. Execute the following to set the MTU.
 
