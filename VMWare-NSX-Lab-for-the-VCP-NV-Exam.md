@@ -1,6 +1,6 @@
 # VMWare NSX Lab for the VCP NV Exam
 
-This is a work in progress and is incomplete as of April 2, 2015.
+This is a work in progress and is incomplete as of April 11, 2015.
 
 ## Table of Contents
 
