@@ -1,0 +1,74 @@
+# Centos 6.6 and Beyond Trust's Power Broker Identity Services aka Likewise
+
+PBIS previously known as Likewise permits integration of Linux hosts with Microsoft Windows Active Directory for identity and authentication. 
+
+## Installation
+1. Install Windows AD DS & DNS
+1. Base CentOS 6.6 installation
+1. Configure EPEL repo
+1. yum install open-vm-tools
+1. yum update
+1. SELINUX=permissive
+1. poweroff
+1. snap
+1. # yum install ntp -y
+1. # ntpdate 172.16.1.21
+1. # yum install wget -y
+1.  http://repo.pbis.beyondtrust.com/yum/RPM-GPG-KEY-pbis
+1. # wget -O /etc/yum.repos.d/pbiso.repo http://repo.pbis.beyondtrust.com/yum/pbiso.repo 
+1. # yum clean all
+1. # yum install pbis-open 
+
+results:
+
+```
+================================================================================
+ Package                  Arch          Version              Repository    Size
+================================================================================
+Installing:
+ pbis-open                x86_64        8.2.2-2993           pbiso         17 M
+Installing for dependencies:
+ pbis-open-upgrade        x86_64        8.2.2-2993           pbiso         15 k
+
+Transaction Summary
+================================================================================
+Install       2 Package(s)
+
+Total download size: 17 M
+Installed size: 43 M
+Is this ok [y/N]:
+```
+
+## Domain Membership & DNS
+1. # domainjoin-cli join 2factor.net Administrator
+1. # /opt/pbis/bin/update-dns (no init script, apparently)
+1. # reboot
+
+## SSHD
+At this point, all domain users can login user the local console or SSH. To deny SSH logins for all "domain users" edit "sshd_config" and scroll to the bottome of the file.
+```
+# vi /etc/ssh/sshd_config
+
+Find the followint item, usually at the end of the file:
+...
+KbdInteractiveAuthentication yes
+
+then add
+
+DenyGroups domain^users
+
+resulting with
+
+...
+KbdInteractiveAuthentication yes
+DenyGroups domain^users
+
+```
+
+***
+***Warning***
+All domain users can login via the console and, potentially, other accessible nework services. <-- Need to research further to find a more complete solution to lockout domain accounts.
+***
+
+## References:
+1. http://forum.beyondtrust.com/
