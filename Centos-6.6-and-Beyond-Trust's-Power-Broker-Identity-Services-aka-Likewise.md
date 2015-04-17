@@ -14,7 +14,7 @@ PBIS previously known as Likewise permits integration of Linux hosts with Micros
 1. # yum install ntp -y
 1. # ntpdate 172.16.1.21
 1. # yum install wget -y
-1.  http://repo.pbis.beyondtrust.com/yum/RPM-GPG-KEY-pbis
+1. # rpm --import http://repo.pbis.beyondtrust.com/yum/RPM-GPG-KEY-pbis
 1. # wget -O /etc/yum.repos.d/pbiso.repo http://repo.pbis.beyondtrust.com/yum/pbiso.repo 
 1. # yum clean all
 1. # yum install pbis-open 
