@@ -47,19 +47,26 @@ At this point, all domain users can login user the local console or SSH. To deny
 
 Find the following item, usually at the end of the file:
 
->...
->KbdInteractiveAuthentication yes
+>
+```
+...
+KbdInteractiveAuthentication yes
+```
 
 then add
+
 ```
 DenyGroups domain^users
-``
+```
 
 resulting with
 
->...
->KbdInteractiveAuthentication yes
->DenyGroups domain^users
+>
+```
+...
+KbdInteractiveAuthentication yes
+DenyGroups domain^users
+```
 
 ***
 ***Warning***
