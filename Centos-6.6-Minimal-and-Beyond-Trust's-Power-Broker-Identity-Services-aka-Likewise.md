@@ -36,7 +36,7 @@ Is this ok [y/N]:
 
 ## Domain Membership & DNS
 1. `# domainjoin-cli join yourdomain.com Administrator` where yourdomain.com is the AD DS domain to join and Administrator is the domain account used to join.
-1. `# /opt/pbis/bin/update-dns` to create a DNS record for the Linux host in your AD DS domain zone.
+1. `# /opt/pbis/bin/update-dns` to dynamically create a DNS record (DDNS) for the Linux host in your AD DS domain zone.
 1. `# reboot`
 
 ## What Comes Next?
