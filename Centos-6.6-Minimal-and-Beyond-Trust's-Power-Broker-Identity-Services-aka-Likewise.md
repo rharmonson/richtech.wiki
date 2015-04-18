@@ -4,7 +4,7 @@ PBIS, previously known as Likewise, permits integration of Linux hosts with Micr
 
 ## Installation
 1. PREREQUISITE: Install Windows AD DS & DNS. I used Server 2012 R2 Standard.
-1. Complete Base CentOS 6.6 Minimal installation. Guide found [here:](https://github.com/rharmonson/richtech/wiki/CentOS-6.5-Minimal-x86_64-Base-Installation-Guide) https://github.com/rharmonson/richtech/wiki/CentOS-6.5-Minimal-x86_64-Base-Installation-Guide
+1. Complete Base CentOS 6.6 Minimal installation. Guide found [here:](https://github.com/rharmonson/richtech/wiki/CentOS-6.5-Minimal-x86_64-Base-Installation-Guide) `https://github.com/rharmonson/richtech/wiki/CentOS-6.5-Minimal-x86_64-Base-Installation-Guide`
 1. `# vi /etc/selinux/config` and udpate with `SELINUX=permissive`
 1. `# yum install ntp -y`
 1. `# ntpdate 172.16.1.21` where the IP address is your NTP time source(s)
