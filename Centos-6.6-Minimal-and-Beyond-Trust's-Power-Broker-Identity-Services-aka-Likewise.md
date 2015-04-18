@@ -4,7 +4,7 @@ PBIS previously known as Likewise permits integration of Linux hosts with Micros
 
 ## Installation
 1. Install Windows AD DS & DNS
-1. Base CentOS 6.6 installation
+1. Complete Base CentOS 6.6 Minimal installation. Guide found [HERE](https://github.com/rharmonson/richtech/wiki/CentOS-6.5-Minimal-x86_64-Base-Installation-Guide).
 1. Configure EPEL repo
 1. yum install open-vm-tools
 1. yum update
