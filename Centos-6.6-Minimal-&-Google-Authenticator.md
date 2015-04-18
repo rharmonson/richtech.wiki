@@ -1,4 +1,4 @@
-# Centos 6.6 Minimal & Google Authenticator
+# CentOS 6.6 Minimal & Google Authenticator
 
 Google Authenticator provides a reasonably effective and free multi-factor solution. The purpose of this document is to provide brief and concise installation instructions for Google Authenticator, user setup, and a demonstration using PAM and SSHD to test functionality.
 
