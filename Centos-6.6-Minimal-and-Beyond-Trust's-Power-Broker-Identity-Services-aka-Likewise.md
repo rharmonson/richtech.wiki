@@ -7,7 +7,7 @@ PBIS, previously known as Likewise, permits integration of Linux hosts with Micr
 1. Complete Base CentOS 6.6 Minimal installation. Guide found [HERE](https://github.com/rharmonson/richtech/wiki/CentOS-6.5-Minimal-x86_64-Base-Installation-Guide).
 1. `# vi /etc/selinux/config` and udpate with `SELINUX=permissive`
 1. `# yum install ntp -y`
-1. `# ntpdate 172.16.1.21` where the IP address your NTP time source(s)
+1. `# ntpdate 172.16.1.21` where the IP address is your NTP time source(s)
 1. `# yum install wget -y`
 1. `# rpm --import http://repo.pbis.beyondtrust.com/yum/RPM-GPG-KEY-pbis`
 1. `# wget -O /etc/yum.repos.d/pbiso.repo http://repo.pbis.beyondtrust.com/yum/pbiso.repo`
@@ -36,8 +36,8 @@ Is this ok [y/N]:
 
 ## Domain Membership & DNS
 1. `# domainjoin-cli join yourdomain.com Administrator` where yourdomain.com is the AD DS you wish to join.
-1. Execute `# /opt/pbis/bin/update-dns` to create a DNS record for the Linux host in your AD DS domain zone.
-1. # reboot
+1. `# /opt/pbis/bin/update-dns` to create a DNS record for the Linux host in your AD DS domain zone.
+1. `# reboot`
 
 ## SSHD
 At this point, all domain users can login user the local console or SSH. To deny SSH logins for all "domain users" edit "sshd_config" and scroll to the bottom of the file.
@@ -63,7 +63,7 @@ resulting with
 
 ***
 ***Warning***
-All domain users can login via the console and, potentially, other accessible nework services. <-- Need to research further to find a more complete solution to lockout domain accounts but permit an AD security group permissions to manage the host or use services.
+All domain users can login via the console and, potentially, other accessible network services. <-- Need to research further to find a more complete solution to lockout domain accounts but permit an AD security group permissions to manage the host or use services.
 ***
 
 ## References:
