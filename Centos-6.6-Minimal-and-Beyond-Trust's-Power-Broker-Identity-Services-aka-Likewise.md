@@ -1,23 +1,18 @@
 # Centos 6.6 Minimal and Beyond Trust's Power Broker Identity Services aka Likewise
 
-PBIS previously known as Likewise permits integration of Linux hosts with Microsoft Windows Active Directory for identity and authentication. 
+PBIS, previously known as Likewise, permits integration of Linux hosts with Microsoft Windows Active Directory for identity and authentication. 
 
 ## Installation
 1. Install Windows AD DS & DNS
 1. Complete Base CentOS 6.6 Minimal installation. Guide found [HERE](https://github.com/rharmonson/richtech/wiki/CentOS-6.5-Minimal-x86_64-Base-Installation-Guide).
-1. Configure EPEL repo
-1. yum install open-vm-tools
-1. yum update
-1. SELINUX=permissive
-1. poweroff
-1. snap
-1. # yum install ntp -y
-1. # ntpdate 172.16.1.21
-1. # yum install wget -y
-1. # rpm --import http://repo.pbis.beyondtrust.com/yum/RPM-GPG-KEY-pbis
-1. # wget -O /etc/yum.repos.d/pbiso.repo http://repo.pbis.beyondtrust.com/yum/pbiso.repo 
-1. # yum clean all
-1. # yum install pbis-open 
+1. `# vi /etc/selinux/config` and udpate with `SELINUX=permissive`
+1. `# yum install ntp -y`
+1. `# ntpdate 172.16.1.21` where the IP address your NTP time source(s)
+1. `# yum install wget -y`
+1. `# rpm --import http://repo.pbis.beyondtrust.com/yum/RPM-GPG-KEY-pbis`
+1. `# wget -O /etc/yum.repos.d/pbiso.repo http://repo.pbis.beyondtrust.com/yum/pbiso.repo`
+1. `# yum clean all`
+1. `# yum install pbis-open` 
 
 results:
 
@@ -40,34 +35,35 @@ Is this ok [y/N]:
 ```
 
 ## Domain Membership & DNS
-1. # domainjoin-cli join 2factor.net Administrator
-1. # /opt/pbis/bin/update-dns (no init script, apparently)
+1. `# domainjoin-cli join yourdomain.com Administrator` where yourdomain.com is the AD DS you wish to join.
+1. Execute `# /opt/pbis/bin/update-dns` to create a DNS record for the Linux host in your AD DS domain zone.
 1. # reboot
 
 ## SSHD
-At this point, all domain users can login user the local console or SSH. To deny SSH logins for all "domain users" edit "sshd_config" and scroll to the bottome of the file.
+At this point, all domain users can login user the local console or SSH. To deny SSH logins for all "domain users" edit "sshd_config" and scroll to the bottom of the file.
 ```
 # vi /etc/ssh/sshd_config
+```
 
-Find the followint item, usually at the end of the file:
-...
-KbdInteractiveAuthentication yes
+Find the following item, usually at the end of the file:
+
+>...
+>KbdInteractiveAuthentication yes
 
 then add
-
+```
 DenyGroups domain^users
+``
 
 resulting with
 
-...
-KbdInteractiveAuthentication yes
-DenyGroups domain^users
-
-```
+>...
+>KbdInteractiveAuthentication yes
+>DenyGroups domain^users
 
 ***
 ***Warning***
-All domain users can login via the console and, potentially, other accessible nework services. <-- Need to research further to find a more complete solution to lockout domain accounts.
+All domain users can login via the console and, potentially, other accessible nework services. <-- Need to research further to find a more complete solution to lockout domain accounts but permit an AD security group permissions to manage the host or use services.
 ***
 
 ## References:
