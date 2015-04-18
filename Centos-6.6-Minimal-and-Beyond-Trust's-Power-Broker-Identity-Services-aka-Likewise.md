@@ -35,9 +35,12 @@ Is this ok [y/N]:
 ```
 
 ## Domain Membership & DNS
-1. `# domainjoin-cli join yourdomain.com Administrator` where yourdomain.com is the AD DS you wish to join.
+1. `# domainjoin-cli join yourdomain.com Administrator` where yourdomain.com is the AD DS domain to join and Administrator is the domain account used to join.
 1. `# /opt/pbis/bin/update-dns` to create a DNS record for the Linux host in your AD DS domain zone.
 1. `# reboot`
+
+## What Next?
+At this point, you have some basic enhancements, however, you are probably going to use PBIS to enable some other product. For example, my reason for this post is that I will be using PBIS as part of a two-factor authentication solution. It may be advisable for you to complete you build before moving to the next section titled "SSHD," however, please read the "Warning" at the end of this document.
 
 ## SSHD
 At this point, all domain users can login user the local console or SSH. To deny SSH logins for all "domain users" edit "sshd_config" and scroll to the bottom of the file.
