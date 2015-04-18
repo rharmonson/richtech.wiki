@@ -74,7 +74,7 @@ Do you want to enable rate-limiting (y/n) y
 
 Note that I responded with "y" for all queries.
 
-## PAM a& SSHD
+## PAM & SSHD
 To demonstrate that Google Authenticator is functioning as expected, I will use PAM and SSHD.
 
 ### PAM
