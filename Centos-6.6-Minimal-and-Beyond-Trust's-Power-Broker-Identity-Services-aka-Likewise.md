@@ -73,7 +73,7 @@ DenyGroups domain^users
 
 ***
 ***Warning***
-All domain users can login via the console and, potentially, other accessible network services. <-- Need to research further to find a more complete solution to lockout domain accounts but permit an AD security group permissions to manage the host or use services.
+The PBIS package modifies are variety of files including /etc/pam.d and /etc/ssh, however, it does create backups of the original files with `.lwidentity.orig.` I would advise doing a locate and recover the originally configuration file unless domain accounts access is intended. It is disappointing the installation script doesn't ask before enabling PBIS for services.
 ***
 
 ## References:
