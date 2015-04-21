@@ -1,4 +1,4 @@
-# CentOS 6.6 Minimal and Beyond Trust's Power Broker Identity Services aka Likewise-open
+# CentOS 6.6 Minimal & Beyond Trust's Power Broker Identity Services aka Likewise-open
 
 PBIS, previously known as Likewise, permits integration of Linux hosts with Microsoft Windows Active Directory for identity and authentication. The version of PBIS from the repository at this date is 8.2.2.
 
