@@ -74,7 +74,7 @@ DenyGroups domain^users
 ***
 ***Warning***
 
-The PBIS package modifies are variety of files including /etc/pam.d and /etc/ssh, however, it does create backups of the original files and appends `.lwidentity.orig`. I would advise doing a locate and recover the originally configuration file unless domain accounts access is intended. It is disappointing the installation script doesn't ask before enabling PBIS for services.
+The PBIS package modifies are variety of files including file within /etc/pam.d and /etc/ssh, however, it does create a backup of the original file and appends `.lwidentity.orig`. I would advise doing a locate and recover the originally configuration file unless domain accounts access is intended. It is disappointing the installation script doesn't ask before enabling PBIS for services.
 ***
 
 ## References:
