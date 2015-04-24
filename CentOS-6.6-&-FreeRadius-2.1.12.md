@@ -1,7 +1,7 @@
 #(DRAFT) CentOS 6.6 & FreeRadius 2.1.12
 
 ***
-***Update: April 24, 2015:*** It's alive! Alright, I have completed the build w/o security hardening. Frankly, I find Power Broker Identity Service installation to be an information security eye-sore. With or without the hardening component, I will update in the next week. (fingerscrossed)
+***Update: April 24, 2015:*** It's alive! Alright, I have completed the build w/o security hardening. Frankly, I feel Power Broker Identity Service installation to be an information security eye-sore. With or without the hardening component, I will update this article in the next week. (fingerscrossed)
 ***
 
 **Update: April 22, 2015:** I have picked this up, again. Hope to have a new article posted in the next couple weeks. Primary challenge at this point is FreeRADIUS configuration. I have all the other pieces working at this point.
