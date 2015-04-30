@@ -4,7 +4,7 @@ April 30, 2015
 
 ***Placing this project on hold.***
 
-My focus this last year and now is open source solutions and don't feel this is a good fit for my interests at this time. I find OpenStack utilizing Neutron or the KVM/QEMU/oVirt/iptables to be far more interesting though it does requires a deeper understanding and technical chops. This is not a slam on VMware products which in fact can integrate with the OpenStack solution.
+My focus this last year and now is open source solutions and don't feel this is a good fit for my interests at this time. I find OpenStack utilizing Neutron or the KVM/QEMU/oVirt/iptables to be far more interesting though it does requires a deeper understanding and technical chops. This is not a slam on VMware products which in fact can integrate with the OpenStack solution. I may return to this article at a later date or delete it.
 
 April 11, 2015
 
