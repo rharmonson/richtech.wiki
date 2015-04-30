@@ -1,9 +1,13 @@
 # (ON-HOLD)VMWare NSX Lab for the VCP NV Exam
 
 April 30, 2015
-***Placing this project on hold.*** My focus this last year and now is open source solutions and don't feel this is a good fit for my interests at this time. I find OpenStack or the KVM/QEMU/oVirt to be far more interesting though it does requires a deeper understanding and technical chops. This is not a slam on VMware products which in fact can integrate with the OpenStack solution.
+
+***Placing this project on hold.***
+
+My focus this last year and now is open source solutions and don't feel this is a good fit for my interests at this time. I find OpenStack or the KVM/QEMU/oVirt to be far more interesting though it does requires a deeper understanding and technical chops. This is not a slam on VMware products which in fact can integrate with the OpenStack solution.
 
 April 11, 2015
+
 ***This is article is incomplete***
 
 ## Table of Contents
