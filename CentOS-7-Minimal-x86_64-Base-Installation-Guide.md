@@ -307,37 +307,37 @@ Alternatively, `nmtui` can be used to configure the network interface and DNS (/
 
 * Update the connection with the appropriate settings. Note the use of CIDR notation after the Addresses, e.g. "/24", which will need be specified if sub- or super-netting.
 ```
-		┌───────────────────────────┤ Edit Connection ├───────────────────────────┐
-		│                                                                         │
-		│         Profile name eno16777728_____________________________           │
-		│               Device eno16777728 (00:0C:29:AD:96:16)_________           │
-		│                                                                         │
-		│ ═ ETHERNET                                                    <Show>    │
-		│                                                                         │
-		│ ╤ IPv4 CONFIGURATION <Manual>                                 <Hide>    │
-		│ │          Addresses 172.16.1.25/24___________ <Remove>                 │
-		│ │                    <Add...>                                           │
-		│ │            Gateway 172.16.1.254_____________                          │
-		│ │        DNS servers 172.16.1.21______________ <Remove>                 │
-		│ │                    <Add...>                                           │
-		│ │     Search domains 2factor.net______________ <Remove>                 │
-		│ │                    <Add...>                                           │
-		│ │                                                                       │
-		│ │            Routing (No custom routes) <Edit...>                       │
-		│ │ [ ] Never use this network for default route                          │
-		│ │                                                                       │
-		│ │ [ ] Require IPv4 addressing for this connection                       │
-		│ └                                                                       │
-		│                                                                         │
-		│ ═ IPv6 CONFIGURATION <Automatic>                              <Show>    │
-		│                                                                         │
-		│ [X] Automatically connect                                               │
-		│ [X] Available to all users                                              │
-		│                                                                         │
-		│                                                           <Cancel> <OK> │
-		│                                                                         │
-		│                                                                         │
-		└─────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────┤ Edit Connection ├───────────────────────────┐
+│                                                                         │
+│         Profile name eno16777728_____________________________           │
+│               Device eno16777728 (00:0C:29:AD:96:16)_________           │
+│                                                                         │
+│ ═ ETHERNET                                                    <Show>    │
+│                                                                         │
+│ ╤ IPv4 CONFIGURATION <Manual>                                 <Hide>    │
+│ │          Addresses 172.16.1.25/24___________ <Remove>                 │
+│ │                    <Add...>                                           │
+│ │            Gateway 172.16.1.254_____________                          │
+│ │        DNS servers 172.16.1.21______________ <Remove>                 │
+│ │                    <Add...>                                           │
+│ │     Search domains 2factor.net______________ <Remove>                 │
+│ │                    <Add...>                                           │
+│ │                                                                       │
+│ │            Routing (No custom routes) <Edit...>                       │
+│ │ [ ] Never use this network for default route                          │
+│ │                                                                       │
+│ │ [ ] Require IPv4 addressing for this connection                       │
+│ └                                                                       │
+│                                                                         │
+│ ═ IPv6 CONFIGURATION <Automatic>                              <Show>    │
+│                                                                         │
+│ [X] Automatically connect                                               │
+│ [X] Available to all users                                              │
+│                                                                         │
+│                                                           <Cancel> <OK> │
+│                                                                         │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
 ```
 
 * Select `<OK>` then restart the network service to apply the changes
