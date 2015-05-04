@@ -490,6 +490,11 @@ NTP synchronized: no
                   Sun 2015-11-01 01:00:00 EST
 ```
 
+References:
+```
+http://www.server-world.info/en/note?os=CentOS_7&p=timezone
+```
+
 ###Virtual Machine Drivers
 Assuming you are using CentOS on a virtual machine, it is advisable to install virtual machine drivers. Not a requirement, but you will, otherwise, lose functionality with most virtual machine technology solutions. I use open-vm-tools, but it is my personal preference. See this article explaining my reasons why: `https://github.com/rharmonson/richtech/wiki/CentOS-6-and-7-&-Virtualization-with-VMware-=-open-vm--tools`.
 
