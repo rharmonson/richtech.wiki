@@ -263,46 +263,46 @@ Alternatively, `nmtui` can be used to configure the network interface and DNS (/
 ```
 
 ```
-		┌─┤ NetworkManager TUI ├──┐
-		│                         │
-		│ Please select an option │
-		│                         │
-		│ Edit a connection       │
-		│ Activate a connection   │
-		│ Set system hostname     │
-		│                         │
-		│ Quit                    │
-		│                         │
-		│                    <OK> │
-		│                         │
-		└─────────────────────────┘
+	┌─┤ NetworkManager TUI ├──┐
+	│                         │
+	│ Please select an option │
+	│                         │
+	│ Edit a connection       │
+	│ Activate a connection   │
+	│ Set system hostname     │
+	│                         │
+	│ Quit                    │
+	│                         │
+	│                    <OK> │
+	│                         │
+	└─────────────────────────┘
 ```
 
 * Select "Edit a connection"
 
 ```
-		┌────────────────────────────────┐
-		│                                │
-		│ ┌──────────────────┐           │
-		│ │ Ethernet       ↑ │ <Add>     │
-		│ │   eno16777728  ▒ │           │
-		│ │                ▒ │ <Edit...> │
-		│ │                ▒ │           │
-		│ │                ▒ │ <Delete>  │
-		│ │                ▒ │           │
-		│ │                ▒ │           │
-		│ │                ▒ │           │
-		│ │                ▒ │           │
-		│ │                ▒ │           │
-		│ │                ▒ │           │
-		│ │                ▒ │           │
-		│ │                ▒ │           │
-		│ │                ▒ │           │
-		│ │                ▮ │           │
-		│ │                ↓ │ <Quit>    │
-		│ └──────────────────┘           │
-		│                                │
-		└────────────────────────────────┘
+	┌────────────────────────────────┐
+	│                                │
+	│ ┌──────────────────┐           │
+	│ │ Ethernet       ↑ │ <Add>     │
+	│ │   eno16777728  ▒ │           │
+	│ │                ▒ │ <Edit...> │
+	│ │                ▒ │           │
+	│ │                ▒ │ <Delete>  │
+	│ │                ▒ │           │
+	│ │                ▒ │           │
+	│ │                ▒ │           │
+	│ │                ▒ │           │
+	│ │                ▒ │           │
+	│ │                ▒ │           │
+	│ │                ▒ │           │
+	│ │                ▒ │           │
+	│ │                ▒ │           │
+	│ │                ▮ │           │
+	│ │                ↓ │ <Quit>    │
+	│ └──────────────────┘           │
+	│                                │
+	└────────────────────────────────┘
 ```
 
 * Update the connection with the appropriate settings. Note the use of CIDR notation after the Addresses, e.g. "/24", which will need be specified if sub- or super-netting.
