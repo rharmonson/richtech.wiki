@@ -7,6 +7,6 @@ Several items resulted with me selecting the use of open-vm-tools versus tools v
 1. As of RHEL / CentOS 7, open-vm-tools is part of the base repository.
 1. open-vm-tools is officially supported by VMware (see the URL below).
 1. open-vm-tools has a smaller footprint than VMware Tools.
-1. open-vm-tools is updated using the same process used to update the operating system packages.
+1. open-vm-tools is updated using the same process used to update the operating system packages, `yum update`.
 
 Here is VMware [KB2073803](http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2073803) stating the benefits of using open-vm-tools and that it is supported: `http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2073803`
