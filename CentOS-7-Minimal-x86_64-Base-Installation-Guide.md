@@ -78,7 +78,7 @@ To review you current active interfaces, execute `ip addr`. For example:
 2: eno16777728: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
     link/ether 00:0c:29:ad:96:16 brd ff:ff:ff:ff:ff:ff
 [root@2fcosrad7 ~]#
-``
+```
 
 ***
 **Note:**
@@ -109,11 +109,14 @@ IPV6_PRIVACY=no
 [root@2fcosrad7 ~]#
 ```
 
-If you desire to use DHCP, update ifcfg-eth0 using ONBOOT value from no to yes, save, then restart network services.
+If you desire to use DHCP, update ifcfg-* using ONBOOT value from no to yes, save, then restart network services.
 ```
 [root@localhost ~]# vi /etc/sysconfig/network-scripts/ifcfg-eno16777728
 ```
->
+
+Results
+
+```
 TYPE=Ethernet
 BOOTPROTO=dhcp
 DEFROUTE=yes
@@ -129,6 +132,7 @@ ONBOOT=yes
 IPV6_PEERDNS=yes
 IPV6_PEERROUTES=yes
 IPV6_PRIVACY=no
+```
 
 Restart network service:
 
@@ -160,7 +164,8 @@ If you are going to use a static IP address, then you will need to update ifcfg-
 ```
 [root@2fcosrad7 ~]# vi /etc/sysconfig/network-scripts/ifcfg-eno16777728
 ```
->
+
+```
 TYPE=Ethernet
 BOOTPROTO=none
 DEFROUTE=yes
@@ -181,6 +186,7 @@ GATEWAY=172.16.1.254
 IPV6_PEERDNS=yes
 IPV6_PEERROUTES=yes
 IPV6_PRIVACY=no
+```
 
 Restart the network service
 
@@ -194,7 +200,7 @@ Results with
 [root@2fcosrad7 ~]# ip addr
 ```
 
->
+```
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -207,6 +213,7 @@ Results with
        valid_lft forever preferred_lft forever
     inet6 fe80::20c:29ff:fead:9616/64 scope link
        valid_lft forever preferred_lft forever
+```
 
 ### Resolution settings
 Configure DNS resolution settings. Current settings shown below are a result of using DHCP, initially. Your resolv.conf may differ.
@@ -219,6 +226,7 @@ nameserver 192.168.113.254
 ```
 
 Update resolv.conf using vi and provide DNS IP addresses and domain suffix search order.
+
 ```
 [root@www ~]# cat /etc/resolv.conf
 search subdom.mydomain.com mydomain.com
@@ -298,7 +306,7 @@ Alternatively, `nmtui` can be used to configure the network interface and DNS (/
 ```
 
 * Update the connection with the appropriate settings. Note the use of CIDR notation after the Addresses, e.g. "/24", which will need be specified if sub- or super-netting.
-
+```
 		┌───────────────────────────┤ Edit Connection ├───────────────────────────┐
 		│                                                                         │
 		│         Profile name eno16777728_____________________________           │
@@ -330,6 +338,7 @@ Alternatively, `nmtui` can be used to configure the network interface and DNS (/
 		│                                                                         │
 		│                                                                         │
 		└─────────────────────────────────────────────────────────────────────────┘
+```
 
 * Select `<OK>` then restart the network service to apply the changes
 
