@@ -31,7 +31,7 @@ After download of the installation ISO, create a new virtual machine specifying 
 * NAT (or Bridge) network adapter
 * 20 GB, LSI Logic SAS, SCSI Disk
 
-Note when creating a 'New Virtual Machine' in VMware Workstation 11 using 'Typical' will use the specifications above. If you have the resources available, increase CPU and RAM from 1 to 2 GB. Not a requirement. *Do not* enable the 'power-on' on completion.
+Note when creating a 'New Virtual Machine' in VMware Workstation 11 using 'Typical' will use the specifications above. If you have the resources available, increase CPU and RAM to 2 and 2048, respectively. *Do not* enable the 'power-on' on completion.
 
 In addition, customize hardware and remove the following:
 * USB Controller
@@ -50,7 +50,7 @@ Exit saving changes. After the power cycle, CentOS 7 installation should begin.
 ***
 **Note:**
 
-Selecting "Typical" installation method when creating a new virtual machine using VMware Workstation 11 (and ESXi 5.5?) will generate errors regarding missing packages. I suspect this is due to either using the "Minimal" media or changes from the initial release of CentOS 7 and CentOS 7 build 1503-1 which essentially RHEL 7.1. I prefer a bit more control over installations, thus I use "Custom" not "Typical." Do what you like.
+Selecting "Typical" installation method when creating a new virtual machine using VMware Workstation 11 (and ESXi 5.5?) will generate errors regarding missing packages. I suspect this is due to either using the "Minimal" installation media or changes from the initial release of CentOS 7 and CentOS 7 build 1503. I prefer to "Custom" not "Typical." Custom does not result in errors.
 ***
 
 ## Installation
