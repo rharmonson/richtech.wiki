@@ -83,12 +83,12 @@ To review you current active interfaces, execute `ip addr`. For example:
 ***
 **Note:**
 
-CentOS 7 no longer uses the naming convention previously used for network interfaces, e.g. eth0 or eth1. It now uses a designation as provided by the system BIOS. In the examples I give, eno16777728 is equivalent to what would have been interface eth0 with results with ifcfg-eno16777728 versus ifcfg-eth0.
+CentOS 7 no longer uses the naming convention previously used for network interfaces, e.g. eth0 or eth1. It now uses a designation as provided by the system BIOS. In the examples, eno16777728 is equivalent to interface eth0 found with CentOS 6 which results with the configuration file ifcfg-eno16777728 versus ifcfg-eth0.
 
 Reference: `http://wiki.centos.org/FAQ/CentOS7#head-62d45421abea0220e3038796e3dd5315906fa493`
 ***
 
-The default configuration for the network interface, eno16777728, is given below. Yours may have a different DEVICE and will have a different UUID.
+The default configuration for the network interface, eno16777728, is given below. You may have a different DEVICE and will have a different UUID.
 ```
 [root@localhost ~]# cat /etc/sysconfig/network-scripts/ifcfg-eno16777728
 TYPE=Ethernet
