@@ -370,8 +370,8 @@ Results with:
        valid_lft forever preferred_lft forever
 ```
 
-### Hostname Seeting (formerly known as "Network settings")
-I kept this section in this article for I suspect others may look to make host name changes utilizing /etc/sysconfig/network as was previously done in CentOS 6. Don't! Use `nmtui` instead and select "Set system hostname."
+### Hostname settings (formerly known as "Network settings")
+I kept this section in this article for I suspect others may look to make host name changes utilizing /etc/sysconfig/network as was previously versions of CentOS 6. Don't! Use `nmtui` instead and select "Set system hostname."
 
 Default settings after installation are as follows:
 
