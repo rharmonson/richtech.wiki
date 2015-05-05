@@ -497,10 +497,10 @@ http://www.server-world.info/en/note?os=CentOS_7&p=timezone
 ```
 
 
-## Time
+##Time
 Time synchronization can play a big role in kerberos authentication and other services.
 
-### Install NTP package
+Install NTP package:
 ```
 [root@2fcosrad7 ~]# yum install ntp
 ```
@@ -526,7 +526,7 @@ Installed size: 1.6 M
 Is this ok [y/d/N]: 
 ```
 
-### Configure NTP
+Configure NTP:
 ```
 [root@2fcosrad7 ~]# vi /etc/ntp.conf
 ```
@@ -541,17 +541,17 @@ server 3.us.pool.ntp.org
 ...
 ```
 
-### Start NTP
+Start NTP
 ```
 [root@2fcosrad7 ~]# systemctl start ntpd
 ```
 
-### Enable NTP
+Enable NTP
 ```
 [root@2fcosrad7 ~]# systemctl enable ntpd
 ```
 
-### Test NTP
+Test NTP
 ```
 [root@2fcosrad7 ~]# ntpq -p
      remote           refid      st t when poll reach   delay   offset  jitter
