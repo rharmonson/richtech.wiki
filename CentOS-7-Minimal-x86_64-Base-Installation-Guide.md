@@ -10,12 +10,13 @@ Base CentOS Installation Task Overview
 * Obtain media
 * Virtual Machine Creation
 * CentOS Installation
-* Basic configuration
-
+* Network Interface configuration
+* Name Resolution configuration
 * Verify operation
 * Time zone
+* Time
 * EPEL
-* Virtual machine?
+* Virtual Machine Drivers
 * Update
 
 ## Obtain media
@@ -61,9 +62,7 @@ Boot from media and, generally, accept the defaults. You have an opportunity to 
 
 During installationg and under "Installation Source" you have an option or button "Verify" to run a "Media Verification." If this is your first use of the media, I advise using this feature. Nothing worse then losing hours or days to corrupted installation media. If you have previously verified the media at its current storage location, you can, generally, safely skip verification.
 
-## Basic configuration
-
-### Network interface settings
+## Network interface settings
 
 To review you current active interfaces, execute `ip addr`. For example:
 
@@ -220,7 +219,7 @@ Additional references:
 http://wiki.centos.org/FAQ/CentOS7#head-a21a9e454157700367c9b7e9ccb1ff9954bec881
 ```
 
-### Resolution settings
+## Name Resolution settings
 Configure DNS resolution settings. Current settings shown below are a result of using DHCP, initially. Your resolv.conf may differ.
 
 ```
@@ -239,7 +238,7 @@ nameserver 8.8.8.8
 nameserver 8.8.4.4
 ```
 
-### Verifying operation
+## Verifying operation
 Use ping to verify basic interface, routing, and name resolution operation.
 ```
 [root@localhost ~]# ping www.google.com -c 5
@@ -370,7 +369,7 @@ Results with:
        valid_lft forever preferred_lft forever
 ```
 
-### Hostname settings (formerly known as "Network settings")
+## Hostname settings (formerly known as "Network settings")
 I kept this section in this article for I suspect others may look to make host name changes utilizing /etc/sysconfig/network as was previously versions of CentOS 6. Don't! Use `nmtui` instead and select "Set system hostname."
 
 Default settings after installation are as follows:
@@ -436,7 +435,7 @@ PING 2fcosrad7 (172.16.1.25) 56(84) bytes of data.
 rtt min/avg/max/mdev = 0.022/0.039/0.057/0.015 ms
 ```
 
-###Time zone
+##Time zone
 After installation, the default time zone is America/New_York. CentOS 7 uses `timedatectl` to manage time and date related settings.
 
 Check current settings using `timedatectl`
@@ -495,7 +494,73 @@ References:
 http://www.server-world.info/en/note?os=CentOS_7&p=timezone
 ```
 
-###Virtual Machine Drivers
+
+## Time
+Time synchronization can play a big role in kerberos authentication and other services.
+
+### Install NTP package
+```
+[root@2fcosrad7 ~]# yum install ntp
+```
+
+Results with
+```
+================================================================================
+ Package              Arch        Version                       Repository
+                                                                           Size
+================================================================================
+Installing:
+ ntp                  x86_64      4.2.6p5-19.el7.centos         base      540 k
+Installing for dependencies:
+ autogen-libopts      x86_64      5.18-5.el7                    base       66 k
+ ntpdate              x86_64      4.2.6p5-19.el7.centos         base       82 k
+
+Transaction Summary
+================================================================================
+Install  1 Package (+2 Dependent packages)
+
+Total download size: 689 k
+Installed size: 1.6 M
+Is this ok [y/d/N]: 
+```
+
+### Configure NTP
+```
+[root@2fcosrad7 ~]# vi /etc/ntp.conf
+```
+
+Comment out the existing lines with "server" then add one line for time source. If integration with Microsoft Windows Active Directory, it is advisable to use the IP address or host name for each domain controller or use the time sources used by the domain controller with the FSMO PDC Emulator rule.
+```
+...
+server 0.us.pool.ntp.org
+server 1.us.pool.ntp.org
+server 2.us.pool.ntp.org
+server 3.us.pool.ntp.org
+...
+```
+
+### Start NTP
+```
+[root@2fcosrad7 ~]# systemctl start ntpd
+```
+
+### Enable NTP
+```
+[root@2fcosrad7 ~]# systemctl enable ntpd
+```
+
+### Test NTP
+```
+[root@2fcosrad7 ~]# ntpq -p
+     remote           refid      st t when poll reach   delay   offset  jitter
+==============================================================================
+ kahuna.ruselabs 216.218.254.202  2 u    1   64    0    0.000    0.000   0.000
+ grom.polpo.org  .STEP.          16 u  846   64    0    0.000    0.000   0.000
+ 216.152.240.220 209.81.9.7       3 u    1   64    0    0.000    0.000   0.000
+ blue.1e400.net  91.189.94.4      3 u    1   64    0    0.000    0.000   0.000
+```
+
+##Virtual Machine Drivers
 Assuming you are using CentOS on a virtual machine, it is advisable to install virtual machine drivers. Not a requirement, but you will, otherwise, lose functionality with most virtual machine technology solutions. I use open-vm-tools, but it is my personal preference. See this article explaining my reasons why: `https://github.com/rharmonson/richtech/wiki/CentOS-6-and-7-&-Virtualization-with-VMware-=-open-vm--tools`.
 
 Execute the following where `-y` responds with yes to all queries and `;reboot` execute a second command at the completion of yum to reboot the CentOS host:
@@ -525,7 +590,7 @@ Installed size: 26 M
 Is this ok [y/N]:
 ```
 
-###EPEL
+##EPEL
 EPEL repository installation steps are as follows:
 * Install the repository's key, so the package can be verified and trusted.
 * Install the repository package for your distribution.
@@ -549,7 +614,7 @@ Updating / installing...
 
 Once installed, you can use the default settings; EPEL base is enabled.
 
-###Update
+##Update
 Update CentOS using base and EPEL repositories, then reboot.
 ```
 # yum update -y; reboot
