@@ -1,4 +1,4 @@
-# (DRAFT) CentOS 7 Minimal x86_64 Base Installation Guide
+# CentOS 7 Minimal x86_64 Base Installation Guide
 
 The purpose of this guide is provide the steps to build a standardized CentOS 7 build 1503 aka Red Hat Enterprise Linux (RHEL) 7.1 Minimal x86_64 base operating system.
 
@@ -525,5 +525,76 @@ Installed size: 26 M
 Is this ok [y/N]:
 ```
 
+###EPEL
+EPEL repository installation steps are as follows:
+* Install the repository's key, so the package can be verified and trusted.
+* Install the repository package for your distribution.
+* Configure, if desired, the repository configuration files found `/etc/yum.repos.d`.
 
-***to be continued***
+For CentOS 7 64 bit
+```
+# rpm --import https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-7
+# rpm -ivh http://mirror.sfo12.us.leaseweb.net/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
+```
+
+Results with
+```
+[root@2fcosrad7 ~]# rpm --import https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-7
+[root@2fcosrad7 ~]# rpm -ivh http://mirror.sfo12.us.leaseweb.net/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
+Retrieving http://mirror.sfo12.us.leaseweb.net/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
+Preparing...                          ################################# [100%]
+Updating / installing...
+   1:epel-release-7-5                 ################################# [100%]
+```
+
+Once installed, you can use the default settings; EPEL base is enabled.
+
+###Update
+Update CentOS using base and EPEL repositories, then reboot.
+```
+# yum update -y; reboot
+```
+
+Results with:
+```
+================================================================================
+ Package                 Arch      Version                     Repository  Size
+================================================================================
+Installing:
+ kernel                  x86_64    3.10.0-229.1.2.el7          updates     31 M
+Updating:
+ bind-libs-lite          x86_64    32:9.9.4-18.el7_1.1         updates    712 k
+ bind-license            noarch    32:9.9.4-18.el7_1.1         updates     80 k
+ binutils                x86_64    2.23.52.0.1-30.el7_1.1      updates    5.0 M
+ centos-logos            noarch    70.0.6-2.el7.centos         updates     21 M
+ dnsmasq                 x86_64    2.66-13.el7_1               updates    228 k
+ dracut                  x86_64    033-241.el7_1.1             updates    300 k
+ dracut-config-rescue    x86_64    033-241.el7_1.1             updates     44 k
+ dracut-network          x86_64    033-241.el7_1.1             updates     82 k
+ freetype                x86_64    2.4.11-10.el7_1.1           updates    391 k
+ kernel-tools            x86_64    3.10.0-229.1.2.el7          updates    1.5 M
+ kernel-tools-libs       x86_64    3.10.0-229.1.2.el7          updates    1.4 M
+ libgudev1               x86_64    208-20.el7_1.2              updates     56 k
+ libxml2                 x86_64    2.9.1-5.el7_1.2             updates    664 k
+ openssl                 x86_64    1:1.0.1e-42.el7.4           updates    710 k
+ openssl-libs            x86_64    1:1.0.1e-42.el7.4           updates    948 k
+ systemd                 x86_64    208-20.el7_1.2              updates    2.6 M
+ systemd-libs            x86_64    208-20.el7_1.2              updates    161 k
+ systemd-sysv            x86_64    208-20.el7_1.2              updates     43 k
+ tzdata                  noarch    2015d-1.el7                 updates    431 k
+
+Transaction Summary
+================================================================================
+Install   1 Package
+Upgrade  19 Packages
+
+Total download size: 68 M
+Is this ok [y/d/N]:
+```
+
+Restart to utilize the new packages and drivers.
+```
+# reboot
+```
+
+## Done!
