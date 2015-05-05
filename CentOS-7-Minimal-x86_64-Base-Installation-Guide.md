@@ -12,6 +12,7 @@ Base CentOS Installation Task Overview
 * CentOS Installation
 * Network Interface configuration
 * Name Resolution configuration
+* Network Manager Text User Interface
 * Verify operation
 * Time zone
 * Time
