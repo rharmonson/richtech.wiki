@@ -14,6 +14,7 @@ Base CentOS Installation Task Overview
 * Name Resolution configuration
 * Network Manager Text User Interface
 * Verify operation
+* Hostname settings
 * Time zone
 * Time
 * EPEL
@@ -239,23 +240,7 @@ nameserver 8.8.8.8
 nameserver 8.8.4.4
 ```
 
-## Verifying operation
-Use ping to verify basic interface, routing, and name resolution operation.
-```
-[root@localhost ~]# ping www.google.com -c 5
-PING www.google.com (74.125.239.48) 56(84) bytes of data.
-64 bytes from nuq04s19-in-f16.1e100.net (74.125.239.48): icmp_seq=1 ttl=128 time=9.83 ms
-64 bytes from nuq04s19-in-f16.1e100.net (74.125.239.48): icmp_seq=2 ttl=128 time=9.05 ms
-64 bytes from nuq04s19-in-f16.1e100.net (74.125.239.48): icmp_seq=3 ttl=128 time=13.4 ms
-64 bytes from nuq04s19-in-f16.1e100.net (74.125.239.48): icmp_seq=4 ttl=128 time=8.40 ms
-64 bytes from nuq04s19-in-f16.1e100.net (74.125.239.48): icmp_seq=5 ttl=128 time=8.25 ms
-
---- www.google.com ping statistics ---
-5 packets transmitted, 5 received, 0% packet loss, time 4070ms
-rtt min/avg/max/mdev = 8.256/9.808/13.490/1.924 ms
-```
-
-### Network Manager Text User Interface (nmtui)
+## Network Manager Text User Interface (nmtui)
 
 For network interface and resolution settings, nmtui is an alternative to editing the configuration file by hand.
 
@@ -368,6 +353,22 @@ Results with:
        valid_lft forever preferred_lft forever
     inet6 fe80::20c:29ff:fead:9616/64 scope link
        valid_lft forever preferred_lft forever
+```
+
+## Verifying operation
+Use ping to verify basic interface, routing, and name resolution operation.
+```
+[root@localhost ~]# ping www.google.com -c 5
+PING www.google.com (74.125.239.48) 56(84) bytes of data.
+64 bytes from nuq04s19-in-f16.1e100.net (74.125.239.48): icmp_seq=1 ttl=128 time=9.83 ms
+64 bytes from nuq04s19-in-f16.1e100.net (74.125.239.48): icmp_seq=2 ttl=128 time=9.05 ms
+64 bytes from nuq04s19-in-f16.1e100.net (74.125.239.48): icmp_seq=3 ttl=128 time=13.4 ms
+64 bytes from nuq04s19-in-f16.1e100.net (74.125.239.48): icmp_seq=4 ttl=128 time=8.40 ms
+64 bytes from nuq04s19-in-f16.1e100.net (74.125.239.48): icmp_seq=5 ttl=128 time=8.25 ms
+
+--- www.google.com ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4070ms
+rtt min/avg/max/mdev = 8.256/9.808/13.490/1.924 ms
 ```
 
 ## Hostname settings (formerly known as "Network settings")
