@@ -244,9 +244,7 @@ nameserver 8.8.4.4
 
 ## Network Manager Text User Interface (nmtui)
 
-For network interface and resolution settings, nmtui is an alternative to editing the configuration file by hand.
-
-Alternatively, `nmtui` can be used to configure the network interface and DNS (/etc/resolv.conf)
+For network interface and name resolution settings, nmtui is an alternative to editing configuration files by hand.
 
 * Execute nmtui
 
