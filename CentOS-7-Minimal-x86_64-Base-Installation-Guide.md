@@ -27,6 +27,8 @@ If you are new to Linux or new to CentOS minimal installations, I would advise r
 Download: http://wiki.centos.org/Download
 
 ## Virtual Machine Creation
+Below describes how to create a virtual machine using VMware Workstation or ESXi, but may apply to other virtualization products.
+
 After download of the installation ISO, create a new virtual machine specifying the following:
 * CentOS 64 bit
 * 1 CPU
@@ -34,7 +36,7 @@ After download of the installation ISO, create a new virtual machine specifying 
 * NAT (or Bridge) network adapter
 * 20 GB, LSI Logic SAS, SCSI Disk
 
-Note when creating a 'New Virtual Machine' in VMware Workstation 11 using 'Typical' will use the specifications above. If you have the resources available, increase CPU and RAM to 2 and 2048, respectively. *Do not* enable the 'power-on' on completion.
+Note when creating a 'New Virtual Machine' in VMware Workstation 11 using 'Typical' will use the specifications above. If you have the resources available, increase CPU and RAM to 2 and 2048, respectively, but it is not a requirement. *Do not* enable the 'power-on' on completion.
 
 In addition, customize hardware and remove the following:
 * USB Controller
@@ -53,16 +55,16 @@ Exit saving changes. After the power cycle, CentOS 7 installation should begin.
 ***
 **Note:**
 
-Selecting "Typical" installation method when creating a new virtual machine using VMware Workstation 11 (and ESXi 5.5?) will generate errors regarding missing packages. I suspect this is due to either using the "Minimal" installation media or changes from the initial release of CentOS 7 and CentOS 7 build 1503. I prefer to "Custom" not "Typical." Custom does not result in errors.
+Selecting "Typical" installation method when creating a new virtual machine using VMware Workstation 11 (and ESXi 5.5?) will generate errors regarding missing packages. I suspect this is due to the wizard and either using the "Minimal" installation media or changes from the initial release of CentOS 7 and CentOS 7 build 1503. I prefer to "Custom" not "Typical." Using Custom does not result in errors.
 ***
 
 ## Installation
-Boot from media and, generally, accept the defaults. You have an opportunity to provide time zone, a host name, configure network interfaces, provide DNS IPs, and domain search. If configured at this point, the installation script automatically configures the resulting installation using these settings. It is a time saver, however, I am going to assume these setting have not been set or changes will be needed.
+Boot from media and, generally, accept the defaults. You have an opportunity to provide time zone, a host name, configure network interfaces, provide DNS IP addresses, domain search, etc. If configured at this point, the installation script automatically configures the resulting installation using these settings. It is a time saver, however, I am going to assume these setting have not been set or changes will be needed.
 
 ***
 **Note:**
 
-During installationg and under "Installation Source" you have an option or button "Verify" to run a "Media Verification." If this is your first use of the media, I advise using this feature. Nothing worse then losing hours or days to corrupted installation media. If you have previously verified the media at its current storage location, you can, generally, safely skip verification.
+During installation and under "Installation Source" you have an option or button "Verify" to run a "Media Verification." If this is your first use of the media, I advise using this feature. Nothing worse then losing hours or days to corrupted installation media. If you have previously verified the media at its current storage location, you can, generally, safely skip verification.
 
 ## Network interface settings
 
