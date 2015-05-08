@@ -469,7 +469,7 @@ America/North_Dakota/New_Salem
 
 Set your time zone
 ```
-[root@2fcosrad7 ~]# timedatectl set-timezone America/New_York
+[root@2fcosrad7 ~]# timedatectl set-timezone America/Los_Angeles
 ```
 
 Results
