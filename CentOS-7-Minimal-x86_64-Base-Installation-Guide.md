@@ -413,7 +413,7 @@ Update the host name:
 ::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
 ```
 
-Testing with ping prior to the change and withotu a DNS records will fail, but testing after editing /etc/hosts will now result with success.
+Testing with ping prior to the change and without a DNS record will fail, but testing after editing /etc/hosts will now result with success.
 
 ```
 [root@2fcosrad7 ~]# ping -c 3 2fcosrad7
