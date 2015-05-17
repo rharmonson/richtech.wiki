@@ -55,7 +55,7 @@ Exit saving changes. After the power cycle, CentOS 7 installation should begin.
 ***
 **Note:**
 
-Selecting "Typical" installation method when creating a new virtual machine using VMware Workstation 11 (and ESXi 5.5?) will generate errors regarding missing packages. I suspect this is due to the wizard and either using the "Minimal" installation media or changes from the initial release of CentOS 7 and CentOS 7 build 1503. I prefer to "Custom" not "Typical." Using Custom does not result in errors.
+Selecting "Typical" installation method when creating a new virtual machine using VMware Workstation 11 (and ESXi 5.5?) will generate errors regarding missing packages. I suspect this is due to the wizard and either using the "Minimal" installation media or changes from the initial release of CentOS 7 and CentOS 7 build 1503. I prefer to use "Custom" not "Typical" which does not result in errors.
 ***
 
 ## Installation
