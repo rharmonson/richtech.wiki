@@ -532,7 +532,7 @@ Configure NTP:
 [root@2fcosrad7 ~]# vi /etc/ntp.conf
 ```
 
-Comment out the existing lines with "server" then add one line for time source. If integration with Microsoft Windows Active Directory, it is advisable to use the IP address or host name for each domain controller or use the time sources used by the domain controller with the FSMO PDC Emulator rule.
+Comment out the existing lines with "server" then add one line for time source. If integration with Microsoft Windows Active Directory, it is advisable to use the IP address or host name for each domain controller or use the time sources used by the domain controller with the FSMO PDC Emulator role.
 ```
 ...
 server 0.us.pool.ntp.org
