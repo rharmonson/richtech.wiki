@@ -8,7 +8,7 @@
 [root@2fcosrad7 ~]# yum install freeradius freeradius-utils
 ```
 
-Results with:
+Results with
 ```
 ================================================================================
  Package                      Arch        Version               Repository
@@ -141,14 +141,14 @@ Configure 'users'
 [root@2fcosrad7 ~]# vi /etc/raddb/users
 ```
 
-Locate the following:
+Locate the following
 ```	
 #DEFAULT Group == "disabled", Auth-Type := Reject
 # Reply-Message = "Your account has been disabled."
 #
 ```
 
-Update as follows:
+Update as follows
 ```
 DEFAULT Group == "disabled", Auth-Type := Reject
 Reply-Message = "Your account has been disabled."
@@ -284,7 +284,7 @@ Done.
 
 ###Test SSSD & RADIUS
 
-Start FreeRADIUS in debug mode:
+Start FreeRADIUS in debug mode
 ```
 [root@2fcosrad7 ~]# radiusd -X
 ```
@@ -421,7 +421,7 @@ Last login: Tue May 12 20:27:41 EDT 2015 from 172.16.1.1 on pts/1
 [richard@2factor.net@2fcosrad7 ~]$ google-authenticator
 ```
 
-Responding with `y` to queries results with:
+Responding with `y` to queries results with
 ```
 Do you want authentication tokens to be time-based (y/n) y
 https://www.google.com/chart?chs=200x200&chld=M|0&cht=qr&chl=otpauth://totp/richard@2factor.net@2fcosrad7.2factor.net%3Fsecret%3DFRL4H7J4OOCY4QGA
