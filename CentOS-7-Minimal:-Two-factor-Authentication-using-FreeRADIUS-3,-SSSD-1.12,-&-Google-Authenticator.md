@@ -5,7 +5,7 @@ Before beginning, you will need to complete a minimal installation of CentOS 7 b
 `https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-x86_64-Base-Installation-Guide`
 
 ***
-**Warning:**
+**Warning!**
 
 Consistent and accurate time is a key requirement for the operation of the proposed solution. The FreeRADIUS host will be utilizing Active Directory and as such both must have the same time. In addition, Google Authenticator service and the device with the Google Authenticator App must have consistent time as well if using time based One Time Passwords (OTP). If problems occur during this tutorial with either SSSD or Google Authenticator, verify time is correct.
 ***
