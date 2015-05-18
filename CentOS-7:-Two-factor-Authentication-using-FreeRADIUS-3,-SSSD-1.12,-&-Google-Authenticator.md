@@ -1,4 +1,11 @@
-#CentOS 7: Two-factor Authenticatyion using FreeRADIUS 3, SSSD 1.12, & Google Authenticator
+#CentOS 7 Minimal: Two-factor Authenticatyion using FreeRADIUS 3, SSSD 1.12, & Google Authenticator
+
+Before beginning, you will need to complete a minimal installation of CentOS 7 build 1503 or RHEL 7.1 and update. You can use my guide found at the URL below. Note the instruction to configure Extra Packages for Enterprise Linux (EPEL) repository is not a requirement.
+
+***
+**Warning**
+Consistent and accurate time is a key requirement for the operation of the proposed solution. The FreeRADIUS host will be utilizing Active Directory and as such both must have the same time. In addition, Google Authenticator service and the device with the Google Authenticator App must have consistent time as well. If problem occur during this tutorial with either SSSD or Google Authenticator, verify the time is accurate.
+***
 
 ##FreeRADIUS
 
