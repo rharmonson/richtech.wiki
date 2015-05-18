@@ -20,6 +20,9 @@ Consistent and accurate time is a key requirement for the operation of the propo
 * Google Authenticator Pam Library, Service, & APP
 * Pluggable Authentication Module (PAM)
 
+##Firewall port & protocol requirements
+(tbd)
+
 ##FreeRADIUS
 
 ###Install FreeRADIUS
@@ -543,8 +546,14 @@ ln -s '/usr/lib/systemd/system/radiusd.service' '/etc/systemd/system/multi-user.
 [root@2fcosrad7 ~]# systemctl start radiusd
 ```
 
-###Move Computer Object
+###Move FreeRADIUS Computer Object
 Ask your Active Directory administrator to move the computer object for your FreeRADIUS host from "Computers" to the correct Active Directory Organization Unit. It's probably not "Computers" and share it is a Linux host for she or he may create a new ones just for your Linux hosts.
+
+###Update `sssd.conf`
+Revise sssd.conf to remove unneeded services. For example, if you don't want Active Directory credentials to connect using SSH, remove `ssh` from the "services" under the "[sssd]" stanza. You will need to investigate using man and googling to hardened sssd.
+
+###SELinux
+SELinux as part of this build was set to permissive. tobecontinued..
 
 ###Something else I forgot..
 
