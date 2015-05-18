@@ -475,6 +475,29 @@ By default, this limits attackers to no more than 3 login attempts every 30s.
 Do you want to enable rate-limiting (y/n) y
 ```
 
+##PAM
+The radiusd pam file needs to be configured to utilize both SSSD and Google Authenticator.
+
+Below is the default radiusd pam file
+```
+#%PAM-1.0
+auth       include     password-auth
+account    required    pam_nologin.so
+account    include     password-auth
+password   include     password-auth
+session    include     password-auth
+```
+
+Edit and save the file
+```
+#%PAM-1.0
+auth       requisite    pam_google_authenticator.so forward_pass
+auth       required     pam_sss.so use_first_pass
+account    required     pam_nologin.so
+account    include      password-auth
+session    include      password-auth
+```
+
 ##SELinux
 By default SELinux is set to "enforcing" which will prevent access for the FreeRadius service, radiusd, accessing user directories. However, radiusd needs access to `~/.google-authenticator` and as such we need to temporary change from "enforcing" to "permissive" for testing.
 
@@ -506,28 +529,8 @@ Set SELinux to "permissive" in memory. On next boot or restart of SELinux it wil
 Permissive
 ```
 
-##PAM
-The radiusd pam file needs to be configured to utilize both SSSD and Google Authenticator.
-
-Below is the default radiusd pam file
-```
-#%PAM-1.0
-auth       include     password-auth
-account    required    pam_nologin.so
-account    include     password-auth
-password   include     password-auth
-session    include     password-auth
-```
-
-Edit and save the file
-```
-#%PAM-1.0
-auth       requisite    pam_google_authenticator.so forward_pass
-auth       required     pam_sss.so use_first_pass
-account    required     pam_nologin.so
-account    include      password-auth
-session    include      password-auth
-```
+##Firewall
+(Update firewall to permist 1812, etc.)
 
 ##Test FreeRADIUS with SSSD & Google Authenticator
 Using the radtest utility, enter the user `richard@2factor.net` which is a member of vpnusers followed with both.
@@ -583,7 +586,7 @@ Ask your Active Directory administrator to move the computer object for your Fre
 Revise sssd.conf to remove unneeded services. For example, if you don't want Active Directory credentials to connect using SSH, remove `ssh` from the "services" under the "[sssd]" stanza. You will need to investigate using man and googling to hardened sssd.
 
 ###SELinux
-SELinux as part of this build was set to permissive. tobecontinued..
+(How to create an SELinux module to set to enforcing)
 
 ###Something else I forgot..
 
