@@ -305,6 +305,160 @@ Sending Access-Request Id 251 from 0.0.0.0:53104 to 127.0.0.1:1812
 Received Access-Accept Id 251 from 127.0.0.1:1812 to 127.0.0.1:53104 length 20
 ```
 
-Success results with "Received Access-Accept."
+Success results with "Received Access-Accept." Use 'ctrl+c' to kill the radiusd daemon.
 
 ##Google Authenticator
+
+###Install compile requirements
+```
+[root@2fcosrad7 ~]# yum install pam-devel make gcc-c++ git
+```
+
+Results with
+```
+================================================================================
+ Package               Arch        Version                   Repository    Size
+================================================================================
+Installing:
+ gcc-c++               x86_64      4.8.3-9.el7               base         7.2 M
+ git                   x86_64      1.8.3.1-4.el7             base         4.3 M
+ pam-devel             x86_64      1.1.8-12.el7              base         183 k
+Installing for dependencies:
+ cpp                   x86_64      4.8.3-9.el7               base         5.9 M
+ gcc                   x86_64      4.8.3-9.el7               base          16 M
+ glibc-devel           x86_64      2.17-78.el7               base         1.0 M
+ glibc-headers         x86_64      2.17-78.el7               base         656 k
+ kernel-headers        x86_64      3.10.0-229.4.2.el7        updates      2.3 M
+ libgnome-keyring      x86_64      3.8.0-3.el7               base         109 k
+ libmpc                x86_64      1.0.1-3.el7               base          51 k
+ libstdc++-devel       x86_64      4.8.3-9.el7               base         1.5 M
+ mpfr                  x86_64      3.1.1-4.el7               base         203 k
+ perl-Error            noarch      1:0.17020-2.el7           base          32 k
+ perl-Git              noarch      1.8.3.1-4.el7             base          52 k
+ perl-TermReadKey      x86_64      2.30-20.el7               base          31 k
+ rsync                 x86_64      3.0.9-15.el7              base         359 k
+
+Transaction Summary
+================================================================================
+Install  3 Packages (+13 Dependent packages)
+
+Total download size: 40 M
+Installed size: 107 M
+Is this ok [y/d/N]:
+```
+
+###Obtain Source
+
+Note we are current in root's home or `~`
+```
+[root@2fcosrad7 ~]# git clone https://code.google.com/p/google-authenticator/
+```
+
+Results with
+```
+Cloning into 'google-authenticator'...
+remote: Counting objects: 1056, done.
+Receiving objects: 100% (1056/1056), 2.27 MiB | 920.00 KiB/s, done.
+Resolving deltas: 100% (509/509), done.
+```
+
+###Build Binaries
+Build the libpam found in /google-authenticator/libpam.
+```
+[root@2fcosrad7 ~]# cd ~/google-authenticator/libpam/
+[root@2fcosrad7 libpam]# make
+```
+
+Results with
+```
+gcc --std=gnu99 -Wall -O2 -g -fPIC -c  -fvisibility=hidden  -o google-authenticator.o google-authenticator.c
+gcc --std=gnu99 -Wall -O2 -g -fPIC -c  -fvisibility=hidden  -o base32.o base32.c
+gcc --std=gnu99 -Wall -O2 -g -fPIC -c  -fvisibility=hidden  -o hmac.o hmac.c
+gcc --std=gnu99 -Wall -O2 -g -fPIC -c  -fvisibility=hidden  -o sha1.o sha1.c
+gcc -g   -o google-authenticator google-authenticator.o base32.o hmac.o sha1.o  -ldl
+gcc --std=gnu99 -Wall -O2 -g -fPIC -c  -fvisibility=hidden  -o pam_google_authenticator.o pam_google_authenticator.c
+gcc -shared -g   -o pam_google_authenticator.so pam_google_authenticator.o base32.o hmac.o sha1.o -lpam
+gcc --std=gnu99 -Wall -O2 -g -fPIC -c  -fvisibility=hidden  -o demo.o demo.c
+demo.c: In function ‘pam_get_item’:
+demo.c:88:36: warning: argument to ‘sizeof’ in ‘memcpy’ call is the same expression as the source; did you mean to remove the addressof? [-Wsizeof-pointer-memaccess]
+       memcpy(item, &service, sizeof(&service));
+                                    ^
+demo.c:93:33: warning: argument to ‘sizeof’ in ‘memcpy’ call is the same expression as the source; did you mean to remove the addressof? [-Wsizeof-pointer-memaccess]
+       memcpy(item, &user, sizeof(&user));
+                                 ^
+gcc -DDEMO --std=gnu99 -Wall -O2 -g -fPIC -c  -fvisibility=hidden  -o pam_google_authenticator_demo.o pam_google_authenticator.c
+gcc -g   -rdynamic -o demo demo.o pam_google_authenticator_demo.o base32.o hmac.o sha1.o  -ldl
+gcc -DTESTING --std=gnu99 -Wall -O2 -g -fPIC -c  -fvisibility=hidden        \
+              -o pam_google_authenticator_testing.o pam_google_authenticator.c
+gcc -shared -g   -o pam_google_authenticator_testing.so pam_google_authenticator_testing.o base32.o hmac.o sha1.o -lpam
+gcc --std=gnu99 -Wall -O2 -g -fPIC -c  -fvisibility=hidden  -o pam_google_authenticator_unittest.o pam_google_authenticator_unittest.c
+pam_google_authenticator_unittest.c: In function ‘pam_get_item’:
+pam_google_authenticator_unittest.c:79:36: warning: argument to ‘sizeof’ in ‘memcpy’ call is the same expression as the source; did you mean to remove the addressof? [-Wsizeof-pointer-memaccess]
+       memcpy(item, &service, sizeof(&service));
+                                    ^
+pam_google_authenticator_unittest.c:84:33: warning: argument to ‘sizeof’ in ‘memcpy’ call is the same expression as the source; did you mean to remove the addressof? [-Wsizeof-pointer-memaccess]
+       memcpy(item, &user, sizeof(&user));
+                                 ^
+gcc -g   -rdynamic -o pam_google_authenticator_unittest pam_google_authenticator_unittest.o base32.o hmac.o sha1.o -lc  -ldl
+```
+
+Install binaries
+```
+[root@2fcosrad7 libpam]# make install
+```
+
+Results with:
+```
+cp pam_google_authenticator.so /lib64/security
+cp google-authenticator /usr/local/bin
+```
+
+###Setup User
+On-board the user using su and google-authenticator command.
+```
+[root@2fcosrad7 ~]# su - richard@2factor.net
+Last login: Tue May 12 20:27:41 EDT 2015 from 172.16.1.1 on pts/1
+[richard@2factor.net@2fcosrad7 ~]$ google-authenticator
+```
+
+Responding with `y` to queries results with:
+```
+Do you want authentication tokens to be time-based (y/n) y
+https://www.google.com/chart?chs=200x200&chld=M|0&cht=qr&chl=otpauth://totp/richard@2factor.net@2fcosrad7.2factor.net%3Fsecret%3DFRL4H7J4OOCY4QGA
+
+[QR image]
+                                                                               
+Your new secret key is: FRL4H7J4OOCY4QGA
+Your verification code is 131105
+Your emergency scratch codes are:
+  86104574
+  16057979
+  31558510
+  31258658
+  14698995
+
+Do you want me to update your "/home/2factor.net/richard/.google_authenticator" file (y/n) y
+
+Do you want to disallow multiple uses of the same authentication
+token? This restricts you to one login about every 30s, but it increases
+your chances to notice or even prevent man-in-the-middle attacks (y/n) y
+
+By default, tokens are good for 30 seconds and in order to compensate for
+possible time-skew between the client and the server, we allow an extra
+token before and after the current time. If you experience problems with poor
+time synchronization, you can increase the window from its default
+size of 1:30min to about 4min. Do you want to do so (y/n) y
+
+If the computer that you are logging into isn't hardened against brute-force
+login attempts, you can enable rate-limiting for the authentication module.
+By default, this limits attackers to no more than 3 login attempts every 30s.
+Do you want to enable rate-limiting (y/n) y
+```
+
+###Install Google Authenticator
+Obtain Google Authenticator app for your mobile device via Google Play Store and setup using your secrete key, e.g. FRL4H7J4OOCY4QGA.
+
+###Sign-in Process
+1.
+1. 
+1.
