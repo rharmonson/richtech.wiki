@@ -521,7 +521,7 @@ Use 'ctrl+c' to kill the radiusd process.
 ```
 
 ###Update clients.conf
-Update the /etc/raddb/clients.conf file with an appropriate password for local connections. Change the default "testing123" with 12 to 16 upper and lower case characters, numbers, and symbols.
+Update the /etc/raddb/clients.conf file with an appropriate password for all secrets including the `localhost` connection. For example, change the default localhost from "testing123" to a secret with 12 to 16 upper and lower case characters, numbers, and symbols.
 ```
 [root@2fcosrad7 ~]# vi /etc/raddb/clients.conf
 ```
