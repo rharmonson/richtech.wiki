@@ -478,7 +478,7 @@ session    include      password-auth
 ```
 
 ##Test FreeRADIUS with SSSD & Google Authenticator
-Using the radtest utility, enter the user richard@2factor.net which is a member of vpnusers followed with both.
+Using the radtest utility, enter the user `richard@2factor.net` which is a member of vpnusers followed with both.
 ```
 radtest <username> (<active directory pasword><google_authenticator emergency code>) localhost 0 testing123
 ```
@@ -538,7 +538,7 @@ For the purpose of this tutorial, my Network Access Server (NAS) is PulseSecure 
 After configuration of the NAS--I will not illustrate the configuration, but, obviously, use "radius," connect to the login portal.
 
 ###Log-in process
-1. For user, enter "richard@2factor.net"
+1. For user, enter `richard@2factor.net`
 1. For password, enter [<active_directory_password>+<google_authenticator_otp_token>]
 
 If all goes well, you should successfully login.
