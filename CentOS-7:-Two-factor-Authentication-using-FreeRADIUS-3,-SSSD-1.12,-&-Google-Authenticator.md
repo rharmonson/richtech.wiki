@@ -189,5 +189,122 @@ A "Received Access-Accept" should be the response, otherwise you will receive a 
 
 ##SSSD
 
+###Install SSSD
+```
+[root@2fcosrad7 ~]# yum install sssd realmd adcli
+```
+
+Results with
+```
+================================================================================
+ Package                Arch        Version                  Repository    Size
+================================================================================
+Installing:
+ adcli                  x86_64      0.7.5-4.el7              base          96 k
+ realmd                 x86_64      0.14.6-6.el7             base         234 k
+ sssd                   x86_64      1.12.2-58.el7_1.6        updates       79 k
+Installing for dependencies:
+ PackageKit-glib        x86_64      0.8.9-11.el7.centos      base         124 k
+ bind-libs              x86_64      32:9.9.4-18.el7_1.1      updates      1.0 M
+ bind-utils             x86_64      32:9.9.4-18.el7_1.1      updates      199 k
+ c-ares                 x86_64      1.10.0-3.el7             base          78 k
+ cups-libs              x86_64      1:1.6.3-17.el7           base         354 k
+ cyrus-sasl-gssapi      x86_64      2.1.26-17.el7            base          40 k
+ libarchive             x86_64      3.1.2-7.el7              base         317 k
+ libbasicobjects        x86_64      0.1.1-24.el7             base          24 k
+ libcollection          x86_64      0.6.2-24.el7             base          40 k
+ libdhash               x86_64      0.4.3-24.el7             base          27 k
+ libini_config          x86_64      1.1.0-24.el7             base          50 k
+ libipa_hbac            x86_64      1.12.2-58.el7_1.6        updates       85 k
+ libldb                 x86_64      1.1.17-2.el7             base         122 k
+ libnfsidmap            x86_64      0.25-11.el7              base          46 k
+ libpath_utils          x86_64      0.2.1-24.el7             base          27 k
+ libref_array           x86_64      0.1.4-24.el7             base          26 k
+ libsmbclient           x86_64      4.1.12-21.el7_1          base         120 k
+ libsss_idmap           x86_64      1.12.2-58.el7_1.6        updates       90 k
+ libsss_nss_idmap       x86_64      1.12.2-58.el7_1.6        updates       89 k
+ libtdb                 x86_64      1.3.0-1.el7              base          44 k
+ libtevent              x86_64      0.9.21-3.el7             base          31 k
+ libwbclient            x86_64      4.1.12-21.el7_1          base          89 k
+ oddjob                 x86_64      0.31.5-4.el7             base          69 k
+ oddjob-mkhomedir       x86_64      0.31.5-4.el7             base          38 k
+ psmisc                 x86_64      22.20-8.el7              base         140 k
+ pytalloc               x86_64      2.1.1-1.el7              base          13 k
+ python-sssdconfig      noarch      1.12.2-58.el7_1.6        updates      111 k
+ samba-common           x86_64      4.1.12-21.el7_1          base         708 k
+ samba-libs             x86_64      4.1.12-21.el7_1          base         4.3 M
+ sssd-ad                x86_64      1.12.2-58.el7_1.6        updates      184 k
+ sssd-client            x86_64      1.12.2-58.el7_1.6        updates      142 k
+ sssd-common            x86_64      1.12.2-58.el7_1.6        updates      1.0 M
+ sssd-common-pac        x86_64      1.12.2-58.el7_1.6        updates      118 k
+ sssd-ipa               x86_64      1.12.2-58.el7_1.6        updates      220 k
+ sssd-krb5              x86_64      1.12.2-58.el7_1.6        updates      115 k
+ sssd-krb5-common       x86_64      1.12.2-58.el7_1.6        updates      174 k
+ sssd-ldap              x86_64      1.12.2-58.el7_1.6        updates      195 k
+ sssd-proxy             x86_64      1.12.2-58.el7_1.6        updates      112 k
+
+Transaction Summary
+================================================================================
+Install  3 Packages (+38 Dependent packages)
+
+Total download size: 11 M
+Installed size: 31 M
+Is this ok [y/d/N]:
+```
+
+Join host, 2fcosrad7, to domain 2factor.net. You can also use `-U` to specify an administrator account. Use man to review options including specifying OU to create the computer object.
+```
+[root@2fcosrad7 ~]# realm join 2factor.net
+Password for Administrator:
+```
+
+After you provide valid credentials with the appropriate privileges, a computer object and DDNS record are created.
+
+Specify existing Active Directory group vpnusers.
+```
+realm permit -g vpnusers
+```
+
+Alternatively, you use --group versus -g
+
+###Test SSSD
+
+Utilize a group member, richard, of vpnusers to login at the console or SSH.
+```
+CentOS Linux 7 (Core)
+Kernel 3.10.0-229.1.2.el7.x86_64 on an x86_64
+
+2fcosrad7 login: richard@2factor.net
+Password:
+Creating home directory for richard@2factor.net.
+[richard@2factor.net@2fcosrad7 ~]$
+```
+
+Done.
+
+###Test SSSD & RADIUS
+
+Start FreeRADIUS in debug mode:
+```
+[root@2fcosrad7 ~]# radiusd -X
+```
+
+Open another shell and use the `radtest` utility and use an Active Directory user that is a member of the group vpnusers.
+```
+[root@2fcosrad7 ~]# radtest richard@2factor.net Password1 localhost 0 testing123
+```
+
+Results should containt `Access-Accept` otherwise, backup and check your work.
+```
+Sending Access-Request Id 251 from 0.0.0.0:53104 to 127.0.0.1:1812
+        User-Name = 'richard@2factor.net'
+        User-Password = 'Password1'
+        NAS-IP-Address = 172.16.1.25
+        NAS-Port = 0
+        Message-Authenticator = 0x00
+Received Access-Accept Id 251 from 127.0.0.1:1812 to 127.0.0.1:53104 length 20
+```
+
+Success results with "Received Access-Accept."
 
 ##Google Authenticator
