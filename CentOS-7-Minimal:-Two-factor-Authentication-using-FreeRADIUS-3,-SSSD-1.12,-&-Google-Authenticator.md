@@ -1,4 +1,4 @@
-#CentOS 7 Minimal: Two-factor Authenticatyion using FreeRADIUS 3, SSSD 1.12, & Google Authenticator
+#CentOS 7 Minimal: Two-factor Authentication using FreeRADIUS 3, SSSD 1.12, & Google Authenticator
 
 Before beginning, you will need to complete a minimal installation of CentOS 7 build 1503 or RHEL 7.1 and update. You can use my guide found at the URL below. Note the instruction to configure Extra Packages for Enterprise Linux (EPEL) repository is not a requirement.
 
