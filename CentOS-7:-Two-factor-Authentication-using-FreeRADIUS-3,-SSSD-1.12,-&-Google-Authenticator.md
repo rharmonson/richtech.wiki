@@ -488,6 +488,9 @@ In my case
 ```
 radtest richard@2factor.net Password186104574 localhost 0 testing123
 ```
+
+Results with
+```
 [root@2fcosrad7 ~]# radtest richard@2factor.net Password186104574 localhost 0 testing123
 Sending Access-Request Id 134 from 0.0.0.0:38338 to 127.0.0.1:1812
         User-Name = 'richard@2factor.net'
@@ -527,7 +530,7 @@ Ask your Active Directory administrator to move the computer object for your Fre
 ###Something else I forgot..
 
 ##Install Google Authenticator App
-Obtain Google Authenticator App for your mobile device via Google Play Store and setup using your secret key, e.g. FRL4H7J4OOCY4QGA.
+Obtain Google Authenticator App for your mobile device via Google Play Store and setup using your secret key, e.g. `FRL4H7J4OOCY4QGA`.
 
 ##Test with NAS
 For the purpose of this tutorial, my Network Access Server (NAS) is PulseSecure SSL VPN solution, formerly known as Juniper, and its IP address is 172.16.1.23. Above we created the connection under the section titled "FreeRADIUS configuration" using configuration file clients.conf.
@@ -538,6 +541,6 @@ After configuration of the NAS--I will not illustrate the configuration, but, ob
 1. For user, enter "richard@2factor.net"
 1. For password, enter [<active_directory_password>+<google_authenticator_otp_token>]
 
-If all goes well, you should see successfully login.
+If all goes well, you should successfully login.
 
 ##Done!
