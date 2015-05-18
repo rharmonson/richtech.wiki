@@ -349,7 +349,7 @@ Is this ok [y/d/N]:
 
 ###Obtain Source
 
-Note we are current in root's home or `~`
+Note the current directory is root's home or `~`
 ```
 [root@2fcosrad7 ~]# git clone https://code.google.com/p/google-authenticator/
 ```
