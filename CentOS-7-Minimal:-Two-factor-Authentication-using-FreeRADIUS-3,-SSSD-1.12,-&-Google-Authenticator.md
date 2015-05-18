@@ -10,8 +10,17 @@ Before beginning, you will need to complete a minimal installation of CentOS 7 b
 Consistent and accurate time is a key requirement for the operation of the proposed solution. The FreeRADIUS host will be utilizing SSSD integration with Active Directory and as such both must have the same time. In addition, Google Authenticator service and the device with the Google Authenticator App must have consistent time as well if using time based One Time Passwords (OTP). If problems occur during this tutorial with either SSSD or Google Authenticator, verify time is correct.
 ***
 
-##FreeRADIUS
+##Architecture Overview
+(insert diagram here)
 
+##Components
+* CentOS 7 (1503) or Red Hat Enterprise Linux 7.1 Minimal
+* FreeRADIUS
+* System Security Services Daemon (SSSD)
+* Google Authenticator Pam Library, Service, & APP
+* Pluggable Authentication Module (PAM)
+
+##FreeRADIUS
 
 ###Install FreeRADIUS
 ```
