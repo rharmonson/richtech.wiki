@@ -526,7 +526,7 @@ Update the /etc/raddb/clients.conf file with an appropriate password for local c
 ```
 
 ###Enable and start radiusd service.
-You killed any prior instances of radiusd you used for testing, right?
+You killed prior instances of radiusd used for testing, right?
 ```
 [root@2fcosrad7 ~]# systemctl enable radiusd
 ln -s '/usr/lib/systemd/system/radiusd.service' '/etc/systemd/system/multi-user.target.wants/radiusd.service'
