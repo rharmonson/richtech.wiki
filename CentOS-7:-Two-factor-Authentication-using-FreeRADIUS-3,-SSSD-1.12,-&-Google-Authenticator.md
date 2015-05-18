@@ -126,7 +126,7 @@ Configure clients.conf
 [root@2fcosrad7 ~]# vi /etc/raddb/clients.conf
 ```
 
-Add the following above "client localhost {" where the IP address is the client or VPN solution, e.g. Juniper SSL or SoftEther:
+Add the following above "client localhost {" where the IP address is the client or VPN solution, e.g. Juniper SSL or SoftEther. Don't use my example "secret123" but a shared secret with 12 to 16 upper and lower case characters, numbers, and symbols.
 ```
 client 172.16.1.23 {
         ipaddr = 172.16.1.23
@@ -402,7 +402,7 @@ pam_google_authenticator_unittest.c:84:33: warning: argument to ‘sizeof’ in 
 gcc -g   -rdynamic -o pam_google_authenticator_unittest pam_google_authenticator_unittest.o base32.o hmac.o sha1.o -lc  -ldl
 ```
 
-Install binaries
+###Install binaries
 ```
 [root@2fcosrad7 libpam]# make install
 ```
@@ -454,11 +454,90 @@ login attempts, you can enable rate-limiting for the authentication module.
 By default, this limits attackers to no more than 3 login attempts every 30s.
 Do you want to enable rate-limiting (y/n) y
 ```
+##PAM
+The radiusd pam file needs to be configured to utilize both SSSD and Google Authenticator.
 
-###Install Google Authenticator
-Obtain Google Authenticator app for your mobile device via Google Play Store and setup using your secrete key, e.g. FRL4H7J4OOCY4QGA.
+Below is the default radiusd pam file
+```
+#%PAM-1.0
+auth       include     password-auth
+account    required    pam_nologin.so
+account    include     password-auth
+password   include     password-auth
+session    include     password-auth
+```
 
-###Sign-in Process
-1.
-1. 
-1.
+Edit and save the file
+```
+#%PAM-1.0
+auth       requisite    pam_google_authenticator.so forward_pass
+auth       required     pam_sss.so use_first_pass
+account    required     pam_nologin.so
+account    include      password-auth
+session    include      password-auth
+```
+
+##Test FreeRADIUS with SSSD & Google Authenticator
+Using the radtest utility, enter the user richard@2factor.net which is a member of vpnusers followed with both.
+```
+radtest <username> (<active directory pasword><google_authenticator emergency code>) localhost 0 testing123
+```
+
+In my case
+
+```
+radtest richard@2factor.net Password186104574 localhost 0 testing123
+```
+[root@2fcosrad7 ~]# radtest richard@2factor.net Password186104574 localhost 0 testing123
+Sending Access-Request Id 134 from 0.0.0.0:38338 to 127.0.0.1:1812
+        User-Name = 'richard@2factor.net'
+        User-Password = 'Password186104574'
+        NAS-IP-Address = 172.16.1.25
+        NAS-Port = 0
+        Message-Authenticator = 0x00
+Received Access-Accept Id 134 from 127.0.0.1:1812 to 127.0.0.1:38338 length 20
+```
+
+Use 'ctrl+c' to kill the radiusd process.
+
+##Finish Up!
+
+###Delete local test user, raduser
+```
+[root@2fcosrad7 ~]# userdel -r raduser
+```
+
+###Update clients.conf
+Update the /etc/raddb/clients.conf file with an appropriate password for local connections. Change the default "testing123" with 12 to 16 upper and lower case characters, numbers, and symbols.
+```
+[root@2fcosrad7 ~]# /etc/raddb/clients.conf
+```
+
+###Enable and start radiusd service.
+You killed any prior instances of radiusd you used for testing, right?
+```
+[root@2fcosrad7 ~]# systemctl enable radiusd
+ln -s '/usr/lib/systemd/system/radiusd.service' '/etc/systemd/system/multi-user.target.wants/radiusd.service'
+[root@2fcosrad7 ~]# systemctl start radiusd
+```
+
+###Move Computer Object
+Ask your Active Directory administrator to move the computer object for your FreeRADIUS host from "Computers" to the correct Active Directory Organization Unit. It's probably not "Computers" and share it is a Linux host for she or he may create a new ones just for your Linux hosts.
+
+###Something else I forgot..
+
+##Install Google Authenticator App
+Obtain Google Authenticator App for your mobile device via Google Play Store and setup using your secret key, e.g. FRL4H7J4OOCY4QGA.
+
+##Test with NAS
+For the purpose of this tutorial, my Network Access Server (NAS) is PulseSecure SSL VPN solution, formerly known as Juniper, and its IP address is 172.16.1.23. Above we created the connection under the section titled "FreeRADIUS configuration" using configuration file clients.conf.
+
+After configuration of the NAS--I will not illustrate the configuration, but, obviously, use "radius," connect to the login portal.
+
+###Log-in process
+1. For user, enter "richard@2factor.net"
+1. For password, enter [<active_directory_password>+<google_authenticator_otp_token>]
+
+If all goes well, you should see successfully login.
+
+##Done!
