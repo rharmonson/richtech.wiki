@@ -178,7 +178,7 @@ Reply-Message = "Your account has been disabled."
 DEFAULT Auth-Type := PAM
 ```
 
-###Test with UNIX account
+###Test FreeRADIUS with an UNIX account
 
 Start radiusd in debug mode
 ```
@@ -301,8 +301,6 @@ Password:
 Creating home directory for richard@2factor.net.
 [richard@2factor.net@2fcosrad7 ~]$
 ```
-
-Done.
 
 ###Test SSSD & RADIUS
 
@@ -476,6 +474,38 @@ login attempts, you can enable rate-limiting for the authentication module.
 By default, this limits attackers to no more than 3 login attempts every 30s.
 Do you want to enable rate-limiting (y/n) y
 ```
+
+##SELinux
+By default SELinux is set to "enforcing" which will prevent access for the FreeRadius service, radiusd, accessing user directories. However, radiusd needs access to `~/.google-authenticator` and as such we need to temporary change from "enforcing" to "permissive" for testing.
+
+View current SELinux mode using `getenforce`
+```
+[root@2fcosrad7 ~]# getenforce
+Enforcing
+```
+
+or alternatively using `sestatus`
+```
+[root@2fcosrad7 ~]# sestatus
+SELinux status:                 enabled
+SELinuxfs mount:                /sys/fs/selinux
+SELinux root directory:         /etc/selinux
+Loaded policy name:             targeted
+Current mode:                   enforcing
+Mode from config file:          enforcing
+Policy MLS status:              enabled
+Policy deny_unknown status:     allowed
+Max kernel policy version:      28
+
+```
+
+Set SELinux to "permissive" in memory. On next boot or restart of SELinux it will revert to the the setting in /etc/selinux/config.
+```
+[root@2fcosrad7 ~]# setenforce permissive
+[root@2fcosrad7 ~]# getenforce
+Permissive
+```
+
 ##PAM
 The radiusd pam file needs to be configured to utilize both SSSD and Google Authenticator.
 
