@@ -185,6 +185,8 @@ Start radiusd in debug mode
 [root@2fcosrad7 ~]# radiusd -X
 ```
 
+Open a additional shell or SSH.
+
 Create user
 ```
 [root@2fcosrad7 ~]# useradd raduser
@@ -195,7 +197,7 @@ Retype new password:
 passwd: all authentication tokens updated successfully.
 ```
 
-Use radtest from radiusd-util package using a local unix account.
+Use radtest from radiusd-util package using the local unix account, raduser.
 ```
 [root@2fcosrad7 ~]# radtest raduser Password1 localhost 0 testing123
 Sending Access-Request Id 194 from 0.0.0.0:39289 to 127.0.0.1:1812
@@ -274,7 +276,7 @@ Installed size: 31 M
 Is this ok [y/d/N]:
 ```
 
-Join host, 2fcosrad7, to domain 2factor.net. You can also use `-U` to specify an administrator account. Use man to review options including specifying OU to create the computer object.
+Join host, 2fcosrad7, to domain 2factor.net. You can also use `-U` to specify an administrator account. Use man to review options including specifying the OU to create the computer object.
 ```
 [root@2fcosrad7 ~]# realm join 2factor.net
 Password for Administrator:
@@ -282,7 +284,9 @@ Password for Administrator:
 
 After you provide valid credentials with the appropriate privileges, a computer object and DDNS record are created.
 
-Specify existing Active Directory group vpnusers.
+It is a good idea to limit what users cans access using a Active Directory through the use of a Active Directory user groups. I created a group called vpnusers.
+
+Specify an existing Active Directory group, e.g. vpnusers.
 ```
 realm permit -g vpnusers
 ```
