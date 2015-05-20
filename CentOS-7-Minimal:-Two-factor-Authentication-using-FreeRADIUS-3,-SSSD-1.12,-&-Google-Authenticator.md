@@ -533,9 +533,6 @@ Set SELinux to "permissive" in memory. On next boot or restart of SELinux it wil
 Permissive
 ```
 
-##Firewall
-(Update firewall to permist 1812, etc.)
-
 ##Test FreeRADIUS with SSSD & Google Authenticator
 Using the radtest utility, enter the user `richard@2factor.net` which is a member of vpnusers followed with both.
 ```
@@ -562,6 +559,15 @@ Received Access-Accept Id 134 from 127.0.0.1:1812 to 127.0.0.1:38338 length 20
 
 Use 'ctrl+c' to kill the radiusd process.
 
+##Firewall
+
+References:
+```
+https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Security_Guide/sec-Using_Firewalls.html
+```
+
+
+
 ##Finish Up!
 
 ###Delete local test user, raduser
@@ -586,8 +592,8 @@ ln -s '/usr/lib/systemd/system/radiusd.service' '/etc/systemd/system/multi-user.
 ###Move FreeRADIUS Computer Object
 Ask your Active Directory administrator to move the computer object for your FreeRADIUS host from "Computers" to the correct Active Directory Organization Unit (OU). It's probably not "Computers" and share it is a Linux host for she or he may create a new OU for Linux hosts.
 
-###Update `sssd.conf`
-Revise sssd.conf to remove unneeded services. For example, if you don't want Active Directory credentials to connect using SSH, remove `ssh` from the "services" under the "[sssd]" stanza. You will need to investigate using man and googling to hardened sssd.
+###Harden SSSD
+(tbd)
 
 ###SELinux
 (How to create an SELinux module to set to enforcing)
