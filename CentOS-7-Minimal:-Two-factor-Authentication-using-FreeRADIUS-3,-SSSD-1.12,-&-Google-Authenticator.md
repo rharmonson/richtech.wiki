@@ -608,8 +608,10 @@ Reload rules otherwise the above command will not take effect without a reboot.
 [root@2fcosrad7 ~]# firewall-cmd --reload
 ```
 
-List rules for the default zone, public. Note the addition of "radius."
+List rules for the default zone, public. Note the addition of "radius" for `--list-service` or, alternatively, `--list-all`.
 ```
+[root@2fcosrad7 ~]# firewall-cmd --list-service --zone=public
+dhcpv6-client radius ssh
 [root@2fcosrad7 ~]# firewall-cmd --zone=public --list-all
 public (default, active)
   interfaces: eno16777728
