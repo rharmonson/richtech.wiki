@@ -20,8 +20,13 @@ Consistent and accurate time is a key requirement for the operation of the propo
 * Google Authenticator Pam Library, Service, & APP
 * Pluggable Authentication Module (PAM)
 
-##Firewall port & protocol requirements
-(tbd)
+##Firewall Requirements
+* radius          1812/tcp                # Radius
+* radius          1812/udp                # Radius
+* radius-acct     1813/tcp                # Radius Accounting
+* radius-acct     1813/udp                # Radius Accounting
+* radsec          2083/tcp                # Secure Radius Service
+* radsec          2083/udp                # Secure Radius Service
 
 ##FreeRADIUS
 
@@ -560,6 +565,63 @@ Received Access-Accept Id 134 from 127.0.0.1:1812 to 127.0.0.1:38338 length 20
 Use 'ctrl+c' to kill the radiusd process.
 
 ##Firewall
+The assumption is you have not disabled or stoped the firewall. If you have, execute the following two command.
+```
+[root@2fcosrad7 ~]# systemctl enable firewalld
+[root@2fcosrad7 ~]# systemctl start firewalld
+```
+
+Determine default zone.
+```
+[root@2fcosrad7 ~]# firewall-cmd --get-default-zone
+public
+```
+
+List current rules for public zone.
+```
+[root@2fcosrad7 ~]# firewall-cmd --zone=public --list-all
+public (default, active)
+  interfaces: eno16777728
+  sources:
+  services: dhcpv6-client ssh
+  ports:
+  masquerade: no
+  forward-ports:
+  icmp-blocks:
+  rich rules:
+```
+
+List available services. Note "radius."
+```
+[root@2fcosrad7 ~]# firewall-cmd --get-services | grep rad
+RH-Satellite-6 amanda-client bacula bacula-client dhcp dhcpv6 dhcpv6-client dns ftp high-availability http https imaps ipp ipp-client ipsec kerberos kpasswd ldap ldaps libvirt libvirt-tls mdns mountd ms-wbt mysql nfs ntp openvpn pmcd pmproxy pmwebapi pmwebapis pop3s postgresql proxy-dhcp radius rpc-bind samba samba-client smtp ssh telnet tftp tftp-client transmission-client vnc-server wbem-https
+```
+
+Permit Radius ports and protocols for public zone.
+```
+[root@2fcosrad7 ~]# firewall-cmd --permanent --zone=public --add-service=radius
+success
+```
+
+Reload rules otherwise the above command will not take effect without a reboot.
+```
+[root@2fcosrad7 ~]# firewall-cmd --reload
+```
+
+List rules for the default zone, public. Note the addition of "radius."
+```
+[root@2fcosrad7 ~]# firewall-cmd --zone=public --list-all
+public (default, active)
+  interfaces: eno16777728
+  sources:
+  services: dhcpv6-client radius ssh
+  ports:
+  masquerade: no
+  forward-ports:
+  icmp-blocks:
+  rich rules:
+```
+
 
 References:
 ```
