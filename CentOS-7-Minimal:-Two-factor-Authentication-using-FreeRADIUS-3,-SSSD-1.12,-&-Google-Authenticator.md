@@ -656,6 +656,70 @@ ln -s '/usr/lib/systemd/system/radiusd.service' '/etc/systemd/system/multi-user.
 ###Move FreeRADIUS Computer Object
 Ask your Active Directory administrator to move the computer object for your FreeRADIUS host from "Computers" to the correct Active Directory Organization Unit (OU). It's probably not "Computers" and share it is a Linux host for she or he may create a new OU for Linux hosts.
 
+###Enable FreeRADIUS Logs
+By default, logs are not enabled.
+
+Update the sites-enabled/default to log accounting information.
+```
+[root@2fcosrad7 ~]# vi /etc/raddb/sites-enabled/default
+```
+
+From the authorize section in /etc/raddb/sites-enabled/default file:
+```
+[root@2fcosrad7 ~]# vi /etc/raddb/sites-enabled/default
+
+        #
+        #  If you want to have a log of authentication requests,
+        #  un-comment the following line, and the 'detail auth_log'
+        #  section, above.
+#       auth_log
+```
+
+Update to
+```
+        auth_log
+```
+
+
+From the post-auth section in /etc/raddb/sites-enabled/default file:
+```
+        #
+        #  If you want to have a log of authentication replies,
+        #  un-comment the following line, and the 'detail reply_log'
+        #  section, above.
+#       reply_log
+```
+
+Update to
+```
+        reply_log
+```
+
+There is a dependency on the /etc/raddb/mods-enabled/detail.log, however, by default no changes need to be made.
+
+Restart FreeRADIUS
+```
+[root@2fcosrad7 ~]# systemctl restart radiusd
+```
+
+Login via you NAS, SSL VPN, and verify logs are generated.
+```
+[root@2fcosrad7 ~]# ls /var/log/radius/radacct/
+172.16.1.23
+[root@2fcosrad7 ~]# ls /var/log/radius/radacct/172.16.1.23/
+auth-detail-20150520  reply-detail-20150520
+[root@2fcosrad7 ~]# cat /var/log/radius/radacct/172.16.1.23/auth-detail-20150520
+Wed May 20 17:01:13 2015
+        Packet-Type = Access-Request
+        NAS-Identifier = '172.16.1.23'
+        User-Name = 'richard@2factor.net'
+        Tunnel-Client-Endpoint:0 = '172.16.1.1'
+        NAS-IP-Address = 172.16.1.23
+        NAS-Port = 0
+        Acct-Session-Id = 'richard@2factor.net(2frad user realm)\"Wed May 20 17:01:13 2015\"/l0aCMuI'
+        Event-Timestamp = 'May 20 2015 17:01:13 PDT'
+```
+
 ###Harden SSSD
 (tbd)
 
