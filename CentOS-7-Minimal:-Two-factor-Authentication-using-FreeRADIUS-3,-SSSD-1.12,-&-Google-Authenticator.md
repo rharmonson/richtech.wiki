@@ -726,6 +726,32 @@ Wed May 20 17:01:13 2015
 ###SELinux
 (How to create an SELinux module to set to enforcing)
 
+###Package Capture
+Once you have a working solution, I feel it is invaluable to capture a user login for comparison when things break in the future. This is how I do it.
+
+Display available adapters
+```
+[root@2fcosrad7 ~]# tcpdump -D
+1.nflog (Linux netfilter log (NFLOG) interface)
+2.nfqueue (Linux netfilter queue (NFQUEUE) interface)
+3.eno16777728
+4.any (Pseudo-device that captures on all interfaces)
+5.lo
+```
+
+Capture the transactions and write to file.
+```
+[root@2fcosrad7 ~]# tcpdump -i eno16777728 -w ~/radiusd.cap
+tcpdump: listening on eno16777728, link-type EN10MB (Ethernet), capture size 65535 bytes
+^C279 packets captured
+280 packets received by filter
+0 packets dropped by kernel
+```
+
+*Note* the ^C above which is `ctrl+c` to stop the tcpdump process.
+
+Now using scp or winscp, copy the capture to a workstation for analysis using Wireshark or you favorite package analysis tool.
+
 ###Something else I forgot..
 
 ##Install Google Authenticator App
