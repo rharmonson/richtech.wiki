@@ -11,7 +11,7 @@ Consistent and accurate time is a key requirement for the operation of the propo
 ***
 
 ##Architecture Overview
-![Architecture Diagram](https://cloud.githubusercontent.com/assets/7966126/7760742/46074c34-ffd3-11e4-9220-9094cebf6198.jpg)
+![Architecture Diagram](https://cloud.githubusercontent.com/assets/7966126/7761484/365419ae-ffdb-11e4-9bad-4aa043d2c427.jpg)
 
 ##Components
 * CentOS 7 (1503) or Red Hat Enterprise Linux 7.1 Minimal
