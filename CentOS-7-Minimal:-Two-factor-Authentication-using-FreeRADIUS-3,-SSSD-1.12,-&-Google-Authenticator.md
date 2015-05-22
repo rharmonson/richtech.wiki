@@ -730,7 +730,71 @@ Wed May 20 17:01:13 2015
 (tbd)
 
 ###SELinux
-(How to create an SELinux module to set to enforcing)
+We set SELinux to permissive at the beginning of this tutorial. Not a best practice. If we create a new SELinux policy package called "radius-gauth" to permit radiusd to access user's `.google-authenticator`, SELinux can be set to enforcing, thus hardning our radius host.
+
+Install SELinux utilities
+```
+[root@2fcosrad7 ~]# yum install policycoreutils-python
+```
+
+Results with
+```
+================================================================================
+ Package                      Arch         Version             Repository  Size
+================================================================================
+Installing:
+ policycoreutils-python       x86_64       2.2.5-15.el7        base       434 k
+Installing for dependencies:
+ audit-libs-python            x86_64       2.4.1-5.el7         base        69 k
+ checkpolicy                  x86_64       2.1.12-6.el7        base       247 k
+ libcgroup                    x86_64       0.41-8.el7          base        64 k
+ libsemanage-python           x86_64       2.1.10-16.el7       base        94 k
+ python-IPy                   noarch       0.75-6.el7          base        32 k
+ setools-libs                 x86_64       3.3.7-46.el7        base       485 k
+
+Transaction Summary
+================================================================================
+Install  1 Package (+6 Dependent packages)
+
+Total download size: 1.4 M
+Installed size: 4.5 M
+Is this ok [y/d/N]:
+```
+
+With our previous testing and SELinux set to "permissive," we have audit entries in audit.log. If you disabled SELinux, you will need to set to permissive, login using Google Authentication via radiusd, then follow the example below.
+```
+[root@2fcosrad7 ~]# sudo grep radiusd /var/log/audit/audit.log | audit2allow -M radiusd-gauth
+```
+
+Results with
+```
+******************** IMPORTANT ***********************
+To make this policy package active, execute:
+
+semodule -i radiusd-gauth.pp
+```
+
+Activate the policy package
+```
+semodule -i radiusd-gauth.pp
+```
+
+Update SELinux to enforce
+```
+$ sudo vi /etc/selinux/config
+```
+
+Change `SELINUX = permissive` to
+```
+SELINUX = enforce
+```
+
+Set the current session to enforce using the command below or reboot.
+```
+$ sudo setenforce 1
+```
+
+Test and verify radiusd can successfully access user home directories for `.google-authenticator`.
 
 ###Package Capture
 Once you have a working solution, I feel it is invaluable to capture a user login for comparison when things break in the future. This is how I do it.
