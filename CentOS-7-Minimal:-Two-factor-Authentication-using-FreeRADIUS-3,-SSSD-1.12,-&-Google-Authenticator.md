@@ -101,6 +101,12 @@ Is this ok [y/d/N]:
 
 ###Configure FreeRADIUS
 
+***
+**Note!**
+
+This solution's use of FreeRADIUS must run as root to access the .google-authenticator in the user's home directory. Verified by changing user back to radiusd and testing to verify authentication breaks on May 21, 2015. Ick!
+***
+
 Edit radiusd.conf
 ```
 [root@2fcosrad7 ~]# vi /etc/raddb/radiusd.conf
