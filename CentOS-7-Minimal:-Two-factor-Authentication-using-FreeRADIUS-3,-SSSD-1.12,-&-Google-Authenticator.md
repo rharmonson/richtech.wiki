@@ -529,7 +529,6 @@ Mode from config file:          enforcing
 Policy MLS status:              enabled
 Policy deny_unknown status:     allowed
 Max kernel policy version:      28
-
 ```
 
 Set SELinux to "permissive" in memory. On next boot or restart of SELinux it will revert to the the setting in /etc/selinux/config.
@@ -794,6 +793,13 @@ Set the current session to enforce using the command below or reboot.
 ```
 $ sudo setenforce 1
 ```
+
+Disabling or enabling a module
+Use `-d` or `-e` to disable or enable a module, respectively.
+```
+semanage module -d radiusd-gauth
+```
+
 ***
 **DOES NOT WORK**
 
