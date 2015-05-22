@@ -771,17 +771,17 @@ Results with
 ******************** IMPORTANT ***********************
 To make this policy package active, execute:
 
-semodule -i radiusd-gauth.pp
+[root@2fcosrad7 ~]# semodule -i radiusd-gauth.pp
 ```
 
 Activate the policy package
 ```
-semodule -i radiusd-gauth.pp
+[root@2fcosrad7 ~]# semodule -i radiusd-gauth.pp
 ```
 
 Update SELinux to enforce
 ```
-$ sudo vi /etc/selinux/config
+[root@2fcosrad7 ~]# vi /etc/selinux/config
 ```
 
 Change `SELINUX = permissive` to
@@ -791,13 +791,19 @@ SELINUX = enforce
 
 Set the current session to enforce using the command below or reboot.
 ```
-$ sudo setenforce 1
+[root@2fcosrad7 ~]# setenforce 1
 ```
 
 Disabling or enabling a module
 Use `-d` or `-e` to disable or enable a module, respectively.
 ```
-semanage module -d radiusd-gauth
+[root@2fcosrad7 ~]# semanage module -d radiusd-gauth
+```
+
+Removing a module
+Use `-r` to remove a module
+```
+[root@2fcosrad7 ~]# semanage module -r radiusd-gauth
 ```
 
 ***
