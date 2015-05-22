@@ -763,7 +763,7 @@ Is this ok [y/d/N]:
 
 With our previous testing and SELinux set to "permissive," we have audit entries in audit.log. If you disabled SELinux, you will need to set to permissive, login using Google Authentication via radiusd, then follow the example below.
 ```
-[root@2fcosrad7 ~]# sudo grep radiusd /var/log/audit/audit.log | audit2allow -M radiusd-gauth
+[root@2fcosrad7 ~]# audit2allow -a -M radiusd-gauth
 ```
 
 Results with
@@ -792,6 +792,26 @@ SELINUX = enforce
 Set the current session to enforce using the command below or reboot.
 ```
 $ sudo setenforce 1
+```
+
+Wait! We are not done, yet, due to SSSD.
+Reference:
+```
+http://docs.fedoraproject.org/en-US/Fedora/15/html/Deployment_Guide/chap-SSSD_User_Guide-Setting_Up_SSSD.html
+```
+Due to the custom home directories created with SSSD, we need to update SELinux to reflect customization of `/home/2factor/<user>`.
+
+Execute
+```
+[root@2fcosrad7 sssd]# semanage fcontext -a -e /home /home/2factor.net
+[root@2fcosrad7 sssd]# restorecon -R -v /home/2factor.net
+```
+
+Results with
+```
+restorecon reset /home/2factor.net context unconfined_u:object_r:user_home_dir_t:s0->unconfined_u:object_r:home_root_t:s0
+restorecon reset /home/2factor.net/richard context unconfined_u:object_r:user_home_t:s0->unconfined_u:object_r:user_home_dir_t:s0
+restorecon reset /home/2factor.net/richard/.google_authenticator context system_u:object_r:user_home_t:s0->system_u:object_r:auth_home_t:s0
 ```
 
 Test and verify radiusd can successfully access user home directories for `.google-authenticator` file.
