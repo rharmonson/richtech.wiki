@@ -566,7 +566,7 @@ Received Access-Accept Id 134 from 127.0.0.1:1812 to 127.0.0.1:38338 length 20
 Use 'ctrl+c' to kill the radiusd process.
 
 ##Firewall
-The assumption is you have not disabled or stoped the firewall. If you have, execute the following two command.
+The assumption is you have not disabled or stopped the firewall. If you have, execute the following two command.
 ```
 [root@2fcosrad7 ~]# systemctl enable firewalld
 [root@2fcosrad7 ~]# systemctl start firewalld
