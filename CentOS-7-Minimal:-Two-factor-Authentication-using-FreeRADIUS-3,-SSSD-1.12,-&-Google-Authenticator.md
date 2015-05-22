@@ -730,7 +730,7 @@ Wed May 20 17:01:13 2015
 (tbd)
 
 ###SELinux
-We set SELinux to permissive at the beginning of this tutorial. Not a best practice. If we create a new SELinux policy package called "radius-gauth" to permit radiusd to access user's `.google-authenticator`, SELinux can be set to enforcing, thus hardning our radius host.
+We set SELinux to permissive at the beginning of this tutorial. Not a best practice. If we create a new SELinux policy package called "radius-gauth" to permit radiusd to access user's `.google-authenticator` file, SELinux can be set to enforcing, thus hardning our radius host.
 
 Install SELinux utilities
 ```
@@ -794,7 +794,7 @@ Set the current session to enforce using the command below or reboot.
 $ sudo setenforce 1
 ```
 
-Test and verify radiusd can successfully access user home directories for `.google-authenticator`.
+Test and verify radiusd can successfully access user home directories for `.google-authenticator` file.
 
 ###Package Capture
 Once you have a working solution, I feel it is invaluable to capture a user login for comparison when things break in the future. This is how I do it.
@@ -834,7 +834,7 @@ After configuration of the NAS--I will not illustrate the configuration, but, ob
 
 ###Log-in process
 1. For user, enter `richard@2factor.net`
-1. For password, enter [<active_directory_password>+<google_authenticator_otp_token>]
+1. For password, enter `[<active_directory_password>+<google_authenticator_otp_token>]` or `Password1437247`
 
 If all goes well, you should successfully login.
 
