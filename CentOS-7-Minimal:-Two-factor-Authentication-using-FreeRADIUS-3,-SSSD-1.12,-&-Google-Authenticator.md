@@ -513,7 +513,7 @@ account    include      password-auth
 session    include      password-auth
 ```
 
-##SELinux
+##SELinux = permissive
 By default SELinux is set to "enforcing" which will prevent access for the FreeRadius service, radiusd, accessing user directories. However, radiusd needs access to `~/.google-authenticator` and as such we need to temporary change from "enforcing" to "permissive" for testing.
 
 View current SELinux mode using `getenforce`
@@ -729,7 +729,7 @@ Wed May 20 17:01:13 2015
 ###Harden SSSD
 (tbd)
 
-###SELinux
+###SELinux = enforcing
 We set SELinux to permissive at the beginning of this tutorial. Not a best practice. If we create a new SELinux policy package called "radius-gauth" to permit radiusd to access user's `.google-authenticator` file, SELinux can be set to enforcing, thus hardning our radius host.
 
 Install SELinux utilities
