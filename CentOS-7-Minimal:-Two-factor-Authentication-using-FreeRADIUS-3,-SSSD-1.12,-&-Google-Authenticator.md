@@ -99,7 +99,7 @@ Is this ok [y/d/N]:
 ***
 **Note!**
 
-This solution's use of FreeRADIUS must run as root to access the .google-authenticator in the user's home directory. Verified by changing user back to radiusd and testing to verify authentication breaks on May 21, 2015. Ick!
+This solution's use of FreeRADIUS must run as root to access the .google_authenticator in the user's home directory. Verified by changing user back to radiusd and testing to verify authentication breaks on May 21, 2015. Ick!
 ***
 
 Edit radiusd.conf
@@ -509,7 +509,7 @@ session    include      password-auth
 ```
 
 ##SELinux = permissive
-By default SELinux is set to "enforcing" which will prevent access for the FreeRadius service, radiusd, accessing user directories. However, radiusd needs access to `~/.google-authenticator` and as such we need to temporary change from "enforcing" to "permissive" for testing.
+By default SELinux is set to "enforcing" which will prevent access for the FreeRadius service, radiusd, accessing user directories. However, radiusd needs access to `~/.google_authenticator` and as such we need to temporary change from "enforcing" to "permissive" for testing.
 
 View current SELinux mode using `getenforce`
 ```
@@ -542,7 +542,7 @@ Permissive
 ##Test FreeRADIUS with SSSD & Google Authenticator
 Using the radtest utility, enter the user `richard@2factor.net` which is a member of vpnusers followed with both.
 ```
-radtest <username> (<active directory pasword><google_authenticator emergency code>) localhost 0 testing123
+radtest <username> (<active directory pasword><google-authenticator emergency code>) localhost 0 testing123
 ```
 
 In my case
@@ -731,7 +731,7 @@ Wed May 20 17:01:13 2015
 The process below will successfully create a module to resolve radiusd "avc" errors, however, SELinux will continue to prevent access to .google_authenticator file in their home directory. As of May 21, 2015, further work needs to be done on this.
 ***
 
-We set SELinux to permissive at the beginning of this tutorial. Not a best practice. If we create a new SELinux policy package called "radius-gauth" to permit radiusd to access user's `.google-authenticator` file, SELinux can be set to enforcing, thus hardning our radius host.
+We set SELinux to permissive at the beginning of this tutorial. Not a best practice. If we create a new SELinux policy package called "radius-gauth" to permit radiusd to access user's `.google_authenticator` file, SELinux can be set to enforcing, thus hardning our radius host.
 
 Install SELinux utilities
 ```
@@ -816,8 +816,9 @@ restorecon reset /home/2factor.net context unconfined_u:object_r:user_home_dir_t
 restorecon reset /home/2factor.net/richard context unconfined_u:object_r:user_home_t:s0->unconfined_u:object_r:user_home_dir_t:s0
 restorecon reset /home/2factor.net/richard/.google_authenticator context system_u:object_r:user_home_t:s0->system_u:object_r:auth_home_t:s0
 ```
+
+Test and verify radiusd can successfully access user home directories for `.google_authenticator` file.
 ***
-Test and verify radiusd can successfully access user home directories for `.google-authenticator` file.
 
 ###Package Capture
 Once you have a working solution, I feel it is invaluable to capture a user login for comparison when things break in the future. This is how I do it.
