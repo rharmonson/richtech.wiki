@@ -728,7 +728,7 @@ Wed May 20 17:01:13 2015
 ***
 **BROKEN!!!**
 
-The process below will successfully create a module to resolve radiusd "avc" errors, however, SELinux will continue to prevent access to .google_authenticator file in their home directory.
+The process below will successfully create a module to resolve radiusd "avc" errors, however, SELinux will continue to prevent access to .google_authenticator file in their home directory. As of May 21, 2015, further work needs to be done on this.
 ***
 
 We set SELinux to permissive at the beginning of this tutorial. Not a best practice. If we create a new SELinux policy package called "radius-gauth" to permit radiusd to access user's `.google-authenticator` file, SELinux can be set to enforcing, thus hardning our radius host.
