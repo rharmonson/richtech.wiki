@@ -730,6 +730,12 @@ Wed May 20 17:01:13 2015
 (tbd)
 
 ###SELinux = enforcing
+***
+**BROKEN!!!**
+
+The process below will successfully create a module to resolve radiusd "avc" errors, however, SELinux will continue to prevent access to .google_authenticator file in their home directory.
+***
+
 We set SELinux to permissive at the beginning of this tutorial. Not a best practice. If we create a new SELinux policy package called "radius-gauth" to permit radiusd to access user's `.google-authenticator` file, SELinux can be set to enforcing, thus hardning our radius host.
 
 Install SELinux utilities
@@ -793,6 +799,8 @@ Set the current session to enforce using the command below or reboot.
 ```
 $ sudo setenforce 1
 ```
+***
+**DOES NOT WORK**
 
 Wait! We are not done, yet, due to SSSD.
 Reference:
@@ -813,7 +821,7 @@ restorecon reset /home/2factor.net context unconfined_u:object_r:user_home_dir_t
 restorecon reset /home/2factor.net/richard context unconfined_u:object_r:user_home_t:s0->unconfined_u:object_r:user_home_dir_t:s0
 restorecon reset /home/2factor.net/richard/.google_authenticator context system_u:object_r:user_home_t:s0->system_u:object_r:auth_home_t:s0
 ```
-
+***
 Test and verify radiusd can successfully access user home directories for `.google-authenticator` file.
 
 ###Package Capture
