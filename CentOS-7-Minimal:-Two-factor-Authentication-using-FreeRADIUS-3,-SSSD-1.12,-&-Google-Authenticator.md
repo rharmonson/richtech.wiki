@@ -21,12 +21,7 @@ Consistent and accurate time is a key requirement for the operation of the propo
 * Pluggable Authentication Module (PAM)
 
 ##Firewall Requirements
-* radius          1812/tcp                # Radius
-* radius          1812/udp                # Radius
-* radius-acct     1813/tcp                # Radius Accounting
-* radius-acct     1813/udp                # Radius Accounting
-* radsec          2083/tcp                # Secure Radius Service
-* radsec          2083/udp                # Secure Radius Service
+(tbd)
 
 ##FreeRADIUS
 
@@ -317,7 +312,7 @@ Creating home directory for richard@2factor.net.
 [richard@2factor.net@2fcosrad7 ~]$
 ```
 
-###Test SSSD & RADIUS
+###Test SSSD & FreeRADIUS
 
 Start FreeRADIUS in debug mode
 ```
