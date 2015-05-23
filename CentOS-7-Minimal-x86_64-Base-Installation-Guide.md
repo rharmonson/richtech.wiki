@@ -439,6 +439,7 @@ rtt min/avg/max/mdev = 0.022/0.039/0.057/0.015 ms
 
 ##Time zone
 **Reminder to the author: NEED TO UPDATE TO SHOW A CHANGE IN TIME ZONE, e.g. New_York to Los_Angeles**
+
 After installation, the default time zone is America/New_York. CentOS 7 uses `timedatectl` to manage time and date related settings.
 
 Check current settings using `timedatectl`
@@ -470,7 +471,7 @@ America/North_Dakota/New_Salem
 
 Set your time zone
 ```
-[root@2fcosrad7 ~]# timedatectl set-timezone America/Los_Angeles
+[root@2fcosrad7 ~]# timedatectl set-timezone America/New_York
 ```
 
 Results
