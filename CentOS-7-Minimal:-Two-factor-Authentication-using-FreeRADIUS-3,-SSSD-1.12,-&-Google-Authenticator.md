@@ -724,13 +724,7 @@ Wed May 20 17:01:13 2015
 (tbd)
 
 ###SELinux = enforcing
-***
-**BROKEN!!!**
-
-The process below will successfully create a module to resolve radiusd "avc" errors, however, SELinux will continue to prevent access to .google_authenticator file in their home directory. As of May 21, 2015, further work needs to be done on this.
-***
-
-We set SELinux to permissive at the beginning of this tutorial. Not a best practice. If we create a new SELinux policy package called "radius-gauth" to permit radiusd to access user's `.google_authenticator` file, SELinux can be set to enforcing, thus hardning our radius host.
+The process below will successfully create a module to resolve radiusd "avc" errors in `/var/log/audit/audit.log`, however, SELinux will continue to prevent access to .google_authenticator file in their home directory--I am still working to resolve (May, 22, 2015). As such, SELinux will need to continue to be in permissive mode, but we can remove 'avc' errors and benefit when next doing analysis of audit.log.
 
 Install SELinux utilities
 ```
@@ -766,6 +760,11 @@ With our previous testing and SELinux set to "permissive," we have audit entries
 [root@2fcosrad7 ~]# audit2allow -a -M radiusd-gauth
 ```
 
+Alternatively, you can use grep use on specific events
+```
+[root@2fcosrad7 ~]# grep radiusd /var/log/audit/audit.log | audit2allow -a -M radiusd-gauth
+```
+
 Results with
 ```
 ******************** IMPORTANT ***********************
@@ -779,20 +778,10 @@ Activate the policy package
 [root@2fcosrad7 ~]# semodule -i radiusd-gauth.pp
 ```
 
-Update SELinux to enforce
-```
-[root@2fcosrad7 ~]# vi /etc/selinux/config
-```
+That is it. You should receive no further avc errors.
 
-Change `SELINUX = permissive` to
-```
-SELINUX = enforce
-```
-
-Set the current session to enforce using the command below or reboot.
-```
-[root@2fcosrad7 ~]# setenforce 1
-```
+***
+**Information**
 
 Disabling or enabling a module
 Use `-d` or `-e` to disable or enable a module, respectively.
@@ -805,31 +794,6 @@ Use `-r` to remove a module
 ```
 [root@2fcosrad7 ~]# semanage module -r radiusd-gauth
 ```
-
-***
-**DOES NOT WORK**
-
-Wait! We are not done, yet, due to SSSD.
-Reference:
-```
-http://docs.fedoraproject.org/en-US/Fedora/15/html/Deployment_Guide/chap-SSSD_User_Guide-Setting_Up_SSSD.html
-```
-Due to the custom home directories created with SSSD, we need to update SELinux to reflect customization of `/home/2factor/<user>`.
-
-Execute
-```
-[root@2fcosrad7 sssd]# semanage fcontext -a -e /home /home/2factor.net
-[root@2fcosrad7 sssd]# restorecon -R -v /home/2factor.net
-```
-
-Results with
-```
-restorecon reset /home/2factor.net context unconfined_u:object_r:user_home_dir_t:s0->unconfined_u:object_r:home_root_t:s0
-restorecon reset /home/2factor.net/richard context unconfined_u:object_r:user_home_t:s0->unconfined_u:object_r:user_home_dir_t:s0
-restorecon reset /home/2factor.net/richard/.google_authenticator context system_u:object_r:user_home_t:s0->system_u:object_r:auth_home_t:s0
-```
-
-Test and verify radiusd can successfully access user home directories for `.google_authenticator` file.
 ***
 
 ###Package Capture
