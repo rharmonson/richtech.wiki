@@ -488,9 +488,9 @@ Do you want to enable rate-limiting (y/n) y
 The secret key is required to configure the Google Authenticator App so note and secure it in a safe place. The emergency codes are evil but great for testing so copy/paste for initial testing.
 
 ##PAM
-The radiusd pam file needs to be configured to utilize both SSSD and Google Authenticator.
+The `/etc/pam.d/radiusd` file needs to be configured to utilize both SSSD and Google Authenticator.
 
-Below is the default radiusd pam file
+Below is the default radiusd pam.d file
 ```
 #%PAM-1.0
 auth       include     password-auth
