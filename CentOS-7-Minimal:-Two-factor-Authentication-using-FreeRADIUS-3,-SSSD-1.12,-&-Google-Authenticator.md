@@ -485,6 +485,8 @@ By default, this limits attackers to no more than 3 login attempts every 30s.
 Do you want to enable rate-limiting (y/n) y
 ```
 
+The secret key is required to configure the Google Authenticator App so note and secure it in a safe place. The emergency codes are evil but great for testing so copy/paste for initial testing.
+
 ##PAM
 The radiusd pam file needs to be configured to utilize both SSSD and Google Authenticator.
 
