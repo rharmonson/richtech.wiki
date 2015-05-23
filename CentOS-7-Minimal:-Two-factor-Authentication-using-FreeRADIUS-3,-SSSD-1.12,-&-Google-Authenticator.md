@@ -793,7 +793,7 @@ With our previous testing and SELinux set to "permissive," we have audit entries
 [root@2fcosrad7 ~]# audit2allow -a -M radiusd-gauth
 ```
 
-Alternatively, you can use grep use on specific events
+Alternatively, you can use grep to filter for specific events
 ```
 [root@2fcosrad7 ~]# grep radiusd /var/log/audit/audit.log | audit2allow -a -M radiusd-gauth
 ```
