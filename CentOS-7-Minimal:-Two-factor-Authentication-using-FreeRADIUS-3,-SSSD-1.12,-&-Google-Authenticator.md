@@ -533,11 +533,31 @@ Policy deny_unknown status:     allowed
 Max kernel policy version:      28
 ```
 
-Set SELinux to "permissive" in memory. On next boot or restart of SELinux it will revert to the the setting in /etc/selinux/config.
+To set SELinux to "permissive" execute the command below but it will revert to enforcing next reboot.
 ```
 [root@2fcosrad7 ~]# setenforce permissive
 [root@2fcosrad7 ~]# getenforce
 Permissive
+```
+
+Edit /etc/selinux/config to set SELinux's mode to permissive which will be persistent across system reboot.
+```
+[root@2fcosrad7 ~]# vi /etc/selinix/config
+```
+
+Update SELINUX = enforcing to permissive
+```
+# This file controls the state of SELinux on the system.
+# SELINUX= can take one of these three values:
+#     enforcing - SELinux security policy is enforced.
+#     permissive - SELinux prints warnings instead of enforcing.
+#     disabled - No SELinux policy is loaded.
+SELINUX=permissive
+# SELINUXTYPE= can take one of these two values:
+#     targeted - Targeted processes are protected,
+#     minimum - Modification of targeted policy. Only selected processes are protected. 
+#     mls - Multi Level Security protection.
+SELINUXTYPE=targeted
 ```
 
 ##Test FreeRADIUS with SSSD & Google Authenticator
