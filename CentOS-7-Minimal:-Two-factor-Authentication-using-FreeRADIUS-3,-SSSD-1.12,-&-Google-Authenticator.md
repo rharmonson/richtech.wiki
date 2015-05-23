@@ -723,8 +723,8 @@ Wed May 20 17:01:13 2015
 ###Harden SSSD
 (tbd)
 
-###SELinux = enforcing
-The process below will successfully create a module to resolve radiusd "avc" errors in `/var/log/audit/audit.log`, however, SELinux will continue to prevent access to .google_authenticator file in their home directory--I am still working to resolve (May, 22, 2015). As such, SELinux will need to continue to be in permissive mode, but we can remove 'avc' errors and benefit when next doing analysis of audit.log.
+###SELinux AVC Errors
+The process below will successfully create a module to resolve radiusd "avc" errors in `/var/log/audit/audit.log`, however, SELinux will continue to prevent access to .google_authenticator file--I am still working to resolve (May, 22, 2015). As such, SELinux will continue to be in permissive mode, but we can remove 'avc' errors and benefit when doing analysis of audit.log.
 
 Install SELinux utilities
 ```
