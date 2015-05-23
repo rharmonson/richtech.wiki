@@ -21,7 +21,7 @@ Consistent and accurate time is a key requirement for the operation of the propo
 * Pluggable Authentication Module (PAM)
 
 ##Firewall Requirements
-(tbd)
+See section above titled "Architecture Overview."
 
 ##FreeRADIUS
 
