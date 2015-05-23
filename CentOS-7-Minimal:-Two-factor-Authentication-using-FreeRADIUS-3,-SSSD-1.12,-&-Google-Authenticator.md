@@ -509,7 +509,7 @@ session    include      password-auth
 ```
 
 ##SELinux = permissive
-By default SELinux is set to "enforcing" which will prevent access for the FreeRadius service, radiusd, accessing user directories. However, radiusd needs access to `~/.google_authenticator` and as such we need to temporary change from "enforcing" to "permissive" for testing.
+By default SELinux is set to "enforcing" which will prevent access for the FreeRadius service, radiusd, accessing user directories. However, radiusd needs access to `~/.google_authenticator` and as such we need to change from "enforcing" to "permissive."
 
 View current SELinux mode using `getenforce`
 ```
