@@ -624,15 +624,37 @@ public (default, active)
   rich rules:
 ```
 
-
 References:
 ```
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Security_Guide/sec-Using_Firewalls.html
 ```
 
+###Radiusd service.
+Need to enable and start the radiusd service. You killed your prior instances of radiusd using ctrl+c for testing, right?
+```
+[root@2fcosrad7 ~]# systemctl enable radiusd
+ln -s '/usr/lib/systemd/system/radiusd.service' '/etc/systemd/system/multi-user.target.wants/radiusd.service'
+[root@2fcosrad7 ~]# systemctl start radiusd
+```
 
+##Install Google Authenticator App
+Obtain Google Authenticator App for your mobile device via Google Play Store and setup using your secret key, e.g. `FRL4H7J4OOCY4QGA`.
 
-##Finish Up!
+##Test with NAS
+For the purpose of this tutorial, my Network Access Server (NAS) is PulseSecure SSL VPN solution, formerly known as Juniper, and its IP address is 172.16.1.23. Above we created the connection under the section titled "FreeRADIUS configuration" using configuration file clients.conf.
+
+After configuration of the NAS--I will not illustrate the configuration, but, obviously, use "radius," connect to the login portal.
+
+###Log-in process
+1. For user, enter `richard@2factor.net`
+1. For password, enter `[<active_directory_password>+<google_authenticator_otp_token>]` or `Password1437247`
+
+If all goes well, you should successfully login.
+
+##Done?!
+At this point, we have completed the basic build. Please review the items under "Tidy Up!" which suggested next steps for tidying up.
+
+##Tidy Up!
 
 ###Delete local test user, raduser
 ```
@@ -643,14 +665,6 @@ https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Se
 Update the /etc/raddb/clients.conf file with an appropriate password for all secrets including the `localhost` connection. For example, change the default localhost from "testing123" to a secret with 12 to 16 upper and lower case characters, numbers, and symbols.
 ```
 [root@2fcosrad7 ~]# vi /etc/raddb/clients.conf
-```
-
-###Enable and start radiusd service.
-You killed prior instances of radiusd used for testing, right?
-```
-[root@2fcosrad7 ~]# systemctl enable radiusd
-ln -s '/usr/lib/systemd/system/radiusd.service' '/etc/systemd/system/multi-user.target.wants/radiusd.service'
-[root@2fcosrad7 ~]# systemctl start radiusd
 ```
 
 ###Move FreeRADIUS Computer Object
@@ -824,18 +838,3 @@ Now using scp or winscp, copy the capture to a workstation for analysis using Wi
 
 ###Something else I forgot..
 
-##Install Google Authenticator App
-Obtain Google Authenticator App for your mobile device via Google Play Store and setup using your secret key, e.g. `FRL4H7J4OOCY4QGA`.
-
-##Test with NAS
-For the purpose of this tutorial, my Network Access Server (NAS) is PulseSecure SSL VPN solution, formerly known as Juniper, and its IP address is 172.16.1.23. Above we created the connection under the section titled "FreeRADIUS configuration" using configuration file clients.conf.
-
-After configuration of the NAS--I will not illustrate the configuration, but, obviously, use "radius," connect to the login portal.
-
-###Log-in process
-1. For user, enter `richard@2factor.net`
-1. For password, enter `[<active_directory_password>+<google_authenticator_otp_token>]` or `Password1437247`
-
-If all goes well, you should successfully login.
-
-##Done!
