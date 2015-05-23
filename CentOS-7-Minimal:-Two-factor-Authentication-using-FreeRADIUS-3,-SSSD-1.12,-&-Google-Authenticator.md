@@ -828,7 +828,7 @@ Removing a module use `-r` to remove a module
 ***
 
 ###Package Capture
-Once you have a working solution, I feel it is invaluable to capture a user login for comparison when things break in the future. This is how I do it.
+Once I have a working solution, I feel it is invaluable to capture a user login for comparison when things break in the future. This is how I do it.
 
 Display available adapters
 ```
@@ -851,5 +851,5 @@ tcpdump: listening on eno16777728, link-type EN10MB (Ethernet), capture size 655
 
 *Note* the ^C above which is `ctrl+c` to stop the tcpdump process.
 
-Now using scp or winscp, copy the capture to a workstation for analysis using Wireshark or you favorite package analysis tool.
+Now using scp or winscp, copy the capture to a workstation for analysis using Wireshark or you favorite package analysis tool then archive it for future use.
 
