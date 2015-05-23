@@ -797,7 +797,7 @@ That is it. You should receive no further avc errors.
 ***
 **Information**
 
-Disabling or enabling a module use `-d` or `-e` to disable or enable a module, respectively.
+Disabling or enabling a module use `-d` or `-e`, respectively.
 ```
 [root@2fcosrad7 ~]# semanage module -d radiusd-gauth
 ```
