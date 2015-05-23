@@ -652,7 +652,7 @@ After configuration of the NAS--I will not illustrate the configuration, but, ob
 If all goes well, you should successfully login.
 
 ##Done?!
-At this point, we have completed the basic build. Please review the items under "Tidy Up!" which suggested next steps for tidying up.
+At this point, we have completed the basic build. The next section "Tidy Up!" provides a number of addition suggestions, but are not requirements.
 
 ##Tidy Up!
 
@@ -709,7 +709,7 @@ Update to
         reply_log
 ```
 
-There is a dependency on the /etc/raddb/mods-enabled/detail.log, however, by default no changes need to be made.
+There is a dependency on the /etc/raddb/mods-enabled/detail.log, however, by default no changes need to be made. After auth_log and reply_log changes are made, it just works.
 
 Restart FreeRADIUS
 ```
@@ -733,9 +733,6 @@ Wed May 20 17:01:13 2015
         Acct-Session-Id = 'richard@2factor.net(2frad user realm)\"Wed May 20 17:01:13 2015\"/l0aCMuI'
         Event-Timestamp = 'May 20 2015 17:01:13 PDT'
 ```
-
-###Harden SSSD
-(tbd)
 
 ###SELinux AVC Errors
 The process below will successfully create a module to resolve radiusd "avc" errors in `/var/log/audit/audit.log`, however, SELinux will continue to prevent access to .google_authenticator file--I am still working to resolve (May, 22, 2015). As such, SELinux will continue to be in permissive mode, but we can remove 'avc' errors and benefit when doing analysis of audit.log.
@@ -833,6 +830,4 @@ tcpdump: listening on eno16777728, link-type EN10MB (Ethernet), capture size 655
 *Note* the ^C above which is `ctrl+c` to stop the tcpdump process.
 
 Now using scp or winscp, copy the capture to a workstation for analysis using Wireshark or you favorite package analysis tool.
-
-###Something else I forgot..
 
