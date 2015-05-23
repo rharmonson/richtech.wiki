@@ -629,7 +629,7 @@ References:
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Security_Guide/sec-Using_Firewalls.html
 ```
 
-###Radiusd service.
+###Radiusd service
 Need to enable and start the radiusd service. You killed your prior instances of radiusd using ctrl+c for testing, right?
 ```
 [root@2fcosrad7 ~]# systemctl enable radiusd
