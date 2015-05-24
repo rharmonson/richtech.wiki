@@ -827,8 +827,8 @@ Removing a module use `-r` to remove a module
 ```
 ***
 
-###Package Capture
-Once I have a working solution, I feel it is invaluable to capture a user login for comparison when things break in the future. This is how I do it.
+###Packet Capture
+Once I have a working solution, I feel it is invaluable to capture a user login via tcpdump for comparison when things break in the future. This is how I do it.
 
 Display available adapters
 ```
