@@ -282,7 +282,7 @@ Installed size: 31 M
 Is this ok [y/d/N]:
 ```
 
-Join host, 2fcosrad7, to domain 2factor.net. You can also use `-U` to specify an administrator account. Use man to review options including specifying the OU to create the computer object.
+Join host, 2fcosrad7, to domain 2factor.net. You can also use `-U` to specify an administrator account. Use `man realm` to review options including specifying the OU to create the computer object.
 ```
 [root@2fcosrad7 ~]# realm join 2factor.net
 Password for Administrator:
