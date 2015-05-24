@@ -290,7 +290,7 @@ Password for Administrator:
 
 After you provide valid credentials with the appropriate privileges, a computer object and DDNS record are created.
 
-It is a good idea to limit what users cans access using a Active Directory through the use of a Active Directory user groups. I created a group called vpnusers.
+It is a good idea to limit what users cans access using a Active Directory user credentials through the use of a Active Directory security group. I created a group called vpnusers and added richard@2factor.net as a memember.
 
 Specify an existing Active Directory group, e.g. vpnusers.
 ```
