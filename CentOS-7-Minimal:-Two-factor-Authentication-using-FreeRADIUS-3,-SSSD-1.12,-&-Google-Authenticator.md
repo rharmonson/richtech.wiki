@@ -215,7 +215,7 @@ Sending Access-Request Id 194 from 0.0.0.0:39289 to 127.0.0.1:1812
 Received Access-Accept Id 194 from 127.0.0.1:1812 to 127.0.0.1:39289 length 20
 ```
 
-A "Received Access-Accept" should be the response, otherwise you will receive a reject. If so, backup and check your work and correct errors before proceeding.
+**Received Access-Accept** should be the response, otherwise you will receive a reject. If so, backup and check your work and correct errors before proceeding.
 
 ##SSSD
 
