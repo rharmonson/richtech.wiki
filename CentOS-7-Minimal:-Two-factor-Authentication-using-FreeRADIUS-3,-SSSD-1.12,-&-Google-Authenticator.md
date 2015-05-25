@@ -661,7 +661,7 @@ ln -s '/usr/lib/systemd/system/radiusd.service' '/etc/systemd/system/multi-user.
 ##Install Google Authenticator App
 Obtain Google Authenticator App for your mobile device via Google Play Store and setup using your secret key, e.g. `FRL4H7J4OOCY4QGA`.
 
-##Test with NAS
+##Test FreeRADIUS with NAS
 For the purpose of this tutorial, my Network Access Server (NAS) is PulseSecure SSL VPN solution, formerly known as Juniper, and its IP address is 172.16.1.23. Above we created the connection under the section titled "FreeRADIUS configuration" using configuration file clients.conf.
 
 After configuration of the NAS--I will not illustrate the configuration, but, obviously, use "radius," connect to the login portal.
