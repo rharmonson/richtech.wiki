@@ -312,8 +312,7 @@ Creating home directory for richard@2factor.net.
 [richard@2factor.net@2fcosrad7 ~]$
 ```
 
-###Test SSSD & FreeRADIUS
-
+###Test FreeRADIUS with a SSSD account
 Start FreeRADIUS in debug mode
 ```
 [root@2fcosrad7 ~]# radiusd -X
