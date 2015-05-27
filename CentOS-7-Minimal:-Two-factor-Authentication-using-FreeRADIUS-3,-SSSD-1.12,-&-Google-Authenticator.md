@@ -755,7 +755,7 @@ Wed May 20 17:01:13 2015
         Event-Timestamp = 'May 20 2015 17:01:13 PDT'
 ```
 
-###SELinux AVC Errors
+###SELinux Access Vector Cache (AVC) Denies
 The process below will successfully create a module to resolve radiusd "avc" errors in `/var/log/audit/audit.log`, however, SELinux will continue to prevent access to .google_authenticator file--I am still working to resolve (May, 22, 2015). As such, SELinux will continue to be in permissive mode, but we can remove 'avc' errors and benefit when doing analysis of the audit.log.
 
 Install SELinux utilities
