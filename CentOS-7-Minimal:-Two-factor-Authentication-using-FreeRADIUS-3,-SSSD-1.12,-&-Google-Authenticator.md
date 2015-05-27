@@ -673,7 +673,7 @@ After configuration of the NAS--I will not illustrate the configuration, but, ob
 If all goes well, you should successfully login.
 
 ##Done?!
-At this point, we have completed the basic build. The next section "Tidy Up!" provides a number of addition suggestions, but are not requirements.
+At this point, we have completed the basic build. The next section "Tidy Up!" provides a number of additional suggestions, but are not requirements.
 
 ##Tidy Up!
 
