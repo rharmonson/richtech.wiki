@@ -13,7 +13,7 @@ Consistent and accurate time is a key requirement for the operation of the propo
 ##Architecture Overview
 ![Architecture Diagram](https://cloud.githubusercontent.com/assets/7966126/7761484/365419ae-ffdb-11e4-9bad-4aa043d2c427.jpg)
 
-##Components
+##FreeRADIUS Components
 * CentOS 7 (1503) or Red Hat Enterprise Linux 7.1 Minimal
 * FreeRADIUS
 * System Security Services Daemon (SSSD)
@@ -21,7 +21,30 @@ Consistent and accurate time is a key requirement for the operation of the propo
 * Pluggable Authentication Module (PAM)
 
 ##Firewall Requirements
-See section above titled "Architecture Overview."
+User to NAS
+* TCP 443; SSL VPN
+
+NAS to RADIUS
+* UDP 1812; RADIUS
+
+RADIUS to Active Directory
+* UDP 53; DNS
+* UDP 123; NTP
+* TCP 88; Kerberos
+* TCP 389; LDAP
+* TCP 3268 Global Catalog
+
+##Installation Overview
+1. Base CentOS 7 installation
+1. FreeRADIUS Installation
+1. Test FreeRADIUS local Unix account
+1. SSSD Installation
+1. Test FreeRADIUS using SSSD account
+1. Google Authentication Compile & Installation
+1. Test FreeRADIUS using SSSD & Google Authentication
+1. Configure your NAS (not covered)
+1. Test FreeRADIUS & NAS
+1. Tidy Up! (optional)
 
 ##FreeRADIUS
 
