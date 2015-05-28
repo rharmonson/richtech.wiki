@@ -1,4 +1,4 @@
-#Fedora 22 & VMware Workstation 11
+#Fedora 22, VMware Workstation 11, & Erratic Mouse
 
 At initial release, using a mouse with Fedora 22 as a guest for VMware Workstation is absolutely frustrating. See `https://bugzilla.redhat.com/show_bug.cgi?id=1204393` for details. Essentially, it has to do with the mouse passing over or at the edge of the guest desktop resulting in a mouse cursor that jumps around the guest's desktop. It unusable!
 
