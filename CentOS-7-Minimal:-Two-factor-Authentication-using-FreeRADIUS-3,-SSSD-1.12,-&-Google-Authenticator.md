@@ -1,14 +1,14 @@
 #CentOS 7 Minimal: Two-factor Authentication using FreeRADIUS 3, SSSD 1.12, & Google Authenticator
 
-Before beginning, you will need to complete a minimal installation of CentOS 7 build 1503 or RHEL 7.1 and `yum update`. You can use my [GUIDE](https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-x86_64-Base-Installation-Guide) found at the URL below. Note the instructions to configure Extra Packages for Enterprise Linux (EPEL) repository is not a requirement.
+##Objective
+The primary objective of this article is to provide a *free* two-factor authentication solution for use with VPN solutions.
+
+##Prerequisites
+Before beginning, you will need to complete a minimal installation of CentOS 7 build 1503 or RHEL 7.1 and `dnf update`. You can use my [GUIDE](https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-x86_64-Base-Installation-Guide) found at the URL below. Note the instructions to configure Extra Packages for Enterprise Linux (EPEL) repository is not a requirement and can be ignored.
 
 `https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-x86_64-Base-Installation-Guide`
 
-***
-**Warning!**
-
-Consistent and accurate time is a key requirement for the operation of the proposed solution. The FreeRADIUS host will be utilizing SSSD integration with Active Directory and as such both must have the same time. In addition, Google Authenticator service and the device with the Google Authenticator App must have consistent time as well if using time based One Time Passwords (OTP). If problems occur during this tutorial with either SSSD or Google Authenticator, verify the time is correct.
-***
+In addition, *consistent and accurate time* is a key requirement for the operation of the proposed solution. The FreeRADIUS host will be utilizing SSSD integration with Active Directory and as such both must have the same time. In addition, Google Authenticator service and the device with the Google Authenticator App must have consistent time as well if using time based One Time Passwords (OTP). If problems occur during this tutorial with either SSSD or Google Authenticator, verify the time is correct.
 
 ##Architecture Overview
 ![Architecture Diagram](https://cloud.githubusercontent.com/assets/7966126/7761484/365419ae-ffdb-11e4-9bad-4aa043d2c427.jpg)
