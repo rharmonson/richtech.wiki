@@ -44,6 +44,7 @@ RADIUS to Active Directory
 1. Configure PAM
 1. Configure SELinux
 1. Test FreeRADIUS using SSSD & Google Authentication
+1. Configure Firewall
 1. Configure your NAS (not covered)
 1. Test FreeRADIUS & NAS
 1. Tidy Up! (optional)
