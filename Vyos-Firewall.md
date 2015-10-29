@@ -363,5 +363,36 @@ Done
 ## Next Steps
 At this point, build virtual machines with the appropriate vmnet network interface, set the Vyos interface for that virtual network as the virtual machines gateway. Use ping and traceroute for intitial testing and troubleshooting, but you should have functioning layer two (switching) and three (routing) communications.
 
+## DNS Forwarding
+Scenario is that you either want to forward all DNS queries to an interface then forward to Google DNS or you have a DNS host in the management subnet or VLAN which is interface 1 as given above. To configure, use the following syntax:
+
+```
+[edit]
+vyos@myfw# set service dns forwarding cache-size '0'
+vyos@myfw# set service dns forwarding listen-on 'eth1'
+vyos@myfw# set service dns forwarding name-server '8.8.8.8'
+vyos@myfw# set service dns forwarding name-server '8.8.4.4'
+[edit]
+vyos@myfw# commit
+[edit]
+vyos@myfw# save
+Saving configuration to '/config/config.boot'...
+Done
+[edit]
+```
+
+results with
+
+```
+[edit]
+vyos@fw# show service dns forwarding
+ cache-size 0
+ listen-on eth1
+ name-server 8.8.8.8
+ name-server 8.8.4.4
+[edit]
+vyos@fw# [edit]
+```
+
 ## Additional Reading
 (in progress)
