@@ -364,7 +364,7 @@ Done
 At this point, build virtual machines with the appropriate vmnet network interface, set the Vyos interface for that virtual network as the virtual machines gateway. Use ping and traceroute for intitial testing and troubleshooting, but you should have functioning layer two (switching) and three (routing) communications.
 
 ## DNS Forwarding
-Scenario is that you either want to forward all DNS queries to an interface then forward to Google DNS or you have a DNS host in the management subnet or VLAN which is interface 1 as given above. To configure, use the following syntax:
+Scenario is to forward all DNS queries to the firewall interface then the firewall forwards to Google DNS. I, typically, configure DNS hosts to hit the firewall hosts and all other services to use the DNS host. Using the firewall which will be passing and logging the traffic, provide a single point of administration. To configure, use the following syntax:
 
 ```
 [edit]
