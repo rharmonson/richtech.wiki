@@ -1,5 +1,10 @@
 # (ON-HOLD)VMWare NSX Lab for the VCP NV Exam
 
+January 13, 2016
+
+***Repost***
+Reverted! I deleted the series in December 2015 but at the request of tmitchell5280, I have reposted. YMMV!
+
 April 30, 2015
 
 ***Placing this project on hold.***
