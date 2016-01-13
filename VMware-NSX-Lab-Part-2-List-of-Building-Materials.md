@@ -6,7 +6,7 @@ January 13, 2016
 
 Reverted! I deleted the series in December 2015 but at the request of tmitchell5280, I have reposted. YMMV!
 
-# VMware NSX Lab Part 2: List of Building Materials
+# (DRAFT)VMware NSX Lab Part 2: List of Building Materials
 
 ## List of Building Materials:
 
