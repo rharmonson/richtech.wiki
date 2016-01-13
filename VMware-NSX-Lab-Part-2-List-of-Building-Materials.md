@@ -1,5 +1,11 @@
 >[Table of Contents](https://github.com/rharmonson/richtech/wiki/VMWare-NSX-Lab-for-the-VCP-NV-Exam)
 
+January 13, 2016
+
+***Repost***
+
+Reverted! I deleted the series in December 2015 but at the request of tmitchell5280, I have reposted. YMMV!
+
 # VMware NSX Lab Part 2: List of Building Materials
 
 ## List of Building Materials:
