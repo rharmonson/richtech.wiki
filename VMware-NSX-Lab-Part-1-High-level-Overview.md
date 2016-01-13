@@ -3,6 +3,7 @@
 January 13, 2016
 
 ***Repost***
+
 Reverted! I deleted the series in December 2015 but at the request of tmitchell5280, I have reposted. YMMV!
 
 # VMware NSX Lab Part 1: High level Overview
