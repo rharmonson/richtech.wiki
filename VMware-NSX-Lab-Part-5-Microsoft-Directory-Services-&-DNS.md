@@ -6,7 +6,7 @@ January 13, 2016
 
 Reverted! I deleted the series in December 2015 but at the request of tmitchell5280, I have reposted. YMMV!
 
-# VMware NSX Lab Part 5: Microsoft Directory Services & DNS
+# (DRAFT)VMware NSX Lab Part 5: Microsoft Directory Services & DNS
 
 DNS is a requirement for a number of different components. Also, Directory Services provide security groups for ease of management of many of VMware's components, thus the use of Windows Server.
 
