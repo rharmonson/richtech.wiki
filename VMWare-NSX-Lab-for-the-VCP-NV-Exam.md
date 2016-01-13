@@ -3,11 +3,13 @@
 January 13, 2016
 
 ***Repost***
+
 Reverted! I deleted the series in December 2015 but at the request of tmitchell5280, I have reposted. YMMV!
 
 April 30, 2015
 
 ***Placing this project on hold.***
+
 My focus right now is open source solutions, e.g. OpenStack with Neutron. This is not a slam on VMware products which in fact can integrate with OpenStack. I may return to this article at a later date or delete it.
 
 April 11, 2015
