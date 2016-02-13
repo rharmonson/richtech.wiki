@@ -1,0 +1,27 @@
+# How to build your own Open Source Virtual Data Center!
+
+## Purpose
+
+The purpose of this series of posts is to provide basic concepts, terms, and practical guides for the major components of an open source data center.
+
+## Audience
+
+The intended audience is anyone interested in learning about data center virtualization and open source solutions.
+
+## Goal
+
+To demonstrate to the audience that open source virtualization is a viable alternative to the costly incumbent virtualization vendors.
+
+## Objective
+
+Build an open source virtual data center that can be used for education, development and testing, for small business production work loads.
+
+## Milestones
+	1. Introduction (this post)
+	1. Major components
+	1. Hardware component selection
+	1. Implement component X
+		1. Technical implementation
+		1. Unit testing
+		1. Integration
+		1. Integration testing
