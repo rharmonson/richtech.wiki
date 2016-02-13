@@ -14,7 +14,7 @@ To demonstrate to the audience that open source virtualization is a viable alter
 
 ## Objective
 
-Build an open source virtual data center that can be used for education, development and testing, for small business production work loads.
+Build an open source virtual data center that can be used for education, development and testing, or small business production work loads.
 
 ## Milestones
 	1. Introduction (this post)
