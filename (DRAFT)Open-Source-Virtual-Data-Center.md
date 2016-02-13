@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The purpose of this series of open source virtual data center articles is to provide an introduction to concepts, discuss the major components, illustrate cluster architecture, select hardware, and complete a practical technical implemention. 
+The purpose of this series of open source virtual data center (OSVDC) articles is to provide an introduction to concepts, discuss the major components, illustrate an OSVDC cluster architecture, select hardware, and complete an OSVDC technical implementation. 
 
 ## Audience
 
