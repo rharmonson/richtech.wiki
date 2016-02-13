@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The purpose of this series of posts is to provide basic concepts, terms, and practical guides for the major components of an open source data center.
+The purpose of this series of open source virtual data center articles is to provide an introduction to concepts, discuss the major components, illustrate cluster architecture, select hardware, and complete a practical technical implemention. 
 
 ## Audience
 
