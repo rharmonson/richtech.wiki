@@ -10,7 +10,7 @@ The intended audience is anyone interested in learning about data center virtual
 
 ## Goal
 
-To demonstrate to the audience that open source virtualization is a viable alternative to the costly incumbent virtualization vendors.
+To demonstrate to the audience that open source virtualization is a viable alternative to the costly and closed (not open source) incumbent virtualization vendors.
 
 ## Objective
 
