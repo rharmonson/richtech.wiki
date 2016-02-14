@@ -10,34 +10,45 @@ Let's begin!
 ##Storage
 There are two primary characteristics of storage in an OSVDC. First, it must meet the input/output operations per seconds (IOPS) of the supported products. For example, high transaction databases or virtual desktops have higher IOPS requirements than a typical web server. Second, it must be accessible to necessary components to insure central management and high-availability.
 
-###Requirements
+Requirements
 
-###Options
+Options
 
-###Selection
+Selection
 
 ##Compute
 Compute is the necessary dependencies for the execution of processes either in the management or support of virtual machines. The major component are processors and memory. The primary requirement is that the processor support a set of instructions specifically designed for virtualization. For Intel and AMD, the feature is called VT-x and RVI, respectively. Also, there must be a sufficient number of CPU cores and memory for the host operating system, management,  and hosted virtual machines.
 
-###Requirements
+Requirements
 
-###Options
+Options
 
-###Selection
+Selection
 
 ##Networking
 At the risk of sounding dismissive, networking fundamentally remains the same unless we developing overlay and underlay networks for multi-tenancy. What has changed over the last decade of network services being provided by software versus dedicated physical equipment. Software Defined Networking (SDN) encompasses solutions such as Open vSwitch, Neutron, Linux bonding and bridging, and VMware NSX. We will be using some of the aforementioned services, but multi-tenancy will not be included as a requirement.
 
-###Requirements
+###Switch
+Requirements
 
-###Options
+Options
 
-###Selection
+Selection
+
+###Router
+
+Requirements
+
+Options
+
+Selection
 
 ##Management
 For a single cluster containing two compute hosts, you could make a case that central management is not needed, however, must commercial and open source virtualization solution require central management for services such as virtual machine templates, high availability, power management, etc. As such, central management will be listed as a requirement.
-###Requirements
 
-###Options
+Requirements
 
-###Selection
+Options
+
+Selection
+
