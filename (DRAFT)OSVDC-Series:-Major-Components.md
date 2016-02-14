@@ -6,7 +6,7 @@ Let's begin!
 
 ##Physical Architecture
 
-A simplified physical architecture of an Virtual Data Center is a single cluster with two compute hosts and shared storage as illustrated below. For production workloads, redundancy of most if not all components may be necessary. For example, redundant storage components implies two more storage appliances, two more interfaces for each compute host to storage, redundant power supply, redundant storage controllers, etc. All of which increases the final solution's cost. Typically, how much redundancy is needed will be determined by business requirements. As we move forward, I will "note" opportunities for increasing high-availability through redundancy, but the architecture below is sufficient for a lab or non-production work loads.
+A simplified physical architecture of an Virtual Data Center is a single cluster with two compute hosts and shared storage as illustrated below. For production workloads, redundancy of most if not all components may be necessary. For example, redundant storage components implies two more storage hosts, two more interfaces for each compute host to storage hosts, redundant power supply, redundant storage controllers, etc. All of which increases the final solution's cost. Typically, how much redundancy is needed will be determined by business requirements. As we move forward, I will "note" opportunities for increasing high-availability through redundancy, but the architecture below is sufficient for a lab or non-production work loads.
 
 ![RHarmonson](https://cloud.githubusercontent.com/assets/7966126/13032119/c4034dae-d29b-11e5-8873-14d3384b7141.jpg)
 
