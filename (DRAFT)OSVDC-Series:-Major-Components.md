@@ -4,7 +4,7 @@ I am intentionally approaching component topics from a high-level. My intent is 
 
 Let's begin!
 
-##Architecture
+##Physical Architecture
 ![RHarmonson](https://cloud.githubusercontent.com/assets/7966126/13032119/c4034dae-d29b-11e5-8873-14d3384b7141.jpg)
 
 ##Storage
