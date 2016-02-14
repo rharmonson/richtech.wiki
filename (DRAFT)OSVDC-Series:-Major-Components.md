@@ -26,7 +26,7 @@ Options
 Selection
 
 ##Networking
-At the risk of sounding dismissive, networking fundamentally remains the same unless we developing overlay and underlay networks for multi-tenancy. What has changed over the last decade of network services being provided by software versus dedicated physical equipment. Software Defined Networking (SDN) encompasses solutions such as Open vSwitch, Neutron, Linux bonding and bridging, and VMware NSX. We will be using some of the aforementioned services, but multi-tenancy will not be included as a requirement.
+At the risk of sounding dismissive, networking fundamentally remains the same unless we are developing overlay and underlay networks for multi-tenancy. The most significant change in networking is *where* network services are provided. We are no longer solely reliant on networking device manufacturers to provide network services. Software is now providing many of the services required for virtualization. Software Defined Networking (SDN) encompasses solutions such as Open vSwitch, Neutron, Linux bonding and bridging, and VMware NSX. We will be using some of the aforementioned services, but multi-tenancy is not included as a requirement.
 
 ###Switch
 Requirements
