@@ -1,6 +1,6 @@
 #OSVDC: Major Components
 
-I am intentionally approaching component topics from a high-level. My intent is to communicate terms and concepts sufficient to clearly and, hopefully, concisely to accomplish the goal and objective of this series of articles. If you want to explore the minutia, VMware has excellent technical decomposition documents. For example, https://www.vmware.com/files/pdf/mem_mgmt_perf_vsphere5.pdf. Also, explore OpenStack's documentation.
+I am intentionally approaching component topics from a high-level. My intent is to communicate terms and concepts sufficient to clearly and, hopefully, concisely to accomplish the goal and objective of this series of articles. If you want to explore the minutia, VMware has excellent technical decomposition documents. For example, https://www.vmware.com/files/pdf/mem_mgmt_perf_vsphere5.pdf. Also, explore OpenStack's documentation found at http://docs.openstack.org/.
 
 Let's begin!
 
