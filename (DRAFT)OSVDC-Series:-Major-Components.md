@@ -69,7 +69,13 @@ All of the above are fine products and met the requirements.
 
 * oVirt
 
-With many days of research, I ended up with OpenStack and oVirt as the final contenders. Most of the options including OpenStack have multi-tenancy as one of their core design goals. It is my intent to explore OpenStack beyond the All-in-One install at a later date, but I selected oVirt specifically because it was significantly less complex.
+With many months of research, I ended up with OpenStack and oVirt as the final contenders. Most of the options including OpenStack have multi-tenancy as one of their core design goals. It is my intent to explore OpenStack beyond the All-in-One install at a later date. As with my discovery to select a storage platform, all the contenders had weaknesses and strengths. All are worth investigated and deciding for yourself.
+
+---
+Note:
+
+I am a Red Hat Certified Engineer (RHCE) circa 2000. The selection of oVirt to research as part of this series was because of my awareness of RHEV the paid version of oVirt. It did not influence my final decision to use oVirt!
+---
 
 ##Networking
 
