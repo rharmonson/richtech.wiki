@@ -8,7 +8,7 @@ The purpose of the series "Open Source Virtual Data Center" (OSVDC) is to provid
 
 ## Audience
 
-The intended audience is anyone interested in learning about data center virtualization and open source solutions.
+The intended audience is anyone interested in learning about data center virtualization and related open source solutions.
 
 ## Goal
 
