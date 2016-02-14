@@ -15,14 +15,40 @@ There are two primary characteristics of storage in an OSVDC. First, it must mee
 
 Requirements
 
-Options
+* Cost
+* Open source
+* Support iSCSI & NFS
+* SMART Support
+* Graphic User Interface (GUI)
+* Storage monitoring & reporting
+* Notification
+
+Options examined
+
+* FreeNAS
+* Gluster on CentOS / RHEL
+* NAS4Free
+* OpenFiler
+* Proxmox
+* ZFS on FreeBSD
+
+All of the above met the requirements, but Gluster which required an additional product, oVirt Engine, for GUI management.
 
 Selection
+
+* FreeNAS
+
+I selected FreeNAS, however, for production work loads, Gluster is a serious contender. Gluster is specifically designed to be a distributed storage solution. However, Gluster was not a strong contender using the architecture above with a single node due to its complexities and performance was in question if untested. Also, the cost of two or three Gluster nodes far exceeded my budget, thus removed from consideration.
+
+The other options all had their weaknesses and strength. My familiarity with and prior use of FreeNAS for virtualization biased me towards it.
 
 ##Compute
 Compute is the necessary dependencies for the execution of processes either in the management or support of virtual machines. The major component are processors and memory. The primary requirement is that the processor support a set of instructions specifically designed for virtualization. For Intel and AMD, the feature is called VT-x and RVI, respectively. Also, there must be a sufficient number of CPU cores and memory for the host operating system, management,  and hosted virtual machines.
 
 Requirements
+
+* Cost
+* Open source
 
 Options
 
@@ -34,6 +60,9 @@ At the risk of sounding dismissive, networking fundamentally remains the same un
 ###Switch
 Requirements
 
+* Cost
+* Open source
+
 Options
 
 Selection
@@ -41,6 +70,9 @@ Selection
 ###Router
 
 Requirements
+
+* Cost
+* Open source
 
 Options
 
@@ -50,6 +82,9 @@ Selection
 For a single cluster containing two compute hosts, you could make a case that central management is not needed, however, must commercial and open source virtualization solution require central management for services such as virtual machine templates, high availability, power management, etc. As such, central management will be listed as a requirement.
 
 Requirements
+
+* Cost
+* Open source
 
 Options
 
