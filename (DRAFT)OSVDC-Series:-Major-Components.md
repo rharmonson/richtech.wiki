@@ -79,7 +79,7 @@ I am a Red Hat Certified Engineer (RHCE) circa 2000. The selection of oVirt to r
 ***
 
 ##Management
-For a single cluster containing two compute hosts, you could make a case that central management is not needed, however, most commercial and open source virtualization solution require central management for services such as virtual machine templates, high availability, power management, etc. As such, central management will be listed as a requirement.
+For a single cluster containing two compute hosts, you could make a case that central management is not needed, however, most commercial and open source virtualization solutions require central management for services such as virtual machine templates, high availability, power management, etc. As such, central management will be listed as a requirement.
 
 **Requirements**
 
