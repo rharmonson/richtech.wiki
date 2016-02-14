@@ -40,7 +40,7 @@ Selection
 
 I selected FreeNAS, however, for production work loads, Gluster is a serious contender. Gluster is specifically designed to be a distributed storage solution. However, Gluster was not a strong contender using the architecture above with a single node due to its complexities and performance was in question if untested. Also, the cost of two or three Gluster nodes far exceeded my budget, thus removed from consideration.
 
-The other options all had their weaknesses and strength. My familiarity with and prior use of FreeNAS for virtualization biased me towards it.
+The other options all had their weaknesses and strengths. Admittedly, my familiarity with and prior use of FreeNAS for virtualization biased me towards it. I would advise exploring the options above yourself.
 
 ##Compute
 Compute is the necessary dependencies for the execution of processes either in the management or support of virtual machines. The major component are processors and memory. The primary requirement is that the processor support a set of instructions specifically designed for virtualization. For Intel and AMD, the feature is called VT-x and RVI, respectively. Also, there must be a sufficient number of CPU cores and memory for the host operating system, management,  and hosted virtual machines.
