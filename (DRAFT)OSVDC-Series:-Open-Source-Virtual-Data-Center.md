@@ -1,4 +1,6 @@
-# How to build your own Open Source Virtual Data Center!
+# Open Source Virtual Data Center
+
+How to build your own Open Source Virtual Data Center!
 
 ## Purpose
 
