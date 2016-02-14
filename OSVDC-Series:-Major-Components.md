@@ -1,0 +1,18 @@
+#Open Source Virtual Data Center
+#Major Components
+
+I am intentionally approaching component topics from a high-level. My intent is to communicate terms and concepts sufficient to clearly and, hopefully, concisely to accomplish the goal and objective of this series of articles. If you want to explore the minutia, VMware has excellent technical decomposition documents. For example, https://www.vmware.com/files/pdf/mem_mgmt_perf_vsphere5.pdf. Also, explore OpenStack's documentation.
+
+Let's begin!
+
+##Storage
+There are two primary characteristics of storage in an OSVDC. First, it must meet the input/output operations per seconds (IOPS) of the supported products. For example, high transaction databases or virtual desktops have higher IOPS requirements than a typical web server. Second, it must be accessible to necessary components to insure central management and high-availability.
+
+##Compute
+Compute is the necessary dependencies for the execution of processes either in the management or support of virtual machines. The major component are processors and memory. The primary requirement is that the processor support a set of instructions specifically designed for virtualization. For Intel and AMD, the feature is called VT-x and RVI, respectively. Also, sufficient number of CPU cores and memory for the host operating system, management,  and hosted virtual machines.
+
+##Networking
+At the risk of sounding dismissive, networking fundamentally remains the same unless we developing overlay and underlay networks for multi-tenancy. What has changed over the last decade of network servies being provided by software versus dedicated physical equipment. Software Defined Networking (SDN) encompasses solutions such as Open vSwitch, Neutron, Linux bonding and bridging, and VMware NSX. We will be using some of the aforementioned services, but multi-tenancy will not be included as a requirement.
+
+##Management
+Central management is very desirable. For a single cluster containing two compute hosts, it is not a requirement but an absolutely necessity for ease of operation. As such, we will be adding central management as a requirement.
