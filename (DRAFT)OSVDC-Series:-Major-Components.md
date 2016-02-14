@@ -42,7 +42,7 @@ I selected FreeNAS, however, for production work loads, Gluster is a serious con
 
 The other options all had their weaknesses and strengths. Admittedly, my familiarity with and prior use of FreeNAS for virtualization biased me towards it. I would advise exploring the other options and decide for yourself.
 
-##Compute (Hypervisor)
+##Compute
 
 A Compute host is where the execution of processes for the management or support of virtual machines. The major components are processors and memory. The primary requirement for processors is that they support a set of instructions specifically designed for virtualization. For Intel and AMD, the feature is called VT-x and RVI, respectively. Also, there must be a sufficient number of CPU cores and memory for the host operating system, management, and hosted virtual machines. Virtual machines access the Compute host's resources through the use of a hypervisor which abstracts physical devices or resources for consumption via native or installed device drivers within the virtual machine.
 
@@ -59,7 +59,7 @@ A Compute host is where the execution of processes for the management or support
 * Ganeti
 * OpenNebula
 * OpenStack
-* oVirt
+* oVirt (KVM)
 * Proxmox
 * Xen
 
@@ -77,6 +77,28 @@ _Note_
 I am a Red Hat Certified Engineer (RHCE) circa 2000. The selection of oVirt to research as part of this series was because of my awareness of RHEV the paid version of oVirt. It did not, however, influence my final decision to use oVirt.
 
 ***
+
+##Management
+For a single cluster containing two compute hosts, you could make a case that central management is not needed, however, must commercial and open source virtualization solution require central management for services such as virtual machine templates, high availability, power management, etc. As such, central management will be listed as a requirement.
+
+**Requirements**
+
+* Cost
+* Open source
+* Ease of use
+
+**Options**
+
+* Libvirt
+* oVirt Engine
+
+Both options would work, but Libvirt was quckly dismissed do to being rather featureless in comparison to oVirt Engine.
+
+**Selection**
+
+* oVirt Engine
+
+There are many options to managing the KVM hypervisor, but using oVirt Engine is really the most logical choice with oVirt Compute hosts.
 
 ##Networking
 
@@ -104,17 +126,3 @@ At the risk of sounding dismissive, networking fundamentally remains the same un
 
 **Selection**
 
-##Management
-For a single cluster containing two compute hosts, you could make a case that central management is not needed, however, must commercial and open source virtualization solution require central management for services such as virtual machine templates, high availability, power management, etc. As such, central management will be listed as a requirement.
-
-**Requirements**
-
-* Cost
-* Open source
-
-**Options**
-
-**Selection**
-
-
-***
