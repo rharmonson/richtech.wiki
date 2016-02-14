@@ -25,36 +25,54 @@ Requirements
 
 Options examined
 
+* DRBD
 * FreeNAS
 * Gluster on CentOS / RHEL
 * NAS4Free
 * OpenFiler
-* Proxmox
 * ZFS on FreeBSD
 
-All of the above met the requirements, but Gluster which required an additional product, oVirt Engine, for GUI management.
+All were open source and could be installed on relatively inexpensive hardware found on Amazon or eBay. Gluster required an additional product, oVirt Engine, for GUI management.
 
 Selection
 
 * FreeNAS
 
-I selected FreeNAS, however, for production work loads, Gluster is a serious contender. Gluster is specifically designed to be a distributed storage solution. However, Gluster was not a strong contender using the architecture above with a single node due to its complexities and performance was in question if untested. Also, the cost of two or three Gluster nodes far exceeded my budget, thus removed from consideration.
+I selected FreeNAS, however, for production work loads, Gluster is a serious contender. Gluster is specifically designed to be a distributed storage solution. However, Gluster was not a strong contender using the architecture above with a single Storage host due to its complexities and performance was in question with only one host (untested). Also, the cost of two or three Gluster hosts far exceeded my budget, thus removed from consideration.
 
-The other options all had their weaknesses and strengths. Admittedly, my familiarity with and prior use of FreeNAS for virtualization biased me towards it. I would advise exploring the options above yourself.
+The other options all had their weaknesses and strengths. Admittedly, my familiarity with and prior use of FreeNAS for virtualization biased me towards it. I would advise exploring the other options and decide for yourself.
 
-##Compute
-Compute is the necessary dependencies for the execution of processes either in the management or support of virtual machines. The major component are processors and memory. The primary requirement is that the processor support a set of instructions specifically designed for virtualization. For Intel and AMD, the feature is called VT-x and RVI, respectively. Also, there must be a sufficient number of CPU cores and memory for the host operating system, management,  and hosted virtual machines.
+##Compute (Hypervisor)
+
+A Compute host is where the execution of processes for the management or support of virtual machines. The major components are processors and memory. The primary requirement for processors is that they support a set of instructions specifically designed for virtualization. For Intel and AMD, the feature is called VT-x and RVI, respectively. Also, there must be a sufficient number of CPU cores and memory for the host operating system, management, and hosted virtual machines. Virtual machines access the Compute host's resources through the use of a hypervisor which abstracts physical devices or resources for consumption via native or installed device drivers within the virtual machine.
 
 Requirements
 
 * Cost
 * Open source
+* Central management
 
 Options
 
+* CloudStack
+* Eucalyptus
+* Ganeti
+* OpenNebula
+* OpenStack
+* oVirt
+* Proxmox
+* Xen
+
+All of the above are fine products and met the requirements.
+
 Selection
 
+* oVirt
+
+With many days of research, I ended up with OpenStack and oVirt as the final contenders. Most of the options including OpenStack have multi-tenancy as one of their core design goals. It is my intent to explore OpenStack beyond the All-in-One install at a later date, but I selected oVirt specifically because it was relatively less.
+
 ##Networking
+
 At the risk of sounding dismissive, networking fundamentally remains the same unless we are developing overlay and underlay networks for multi-tenancy. The most significant change in networking is *where* network services are provided. We are no longer solely reliant on networking device manufacturers to provide network services. Software is now providing many of the services required for virtualization. Software Defined Networking (SDN) encompasses solutions such as Open vSwitch, Neutron, Linux bonding and bridging, and VMware NSX. We will be using some of the aforementioned services, but multi-tenancy is not included as a requirement.
 
 ###Switch
