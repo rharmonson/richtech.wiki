@@ -4,7 +4,7 @@ How to build your own Open Source Virtual Data Center!
 
 ## Purpose
 
-The purpose of the series "Open Source Virtual Data Center" (OSVDC) is to provide an introduction to concepts, discuss the major components, illustrate an OSVDC cluster, select hardware, and implement a two node cluster with central management.
+The purpose of the series "Open Source Virtual Data Center" (OSVDC) is to provide an introduction to concepts, discuss the major components of a virtual data center, illustrate an OSVDC cluster, select hardware, and implement a two node cluster with central management.
 
 ## Audience
 
