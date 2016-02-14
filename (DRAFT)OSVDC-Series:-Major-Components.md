@@ -69,7 +69,7 @@ All of the above are fine products and met the requirements.
 
 * oVirt
 
-With many months of research, I ended up with OpenStack and oVirt as the final contenders. Most of the options including OpenStack have multi-tenancy as one of their core design goals. It is my intent to explore OpenStack beyond the All-in-One install at a later date. As with my discovery to select a storage platform, all the contenders had weaknesses and strengths. All are worth investigated and deciding for yourself.
+With many months of research, I ended up with OpenStack and oVirt as the final contenders. Most of the above Compute options including OpenStack have multi-tenancy as one of their core design goals. I selected oVirt over OpenStack due to oVirt being significantly less complex. As with my discovery to select a storage platform, all the contenders had weaknesses and strengths. All are worth investigated and deciding for yourself.
 
 ***
 _Note_
