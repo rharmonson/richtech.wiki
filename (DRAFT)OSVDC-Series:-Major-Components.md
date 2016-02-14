@@ -13,7 +13,7 @@ A simplified physical architecture of an Virtual Data Center is a single cluster
 ##Storage
 There are two primary characteristics of storage in an OSVDC. First, it must meet the input/output operations per seconds (IOPS) of the supported products. For example, high transaction databases or virtual desktops have higher IOPS requirements than a typical web server. Second, it must be accessible to necessary components to insure central management and high-availability.
 
-###Requirements
+**Requirements**
 
 * Cost
 * Open source
@@ -23,7 +23,7 @@ There are two primary characteristics of storage in an OSVDC. First, it must mee
 * Storage monitoring & reporting
 * Notification
 
-###Options
+**Options**
 
 * DRBD
 * FreeNAS
@@ -34,7 +34,7 @@ There are two primary characteristics of storage in an OSVDC. First, it must mee
 
 All were open source and could be installed on relatively inexpensive hardware found on Amazon or eBay. Gluster required an additional product, oVirt Engine, for GUI management.
 
-###Selection
+**Selection**
 
 * FreeNAS
 
@@ -46,13 +46,13 @@ The other options all had their weaknesses and strengths. Admittedly, my familia
 
 A Compute host is where the execution of processes for the management or support of virtual machines. The major components are processors and memory. The primary requirement for processors is that they support a set of instructions specifically designed for virtualization. For Intel and AMD, the feature is called VT-x and RVI, respectively. Also, there must be a sufficient number of CPU cores and memory for the host operating system, management, and hosted virtual machines. Virtual machines access the Compute host's resources through the use of a hypervisor which abstracts physical devices or resources for consumption via native or installed device drivers within the virtual machine.
 
-###Requirements
+**Requirements**
 
 * Cost
 * Open source
 * Central management
 
-###Options
+**Options**
 
 * CloudStack
 * Eucalyptus
@@ -65,7 +65,7 @@ A Compute host is where the execution of processes for the management or support
 
 All of the above are fine products and met the requirements.
 
-###Selection
+**Selection**
 
 * oVirt
 
@@ -75,37 +75,37 @@ With many days of research, I ended up with OpenStack and oVirt as the final con
 
 At the risk of sounding dismissive, networking fundamentally remains the same unless we are developing overlay and underlay networks for multi-tenancy. The most significant change in networking is *where* network services are provided. We are no longer solely reliant on networking device manufacturers to provide network services. Software is now providing many of the services required for virtualization. Software Defined Networking (SDN) encompasses solutions such as Open vSwitch, Neutron, Linux bonding and bridging, and VMware NSX. We will be using some of the aforementioned services, but multi-tenancy is not included as a requirement.
 
-##Switch
+###Switch
 
-###Requirements
-
-* Cost
-* Open source
-
-###Options
-
-###Selection
-
-##Router
-
-###Requirements
+**Requirements**
 
 * Cost
 * Open source
 
-###Options
+**Options**
 
-###Selection
+**Selection**
+
+###Router
+
+**Requirements**
+
+* Cost
+* Open source
+
+**Options**
+
+**Selection**
 
 ##Management
 For a single cluster containing two compute hosts, you could make a case that central management is not needed, however, must commercial and open source virtualization solution require central management for services such as virtual machine templates, high availability, power management, etc. As such, central management will be listed as a requirement.
 
-###Requirements
+**Requirements**
 
 * Cost
 * Open source
 
-###Options
+**Options**
 
-###Selection
+**Selection**
 
