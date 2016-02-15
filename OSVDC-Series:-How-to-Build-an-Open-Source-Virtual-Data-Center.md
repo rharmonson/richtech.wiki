@@ -9,7 +9,7 @@ Return for updates!
 
 ***
 
-## Index
+## Series Index
 
 1. Introduction (this post)
 1. [Major components](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Major-Components)
