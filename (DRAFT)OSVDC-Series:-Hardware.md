@@ -1,6 +1,6 @@
 #OSVDC: Hardware
 
-Primary considerations in selecting hardware is to meet technical requirements and reduce cost. As a consequence, you may note the absence of redundant components that you would expect to see for systems utilized for production work loads.
+Primary considerations in selecting hardware is cost and to meet technical requirements. As a consequence, you may note the absence of redundant components that you would expect to see for systems utilized for production work loads.
 
 I acquired hardware over the course of fourteen months. As such, prices may differ and newer and, possibly, better models may be available. I will call out important characteristics to help you find alternative products, but verifying the hardware is supported by the installed operating system (OS) is always a good starting point.
 
