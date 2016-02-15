@@ -2,7 +2,7 @@
 
 How to build your own Open Source Virtual Data Center!
 
-## Series Index
+## Index
 
 1. Introduction (this post)
 1. [Major components](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Major-Components)
