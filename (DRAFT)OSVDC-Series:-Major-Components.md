@@ -1,17 +1,15 @@
 #OSVDC: Major Components
 
-I am intentionally approaching component topics from a high-level. My intent is to communicate terms and concepts sufficient to clearly and, hopefully, concisely to accomplish the goal and objective of this series of articles. If you want to explore the minutia, VMware has excellent technical decomposition documents. For example, https://www.vmware.com/files/pdf/mem_mgmt_perf_vsphere5.pdf. Also, explore OpenStack's documentation found at http://docs.openstack.org/.
-
-Let's begin!
+I am intentionally approaching component topics from a high-level. My intent is to communicate terms and concepts sufficient to clearly and concisely to accomplish the goal and objective of this series of articles. If you want to explore the minutia, VMware has excellent technical decomposition documents. For example, https://www.vmware.com/files/pdf/mem_mgmt_perf_vsphere5.pdf. Also, explore OpenStack's documentation found at http://docs.openstack.org/.
 
 ##Physical Architecture
 
-A simplified physical architecture of an Virtual Data Center is a single cluster with two compute hosts and shared storage as illustrated below. For production workloads, redundancy of most if not all components may be necessary. For example, redundant storage components implies two more storage hosts, two more interfaces for each compute host to storage hosts, redundant power supplies, redundant storage controllers, etc. All of which increases the final solution's cost. Typically, how much redundancy is needed will be determined by business requirements. As we move forward, I will "note" opportunities for increasing high-availability through redundancy, but the architecture below is sufficient for a lab or non-production work loads.
+A Virtual Data Center smallest building block is a virtualization cluster. A cluster is comprised of one or more shared Storage hosts and two or more Compute hosts, hardware and software based network services, and central management. For production workloads, redundancy of most if not all components may be necessary. For example, redundant storage components implies two more storage hosts, two or more interfaces for each compute host to storage hosts, redundant power supplies, redundant storage controllers, etc. All of which increases the final solution's cost. Typically, how much redundancy is needed will be determined by business requirements. As we move forward, I will "note" opportunities for increasing high-availability through redundancy, but the architecture below is sufficient for a lab or non-production work loads.
 
 ![RHarmonson](https://cloud.githubusercontent.com/assets/7966126/13032119/c4034dae-d29b-11e5-8873-14d3384b7141.jpg)
 
 ##Storage
-There are two primary characteristics of storage in an OSVDC. First, it must meet the input/output operations per seconds (IOPS) of the supported products. For example, high transaction databases or virtual desktops have higher IOPS requirements than a typical web server. Second, it must be accessible to necessary components to insure central management and high-availability.
+There are two primary characteristics of storage in an OSVDC. First, it must meet the input/output operations per seconds (IOPS) of the supported products. For example, high transaction databases or virtual desktops have higher IOPS requirements than a typical web server. Second, it must be accessible by all Computer hosts within a cluster and central management to insure high-availability.
 
 **Requirements**
 
@@ -27,12 +25,12 @@ There are two primary characteristics of storage in an OSVDC. First, it must mee
 
 * DRBD
 * FreeNAS
-* Gluster on CentOS / RHEL
+* Gluster
 * NAS4Free
 * OpenFiler
 * ZFS on FreeBSD
 
-All were open source and could be installed on relatively inexpensive hardware found on Amazon or eBay. Gluster required an additional product, oVirt Engine, for GUI management.
+All options are open source and may be installed on relatively inexpensive hardware found on Amazon or eBay. Gluster required an additional product, oVirt Engine, for GUI management.
 
 **Selection**
 
@@ -44,7 +42,7 @@ The other options all had their weaknesses and strengths. Admittedly, my familia
 
 ##Compute
 
-A Compute host is where the execution of processes for the management or support of virtual machines. The major components are processors and memory. The primary requirement for processors is that they support a set of instructions specifically designed for virtualization. For Intel and AMD, the feature is called VT-x and RVI, respectively. Also, there must be a sufficient number of CPU cores and memory for the host operating system, management, and hosted virtual machines. Virtual machines access the Compute host's resources through the use of a hypervisor which abstracts physical devices or resources for consumption via native or installed device drivers within the virtual machine.
+A Compute host executions processes for the management or support of virtual machines. Its primary components are processors and memory. Processors need to support a set of instructions specifically designed for virtualization. Intel and AMD processors designed for virtualization have VT-x and RVI, respectively. Also, there must be a sufficient number of CPU cores and memory for the host operating system, management, and hosted virtual machines. Virtual machines access the Compute host's resources through the use of a hypervisor which abstracts physical devices or resources for consumption via native or installed device drivers within the virtual machine.
 
 **Requirements**
 
@@ -73,9 +71,7 @@ With many months of research, I ended up with OpenStack and oVirt as the final c
 
 ***
 _Note_
-
-I am a Red Hat Certified Engineer (RHCE) circa 2000. The selection of oVirt to research as part of this series was because of my awareness of RHEV the paid version of oVirt. It did not, however, influence my final decision to use oVirt.
-
+I am a Red Hat Certified Engineer (RHCE). The selection of oVirt to research as part of this series was because of my awareness of RHEV the paid version of oVirt. It did not, however, influence final decision to use oVirt.
 ***
 
 ##Management
@@ -110,10 +106,16 @@ At the risk of sounding dismissive, networking in a virtual or non-virtual envir
 
 * Cost
 * Open source
+* Ease of use
 
 **Options**
 
+* pfSense on PCEngines APU
+* Ubiquiti Networks' EdgeSwtich
+
 **Selection**
+
+* Ubiquiti Networks' EdgeSwtich
 
 ###Router
 
@@ -121,8 +123,13 @@ At the risk of sounding dismissive, networking in a virtual or non-virtual envir
 
 * Cost
 * Open source
+* Ease of use
 
 **Options**
 
+* Ubiquiti Networks' EdgeRouter
+
 **Selection**
+
+* Ubiquiti Networks' EdgeRouter
 
