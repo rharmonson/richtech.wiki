@@ -1,13 +1,11 @@
 # OSVDC: Open Source Virtual Data Center
-
+How to build your own Open Source Virtual Data Center!
 
 ***
 
 **Series authoring in-progess**
 
 Return for updates!
-
-How to build your own Open Source Virtual Data Center!
 
 ***
 
