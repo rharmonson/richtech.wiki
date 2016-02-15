@@ -10,7 +10,7 @@ A Virtual Data Center smallest building block is a virtualization cluster. A clu
 ![RHarmonson](https://cloud.githubusercontent.com/assets/7966126/13032119/c4034dae-d29b-11e5-8873-14d3384b7141.jpg)
 
 ##Storage
-There are two primary characteristics of storage in an OSVDC. First, it must meet the input/output operations per seconds (IOPS) of the supported products. For example, high transaction databases or virtual desktops have higher IOPS requirements than a typical web server. Second, it must be accessible by all Computer hosts within a cluster and central management to insure high-availability.
+There are two primary characteristics of storage in an OSVDC. First, it must meet the input/output operations per seconds (IOPS) of the supported products. For example, high transaction databases or virtual desktops have higher IOPS requirements than a typical web server. Second, it must be accessible by all Compute hosts within a cluster and central management to insure high-availability.
 
 **Requirements**
 
