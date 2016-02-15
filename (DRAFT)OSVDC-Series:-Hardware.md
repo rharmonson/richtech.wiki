@@ -1,10 +1,12 @@
 #OSVDC: Hardware
 
-Primary considerations in selecting hardware is cost and to meet technical requirements. As a consequence, you may note the absence of redundant components that you would expect to see for systems utilized for production work loads.
+Primary considerations in selecting hardware is cost and meeting technical requirements.
 
 ##Storage Host
 
-For the storage and compute hosts, I used standard form factors that can be acquired from Amazon or eBay. If you deviate, it is advisable to research the hardware compatibility list for the hardware or operating system. For example, I am using FreeNAS 9.3 which is based on FreeBSD 9 for the storage host and CentOS 7 (1511), a Linux distribution, for the compute host. As part of my research, I verified supportability with the devices below. Lastly, if you have access to enterprise servers like HP or Dell that meet the prerequisites, then by all means use them.
+**Total cost: $2,373 + tax USD**
+
+For the storage and compute hosts, I used standard form factors that can be acquired from Amazon or eBay. If you deviate, it is advisable to research the hardware compatibility list for the hardware or operating system. For example, I am using FreeNAS 9.3 which is based on FreeBSD 9 for the storage host and CentOS 7 (1511), a Linux distribution, for the compute host. As part of my research, I verified supportability with the devices given below. Lastly, if you have access to enterprise servers like HP or Dell that meet the prerequisites, then by all means use them.
 
 ###Case
 
@@ -12,24 +14,30 @@ Primary concerns for the computer case is the number of drive bays, case volume,
 
 The power supply is important so pick wisely. Look for longevity, warranty, and consider bumping up to Gold or Platinum versus Bronze for the cluster will likely be utilized twenty-four hours a day. Bronze, silver, gold, and platinum are progressively more efficient resulting in a lower utility bill.
 
-* 1 unit, $89.00 to 119.00 USD depending on model, Fractal Design Define R4 or R5 Gaming Case Cases, e.g. FDCADEFR5TI or FDCADEFR5BKW.
-* 1 unit, $15.00 USD, Fractal Design Case Fan Cooling FD-FAN-DYN-GP14-WT; note: must be used for R5 Front drive fan, however, unnecessary if using R4 case.
-82 or 3 units, $9.00 USD, Fractal Design Case Fan Cooling FD-FAN-SSR3-140-WT; note: cannot be used for R5 front disk drive cooling fans. Install in top positions.
-81 unit, $72.00 USD, Seasonic SSR-450RM ATX 12V/EPS 12V 450-Watt 80 Plus Gold certified PFC Power Supply
+* 1 unit, $110.00 USD depending on model, Fractal Design Define R4 or R5 Gaming Case Cases, e.g. FDCADEFR5TI or FDCADEFR5BKW.
+* 1 unit, $12.00 USD, Fractal Design Case Fan Cooling FD-FAN-DYN-GP14-WT; note: must be used for R5 Front drive fan, however, unnecessary if using R4 case.
+* 2 or 3 units, $12.00 USD, Fractal Design Case Fan Cooling FD-FAN-SSR3-140-WT; note: cannot be used for R5 front disk drive cooling fans. Install in top positions.
+* 1 unit, $87.00 USD, Seasonic SSR-450RM ATX 12V/EPS 12V 450-Watt 80 Plus Gold certified PFC Power Supply
+
+**subtotal: $245 + tax**
 
 ###System
 
 I would advise using Supermicro system boards for they are designed for the intended purpose. A server! Specific requirements are a FreeNAS supported storage controller and sufficient SAS/SATA ports. In addition, select at least a dual core processor that supports ECC RAM. ECC RAM is highly advised, for non-ECC RAM can silently corrupt data in RAM before writing to disk. How important is your data and time?
 
 * 1 unit, $246.50 USD, Supermicro X10SL7-F uATX DDR3 1600 LGA 1150 Motherboard
-* 1 unit, $152.50 USD, Intel Core i3 Processor 3.8 2 NA BX80646I34370
-* 1 or 2 units, $145.00 USD, Crucial 16GB Kit (8GBx2) DDR3/DDR3L-1600MT/s (PC3-12800) DR x8 ECC UDIMM Server Memory CT2KIT102472BD160B/CT2CP102472BD160B
+* 1 unit, $147.00 USD, Intel Core i3 Processor 3.8 2 NA BX80646I34370
+* 1 or 2 units, $116.50 USD, Crucial 16GB Kit (8GBx2) DDR3/DDR3L-1600MT/s (PC3-12800) DR x8 ECC UDIMM Server Memory CT2KIT102472BD160B/CT2CP102472BD160B
+
+**subtotal: $510 + tax**
 
 ###OS Storage
 
 Use a flash drive. It is cheap and the Supermicro system board has an on-board USB port for the purpose of installing an operating system.
 
-* 1 unit, $9.00 USD, SanDisk Ultra Fit™ CZ43 16GB USB 3.0 Low-Profile Flash Drive Up To 130MB/s Read- SDCZ43-016G-G46
+* 1 unit, $10.00 USD, SanDisk Ultra Fit™ CZ43 16GB USB 3.0 Low-Profile Flash Drive Up To 130MB/s Read- SDCZ43-016G-G46
+
+**subtotal: $10.00 + tax**
 
 ###Storage
 
@@ -37,16 +45,20 @@ Find a balance between cost and performance but I advise using "NAS" disks versu
 
 To SLOG or not to SLOG? Hit FreeNAS's forums and do a bit of research but I found (https://forums.freenas.org/index.php?threads/some-insights-into-slog-zil-with-zfs-on-freenas.13633/) to be the most useful. I will be using NFS which uses synchronous writes, thus benefits from a good SLOG device.
 
-* 4 or 8 units for RAID10, $134.50 USD, WD Red Pro 2TB NAS Hard Drive: 1 to 16-Bay Enterprise RAID: 3.5-inch, SATA 6 Gb/s, IntelliPower, 64MB Cache, WD2001FFSX
+* 4 or 8 units for RAID10, $135.00 USD, WD Red Pro 2TB NAS Hard Drive: 1 to 16-Bay Enterprise RAID: 3.5-inch, SATA 6 Gb/s, IntelliPower, 64MB Cache, WD2001FFSX
 * 1 unit (optional) for FreeNAS SLOG, $175 USD, Intel DC S3700 100 GB SSD, SSDSC2BA100G301
+
+**subtotal: $1,255 + tax**
 
 ###Network Interface Card
 
 For management and virtual machines interfaces, 1 GB interfaces will be used. I advise considering 10 GB interfaces for the storage network, but if the cost is a concerned using one or two 1 GB interfaces will work and you can upgrade later.
 
-* 1 unit, $75 to $225 USD, Chelsio T4/T5 10 GB models; selected T520-SO-CR (ebay $209)
-* 2 units, $30 to $50 USD, Chelsio SM10GSR 10 GB Transceivers (ebay $29)
-* 2 units, $50 USD, Chelsio SRCable3M (ebay $42)
+* 1 unit, $209 USD, Chelsio T4/T5 10 GB models; selected T520-SO-CR (ebay)
+* 2 units, $30 USD, Chelsio SM10GSR 10 GB Transceivers (ebay)
+* 2 units, $42 USD, Chelsio SRCable3M (ebay)
+
+**subtotal: $353**
 
 Alternatively, you could use 1 GB dual port NIC and bond the interfaces
 
