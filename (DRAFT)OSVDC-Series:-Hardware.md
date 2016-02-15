@@ -1,6 +1,6 @@
 #OSVDC: Hardware
 
-Primary considerations in selecting hardware is **cost** and technical requirements. I initial budgeted $4500 but with the addition of 10 GB storage network and the Ubiquiti Networks router/firewall, I spent just over $5,000 USD.
+Primary considerations in selecting hardware is **cost** and technical requirements. I initial budgeted $4500 but with the addition of 10 GB storage network and the Ubiquiti Networks router/firewall, I spent just over $5,500 USD.
 
 **Grand Total cost: $5161 USD + tax (~$5,600)**
 
