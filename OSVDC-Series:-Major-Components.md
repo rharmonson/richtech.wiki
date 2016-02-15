@@ -31,7 +31,7 @@ There are two primary characteristics of storage in an OSVDC. First, it must mee
 * OpenFiler
 * ZFS on FreeBSD
 
-All options are open source and may be installed on relatively inexpensive hardware found on Amazon or eBay. Gluster required an additional product, oVirt Engine, for GUI management.
+All options are open source and may be installed on relatively inexpensive hardware found on Amazon or eBay. DRBD and Gluster required additional products for GUI management.
 
 **Selection**
 
