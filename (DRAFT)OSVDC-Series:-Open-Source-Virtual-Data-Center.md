@@ -2,6 +2,13 @@
 
 How to build your own Open Source Virtual Data Center!
 
+## Series Index
+
+1. Introduction (this post)
+1. [Major components](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Major-Components)
+1. [Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware)
+1. x
+
 ## Purpose
 
 The purpose of the series "Open Source Virtual Data Center" (OSVDC) is to provide an introduction to concepts, discuss the major components of a virtual data center, illustrate an OSVDC cluster, select hardware, and implement a two node cluster with central management.
@@ -17,10 +24,3 @@ To demonstrate to the audience that open source virtualization is a viable alter
 ## Objective
 
 Build an open source virtual data center that can be used for education, development and testing, and small/medium business production work loads.
-
-## Series Index
-
-1. Introduction (this post)
-1. [Major components](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Major-Components)
-1. [Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware)
-1. x
