@@ -18,7 +18,7 @@ To demonstrate to the audience that open source virtualization is a viable alter
 
 Build an open source virtual data center that can be used for education, development and testing, and small/medium business production work loads.
 
-## Milestones
+## Series Index
 
 1. Introduction (this post)
 1. [Major components](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Major-Components)
