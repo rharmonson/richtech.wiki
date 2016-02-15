@@ -70,7 +70,8 @@ All of the above are fine products and met the requirements.
 With many months of research, I ended up with OpenStack and oVirt as the final contenders. Most of the above Compute options including OpenStack have multi-tenancy as one of their core design goals. I selected oVirt over OpenStack due to oVirt being significantly less complex. As with my discovery to select a storage platform, all the contenders had weaknesses and strengths. All are worth investigated and deciding for yourself.
 
 ***
-_Note_
+_Note:_
+
 I am a Red Hat Certified Engineer (RHCE). The selection of oVirt to research as part of this series was because of my awareness of RHEV the paid version of oVirt. It did not, however, influence final decision to use oVirt.
 ***
 
@@ -110,7 +111,7 @@ At the risk of sounding dismissive, networking in a virtual or non-virtual envir
 
 **Options**
 
-* pfSense on PCEngines APU
+* OpenSwitch on ???
 * Ubiquiti Networks' EdgeSwtich
 
 **Selection**
@@ -127,6 +128,9 @@ At the risk of sounding dismissive, networking in a virtual or non-virtual envir
 
 **Options**
 
+* DD-WRT on WRT54GL
+* ISP's 2Wire
+* pfSense on PCEngines APU
 * Ubiquiti Networks' EdgeRouter
 
 **Selection**
