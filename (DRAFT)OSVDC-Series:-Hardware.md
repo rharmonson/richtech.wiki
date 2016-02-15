@@ -67,6 +67,7 @@ Alternatively, you could use 1 GB dual port NIC and bond the interfaces
 ##Compute Host
 
 **Total cost: $2112 + tax**
+
 **Cost per host: $1056 + tax**
 
 ###Case
@@ -106,7 +107,7 @@ Alternatively, you could use 1 GB dual port NIC and bond the interfaces
 
 ##Network
 
-**Total cost: $ + tax**
+**Total cost: $560 + tax**
 
 For network equipment, I sought an open source network OS to be utilized on inexpensive hardware. I tested two solutions for routing. First was using hardware from http://www.pcengines.ch/ and installing pfSense which is based on FreeBSD. The solution cost me around $225 USD and pfSense is very functional, easy to use, and a huge community with a bunch of really useful community created plugins. Certainly worth taking a look at but you will be limited on the number of ports; three. The other solution comes from Ubiquiti Networks. It has a much smaller community, advance features require the use of the command line, and fork of the open source Vyatta network OS--acquired by Brocade and summarily murdered, but not open source itself. Ubiquiti Networks does have models with more ports! Also, Ubiquiti Networks' entry level router is cheaper at $95 for the equivalent PCEngine's solution. Lastly, Ubiquiti Networks uses the same network OS for their switches.
 
@@ -116,10 +117,10 @@ I will be using Ubiquiti Networks for switching and routing for the cluster. How
 
 Any of Ubiquiti Networks' EdgeSwitch products or a small business alternative.
 
-* Ubiquiti Networks EdgeSwitch Lite
+* 1 unit, $235 USD, Ubiquiti Networks EdgeSwitch Lite, model ES-24-LITE
 
 ###Routing
 
 Any of Ubiquiti Networks' EdgeRouter products or a small business alternative or the router provided by your ISP.
 
-* Ubiquiti Networks EdgeRouter Pro.
+* 1 unit, $325 USD, Ubiquiti Networks EdgeRouter Pro, model ERPro-8
