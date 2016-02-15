@@ -22,9 +22,5 @@ Build an open source virtual data center that can be used for education, develop
 
 1. Introduction (this post)
 1. Major components
-1. Hardware component selection
-1. Implement component X
-1. Technical implementation
-1. Unit testing
-1. Integration
-1. Integration testing
+1. Hardware
+1. x
