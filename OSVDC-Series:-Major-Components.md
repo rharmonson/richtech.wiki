@@ -17,7 +17,7 @@ There are two primary characteristics of storage in an OSVDC. First, it must mee
 * Cost
 * Open source
 * Support iSCSI & NFS
-* SMART Support
+* Automated SMART testing
 * Graphic User Interface (GUI)
 * Storage monitoring & reporting
 * Notification
