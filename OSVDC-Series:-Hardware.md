@@ -32,7 +32,7 @@ I would advise using Supermicro system boards for they are designed for the inte
 
 * 1 unit, $246.50 USD, Supermicro X10SL7-F uATX DDR3 1600 LGA 1150 Motherboard
 * 1 unit, $147.00 USD, Intel Core i3 Processor 3.8 2 NA BX80646I34370
-* 1 or 2 units, $116.50 USD, Crucial 16GB Kit (8GBx2) DDR3/DDR3L-1600MT/s (PC3-12800) DR x8 ECC UDIMM Server Memory CT2KIT102472BD160B/CT2CP102472BD160B
+* 2 units, $116.50 USD, Crucial 16GB Kit (8GBx2) DDR3/DDR3L-1600MT/s (PC3-12800) DR x8 ECC UDIMM Server Memory CT2KIT102472BD160B/CT2CP102472BD160B
 
 **subtotal: $626 + tax**
 
@@ -87,7 +87,7 @@ Alternatively, you could use 1 GB dual port NIC and bond the interfaces
 
 * 1 unit, $160.00 USD, Supermicro Motherboard Micro ATX DDR3 1600 LGA 1150 Motherboards X10SLL+-F-O
 * 1 unit, $257.00 USD, Intel Xeon E3-1230V3 Haswell, 3.3GHz, 8MB L3 Cache LGA 1150, 80W Quad-Core Server Processor BX80646E31230V3
-* 1 or 2 units, $116.50 USD, Crucial 16GB Kit (8GBx2) DDR3/DDR3L-1600MT/s (PC3-12800) DR x8 ECC UDIMM Server Memory CT2KIT102472BD160B/CT2CP102472BD160B
+* 2 units, $116.50 USD, Crucial 16GB Kit (8GBx2) DDR3/DDR3L-1600MT/s (PC3-12800) DR x8 ECC UDIMM Server Memory CT2KIT102472BD160B/CT2CP102472BD160B
 
 **subtotal: $650 + tax**
 
