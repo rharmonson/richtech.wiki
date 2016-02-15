@@ -66,34 +66,47 @@ Alternatively, you could use 1 GB dual port NIC and bond the interfaces
 
 ##Compute Host
 
+**Total cost: $2112 + tax**
+**Cost per host: $1056 + tax**
+
 ###Case
 
-* 1 unit, $65.00 USD, Antec 300 Case
-* 2 units, $8.00 USD, Antec TrueQuiet 120 120mm Case Cooling Fan
-* 1 unit, $72.00 USD, Seasonic SSR-450RM ATX 12V/EPS 12V 450-Watt 80 Plus Gold certified PFC Power Supply
+* 1 unit, $60.00 USD, Antec 300 Case
+* 2 units, $10.00 USD, Antec TrueQuiet 120 120mm Case Cooling Fan
+* 1 unit, $87.00 USD, Seasonic SSR-450RM ATX 12V/EPS 12V 450-Watt 80 Plus Gold certified PFC Power Supply
+
+**subtotal: $157.00 + tax**
 
 ###System
 
-* 1 unit, $195.00 USD, Supermicro Motherboard Micro ATX DDR3 1600 LGA 1150 Motherboards X10SLL+-F-O
-* 1 unit, $252.00 USD, Intel Xeon E3-1230V3 Haswell, 3.3GHz, 8MB L3 Cache LGA 1150, 80W Quad-Core Server Processor BX80646E31230V3
-* 1 or 2 units, $145.00 USD, Crucial 16GB Kit (8GBx2) DDR3/DDR3L-1600MT/s (PC3-12800) DR x8 ECC UDIMM Server Memory CT2KIT102472BD160B/CT2CP102472BD160B
+* 1 unit, $160.00 USD, Supermicro Motherboard Micro ATX DDR3 1600 LGA 1150 Motherboards X10SLL+-F-O
+* 1 unit, $257.00 USD, Intel Xeon E3-1230V3 Haswell, 3.3GHz, 8MB L3 Cache LGA 1150, 80W Quad-Core Server Processor BX80646E31230V3
+* 1 or 2 units, $116.50 USD, Crucial 16GB Kit (8GBx2) DDR3/DDR3L-1600MT/s (PC3-12800) DR x8 ECC UDIMM Server Memory CT2KIT102472BD160B/CT2CP102472BD160B
+
+**subtotal: $650 + tax**
 
 **OS Storage**
 
 Again, use a flash drive. Make sure to use at least 32 GB for you should have approximately 16 GB for swap with 16 GB of RAM for CentOS or Fedora. That leaves 16 GB for OS.
 
-* 1 unit, $13.50 USD, SanDisk Ultra Fit™ CZ43 32GB USB 3.0 Low-Profile Flash Drive Up To 130MB/s Read- SDCZ43-032G-G46
+* 1 unit, $10.00 USD, SanDisk Ultra Fit™ CZ43 32GB USB 3.0 Low-Profile Flash Drive Up To 130MB/s Read- SDCZ43-032G-G46
+
+**subtotal: $10.00 + tax**
 
 **Network Interface Card**
 
-* 1 unit, $75 to $225 USD, Chelsio T4/T5 10 GB models; selected T520-SO-CR (ebay: $209)
-* 1 units, $30 to $50 USD, Chelsio SM10GSR 10 GB Transceiver
+* 1 unit, $209 USD, Chelsio T4/T5 10 GB models; selected T520-SO-CR (ebay)
+* 1 units, $30 USD, Chelsio SM10GSR 10 GB Transceiver (ebay)
+
+**subtotal: $239.00**
 
 Alternatively, you could use 1 GB dual port NIC and bond the interfaces
 
 * 1 unit, $42 USD, Intel PRO/1000 Pt Dual Port Server Adapter
 
 ##Network
+
+**Total cost: $ + tax**
 
 For network equipment, I sought an open source network OS to be utilized on inexpensive hardware. I tested two solutions for routing. First was using hardware from http://www.pcengines.ch/ and installing pfSense which is based on FreeBSD. The solution cost me around $225 USD and pfSense is very functional, easy to use, and a huge community with a bunch of really useful community created plugins. Certainly worth taking a look at but you will be limited on the number of ports; three. The other solution comes from Ubiquiti Networks. It has a much smaller community, advance features require the use of the command line, and fork of the open source Vyatta network OS--acquired by Brocade and summarily murdered, but not open source itself. Ubiquiti Networks does have models with more ports! Also, Ubiquiti Networks' entry level router is cheaper at $95 for the equivalent PCEngine's solution. Lastly, Ubiquiti Networks uses the same network OS for their switches.
 
