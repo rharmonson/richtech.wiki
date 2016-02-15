@@ -132,7 +132,7 @@ Ubiquiti Network's switche models have 5, 8, 16, 24, and 48 ports and range in p
 * Cost
 * Open source
 * Ease of use
-(* Port count)
+* Port count
 
 **Options**
 
