@@ -23,7 +23,7 @@ The power supply is important so pick wisely. Look for longevity, warranty, and 
 82 or 3 units, $9.00 USD, Fractal Design Case Fan Cooling FD-FAN-SSR3-140-WT; note: cannot be used for R5 front disk drive cooling fans. Install in top positions.
 81 unit, $72.00 USD, Seasonic SSR-450RM ATX 12V/EPS 12V 450-Watt 80 Plus Gold certified PFC Power Supply
 
-**System**
+###System
 
 I would advise using Supermicro system boards for they are designed for the intended purpose. A server! Specific requirements are a FreeNAS supported storage controller and sufficient SAS/SATA ports. In addition, select at least a dual core processor that supports ECC RAM. ECC RAM is highly advised, for non-ECC RAM can silently corrupt data in RAM before writing to disk. How important is your data and time?
 
@@ -31,13 +31,13 @@ I would advise using Supermicro system boards for they are designed for the inte
 *1 unit, $152.50 USD, Intel Core i3 Processor 3.8 2 NA BX80646I34370
 *1 or 2 units, $145.00 USD, Crucial 16GB Kit (8GBx2) DDR3/DDR3L-1600MT/s (PC3-12800) DR x8 ECC UDIMM Server Memory CT2KIT102472BD160B/CT2CP102472BD160B
 
-**OS Storage**
+###OS Storage
 
 Use a flash drive. It is cheap and the Supermicro system board has an on-board USB port for the purpose of installing an operating system.
 
 *1 unit, $9.00 USD, SanDisk Ultra Fit™ CZ43 16GB USB 3.0 Low-Profile Flash Drive Up To 130MB/s Read- SDCZ43-016G-G46
 
-**Storage**
+###Storage
 
 Find a balance between cost and performance but I advise using "NAS" disks versus green or energy saving models. Sadly, NAS disks are essentially what we purchased prior to *green* drives but now we pay a premium for the privilege. My preference is WD Red to WD Red Pro drives. As such, I dropped disk capacity and bought the WD Red Pro drives for a bump in performance.
 
@@ -46,7 +46,7 @@ To SLOG or not to SLOG? Hit FreeNAS's forums and do a bit of research but I foun
 *4 or 8 units for RAID10, $134.50 USD, WD Red Pro 2TB NAS Hard Drive: 1 to 16-Bay Enterprise RAID: 3.5-inch, SATA 6 Gb/s, IntelliPower, 64MB Cache, WD2001FFSX
 *1 unit (optional) for FreeNAS SLOG, $175 USD, Intel DC S3700 100 GB SSD, SSDSC2BA100G301
 
-**Network Interface Card**
+###Network Interface Card
 
 For management and virtual machines interfaces, 1 GB interfaces will be used. I advise considering 10 GB interfaces for the storage network, but if the cost is a concerned using one or two 1 GB interfaces will work and you can upgrade later.
 
@@ -60,13 +60,13 @@ Alternatively, you could use 1 GB dual port NIC and bond the interfaces
 
 ##Compute Host
 
-**Case**
+###Case
 
     1 unit, $65.00 USD, Antec 300 Case
     2 units, $8.00 USD, Antec TrueQuiet 120 120mm Case Cooling Fan
     1 unit, $72.00 USD, Seasonic SSR-450RM ATX 12V/EPS 12V 450-Watt 80 Plus Gold certified PFC Power Supply
 
-**System**
+###System
 
 *1 unit, $195.00 USD, Supermicro Motherboard Micro ATX DDR3 1600 LGA 1150 Motherboards X10SLL+-F-O
 *1 unit, $252.00 USD, Intel Xeon E3-1230V3 Haswell, 3.3GHz, 8MB L3 Cache LGA 1150, 80W Quad-Core Server Processor BX80646E31230V3
@@ -89,13 +89,13 @@ Alternatively, you could use 1 GB dual port NIC and bond the interfaces
 
 ##Network
 
-**Switching**
+###Switching
 
 Any of Ubiquiti Networks' EdgeSwitch products or a small business alternative.
 
 *Ubiquiti Networks EdgeSwitch Lite
 
-**Routing**
+###Routing
 
 Any of Ubiquiti Networks' EdgeRouter products or a small business alternative or the router provided by your ISP.
 
