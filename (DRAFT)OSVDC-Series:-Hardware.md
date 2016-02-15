@@ -29,7 +29,7 @@ I would advise using Supermicro system boards for they are designed for the inte
 * 1 unit, $147.00 USD, Intel Core i3 Processor 3.8 2 NA BX80646I34370
 * 1 or 2 units, $116.50 USD, Crucial 16GB Kit (8GBx2) DDR3/DDR3L-1600MT/s (PC3-12800) DR x8 ECC UDIMM Server Memory CT2KIT102472BD160B/CT2CP102472BD160B
 
-**subtotal: $510 + tax**
+**subtotal: $626 + tax**
 
 ###OS Storage
 
