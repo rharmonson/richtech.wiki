@@ -4,7 +4,7 @@ Primary considerations in selecting hardware is cost and meeting technical requi
 
 ##Storage Host
 
-**Total cost: $2,373 + tax USD**
+**Total cost: $2,489 + tax USD**
 
 For the storage and compute hosts, I used standard form factors that can be acquired from Amazon or eBay. If you deviate, it is advisable to research the hardware compatibility list for the hardware or operating system. For example, I am using FreeNAS 9.3 which is based on FreeBSD 9 for the storage host and CentOS 7 (1511), a Linux distribution, for the compute host. As part of my research, I verified supportability with the devices given below. Lastly, if you have access to enterprise servers like HP or Dell that meet the prerequisites, then by all means use them.
 
