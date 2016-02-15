@@ -1,4 +1,4 @@
-# Open Source Virtual Data Center
+# OSVDC: Open Source Virtual Data Center
 
 How to build your own Open Source Virtual Data Center!
 
