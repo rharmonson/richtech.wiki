@@ -12,7 +12,7 @@ I will be using Ubiquiti Networks for switching and routing for the cluster. How
 
 ##Storage Host
 
-**Case**
+###Case
 
 Primary concerns for the computer case is the number of drive bays, case volume, and air flow.
 
