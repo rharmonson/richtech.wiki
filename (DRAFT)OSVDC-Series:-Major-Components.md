@@ -101,6 +101,8 @@ There are many options to managing the KVM hypervisor, but using oVirt Engine is
 
 At the risk of sounding dismissive, networking in a virtual or non-virtual environment fundamentally remains the same unless we are developing overlay and underlay networks for multi-tenancy. The most significant change in networking is *where* network services are provided. We are no longer solely reliant on networking device manufacturers to provide network services. Software is now providing many of the services required for virtualization. Software Defined Networking (SDN) encompasses solutions such as Open vSwitch, Neutron, Linux bonding and bridging, and VMware NSX. We will be using some of the aforementioned services, but multi-tenancy is not included as a requirement.
 
+The theme of this series is "Open Source" but if you have a managed small business switch or router, save the money and use it. Also, if you are following this series to build for a SOHO (small office home office), you may utilize your Internet service provider's (ISP) router. Personally, I will not use my ISP's router because they have access and update equipment without notice.
+
 ###Switch
 
 **Requirements**
@@ -118,6 +120,10 @@ At the risk of sounding dismissive, networking in a virtual or non-virtual envir
 
 * Ubiquiti Networks' EdgeSwtich
 
+There is a growing movement to open switch hardware. However, the hardware appears to be focused on 10 & 40 Gb interfaces. As such the cost is beyond my budget. I did find a 1 Gb model by Pica8, but the cost was still over $4,000. One offering is Ubiquiti Networks' EdgeSwitches which are not open source but based on the once burgeoning community project Vyatta now defunct due to its acquisition by Brocade and subsequent slaughtered.
+
+Ubiquiti Network's switche models have 5, 8, 16, 24, and 48 ports and range in price from $85 to $800. The 24 port lite version which denotes the absence of power of ethernet is under $250 USD. It's a steal!
+
 ###Router
 
 **Requirements**
@@ -125,6 +131,7 @@ At the risk of sounding dismissive, networking in a virtual or non-virtual envir
 * Cost
 * Open source
 * Ease of use
+(* Port count)
 
 **Options**
 
@@ -137,3 +144,4 @@ At the risk of sounding dismissive, networking in a virtual or non-virtual envir
 
 * Ubiquiti Networks' EdgeRouter
 
+All of the above options would have met the technical requirements for the cluster. My own requirements of cost, open source, and ease of use where met by DD-WRT and pfSense but I was dissatisfied with the number of ports. The most compelling reasons for selecting the Ubiquiti Networks' EdgeRouter was cost and that it uses the same Network OS as the selected switch. With routers with 3, 4, 5, and 8 ports, ranging from $95 to $325 USD, and network OS based on Vyatta what is not to like?
