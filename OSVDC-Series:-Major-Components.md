@@ -111,6 +111,7 @@ The theme of this series is "Open Source" but if you have a managed small busine
 * Cost
 * Open source
 * Ease of use
+* Port count
 
 **Options**
 
