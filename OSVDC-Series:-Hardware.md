@@ -17,7 +17,7 @@ For the storage and compute hosts, I used standard form factors that can be acqu
 
 Primary concerns for the computer case is the number of drive bays, case volume, and air flow.
 
-The power supply is important so pick wisely. Look for longevity, warranty, and consider bumping up to Gold or Platinum versus Bronze for the cluster will likely be utilized twenty-four hours a day. Bronze, silver, gold, and platinum are progressively more efficient resulting in a lower utility bill.
+The power supply is important so pick wisely. Look for longevity, warranty, and consider bumping up to Gold or Platinum versus Bronze if the cluster will be utilized twenty-four hours a day. Bronze, silver, gold, and platinum are progressively more efficient resulting in a lower utility bill.
 
 * 1 unit, $110.00 USD depending on model, Fractal Design Define R4 or R5 Gaming Case Cases, e.g. FDCADEFR5TI or FDCADEFR5BKW.
 * 1 unit, $12.00 USD, Fractal Design Case Fan Cooling FD-FAN-DYN-GP14-WT; note: must be used for R5 Front drive fan, however, unnecessary if using R4 case.
