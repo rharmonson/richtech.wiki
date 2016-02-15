@@ -21,6 +21,6 @@ Build an open source virtual data center that can be used for education, develop
 ## Milestones
 
 1. Introduction (this post)
-1. Major components
+1. [Major components](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Major-Components)
 1. [Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware)
 1. x
