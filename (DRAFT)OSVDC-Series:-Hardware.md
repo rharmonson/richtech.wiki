@@ -1,10 +1,12 @@
 #OSVDC: Hardware
 
-Primary considerations in selecting hardware is cost and meeting technical requirements.
+Primary considerations in selecting hardware is **cost** and technical requirements. I initial budgeted $4500 but with the addition of 10 GB storage network and the Ubiquiti Networks router/firewall, I spent just over $5,000 USD.
+
+**Grand Total cost: $5161 USD + tax (~$5,600)**
 
 ##Storage Host
 
-**Total cost: $2,489 + tax USD**
+**Total cost: $2,489 USD + tax**
 
 For the storage and compute hosts, I used standard form factors that can be acquired from Amazon or eBay. If you deviate, it is advisable to research the hardware compatibility list for the hardware or operating system. For example, I am using FreeNAS 9.3 which is based on FreeBSD 9 for the storage host and CentOS 7 (1511), a Linux distribution, for the compute host. As part of my research, I verified supportability with the devices given below. Lastly, if you have access to enterprise servers like HP or Dell that meet the prerequisites, then by all means use them.
 
@@ -58,7 +60,7 @@ For management and virtual machines interfaces, 1 GB interfaces will be used. I 
 * 2 units, $30 USD, Chelsio SM10GSR 10 GB Transceivers (ebay)
 * 2 units, $42 USD, Chelsio SRCable3M (ebay)
 
-**subtotal: $353**
+**subtotal: $353.00**
 
 Alternatively, you could use 1 GB dual port NIC and bond the interfaces
 
@@ -66,9 +68,9 @@ Alternatively, you could use 1 GB dual port NIC and bond the interfaces
 
 ##Compute Host
 
-**Total cost: $2112 + tax**
+**Total cost: $2112 USD + tax**
 
-**Cost per host: $1056 + tax**
+**Cost per host: $1056 USD + tax**
 
 ###Case
 
@@ -107,7 +109,7 @@ Alternatively, you could use 1 GB dual port NIC and bond the interfaces
 
 ##Network
 
-**Total cost: $560 + tax**
+**Total cost: $560 USD + tax**
 
 For network equipment, I sought an open source network OS to be utilized on inexpensive hardware. I tested two solutions for routing. First was using hardware from http://www.pcengines.ch/ and installing pfSense which is based on FreeBSD. The solution cost me around $225 USD and pfSense is very functional, easy to use, and a huge community with a bunch of really useful community created plugins. Certainly worth taking a look at but you will be limited on the number of ports; three. The other solution comes from Ubiquiti Networks. It has a much smaller community, advance features require the use of the command line, and fork of the open source Vyatta network OS--acquired by Brocade and summarily murdered, but not open source itself. Ubiquiti Networks does have models with more ports! Also, Ubiquiti Networks' entry level router is cheaper at $95 for the equivalent PCEngine's solution. Lastly, Ubiquiti Networks uses the same network OS for their switches.
 
