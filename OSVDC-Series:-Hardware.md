@@ -3,7 +3,7 @@ Article 3 of the [Open Source Virtual Data Center Series]( https://github.com/rh
 
 Primary considerations in selecting hardware is **cost** and technical requirements. I initial budgeted $4500 but with the addition of 10 GB storage network and the Ubiquiti Networks router/firewall, I spent just over $5,500 USD.
 
-**Grand Total: $5161 USD + tax or approximately $5,600 with tax**
+**Grand Total: $5245 USD + tax or approximately $5,650 with tax**
 
 Pricing updated February 2016
 
@@ -71,9 +71,9 @@ Alternatively, you could use 1 GB dual port NIC and bond the interfaces
 
 ##Compute Host
 
-**Total: $2112 USD + tax**
+**Total: $2196 USD + tax**
 
-**Cost per host: $1056 USD + tax**
+**Cost per host: $1098 USD + tax**
 
 ###Case
 
@@ -103,12 +103,9 @@ Again, use a flash drive. Make sure to use at least 32 GB for you should have ap
 
 * 1 unit, $209 USD, Chelsio T4/T5 10 GB models; selected T520-SO-CR (ebay)
 * 1 units, $30 USD, Chelsio SM10GSR 10 GB Transceiver (ebay)
-
-**subtotal: $239.00**
-
-Alternatively, you could use 1 GB dual port NIC and bond the interfaces
-
 * 1 unit, $42 USD, Intel PRO/1000 Pt Dual Port Server Adapter
+
+**subtotal: $281.00**
 
 ##Network
 
