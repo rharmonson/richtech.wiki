@@ -7,4 +7,4 @@ Article 3 of the [Open Source Virtual Data Center Series](https://github.com/rha
 
 
 ##Next
-Next article in the series is X. 
+Next article in the series is [OSVDC Series: Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware). 
