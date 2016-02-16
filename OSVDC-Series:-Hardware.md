@@ -126,3 +126,7 @@ Any of Ubiquiti Networks' EdgeSwitch products or a small business alternative.
 Any of Ubiquiti Networks' EdgeRouter products or a small business alternative or the router provided by your ISP.
 
 * 1 unit, $325 USD, Ubiquiti Networks EdgeRouter Pro, model ERPro-8
+
+
+##Next
+Next article in the series is X. 
