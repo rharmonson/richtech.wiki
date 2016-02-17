@@ -19,7 +19,21 @@ Return for updates!
 
 ## Purpose
 
-The purpose of the series "Open Source Virtual Data Center" (OSVDC) is to provide an introduction to concepts, discuss the major components of a virtual data center, illustrate an OSVDC cluster, select hardware, and implement a two node cluster with central management.
+The purpose of the series "Open Source Virtual Data Center" (OSVDC) is to provide an introduction to the use of Open Source software for the purpose of building your own Virtual Data Center.
+
+The series will encompass 
+
+* Illustrate an OSVDC cluster
+* Discuss platform design
+* Provide guidance on hardware selection
+* Design and build a FreeNAS Storage node
+* Configure Networking
+* Design and build a oVirt Compute node
+* Install a Self-hosted oVirt Engine Management node
+* Build a second oVirt Compute node
+* Create your first virtual machine
+
+At the completion of the series, we will have built the first virtualization cluster within an Open Source Virtual Data Center.
 
 ## Audience
 
