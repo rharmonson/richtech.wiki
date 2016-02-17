@@ -3,14 +3,16 @@ Article 2 of the [Open Source Virtual Data Center Series](https://github.com/rha
 
 ##Physical Architecture
 
-A Virtual Data Center smallest building block is a virtualization cluster. A cluster is comprised of one or more shared Storage hosts and two or more Compute hosts, hardware and software based network services, and central management.
+A Virtual Data Center smallest building block is a virtualization cluster. A cluster is comprised of computer hosts that are commonly referred as nodes. A node implies membership in a cluster. A basic virtualization cluster will have one or more shared Storage nodes and two or more Compute nodes, hardware and software based network services (nodes), and one or more management nodes.
 
-For production workloads, redundancy of most if not all components may be necessary. For example, redundant storage components implies two more storage hosts, two or more interfaces for each compute host to storage hosts, redundant power supplies, redundant storage controllers, etc. All of which increases the final solution's cost. Typically, how much redundancy is needed will be determined by business requirements. As we move forward, I will "note" opportunities for increasing high-availability through redundancy, but the architecture below is sufficient for a lab or non-production work loads.
+For production workloads, redundancy of most if not all components may be necessary. For example, redundant storage components implies two more storage nodes, two or more interfaces for each compute host to storage nodes, redundant power supplies, redundant storage controllers, etc. All of which increases the final solution's cost. Typically, how much redundancy is needed will be determined by business requirements. As we move forward, I will "note" opportunities for increasing high-availability through redundancy, but the architecture below is sufficient for a lab or non-production work loads.
 
 ![RHarmonson](https://cloud.githubusercontent.com/assets/7966126/13105264/2d591392-d517-11e5-9b80-ce1d7d0d8a59.jpg)
 
+What follows is a description of 
+
 ##Storage
-There are two primary characteristics of storage in an OSVDC. First, it must meet the input/output operations per seconds (IOPS) of the supported products. For example, high transaction databases or virtual desktops have higher IOPS requirements than a typical web server. Second, it must be accessible by all Compute hosts within a cluster and central management to insure high-availability.
+There are two primary characteristics of storage in an OSVDC. First, it must meet the input/output operations per seconds (IOPS) of the supported products. For example, high transaction databases or virtual desktops have higher IOPS requirements than a typical web server. Second, it must be accessible by all Compute nodes within a cluster and the management node to insure high-availability.
 
 **Requirements**
 
@@ -37,7 +39,7 @@ All options are open source and may be installed on relatively inexpensive hardw
 
 * FreeNAS
 
-I selected FreeNAS, however, for production work loads, Gluster is a serious contender. Gluster is specifically designed to be a distributed storage solution. However, Gluster was not a strong contender using the architecture above with a single Storage host due to its complexity and performance was in question with only one host (untested). Also, the cost of two or three Gluster hosts far exceeded my budget, thus removed from consideration.
+I selected FreeNAS, however, for production work loads, Gluster is a serious contender. Gluster is specifically designed to be a distributed storage solution. However, Gluster was not a strong contender using the architecture above with a single Storage host due to its complexity and performance was in question with only one host (untested). Also, the cost of two or three Gluster nodes far exceeded my budget, thus removed from consideration.
 
 The other options all had their weaknesses and strengths. Admittedly, my familiarity with and prior use of FreeNAS for virtualization biased me towards it. I would advise exploring the other options and decide for yourself.
 
@@ -77,7 +79,7 @@ I am a Red Hat Certified Engineer (RHCE). The selection of oVirt to research as 
 ***
 
 ##Management
-For a single cluster containing two compute hosts, you could make a case that central management is not needed, however, most commercial and open source virtualization solutions require central management for services such as virtual machine templates, high availability, power management, etc. As such, central management is listed as a requirement.
+For a single cluster containing two Compute nodes, you could make a case that central management is not needed, however, most commercial and open source virtualization solutions require central management for services such as virtual machine templates, high availability, power management, etc. As such, central management is listed as a requirement.
 
 **Requirements**
 
@@ -96,7 +98,7 @@ Both options would work, but Libvirt was quckly dismissed do to being rather fea
 
 * oVirt Engine
 
-There are many options to managing the KVM hypervisor, but using oVirt Engine is really the most logical choice with oVirt Compute hosts.
+There are many options to managing the KVM hypervisor, but using oVirt Engine is really the most logical choice with oVirt Compute nodes.
 
 ##Networking
 
