@@ -13,8 +13,8 @@ Return for updates!
 
 1. Introduction (this post)
 1. [Virtualization Cluster](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Virtualization-Cluster)
-1. [Solution Design](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Solution-Design)
-1. [Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware)
+1. [Platform Design](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Platform-Design)
+1. [Hardware Selection](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware-Selection)
 1. x
 
 ## Purpose
