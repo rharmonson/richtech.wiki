@@ -10,7 +10,7 @@ FreeNAS hardware requirements can be found at http://www.freenas.org/hardware-re
 As a point of comparison, FreeNAS' recommended requirements are:
 
 * Multicore 64 bit processor
-* 16 GB ECC RAM
+* 16 GB ECC RAM (minimum 8 GB)
 * 16 GB USB flash boot drive
 * Direct attached disks (storage)
 * 1 NIC
@@ -24,7 +24,7 @@ The requirement "Multicore 64 bit processor" doesn't really give you much to sel
 
 **RAM**
 
-The rule of thumb for RAM on a FreeNAS host is a minimum eight GB with one GB for every one TB of storage. See jgreco's [POST](https://forums.freenas.org/index.php?threads/ram-requirement-still-1gb-per-1tb-even-if-mirroring.22530/#post-134551) for details. With eight drives with two TB capacity, the result is approximately sixteen TB disk or eight TB usable. The actually disk and usable storage is less than the aforementioned but better to error on the side of caution.
+The rule of thumb for RAM on a FreeNAS host is a minimum eight GB with one GB for every one TB of storage. See jgreco's [POST](https://forums.freenas.org/index.php?threads/ram-requirement-still-1gb-per-1tb-even-if-mirroring.22530/#post-134551) for details. With eight drives with two TB capacity, the result is approximately sixteen TB disk or eight TB usable storage. The actually disk and usable storage is less than the aforementioned but better to error on the side of caution.
 
 Calculating RAM requirements using minimum 8 GB + 1 GB x (TB storage) results with either
 
