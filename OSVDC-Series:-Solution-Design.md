@@ -41,13 +41,13 @@ Disk Storage
 Usable Storage
 8 + 1(8) = 16
 
-I opted 32 GB of RAM for the cost of 16 GB of ECC RAM was less than one disk. Also, ZFS benefits from more RAM and building with only sixteen GB RAM paints us into a corner if we decide to add additional disk or to upgrade to larger disks.
+I opted 32 GB of RAM for the cost of 16 GB of ECC RAM was less than one disk. Also, ZFS benefits from more RAM and building with only sixteen GB RAM paints us into a corner if we decide to add additional or upgrade to larger disks.
 
-Use of ECC RAM versus non-ECC will, eventually, result in data corruption in memory then written to disk. The cost of ECC DDR3 RAM does not justify the risk or my potential loss of time.
+Use of non-ECC versus ECC RAM will, eventually, result in data corruption in memory then written to disk. The cost of ECC DDR3 RAM does not justify the risk.
 
 **SLOG**
 
-A SLOG is not a requirement. In fact, I have built five FreeNAS appliances in the past without a SLOG device. However, using the Intel DC S3700 per jgreco on the FreeNAS forums will help with synchronous writes, thus NFS.
+A SLOG is not a requirement. In fact, I have built several FreeNAS appliances in the past without a SLOG device. However, using the Intel DC S3700 SSD per jgreco on the FreeNAS forums will help with synchronous writes if using synchronous writes.
 
 **Network**
 
