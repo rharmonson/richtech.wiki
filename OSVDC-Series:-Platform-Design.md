@@ -61,7 +61,7 @@ The FreeNAS node needs interfaces participating in a management network and stor
 ***
 Note:
 
-For production work loads, you will want storage network redundancy. Install either a four port 10 Gb NIC or two dual port 10 Gb NICs for a two Compute host cluster. Also, I am using the Chelsio T520-SO-CR which supports TOE. To offload CPU overhead with iSCSI, FCoE, or iWarp, consider purchasing the T520-CR model. It is more expensive.
+For production work loads, you will want Storage network redundancy. Install either a four port 10 Gb NIC or two dual port 10 Gb NICs for a two Compute host cluster. Also, I am using the Chelsio T520-SO-CR which supports TOE. To offload CPU overhead with iSCSI, FCoE, or iWarp, consider purchasing the T520-CR model. It is more expensive.
 
 ***
 
