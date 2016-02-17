@@ -1,7 +1,85 @@
 #[DRAFT]OSVDC: Solution Design
 Article 3 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
+FreeNAS 9.3, oVirt 3.6, and Ubiquiti Networks platforms have their own technical requirements that influence the final solution design for our OSVDC cluster. The purpose of this article is to provide the audience technical references and major considerations for each platform.
 
+## Storage: FreeNAS 9.3
+
+FreeNAS hardware requirements can be found at http://www.freenas.org/hardware-requirements/.
+
+As a point of comparison, FreeNAS' recommended requirements are:
+
+* Multicore 64 bit processor
+* 16 GB USB flash boot drive
+* 16 GB ECC RAM
+* 1 NIC
+* Direct attached disks (storage)
+
+##Design Considerations
+
+**Processor**
+
+The requirement "Multicore 64 bit processor" doesn't really give you much to select a processor. However, consider the following. I have no intention of installing FreeNAS plugins or using dedup. These two items are examples of processes that could tax a processor. My previous experience using a dual core Pentium processor did not result in 100% CPU utilization. An i3 dual core with hyper-threading is an improvement over the Pentium.
+
+**Disk Drives**
+
+At the time of purchase Western Digital (WD) Red drive price break was at 3 TB with WD Red Pro drive at 2 TB. The 2 TB Red Pro drives costs was $25 or less over the 3 TB Red drives. The Red Pro has significantly reduced latency or response time over the Red, but otherwise the improved throughput are IOPS are negligible. 
+
+**ZFS Pool Configuration**
+
+FreeNAS ZFS pool recommended configuration for virtual machines is an array of mirrors more commonly known as RAID 10 with a minimum drive count of four. RAID 10 provides a balance between write and read operations.
+
+**RAM**
+
+The rule of thumb for RAM on a FreeNAS host is a minimum eight GB with one GB for every one TB of storage. See this https://forums.freenas.org/index.php?threads/ram-requirement-still-1gb-per-1tb-even-if-mirroring.22530/#post-134551 post for details. With eight drives with two TB capacity, the result is approximately sixteen TB disk or eight TB usable. The actually disk and usable storage is less than the aforementioned but better to error on the side of caution.
+
+Calculating RAM requirements using minimum 8 GB + 1 GB x (TB storage) results with either
+
+Disk Storage
+8 + 1(16) = 32
+
+Usable Storage
+8 + 1(8) = 16
+
+I opted 32 GB of RAM for the cost of 16 GB of ECC RAM was less than one disk. Also, ZFS benefits from more RAM and building with only sixteen GB RAM paints us into a corner if we decide to add additional disk or to upgrade to larger disks.
+
+Use of ECC RAM versus non-ECC will, eventually, result in data corruption in memory then written to disk. The cost of ECC DDR3 RAM does not justify the risk or my potential loss of time.
+
+**SLOG**
+
+A SLOG is not a requirement. In fact, I have built a five FreeNAS appliances in the past without a SLOG device. However, using the Intel DC S3700 per jgreco on the FreeNAS forums will help with synchronous writes. I will be using NFS uses synchronous writes.
+
+**Network**
+
+The FreeNAS hosts needs interfaces participating in a management network and storage network. The selected system board has two 1 Gb interfaces which will be link aggregated for fail-over. The storage network will be direct-connect due to the cost of 10 Gb network switches. There will be no redundancy for each host to the storage network, but there will be two hosts that fail-over virtual machines should one be disconnected from storage.
+
+***
+Note:
+
+For production work loads, you will want storage network redundancy. Install either a four port 10 Gb NIC or two dual port 10 Gb NICs for a two Compute host cluster. Also, I am using the Chelsio T520-SO-CR which supports TOE. If you are going to use iSCSI, FCoE, or iWarp, consider purchasing the T520-CR model. It is more expensive.
+
+**Storage Controller**
+
+The LSI 2308 storage controller has one important feature. You can installs firmware that changes it from IR mode (RAID) controller to a IT mode (JBOD). For ZFS pools, we must be in IT mode for the best performance.
+
+**Sytem Board**
+
+The Supermicro X10SL7-F has the LSi 2308 storage controller and supported all the items above. A very nice find.
+
+The proposed storage design is:
+
+* Intel Core i3 Processor (Haswell) 3.8 GHz with 2 cores, 4 threads, ECC memory support
+* 16 GB USB flash boot drive
+* 32 GB ECC RAM
+* 2 x 1 Gb NIC for management
+* 2 x 10 Gb NIC for storage
+* 8 Western Digital Red Pro 2 TB
+* 1 Intel DC S3700 SSD
+* Storage controller LSI 2308
+
+FreeNAS is based on FreeBSD. Check its list of supported hardware found at https://www.freebsd.org/relnotes/9-STABLE/hardware/.
+
+##Compute: oVirt
 
 
 
