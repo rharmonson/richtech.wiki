@@ -12,7 +12,7 @@ Return for updates!
 ## Series Index
 
 1. Introduction (this post)
-1. [Major Components](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Major-Components)
+1. [Virtualization Cluster](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Virtualization-Cluster)
 1. [Solution Design](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Solution-Design)
 1. [Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware)
 1. x
