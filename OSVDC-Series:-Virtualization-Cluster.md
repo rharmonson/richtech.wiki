@@ -7,7 +7,7 @@ A Virtual Data Center smallest building block is a virtualization cluster. A clu
 
 For production workloads, redundancy of most if not all components may be necessary. For example, redundant storage components implies two more storage nodes, two or more interfaces for each compute host to storage nodes, redundant power supplies, redundant storage controllers, etc. All of which increases the final solution's cost. Typically, how much redundancy is needed will be determined by business requirements. As we move forward, I will "note" opportunities for increasing high-availability through redundancy, but the architecture below is sufficient for a lab or non-production work loads.
 
-![RHarmonson](https://cloud.githubusercontent.com/assets/7966126/13105264/2d591392-d517-11e5-9b80-ce1d7d0d8a59.jpg)
+![RHarmonson](https://cloud.githubusercontent.com/assets/7966126/13105723/7a0c82b2-d519-11e5-91aa-594b9108bc13.jpg)
 
 What follows is a description of 
 
