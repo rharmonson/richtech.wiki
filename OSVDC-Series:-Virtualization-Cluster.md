@@ -11,7 +11,7 @@ For production workloads, redundancy of most if not all components may be necess
 
 What follows is a description of 
 
-##Storage
+##Storage Node
 There are two primary characteristics of storage in an OSVDC. First, it must meet the input/output operations per seconds (IOPS) of the supported products. For example, high transaction databases or virtual desktops have higher IOPS requirements than a typical web server. Second, it must be accessible by all Compute nodes within a cluster and the management node to insure high-availability.
 
 **Requirements**
@@ -43,7 +43,7 @@ I selected FreeNAS, however, for production work loads, Gluster is a serious con
 
 The other options all had their weaknesses and strengths. Admittedly, my familiarity with and prior use of FreeNAS for virtualization biased me towards it. I would advise exploring the other options and decide for yourself.
 
-##Compute
+##Compute Node
 
 A Compute host executions processes for the management or support of virtual machines. Its primary components are processors and memory. Processors need to support a set of instructions specifically designed for virtualization. Intel and AMD processors designed for virtualization have VT-x and RVI, respectively. Also, there must be a sufficient number of CPU cores and memory for the host operating system, management, and hosted virtual machines. Virtual machines access the Compute host's resources through the use of a hypervisor which abstracts physical devices or resources for consumption via native or installed device drivers within the virtual machine.
 
@@ -78,7 +78,7 @@ _Note:_
 I am a Red Hat Certified Engineer (RHCE). The selection of oVirt to research as part of this series was because of my awareness of RHEV the paid version of oVirt. It did not, however, influence final decision to use oVirt.
 ***
 
-##Management
+##Management Node
 For a single cluster containing two Compute nodes, you could make a case that central management is not needed, however, most commercial and open source virtualization solutions require central management for services such as virtual machine templates, high availability, power management, etc. As such, central management is listed as a requirement.
 
 **Requirements**
@@ -100,7 +100,7 @@ Both options would work, but Libvirt was quckly dismissed do to being rather fea
 
 There are many options to managing the KVM hypervisor, but using oVirt Engine is really the most logical choice with oVirt Compute nodes.
 
-##Networking
+##Networking Services
 
 At the risk of sounding dismissive, networking in a virtual or non-virtual environment fundamentally remains the same unless we are developing overlay and underlay networks for multi-tenancy. The most significant change in networking is *where* network services are provided. We are no longer solely reliant on networking device manufacturers to provide network services. Software is now providing many of the services required for virtualization. Software Defined Networking (SDN) encompasses solutions such as Open vSwitch, Neutron, Linux bonding and bridging, and VMware NSX. We will be using some of the aforementioned services, but multi-tenancy is not included as a requirement.
 
