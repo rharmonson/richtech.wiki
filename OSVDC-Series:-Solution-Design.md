@@ -51,7 +51,7 @@ A SLOG is not a requirement. In fact, I have built several FreeNAS appliances in
 
 **Network**
 
-The FreeNAS hosts needs interfaces participating in a management network and storage network. The selected system board has two 1 Gb interfaces which will be link aggregated for fail-over. The storage network will be direct-connect due to the cost of 10 Gb network switches. There will be no redundancy for each host to the storage network, but there will be two hosts that fail-over virtual machines should one be disconnected from storage.
+The FreeNAS node needs interfaces participating in a management network and storage network. The selected system board has two 1 Gb interfaces which will be link aggregated for fail-over. The storage network will be direct-connect due to the cost of 10 Gb network switches. There will be no redundancy for each node to the storage network, but there will be two nodes that fail-over virtual machines should one be disconnected from storage.
 
 ***
 Note:
