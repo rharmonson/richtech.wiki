@@ -15,7 +15,7 @@ As a point of comparison, FreeNAS' recommended requirements are:
 * 1 NIC
 * Direct attached disks (storage)
 
-##Design Considerations
+###Design Considerations
 
 **Processor**
 
