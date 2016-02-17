@@ -1,7 +1,5 @@
-#OSVDC: Major Components
+#OSVDC: Virtualization Cluster
 Article 2 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
-
-I am intentionally approaching component topics from a high-level. My intent is to communicate terms and concepts sufficient to clearly and concisely to accomplish the goal and objective of this series of articles. If you want to explore the minutia, explore the document repositories for VMware and OpenStack.
 
 ##Physical Architecture
 
