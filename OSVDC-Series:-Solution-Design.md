@@ -23,7 +23,7 @@ The requirement "Multicore 64 bit processor" doesn't really give you much to sel
 
 **Disk Drives**
 
-At the time of purchase Western Digital (WD) Red drive price break was at 3 TB with WD Red Pro drive at 2 TB. The 2 TB Red Pro drives costs was $25 or less over the 3 TB Red drives. The Red Pro has significantly reduced latency or response time over the Red, but otherwise the improved throughput are IOPS are negligible. 
+At the time of purchase Western Digital (WD) Red drive price break was at 3 TB with WD Red Pro drive at 2 TB. The 2 TB Red Pro drives costs was $25 or less over the 3 TB Red drives. The Red Pro has significantly reduced latency or response time over the Red, but otherwise the improved throughput or IOPS are negligible. 
 
 **ZFS Pool Configuration**
 
