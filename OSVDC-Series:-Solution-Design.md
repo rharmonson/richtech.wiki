@@ -47,7 +47,7 @@ Use of ECC RAM versus non-ECC will, eventually, result in data corruption in mem
 
 **SLOG**
 
-A SLOG is not a requirement. In fact, I have built a five FreeNAS appliances in the past without a SLOG device. However, using the Intel DC S3700 per jgreco on the FreeNAS forums will help with synchronous writes. I will be using NFS uses synchronous writes.
+A SLOG is not a requirement. In fact, I have built five FreeNAS appliances in the past without a SLOG device. However, using the Intel DC S3700 per jgreco on the FreeNAS forums will help with synchronous writes, thus NFS.
 
 **Network**
 
