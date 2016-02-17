@@ -95,6 +95,7 @@ oVirt Node requirements are:
 Unlike the Storage node, the Compute node and oVirt on CentOS requirements are very rudimentary. Most important consideration is sufficient CPU cores and RAM for my work loads.
 
 **Processor**
+
 A number of differing factor influenced my selection of the processor.
 
 * Intel continues to have better efficiency with less heat than AMD
@@ -104,6 +105,7 @@ A number of differing factor influenced my selection of the processor.
 * ECC RAM support
 
 **Networking**
+
 In addition to management and storage networks, a virtual machine network. As additional network interfaces are needed.
 
 ###Proposed Computer node hardware
@@ -120,6 +122,7 @@ In addition to management and storage networks, a virtual machine network. As ad
 For the Ubiquiti Networks switch and router, our primary concern at implementation is to have sufficient number of ports.
 
 **Switch**
+
 Do a port count and make sure to have sufficient ports for growth.
 
 For example, assuming redundant 1 Gb links for management, you will need nothing less than six ports for two Compute nodes and one Storage node. Using redundant 1 Gb links for the virtual machine network results with four ports for the two Compute nodes. If you are not using direct attached storage, make sure to add those as well. Add one port to the router and another port for connecting your laptop or management workstation.
