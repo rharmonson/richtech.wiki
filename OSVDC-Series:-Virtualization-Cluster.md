@@ -7,7 +7,7 @@ A Virtual Data Center smallest building block is a virtualization cluster. A clu
 
 For production workloads, redundancy of most if not all components may be necessary. For example, redundant storage components implies two more storage hosts, two or more interfaces for each compute host to storage hosts, redundant power supplies, redundant storage controllers, etc. All of which increases the final solution's cost. Typically, how much redundancy is needed will be determined by business requirements. As we move forward, I will "note" opportunities for increasing high-availability through redundancy, but the architecture below is sufficient for a lab or non-production work loads.
 
-![RHarmonson](https://cloud.githubusercontent.com/assets/7966126/13032119/c4034dae-d29b-11e5-8873-14d3384b7141.jpg)
+![RHarmonson](https://cloud.githubusercontent.com/assets/7966126/13105264/2d591392-d517-11e5-9b80-ce1d7d0d8a59.jpg)
 
 ##Storage
 There are two primary characteristics of storage in an OSVDC. First, it must meet the input/output operations per seconds (IOPS) of the supported products. For example, high transaction databases or virtual desktops have higher IOPS requirements than a typical web server. Second, it must be accessible by all Compute hosts within a cluster and central management to insure high-availability.
