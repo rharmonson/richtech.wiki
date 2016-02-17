@@ -16,7 +16,7 @@ As a point of comparison, FreeNAS' recommended requirements are:
 * 1 NIC
 
 
-###Design Considerations
+###Storage Design Considerations
 
 **Processor**
 
@@ -69,13 +69,13 @@ For production work loads, you will want storage network redundancy. Install eit
 
 The Supermicro X10SL7-F has the LSi 2308 storage controller with eight SAS/SATA ports and supports all the items above. A very nice system board.
 
-###Proposed storage hardware
+###Proposed Storage node hardware
 
 * Intel Core i3 Processor (Haswell) 3.8 GHz with 2 cores, 4 threads, ECC memory support
 * 16 GB USB flash boot drive
 * 32 GB ECC RAM
-* 2 x 1 Gb NIC for management
-* 2 x 10 Gb NIC for storage
+* 2 x 1 Gb NIC for management network
+* 2 x 10 Gb NIC for storage network
 * 8 Western Digital Red Pro 2 TB
 * 1 Intel DC S3700 SSD
 * Storage controller LSI 2308
@@ -84,8 +84,38 @@ FreeNAS is based on FreeBSD. Check its list of supported hardware found at https
 
 ##Compute: oVirt
 
+oVirt Node requirements are:
 
+* Dual core processor
+* CPU support for Intel VT or AMD-V
+* 16 GB RAM
+* 50 GB Storage
+* 2 x 1 Gb NIC
 
+###Compute Design Considerations
+
+Unlike the Storage node, the Compute node and oVirt on CentOS requirements are very rudimentary. Most important consideration is sufficient CPU cores and RAM for my work loads.
+
+**Processor**
+A number of differing factor influenced my selection of the processor.
+
+* Intel continues to have better efficiency with less heat than AMD
+* Intel VT-x
+* Quad Core
+* Single socket Compute nodes meet or exceed work loads
+* ECC RAM support
+
+**Networking**
+In addition to management and storage networks, a virtual machine network. As additional network interfaces are needed.
+
+###Proposed Computer node hardware
+
+* Intel Xeon E3-1230V3 Processor 4 cores, 8 threads, ECC memory support
+* 32 GB USB flash boot drive
+* 32 GB ECC RAM
+* 2 x 1 Gb NIC for management network
+* 2 x 1 Gb NIC for virtual machine network
+* 1 x 10 Gb NIC for storage network
 
 ##Next
-Next article in the series is [Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware-Selection). 
+Next article in the series is [Hardware Selection](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware-Selection). 
