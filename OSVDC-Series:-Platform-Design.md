@@ -28,11 +28,9 @@ The rule of thumb for RAM on a FreeNAS host is a minimum eight GB with one GB fo
 
 Calculating RAM requirements using minimum 8 GB + 1 GB x (TB storage) results with either
 
-Disk Storage
-8 + 1(16) = 32
+* Disk Storage: 8 + 1(16) = 32
 
-Usable Storage
-8 + 1(8) = 16
+* Usable Storage: 8 + 1(8) = 16
 
 I opted 32 GB of RAM for the cost of 16 GB of ECC RAM was less than one disk. Also, ZFS benefits from more RAM and building with only sixteen GB RAM paints us into a corner if we decide to add additional or upgrade to larger disks.
 
