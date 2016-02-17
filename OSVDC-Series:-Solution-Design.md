@@ -58,6 +58,8 @@ Note:
 
 For production work loads, you will want storage network redundancy. Install either a four port 10 Gb NIC or two dual port 10 Gb NICs for a two Compute host cluster. Also, I am using the Chelsio T520-SO-CR which supports TOE. If you are going to use iSCSI, FCoE, or iWarp, consider purchasing the T520-CR model. It is more expensive.
 
+***
+
 **Storage Controller**
 
 The LSI 2308 storage controller has one important feature. You can installs firmware that changes it from IR mode (RAID) controller to a IT mode (JBOD). For ZFS pools, we must be in IT mode for the best performance.
@@ -66,7 +68,7 @@ The LSI 2308 storage controller has one important feature. You can installs firm
 
 The Supermicro X10SL7-F has the LSi 2308 storage controller and supported all the items above. A very nice find.
 
-The proposed storage design is:
+##Proposed storage hardware
 
 * Intel Core i3 Processor (Haswell) 3.8 GHz with 2 cores, 4 threads, ECC memory support
 * 16 GB USB flash boot drive
