@@ -68,7 +68,7 @@ The LSI 2308 storage controller has one important feature. You can installs firm
 
 The Supermicro X10SL7-F has the LSi 2308 storage controller and supported all the items above. A very nice find.
 
-##Proposed storage hardware
+###Proposed storage hardware
 
 * Intel Core i3 Processor (Haswell) 3.8 GHz with 2 cores, 4 threads, ECC memory support
 * 16 GB USB flash boot drive
