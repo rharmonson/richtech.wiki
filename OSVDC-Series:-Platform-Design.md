@@ -10,24 +10,17 @@ FreeNAS hardware requirements can be found at http://www.freenas.org/hardware-re
 As a point of comparison, FreeNAS' recommended requirements are:
 
 * Multicore 64 bit processor
-* 16 GB USB flash boot drive
 * 16 GB ECC RAM
-* 1 NIC
+* 16 GB USB flash boot drive
 * Direct attached disks (storage)
+* 1 NIC
+
 
 ###Design Considerations
 
 **Processor**
 
 The requirement "Multicore 64 bit processor" doesn't really give you much to select a processor. However, consider the following. I have no intention of installing FreeNAS plugins or using dedup. These two items are examples of processes that could tax a processor. My previous experience using a dual core Pentium processor did not result in 100% CPU utilization. An i3 dual core with hyper-threading is an improvement over the Pentium.
-
-**Disk Drives**
-
-At the time of purchase Western Digital (WD) Red drive price break was at 3 TB with WD Red Pro drive at 2 TB. The 2 TB Red Pro drives costs was $25 or less over the 3 TB Red drives. The Red Pro has significantly reduced latency or response time over the Red, but otherwise the improved throughput or IOPS are negligible. 
-
-**ZFS Pool Configuration**
-
-FreeNAS ZFS pool recommended configuration for virtual machines is an array of mirrors. Essentially, the result is like a RAID 10. The minimum drive count is four with each additional mirror pair furthering performance by striping writes across more mirrors. The use of striping across mirrors will provide a good balance with write and read operations.
 
 **RAM**
 
@@ -45,9 +38,21 @@ I opted 32 GB of RAM for the cost of 16 GB of ECC RAM was less than one disk. Al
 
 Use of non-ECC versus ECC RAM will, eventually, result in data corruption in memory then written to disk. The cost of ECC DDR3 RAM does not justify the risk.
 
+**Disk Drives**
+
+At the time of purchase Western Digital (WD) Red drive price break was at 3 TB with WD Red Pro drive at 2 TB. The 2 TB Red Pro drives costs was $25 or less over the 3 TB Red drives. The Red Pro has significantly reduced latency or response time over the Red, but otherwise the improved throughput or IOPS are negligible. 
+
+**ZFS Pool Configuration**
+
+FreeNAS ZFS pool recommended configuration for virtual machines is an array of mirrors. Essentially, the result is like a RAID 10. The minimum drive count is four with each additional mirror pair furthering performance by striping writes across more mirrors. The use of striping across mirrors will provide a good balance with write and read operations.
+
 **SLOG**
 
 A SLOG is not a requirement. In fact, I have built several FreeNAS appliances in the past without a SLOG device. However, using the Intel DC S3700 SSD per jgreco on the FreeNAS forums will help with synchronous writes if using synchronous writes.
+
+**Storage Controller**
+
+The LSI 2308 storage controller has one important feature. You can install firmware that changes it from IR mode (RAID) controller to a IT mode (JBOD). For FreeNAS' ZFS pools, IT mode provides better performance than IR mode.
 
 **Network**
 
@@ -59,10 +64,6 @@ Note:
 For production work loads, you will want storage network redundancy. Install either a four port 10 Gb NIC or two dual port 10 Gb NICs for a two Compute host cluster. Also, I am using the Chelsio T520-SO-CR which supports TOE. To offload CPU overhead with iSCSI, FCoE, or iWarp, consider purchasing the T520-CR model. It is more expensive.
 
 ***
-
-**Storage Controller**
-
-The LSI 2308 storage controller has one important feature. You can install firmware that changes it from IR mode (RAID) controller to a IT mode (JBOD). For FreeNAS' ZFS pools, IT mode provides better performance than IR mode.
 
 **Sytem Board**
 
