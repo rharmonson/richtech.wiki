@@ -129,7 +129,7 @@ For example, assuming redundant 1 Gb links for management, you will need nothing
 
 * port count = 6 (mgmt) + 4 (vm) + 1 (mgmt: laptop) + 1 (router) = 12
 
-* or 12+ 6 = 18 for 1 Gb Storage network
+* or 12 + 6 (storage) = 18
 
 A twenty-four port switch meets my requirements and gives room for expansion.
 
