@@ -94,7 +94,7 @@ oVirt Node requirements are:
 
 ###Compute Design Considerations
 
-Unlike the Storage node, the Compute node and oVirt on CentOS requirements are very rudimentary. Most important consideration is sufficient CPU cores and RAM for my work loads.
+Unlike the Storage node, the Compute node and oVirt on CentOS requirements are very rudimentary. Most important consideration is sufficient CPU cores and RAM for work loads.
 
 **Processor**
 
@@ -105,6 +105,12 @@ A number of differing factor influenced my selection of the processor.
 * Quad Core
 * Single socket Compute nodes meet or exceed work loads
 * ECC RAM support
+
+***
+Note:
+
+Your work loads may require more processor cores and/or RAM. If so, you will need to scale-out by increasing the number of Compute nodes or scale-up by purchase hardware that permits dual processor sockets and larger RAM modules.
+***
 
 **Networking**
 
