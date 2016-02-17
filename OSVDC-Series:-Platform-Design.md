@@ -87,4 +87,4 @@ FreeNAS is based on FreeBSD. Check its list of supported hardware found at https
 
 
 ##Next
-Next article in the series is [Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware). 
+Next article in the series is [Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware-Selection). 
