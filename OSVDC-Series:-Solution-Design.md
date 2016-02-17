@@ -56,17 +56,17 @@ The FreeNAS hosts needs interfaces participating in a management network and sto
 ***
 Note:
 
-For production work loads, you will want storage network redundancy. Install either a four port 10 Gb NIC or two dual port 10 Gb NICs for a two Compute host cluster. Also, I am using the Chelsio T520-SO-CR which supports TOE. If you are going to use iSCSI, FCoE, or iWarp, consider purchasing the T520-CR model. It is more expensive.
+For production work loads, you will want storage network redundancy. Install either a four port 10 Gb NIC or two dual port 10 Gb NICs for a two Compute host cluster. Also, I am using the Chelsio T520-SO-CR which supports TOE. To offload CPU overhead with iSCSI, FCoE, or iWarp, consider purchasing the T520-CR model. It is more expensive.
 
 ***
 
 **Storage Controller**
 
-The LSI 2308 storage controller has one important feature. You can installs firmware that changes it from IR mode (RAID) controller to a IT mode (JBOD). For ZFS pools, we must be in IT mode for the best performance.
+The LSI 2308 storage controller has one important feature. You can install firmware that changes it from IR mode (RAID) controller to a IT mode (JBOD). For FreeNAS' ZFS pools, IT mode provides better performance than IR mode.
 
 **Sytem Board**
 
-The Supermicro X10SL7-F has the LSi 2308 storage controller and supported all the items above. A very nice find.
+The Supermicro X10SL7-F has the LSi 2308 storage controller with eight SAS/SATA ports and supports all the items above. A very nice system board.
 
 ###Proposed storage hardware
 
