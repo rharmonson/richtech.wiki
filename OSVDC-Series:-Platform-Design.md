@@ -117,5 +117,24 @@ In addition to management and storage networks, a virtual machine network. As ad
 * 2 x 1 Gb NIC for virtual machine network
 * 1 x 10 Gb NIC for storage network
 
+##Network
+
+For the Ubiquiti Networks switch and router, our primary concern at implementation is to have sufficient number of ports.
+
+**Switch**
+Do a port count and make sure to have sufficient ports for growth.
+
+For example, assuming redundant 1 Gb links for management, you will need nothing less than six ports for two Compute nodes and one Storage node. Using redundant 1 Gb links for the virtual machine network results with four ports for the two Compute nodes. If you are not using direct attached storage, make sure to add those as well. Add one port to the router and another port for connecting your laptop or management workstation.
+
+* port count = 6 (mgmt) + 4 (vm) + 1 (mgmt: laptop) + 1 (router) = 12
+
+* or 12+ 6 = 18 for 1 Gb Storage network
+
+A twenty-four port switch meets my requirements and gives room for expansion.
+
+**Router**
+
+For my environment, I can justify five router interfaces, so I opted to purchase the eight port router for future expansion. Three or five interfaces, generally, is sufficient on a perimeter router/firewall.
+
 ##Next
 Next article in the series is [Hardware Selection](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware-Selection). 
