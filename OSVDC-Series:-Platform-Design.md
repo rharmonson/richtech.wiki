@@ -32,7 +32,7 @@ Calculating RAM requirements using minimum 8 GB + 1 GB x (TB storage) results wi
 
 * Usable Storage: 8 + 1(8) = 16
 
-I opted 32 GB of RAM for the cost of 16 GB of ECC RAM was less than one disk. Also, ZFS benefits from more RAM and building with only sixteen GB RAM paints us into a corner if we decide to add additional or upgrade to larger disks.
+I opted 32 GB of RAM for the cost of 16 GB of ECC RAM was less than one disk. Also, ZFS benefits from more RAM and building with 32 GB RAM gives me the headroom to add additional or upgrade to larger disks.
 
 Use of non-ECC versus ECC RAM will, eventually, result in data corruption in memory then written to disk. The cost of ECC DDR3 RAM does not justify the risk.
 
