@@ -91,7 +91,7 @@ Alternatively, you could use 1 GB dual port NIC and bond the interfaces
 
 **subtotal: $650 + tax**
 
-**OS Storage**
+###OS Storage
 
 Again, use a flash drive. Make sure to use at least 32 GB for you should have approximately 16 GB for swap with 16 GB of RAM for CentOS or Fedora. That leaves 16 GB for OS.
 
@@ -99,7 +99,7 @@ Again, use a flash drive. Make sure to use at least 32 GB for you should have ap
 
 **subtotal: $10.00 + tax**
 
-**Network Interface Card**
+###Network Interface Card
 
 * 1 unit, $209 USD, Chelsio T4/T5 10 GB models; selected T520-SO-CR (ebay)
 * 1 units, $30 USD, Chelsio SM10GSR 10 GB Transceiver (ebay)
