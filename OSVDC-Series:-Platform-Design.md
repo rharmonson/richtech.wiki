@@ -1,7 +1,7 @@
 #OSVDC: Platform Design
 Article 3 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
-FreeNAS 9.3, oVirt 3.6, and Ubiquiti Networks platforms have their own technical requirements that influence the final solution design for the OSVDC cluster. The purpose of this article is to provide the audience technical references and major considerations for selecting hardware for each platform. 
+FreeNAS 9.3, oVirt 3.6, and Ubiquiti Networks platforms have their own technical requirements that influence the final solution design for the OSVDC cluster. The purpose of this article is to provide the audience technical references and major considerations for selecting hardware for each platform.
 
 ***
 
@@ -55,7 +55,7 @@ FreeNAS ZFS pool recommended configuration for virtual machines is an array of m
 
 **SLOG**
 
-A SLOG is not a requirement. In fact, I have built several FreeNAS appliances in the past without a SLOG device. However, using the Intel DC S3700 SSD per the FreeNAS forums will help with synchronous writes.
+A SLOG is not a requirement. In fact, I have built several FreeNAS appliances in the past without a SLOG device. However, using the Intel DC S3700 SSD per the FreeNAS forums will provide the benefit of the use of a supercapacitor SSD and increase performance with synchronous writes.
 
 **Storage Controller**
 
