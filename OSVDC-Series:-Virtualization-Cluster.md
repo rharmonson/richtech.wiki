@@ -126,7 +126,7 @@ The theme of this series is "Open Source" but if you have a managed small busine
 
 There is a growing movement to open switch hardware. However, the hardware appears to be focused on 10 & 40 Gb interfaces. As such the cost is beyond my budget. I did find a 1 Gb model by Pica8, but the cost was still over $4,000. One option is Ubiquiti Networks' EdgeSwitches which are not open source but based on the once burgeoning open source project Vyatta and now defunct due to its acquisition by Brocade and subsequent slaughter.
 
-Ubiquiti Network's switche models have 5, 8, 16, 24, and 48 ports and range in price from $85 to $800. The 24 port lite version which denotes the absence of power over ethernet is under $250 USD. It's a steal!
+Ubiquiti Network's switch models have 5, 8, 16, 24, and 48 ports and range in price from $85 to $800. The 24 port lite version which denotes the absence of power over ethernet is under $250 USD. It's a steal!
 
 ###Router
 
