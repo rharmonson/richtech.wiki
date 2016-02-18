@@ -92,7 +92,7 @@ For a single cluster containing two Compute nodes, you could make a case that ce
 * Libvirt
 * oVirt Engine
 
-Both options would work, but Libvirt was quckly dismissed do to being rather featureless in comparison to oVirt Engine.
+Both options would work, but Libvirt was quckly dismissed as featureless in comparison to oVirt Engine.
 
 **Selection**
 
