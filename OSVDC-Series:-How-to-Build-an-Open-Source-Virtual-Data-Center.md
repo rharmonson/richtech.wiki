@@ -21,7 +21,7 @@ Return for updates!
 
 The purpose of the series "Open Source Virtual Data Center" (OSVDC) is to provide an introduction to the use of Open Source software for the purpose of building your own Virtual Data Center.
 
-The series will encompass 
+The series will encompass the following:
 
 * Illustrate an OSVDC cluster
 * Discuss platform design
