@@ -144,7 +144,7 @@ For example, assuming redundant 1 Gb links for management, you will need nothing
 
 * or 12 + 6 (storage) = 18
 
-A twenty-four port switch meets my requirements and gives room for expansion.
+A twenty-four port switch meets requirements and provides additional capacity for expansion.
 
 **Router**
 
