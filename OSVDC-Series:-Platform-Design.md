@@ -127,8 +127,6 @@ In addition to management and storage networks, a virtual machine network. As ad
 
 ##Network
 
-For the Ubiquiti Networks switch and router, our primary concern at implementation is to have sufficient number of ports.
-
 **Switch**
 
 Do a port count and make sure to have sufficient ports for growth.
