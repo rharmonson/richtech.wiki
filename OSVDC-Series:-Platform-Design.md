@@ -3,6 +3,13 @@ Article 3 of the [Open Source Virtual Data Center Series](https://github.com/rha
 
 FreeNAS 9.3, oVirt 3.6, and Ubiquiti Networks platforms have their own hardware requirements that influence the final solution design for the OSVDC cluster. The purpose of this article is to provide the audience technical references and major considerations for each platform.
 
+***
+
+Note to author (me):
+
+Need to add more references!
+***
+
 ![Cluster with Platforms](https://cloud.githubusercontent.com/assets/7966126/13108562/baee6534-d528-11e5-87e9-13a655d06924.jpg)
 
 ## Storage: FreeNAS 9.3
