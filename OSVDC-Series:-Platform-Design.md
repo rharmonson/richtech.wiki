@@ -76,7 +76,7 @@ For production work loads, you will want Storage network redundancy. Install eit
 
 The Supermicro X10SL7-F has the LSi 2308 storage controller with eight SAS/SATA ports and supports all the items above. A very nice system board.
 
-###Proposed Storage node hardware
+###Proposed Storage node hardware design
 
 * Intel Core i3 Processor (Haswell) 3.8 GHz with 2 cores, 4 threads, ECC memory support
 * 16 GB USB flash boot drive
@@ -101,7 +101,7 @@ oVirt Node requirements are:
 
 ###Compute Design Considerations
 
-Unlike the Storage node, the Compute node and oVirt on CentOS requirements are very rudimentary. Most important consideration is sufficient CPU cores and RAM for work loads.
+Unlike the Storage node, the Compute node and oVirt on CentOS requirements are very rudimentary. Most important consideration is sufficient CPU cores and RAM for virtual machine work loads.
 
 **Processor**
 
@@ -121,9 +121,9 @@ Your work loads may require more processor cores and/or RAM. If so, you will nee
 
 **Networking**
 
-In addition to management and storage networks, a virtual machine network. As additional network interfaces are needed.
+In addition to management and storage networks, one or more a virtual machine networks is needed. I have chosen to separate the traffic from other networks, so additional interfaces are needed.
 
-###Proposed Computer node hardware
+###Proposed Compute node hardware design
 
 * Intel Xeon E3-1230V3 Processor 4 cores, 8 threads, ECC memory support
 * 32 GB USB flash boot drive
