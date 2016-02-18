@@ -41,7 +41,7 @@ All options are open source and may be installed on relatively inexpensive hardw
 
 I selected FreeNAS, however, for production work loads, Gluster is a serious contender. Gluster is specifically designed to be a distributed storage solution. However, Gluster was not a strong contender using the architecture above with a single Storage host due to its complexity and performance was in question with only one host (untested). Also, the cost of two or three Gluster nodes far exceeded my budget, thus removed from consideration.
 
-The other options all had their weaknesses and strengths. Admittedly, my familiarity with and prior use of FreeNAS for virtualization biased me towards it. I would advise exploring the other options and decide for yourself.
+The other options all had their weaknesses and strengths. Admittedly, my familiarity with and prior use of FreeNAS for virtualization biased my decision. I would advise exploring the other options and decide for yourself.
 
 ##Compute Node
 
