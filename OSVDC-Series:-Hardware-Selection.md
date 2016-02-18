@@ -51,7 +51,7 @@ Find a balance between cost and performance but I advise using "NAS" disks versu
 To SLOG or not to SLOG? Hit FreeNAS's forums and do a bit of research but I found this [forum post](https://forums.freenas.org/index.php?threads/some-insights-into-slog-zil-with-zfs-on-freenas.13633) by jgreco to be the most useful. I will be using NFS which uses synchronous writes, thus benefits from a good SLOG device.
 
 * 4 or 8 units for RAID10, $135.00 USD, WD Red Pro 2TB NAS Hard Drive: 1 to 16-Bay Enterprise RAID: 3.5-inch, SATA 6 Gb/s, IntelliPower, 64MB Cache, WD2001FFSX
-* 1 unit (optional) for FreeNAS SLOG, $175 USD, Intel DC S3700 100 GB SSD, SSDSC2BA100G301
+* 1 unit (optional) for FreeNAS SLOG, $175 USD (used), Intel DC S3700 400 GB SSD, SSDSC2BA400G301
 
 **subtotal: $1,255 + tax**
 
