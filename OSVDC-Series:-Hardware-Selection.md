@@ -57,15 +57,15 @@ To SLOG or not to SLOG? Hit FreeNAS's forums and do a bit of research but I foun
 
 ###Network Interface Card
 
-For management and virtual machines interfaces, 1 GB interfaces will be used. I advise considering 10 GB interfaces for the storage network, but if the cost is a concerned using one or two 1 GB interfaces will work and you can upgrade later.
+For management and virtual machines interfaces, 1 Gb interfaces will be used. I advise considering 10 Gb interfaces for the storage network, but if the cost is a concerned using one or two 1 Gb interfaces will work and you can upgrade later.
 
-* 1 unit, $209 USD, Chelsio T4/T5 10 GB models; selected T520-SO-CR (ebay)
-* 2 units, $30 USD, Chelsio SM10GSR 10 GB Transceivers (ebay)
+* 1 unit, $209 USD, Chelsio T4/T5 10 Gb models; selected T520-SO-CR (ebay)
+* 2 units, $30 USD, Chelsio SM10GSR 10 Gb Transceivers (ebay)
 * 2 units, $42 USD, Chelsio SRCable3M (ebay)
 
 **subtotal: $353.00**
 
-Alternatively, you could use 1 GB dual port NIC and bond the interfaces
+Alternatively, you could use 1 Gb dual port NIC and bond the interfaces
 
 * 1 unit, $42 USD, Intel PRO/1000 Pt Dual Port Server Adapter
 
@@ -101,8 +101,8 @@ Again, use a flash drive. Make sure to use at least 32 GB for you should have ap
 
 ###Network Interface Card
 
-* 1 unit, $209 USD, Chelsio T4/T5 10 GB models; selected T520-SO-CR (ebay)
-* 1 units, $30 USD, Chelsio SM10GSR 10 GB Transceiver (ebay)
+* 1 unit, $209 USD, Chelsio T4/T5 10 Gb models; selected T520-SO-CR (ebay)
+* 1 units, $30 USD, Chelsio SM10GSR 10 Gb Transceiver (ebay)
 * 1 unit, $42 USD, Intel PRO/1000 Pt Dual Port Server Adapter
 
 **subtotal: $281.00**
