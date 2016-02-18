@@ -48,7 +48,7 @@ FreeNAS ZFS pool recommended configuration for virtual machines is an array of m
 
 **SLOG**
 
-A SLOG is not a requirement. In fact, I have built several FreeNAS appliances in the past without a SLOG device. However, using the Intel DC S3700 SSD per jgreco on the FreeNAS forums will help with synchronous writes if using synchronous writes.
+A SLOG is not a requirement. In fact, I have built several FreeNAS appliances in the past without a SLOG device. However, using the Intel DC S3700 SSD per the FreeNAS forums will help with synchronous writes.
 
 **Storage Controller**
 
