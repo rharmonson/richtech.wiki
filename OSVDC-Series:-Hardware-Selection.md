@@ -115,13 +115,19 @@ Again, use a flash drive. Make sure to use at least 32 GB for you should have ap
 
 Any of Ubiquiti Networks' EdgeSwitch products or a small business alternative.
 
-* 1 unit, $235 USD, Ubiquiti Networks EdgeSwitch Lite, model ES-24-LITE
+* 1 unit, $235.00 USD, Ubiquiti Networks EdgeSwitch Lite, model ES-24-LITE
 
 ###Routing
 
 Any of Ubiquiti Networks' EdgeRouter products, a small business alternative, or the router provided by your ISP.
 
-* 1 unit, $325 USD, Ubiquiti Networks EdgeRouter Pro, model ERPro-8
+* 1 unit, $325.00 USD, Ubiquiti Networks EdgeRouter Pro, model ERPro-8
+
+##Optional Accessories
+The following items are not required, but very handy.
+
+* 1 unit, $15.00 USD, Esky External USB Slim CDROM / CD-RW Optical Drive, operating system installation
+* 1 unit, $100 to $400 USD, UPS for the Storage node, advise looking at the APC or CyberPower brand; research carefully for your location and PSU compatibility
 
 ##Next
 Next article in the series is X. 
