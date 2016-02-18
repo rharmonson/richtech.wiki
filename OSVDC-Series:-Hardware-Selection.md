@@ -124,7 +124,7 @@ Any of Ubiquiti Networks' EdgeRouter products, a small business alternative, or 
 * 1 unit, $325.00 USD, Ubiquiti Networks EdgeRouter Pro, model ERPro-8
 
 ##Optional Accessories
-The following items are not required, but very handy.
+The following items are not required, but very handy. They are not included in the cost calculations.
 
 * 1 unit, $15.00 USD, Esky External USB Slim CDROM / CD-RW Optical Drive, operating system installation
 * 1 unit, $100 to $400 USD, UPS for the Storage node, advise looking at the APC or CyberPower brand; research carefully for your location and PSU compatibility
