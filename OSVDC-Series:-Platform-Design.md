@@ -56,7 +56,7 @@ The LSI 2308 storage controller has one important feature. You can install firmw
 
 **Network**
 
-The FreeNAS node needs interfaces participating in a management network and storage network. The selected system board has two 1 Gb interfaces which will be link aggregated for fail-over. The storage network will be direct-connect due to the cost of 10 Gb network switches. There will be no redundancy for each node to the storage network, but there will be two nodes that fail-over virtual machines should one be disconnected from storage.
+The FreeNAS node needs interfaces participating in a management network and storage network. The selected system board has two 1 Gb interfaces which will be link aggregated for fail-over. The storage network will be direct attached due to the cost of 10 Gb network switches. There will be no redundancy for each node to the storage network, but there will be two nodes that fail-over virtual machines should one be disconnected from storage.
 
 ***
 Note:
