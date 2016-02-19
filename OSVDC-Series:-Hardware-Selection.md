@@ -28,7 +28,7 @@ The power supply is important so pick wisely. Look for longevity, warranty, and 
 
 ###System
 
-I would advise using Supermicro system boards for they are designed for the intended purpose. A server! Specific requirements are a FreeNAS supported storage controller and sufficient SAS/SATA ports. In addition, select at least a dual core processor that supports ECC RAM. ECC RAM is highly advised, for non-ECC RAM can silently corrupt data in RAM before writing to disk. How important is your data and time?
+I would advise using Supermicro system boards for they are designed for the intended purpose. A server! Specific requirements are a FreeNAS supported storage controller and sufficient SAS/SATA ports. In addition, select at least a dual core processor that supports ECC RAM. ECC RAM is highly advised for non-ECC RAM can silently corrupt data in RAM before writing to disk. How important is your data and time?
 
 * 1 unit, $246.50 USD, Supermicro X10SL7-F uATX DDR3 1600 LGA 1150 Motherboard
 * 1 unit, $147.00 USD, Intel Core i3 Processor 3.8 2 NA BX80646I34370
