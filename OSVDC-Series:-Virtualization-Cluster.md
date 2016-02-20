@@ -5,7 +5,7 @@ Article 2 of the [Open Source Virtual Data Center Series](https://github.com/rha
 
 A Virtual Data Center smallest building block is a virtualization cluster. A cluster is comprised of computer hosts that are commonly referred to as nodes. A basic virtualization cluster will have one or more shared Storage nodes and two or more Compute nodes, hardware and software based network services (nodes), and one or more management nodes.
 
-For production workloads, redundancy of most if not all components may be necessary. For example, redundant storage components implies two more storage nodes, two or more interfaces for each compute host to storage nodes, redundant power supplies, redundant storage controllers, etc. All of which increases the final solution's cost. Typically, how much redundancy is needed will be determined by business requirements. As we move forward, I will "note" opportunities for increasing high-availability through redundancy, but the architecture below is sufficient for a lab or non-production work loads.
+For production workloads, redundancy of most if not all components may be necessary. For example, redundant storage components implies two more storage nodes, two or more interfaces for each Compute node to Storage nodes, redundant power supplies, redundant storage controllers, etc. All of which increases the final solution's cost. Typically, how much redundancy is needed will be determined by business requirements. As we move forward, I will "note" opportunities for increasing high-availability through redundancy, but the architecture below is sufficient for a lab or non-production work loads.
 
 ![High-level Architecture](https://cloud.githubusercontent.com/assets/7966126/13108554/b0beaf10-d528-11e5-9422-60dc1b9b55a1.jpg)
 
@@ -39,13 +39,13 @@ All options are open source and may be installed on relatively inexpensive hardw
 
 * FreeNAS
 
-I selected FreeNAS, however, for production work loads, Gluster is a serious contender. Gluster is specifically designed to be a distributed storage solution. However, Gluster was not a strong contender using the architecture above with a single Storage host due to its complexity and performance was in question with only one host (untested). Also, the cost of two or three Gluster nodes far exceeded my budget, thus removed from consideration.
+I selected FreeNAS, however, for production work loads, Gluster is a serious contender. Gluster is specifically designed to be a distributed storage solution. However, Gluster was not a strong contender using the architecture above with a single Storage node due to its complexity and performance was in question with only one node (untested). Also, the cost of two or three Gluster nodes far exceeded my budget, thus removed from consideration.
 
 The other options all had their weaknesses and strengths. Admittedly, my familiarity with and prior use of FreeNAS for virtualization biased my decision. I would advise exploring the other options and decide for yourself.
 
 ##Compute Node
 
-A Compute host executes processes for the management or support of virtual machines. Its primary components are processors and memory. Processors need to support a set of instructions specifically designed for virtualization. Intel and AMD processors designed for virtualization have VT-x and RVI, respectively. Also, there must be a sufficient number of CPU cores and memory for the host operating system, management, and hosted virtual machines. Virtual machines access the Compute host's resources through the use of a hypervisor which abstracts physical devices or resources for consumption via native or installed device drivers within the virtual machine.
+A Compute node executes processes for the management or support of virtual machines. Its primary components are processors and memory. Processors need to support a set of instructions specifically designed for virtualization. Intel and AMD processors designed for virtualization have VT-x and RVI, respectively. Also, there must be a sufficient number of CPU cores and memory for the host operating system, management, and hosted virtual machines. Virtual machines access the Compute node's resources through the use of a hypervisor which abstracts physical devices or resources for consumption via native or installed device drivers within the virtual machine.
 
 **Requirements**
 
