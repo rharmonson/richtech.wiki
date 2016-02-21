@@ -29,7 +29,7 @@ As a point of comparison, FreeNAS' recommended requirements are:
 
 **Processor**
 
-The requirement "Multicore 64 bit processor" doesn't really give you much to select a processor. However, consider the following. I have no intention of installing FreeNAS plugins or using dedup. These two items are examples of processes that could tax a processor. My previous experience using a dual core Pentium processor did not result in 100% CPU utilization. An i3 dual core with hyper-threading is an improvement over the Pentium.
+The requirement "Multicore 64 bit processor" doesn't really give you much to select a processor. However, consider the following. I have no intention of installing FreeNAS plugins or using deduplication. These two items are examples of processes that could tax a processor. My previous experience using a dual core Pentium processor did not result in 100% CPU utilization. An i3 dual core with hyper-threading is an improvement over the Pentium.
 
 **RAM**
 
