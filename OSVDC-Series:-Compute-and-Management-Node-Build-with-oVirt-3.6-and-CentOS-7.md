@@ -1,12 +1,12 @@
 [DRAFT]OSVDC Series: Compute Node Build with oVirt 3.6 and CentOS 7
 
-##Assemble hardware
+##Assemble Hardware
 
 
-##Update system board BIOS (firmware)
+##Update System Board BIOS (firmware)
 
 
-##Update IPMI firmware
+##Update IPMI Firmware
 
 
 ##Burn-in
@@ -15,7 +15,7 @@
 ##Obtain CentOS
 
 
-##Install & update CentOS
+##Install & Update CentOS
 
 
 ##Install oVirt 3.6 Repository
