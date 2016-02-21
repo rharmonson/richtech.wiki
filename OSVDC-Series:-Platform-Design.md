@@ -72,13 +72,8 @@ For production work loads, you will want Storage network redundancy. Install eit
 
 ***
 
-**Sytem Board**
-
-The Supermicro X10SL7-F has the LSi 2308 storage controller with eight SAS/SATA ports and supports all the items above. A very nice system board.
-
 ###Proposed Storage node hardware design
 
-* Supermicro X10SL7-F
 * Storage controller LSI 2308 (embedded)
 * Intel Core i3 Processor (Haswell) 3.8 GHz with 2 cores, 4 threads, ECC memory support
 * 16 GB USB flash boot drive
