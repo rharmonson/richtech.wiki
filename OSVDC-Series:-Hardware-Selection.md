@@ -126,7 +126,7 @@ Any of Ubiquiti Networks' EdgeRouter products, a small business alternative, or 
 ##Optional Accessories
 The following items are optional and are not included in cost calculations.
 
-To install operating systems, consider purchasing a CDROM drive or a couple inexpensive USB flash drives.
+To install operating systems and upgrade firmware, consider purchasing an external USB CDROM drive and/or a couple inexpensive USB flash drives.
 
 * 1 unit, $15.00 USD, Esky External USB Slim CDROM / CD-RW Optical Drive, operating system installation
 * 2 to 3 units, $4.17 USD, SanDisk Cruzer Blade CZ50 8GB USB 2.0 Flash Drive, SDCZ50-008G-AFFP
