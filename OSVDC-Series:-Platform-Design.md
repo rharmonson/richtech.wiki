@@ -51,7 +51,7 @@ At the time of purchase Western Digital (WD) Red drive price break was at 3 TB w
 
 **ZFS Pool Configuration**
 
-FreeNAS ZFS pool recommended configuration for virtual machines is an array of mirrors. Essentially, the result is like a RAID 10. The minimum drive count is four with each additional mirror pair furthering performance by striping writes across more mirrors. The use of striping across mirrors will provide a good balance with write and read operations.
+FreeNAS ZFS pool recommended configuration for virtual machines is an array of mirrors. Essentially, the result is like a RAID 10. The minimum drive count is four with each additional mirror pair furthering performance by striping read and writes across more mirrors. The use of striping across mirrors will provide a good balance with write and read operations.
 
 **SLOG**
 
