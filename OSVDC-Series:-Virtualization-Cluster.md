@@ -75,7 +75,7 @@ After several months of research, I ended up with OpenStack and oVirt as the fin
 ***
 _Note:_
 
-I am a Red Hat Certified Engineer (RHCE). The selection of oVirt to research as part of this series was because of my awareness of RHEV the paid version of oVirt. It did not, however, influence final decision to use oVirt.
+I am a Red Hat Certified Engineer (RHCE). The selection of oVirt to research as part of this series was because of my awareness of RHEV the paid version of oVirt. It did not, however, influence my final decision to use oVirt.
 ***
 
 ##Management Node
