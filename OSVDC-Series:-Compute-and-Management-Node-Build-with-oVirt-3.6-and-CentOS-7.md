@@ -16,3 +16,6 @@
 
 
 ##Install & update CentOS
+
+
+##Install oVirt 3.6 Repository
