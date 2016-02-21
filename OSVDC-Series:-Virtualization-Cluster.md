@@ -68,7 +68,7 @@ All of the above are fine products and met the requirements.
 
 **Selection**
 
-* oVirt
+* oVirt on Centos 7
 
 After several months of research, I ended up with OpenStack and oVirt as the final contenders. Most of the above Compute options including OpenStack have multi-tenancy as one of their core design goals. I selected oVirt over OpenStack due to oVirt being significantly less complex. As with my discovery to select a storage platform, all the contenders had weaknesses and strengths. All are worth investigating and deciding for yourself.
 
