@@ -12,7 +12,7 @@ For production workloads, redundancy of most if not all components may be necess
 What follows is a brief discussion of each cluster node and platform selection.
 
 ##Storage Node
-There are two primary characteristics of storage in an OSVDC. First, it must meet the input/output operations per seconds (IOPS) of the supported products. For example, high transaction databases or virtual desktops have higher IOPS requirements than a typical web server. Second, it must be accessible by all Compute nodes within a cluster and the management node to insure high-availability.
+There are two primary characteristics of storage in an OSVDC. First, it must meet the input and output operations per seconds (IOPS) of the supported products. For example, high transaction databases or virtual desktops have higher IOPS requirements than a typical web server. Second, it must be accessible by all Compute nodes within a cluster and the management node to insure high-availability.
 
 **Requirements**
 
