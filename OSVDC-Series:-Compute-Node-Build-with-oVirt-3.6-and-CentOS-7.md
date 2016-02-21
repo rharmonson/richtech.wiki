@@ -1,4 +1,4 @@
-[DRAFT]OSVDC Series: Storage Node Build with oVirt 3.6 and CentOS 7
+[DRAFT]OSVDC Series: Compute Node Build with oVirt 3.6 and CentOS 7
 
 ##Assemble hardware
 
