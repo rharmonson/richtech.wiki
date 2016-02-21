@@ -1,4 +1,4 @@
-#Storage Node Build with FreeNAS 9.3
+#[DRAFT]OSVDC Series: Storage Node Build with FreeNAS 9.3
 
 
 ##Assemble hardware
@@ -22,10 +22,13 @@
 ##Install & update FreeNAS
 
 
-##FreeNAS Configure
+##FreeNAS Configuration
 
 
 ###Management Interfaces
+
+
+###SLOG Device Preparation
 
 
 ###ZFS Pool
