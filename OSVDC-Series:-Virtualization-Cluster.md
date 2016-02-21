@@ -22,7 +22,7 @@ There are two primary characteristics of storage in an OSVDC. First, it must mee
 * Automated SMART testing
 * Graphic User Interface (GUI)
 * Storage monitoring & reporting
-* Notification
+* Notifications
 
 **Options**
 
