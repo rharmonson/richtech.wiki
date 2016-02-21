@@ -5,7 +5,7 @@ Article 2 of the [Open Source Virtual Data Center Series](https://github.com/rha
 
 A Virtual Data Center smallest building block is a virtualization cluster. A cluster is comprised of computer hosts that are commonly referred to as nodes. A basic virtualization cluster will have one or more shared Storage nodes and two or more Compute nodes, hardware and software based network services (nodes), and one or more management nodes.
 
-For production workloads, redundancy of most if not all components may be necessary. For example, redundant storage components implies two more storage nodes, two or more interfaces for each Compute node to Storage nodes, redundant power supplies, redundant storage controllers, etc. All of which increases the final solution's cost. Typically, how much redundancy is needed will be determined by business requirements. As we move forward, I will "note" opportunities for increasing high-availability through redundancy, but the architecture below is sufficient for a lab or non-production work loads.
+For production workloads, redundancy of most if not all components may be necessary. For example, redundant storage components implies two or more storage nodes, two or more interfaces for each Compute node to Storage nodes, redundant power supplies, redundant storage controllers, etc. All of which increases the final solution's cost. Typically, how much redundancy is needed will be determined by business requirements. As we move forward, I will "note" opportunities for increasing high-availability through redundancy, but the architecture below is sufficient for a lab or non-production work loads.
 
 ![High-level Architecture](https://cloud.githubusercontent.com/assets/7966126/13108554/b0beaf10-d528-11e5-9422-60dc1b9b55a1.jpg)
 
