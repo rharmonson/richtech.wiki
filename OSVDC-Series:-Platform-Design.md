@@ -78,6 +78,8 @@ The Supermicro X10SL7-F has the LSi 2308 storage controller with eight SAS/SATA 
 
 ###Proposed Storage node hardware design
 
+* Supermicro X10SL7-F
+* Storage controller LSI 2308 (embedded)
 * Intel Core i3 Processor (Haswell) 3.8 GHz with 2 cores, 4 threads, ECC memory support
 * 16 GB USB flash boot drive
 * 32 GB ECC RAM
@@ -85,7 +87,6 @@ The Supermicro X10SL7-F has the LSi 2308 storage controller with eight SAS/SATA 
 * 2 x 10 Gb NIC for storage network
 * 8 Western Digital Red Pro 2 TB
 * 1 Intel DC S3700 SSD
-* Storage controller LSI 2308
 
 FreeNAS is based on FreeBSD. Check its list of supported hardware found at https://www.freebsd.org/relnotes/9-STABLE/hardware/.
 
@@ -101,7 +102,7 @@ oVirt Node requirements are:
 
 ###Compute Design Considerations
 
-Unlike the Storage node, the Compute node and oVirt on CentOS requirements are very rudimentary. Most important consideration is sufficient CPU cores and RAM for virtual machine work loads.
+Unlike the Storage node, the Compute node and oVirt on CentOS requirements are very rudimentary. Most important considerations are virtualization support, CPU cores count, and sufficient RAM for virtual machine work loads.
 
 **Processor**
 
@@ -110,18 +111,18 @@ A number of differing factor influenced my selection of the processor.
 * Intel continues to have better efficiency with less heat than AMD
 * Intel VT-x
 * Quad Core
-* Single socket Compute nodes meet or exceed work loads
+* Single socket per Compute nodes meets my work load requirments
 * ECC RAM support
 
 ***
 Note:
 
-Your work loads may require more processor cores and/or RAM. If so, you will need to scale-out by increasing the number of Compute nodes or scale-up by purchase hardware that permits dual processor sockets and larger RAM modules.
+Your work loads may require more processor cores and/or RAM. If so, you will need to scale-out by increasing the number of Compute nodes or scale-up by purchase hardware that permits dual processor sockets and more RAM.
 ***
 
 **Networking**
 
-In addition to management and storage networks, one or more a virtual machine networks is needed. I have chosen to separate the traffic from other networks, so additional interfaces are needed.
+In addition to management and storage networks, one or more virtual machine networks is needed. I have chosen to separate the traffic from other networks by using additional 1 Gb network interfaces.
 
 ###Proposed Compute node hardware design
 
