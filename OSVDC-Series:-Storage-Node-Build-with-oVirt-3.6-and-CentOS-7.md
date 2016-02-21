@@ -1,0 +1,18 @@
+[DRAFT]OSVDC Series: Storage Node Build with oVirt 3.6 and CentOS 7
+
+##Assemble hardware
+
+
+##Update system board BIOS (firmware)
+
+
+##Update IPMI firmware
+
+
+##Burn-in
+
+
+##Obtain CentOS
+
+
+##Install & update CentOS
