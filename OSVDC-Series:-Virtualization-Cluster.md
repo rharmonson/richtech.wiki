@@ -102,7 +102,7 @@ There are many options to managing the KVM hypervisor, but using oVirt Engine is
 
 ##Networking Services
 
-Networking in a virtual or non-virtual environment fundamentally remains the same unless we are developing overlay and underlay networks for multi-tenancy. The most significant change in networking is *where* network services are provided. We are no longer solely reliant on networking device manufacturers to provide network services. Software is now providing many of the services required for virtualization. Software Defined Networking (SDN) encompasses solutions such as Open vSwitch, Neutron, Linux bonding and bridging, and VMware NSX. We will be using some of the aforementioned services, but multi-tenancy is not included as a requirement.
+Networking in a virtual or non-virtual environment fundamentally remains the same unless we are developing overlay and underlay networks for multi-tenancy. The most significant change in networking is *where* network services are provided. We are no longer solely reliant on networking device manufacturers to provide network services. Software or Software Defined Networking (SDN) is now providing many of the networking services in a Virtual Data Center. SDN encompasses solutions such as Open vSwitch, Neutron, Linux bonding and bridging, and VMware NSX. We will be using some of the aforementioned services, but multi-tenancy is not included as a requirement.
 
 The theme of this series is "Open Source" but if you have a managed small business switch or router, save the money and use it. This assumes that the device, especially the switch, performance is acceptable for your use case. Also, if you are following this series to build for use in a SOHO (small office home office), you may utilize your Internet service provider's (ISP) router. Personally, I will not use my ISP's router for they can access and make changes to the device.
 
@@ -124,7 +124,7 @@ The theme of this series is "Open Source" but if you have a managed small busine
 
 * Ubiquiti Networks' EdgeSwtich
 
-There is a growing movement to open switch hardware. However, the hardware appears to be focused on 10 & 40 Gb interfaces. As such the cost is beyond my budget. I did find a 1 Gb model by Pica8, but the cost was still over $4,000. One option is Ubiquiti Networks' EdgeSwitches which are not open source but based on the once burgeoning open source project Vyatta and now defunct due to its acquisition by Brocade and subsequent slaughter.
+There is a growing movement to open switch hardware. However, the hardware appears to be focused on 10 & 40 Gb interfaces. As such the cost is beyond my budget. I did find a 1 Gb model by Pica8, but the cost was still over $4,000. One option is Ubiquiti Networks' EdgeSwitches which are not open source but based on the once burgeoning open source community project Vyatta and now defunct due to its acquisition by Brocade and subsequent slaughter.
 
 Ubiquiti Network's switch models have 5, 8, 16, 24, and 48 ports and range in price from $85 to $800. The 24 port lite version where "lite" denotes the absence of power over Ethernet is under $250 USD. It's a steal for its performance and feature set!
 
