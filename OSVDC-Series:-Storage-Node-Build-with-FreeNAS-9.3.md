@@ -9,12 +9,19 @@ If you have no or little experience in assembling computer components, please re
 
 ##Update System Board BIOS (firmware)
 
+http://www.supermicro.com/products/motherboard/Xeon/C220/X10SL7-F.cfm
+
+Select "Update Your BIOS"
 
 ##Update IPMI Firmware
 
+http://www.supermicro.com/products/motherboard/Xeon/C220/X10SL7-F.cfm
+
+Select BMC/IPMI Firmware
 
 ##Update LSI (Avago) 2308 Storage Controller Firmware
 
+ftp://ftp.supermicro.com/driver/SAS/LSI/2308/Firmware/IT
 
 ##Burn-in
 
