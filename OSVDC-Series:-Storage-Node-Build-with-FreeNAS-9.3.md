@@ -1,7 +1,7 @@
 #[DRAFT]OSVDC Series: Storage Node Build with FreeNAS 9.3
 
-
 ##Assemble Hardware
+
 If you have no or little experience in assembling computer components, please review the following for help. Youtube is an excellent resource, too. Prevention of ESD is *very* important!
 
 * [ElectroStatic Discharge](http://www.computerhope.com/esd.htm)
@@ -25,11 +25,24 @@ ftp://ftp.supermicro.com/driver/SAS/LSI/2308/Firmware/IT
 
 ##Burn-in
 
+???
 
 ##Obtain FreeNAS
 
+I am using the FreeNAS 9.3 Stable release dated 201602031011. The most recent installation packages and SHA256 checksums are found here:
 
-##Install & Update FreeNAS
+http://download.freenas.org/latest/x64/
+
+FreeNAS has some of the better documentation for an Open Source project. The FreeNAS 9.3 User Guide is found here:
+
+http://doc.freenas.org/9.3/freenas.html#
+
+##Install FreeNAS
+Installation (and upgrade) instructions and details can be found here:
+
+http://doc.freenas.org/9.3/freenas_install.html
+
+##Upgrade FreeNAS
 
 
 ##FreeNAS Configuration
