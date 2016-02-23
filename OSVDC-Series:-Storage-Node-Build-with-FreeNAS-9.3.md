@@ -10,23 +10,33 @@ If you have no or little experience in assembling computer components, please re
 
 ##Update System Board BIOS (firmware)
 
+Per Supermicro's website, flashing or upgrading the system board void the warranty. Sounds like bull**** to me but consider yourself warned. If you do not have the most current BIOS, download the BIOS update here:
+
 http://www.supermicro.com/products/motherboard/Xeon/C220/X10SL7-F.cfm
 
-Select "Update Your BIOS"
+* Select "Update Your BIOS"
+
+After download, open the archive and read and follow the instructions carefully.
 
 ##Update IPMI Firmware
 
+Update the IPMI firmware is you do not have the current by downloading the archive from here:
+
 http://www.supermicro.com/products/motherboard/Xeon/C220/X10SL7-F.cfm
 
-Select BMC/IPMI Firmware
+* Select BMC/IPMI Firmware
+
+After download, open the archive and read and follow the instructions carefully.
 
 ##Update LSI (Avago) 2308 Storage Controller Firmware
+
+With FreeNAS 9.3, you will want to flash the firmware from IR mode (RAID) to IT mode (JBOD) and it will complain if it is not version 20 as of February 2016. Download firmware and read the instructions found here:
 
 ftp://ftp.supermicro.com/driver/SAS/LSI/2308/Firmware/IT
 
 ##Burn-in
 
-???
+Never a bad idea to just it all sit running for a day or two to burn-in the system. Up to you if you want to use software to stress the system for stability.
 
 ##Obtain FreeNAS
 
