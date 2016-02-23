@@ -21,5 +21,7 @@ An internet connection and connectivity from a desktop or laptop to the Compute 
 
 ##Install & Update CentOS
 
-
 ##Install oVirt 3.6 Repository
+
+##Next
+Next article in the series is [x](x). 
