@@ -1,6 +1,9 @@
 #[DRAFT]OSVDC Series: Storage Node Build with FreeNAS 9.3
 Article x of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
+##Prerequisites
+An internet connection and connectivity from a desktop or laptop to the Storage node is necessary to complete the steps in this article. You do not need to have your *finished* network solution in place. We will integrate all the pieces prior to the installation of oVirt.
+
 ##Assemble Hardware
 
 If you have no or little experience in assembling computer components, please review the following for help. Youtube is an excellent resource, too. Prevention of ESD is *very* important!
