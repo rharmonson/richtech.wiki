@@ -1,6 +1,9 @@
 #[DRAFT]OSVDC Series: Compute Node Build with oVirt 3.6 and CentOS 7
 Article x of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
+##Prerequisites
+An internet connection and connectivity from a desktop or laptop to the Compute node is necessary to complete the steps in this article. You do not need to have your *finished* network solution in place. We will integrate all the pieces prior to the installation of oVirt.
+
 ##Assemble Hardware
 
 
