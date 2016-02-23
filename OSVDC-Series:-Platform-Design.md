@@ -112,7 +112,7 @@ A number of differing factor influenced my selection of the processor.
 ***
 Note:
 
-Your work loads may require more processor cores and/or RAM. If so, you will need to scale-out by increasing the number of Compute nodes or scale-up by purchase hardware that permits dual processor sockets and more RAM.
+Your work loads may require more processor cores and/or RAM. If so, you will need to scale-out by increasing the number of Compute nodes or scale-up by purchase hardware that permits dual processor sockets and more RAM per Compute node.
 ***
 
 **Networking**
