@@ -31,7 +31,7 @@ http://www.supermicro.com/products/motherboard/Xeon/C220/X10SL7-F.cfm
 
 After download, open the archive and read and follow the instructions carefully.
 
-While you are waiting for the firmware to be updated, consider reading [Best Practices BMC Security](http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pdf)
+While you are waiting for the firmware to be updated, consider reading [Best Practices BMC Security](http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pdf).
 
 ##Update LSI (Avago) 2308 Storage Controller Firmware
 
@@ -58,8 +58,20 @@ Installation (and upgrade) instructions and details can be found here:
 
 http://doc.freenas.org/9.3/freenas_install.html
 
-##Upgrade FreeNAS
+You can install FreeNAS using a CD, USB flash drive, or Supermicro's [BMC/IPMI](ftp://ftp.supermicro.com/CDR-0010_2.10_IPMI_Server_Managment/Manuals/Installation_20.pdf).
 
+##Connectivity
+If you are using DHCP on your LAN, you should be connected and ready. The IP address the web service is utilizing will be shown on the console after installation. If not, select option 1 from the console and set the appropriate IP address and subnet mask. These settings can be changed later.
+
+##Upgrade FreeNAS
+Using a desktop and a browser
+
+1. Enter the IP address of the Storage node
+1. Enter root and the password you set during installation
+1. Close the configuration wizard if it opens
+1. Select System
+1. Select Update
+1. Complete updates and reboot
 
 ##FreeNAS Configuration
 
