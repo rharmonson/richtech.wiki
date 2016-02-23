@@ -1,4 +1,5 @@
 #[DRAFT]OSVDC Series: Storage Node Build with FreeNAS 9.3
+Article x of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ##Assemble Hardware
 
