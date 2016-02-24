@@ -5,7 +5,7 @@ Primary considerations in selecting hardware is **cost** and technical requireme
 
 **Grand Total: $5245 USD + tax or approximately $5,650 with tax**
 
-Pricing updated February 2016
+Pricing last updated February 2016
 
 ##Storage Host
 
