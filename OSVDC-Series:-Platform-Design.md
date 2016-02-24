@@ -144,7 +144,7 @@ A twenty-four port switch meets requirements and provides additional capacity fo
 
 **Router**
 
-For my environment, I can justify five router interfaces, so I opted to purchase the eight port router for future expansion. Three or five interfaces, generally, is sufficient for a sandbox or small business.
+For my environment, I can justify five router interfaces, so I opted to purchase an eight port router for future expansion. Three or five interfaces, generally, is sufficient for a sandbox or small business.
 
 ##Next
 Next article in the series is [Hardware Selection](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware-Selection). 
