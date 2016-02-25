@@ -116,7 +116,7 @@ Access to BMC/IPMI like all privileged services should be carefully restricted. 
 http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pdf
 ***
 
-##Connectivity
+##FreeNAS Connectivity
 If you are using DHCP on your LAN, you should be connected and ready. The IP address the web service is utilizing will be shown on the console after installation. If not, compete the following tasks at FreeNAS' console:
 
 1. Select option 1, set the appropriate IP address and subnet mask
