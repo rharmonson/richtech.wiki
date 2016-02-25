@@ -123,6 +123,12 @@ Any of Ubiquiti Networks' EdgeRouter products, a small business alternative, or 
 
 * 1 unit, $325.00 USD, Ubiquiti Networks EdgeRouter Pro, model ERPro-8
 
+***
+*Note:*
+
+The selected EdgeRouter rocks but does have two 20 mm fans. The entire setup including the Storage node are by design very quiet. The ERPro-8 is damn noisy. If noise is an issue, I would advise the EdgeRouter Lite, model ERLite-3 which is less than $90 USD.
+***
+
 ##Optional Accessories
 The following items are optional and are not included in cost calculations.
 
