@@ -35,9 +35,13 @@ While you are waiting for the firmware to be updated, consider reading [Best Pra
 
 ##Update LSI (Avago) 2308 Storage Controller Firmware
 
-With FreeNAS 9.3, you will want to flash the firmware from IR mode (RAID) to IT mode (JBOD) and it will complain if it is not version 20 as of February 2016. Download firmware and read the instructions found here:
+With FreeNAS 9.3, you will want to flash the firmware from IR mode (RAID) to IT mode (JBOD) and it will complain if it is not version 20 as of February 2016. Download the firmware and read the instructions within the archive found here:
 
 ftp://ftp.supermicro.com/driver/SAS/LSI/2308/Firmware/IT
+
+Before proceeding, review Supermicro's FAQ "How do I upgrade firmware for onboard LSI 2308 in X10SL7-F?" found here:
+
+http://www.supermicro.com/support/faqs/faq.cfm?faq=19429
 
 ##Burn-in
 
