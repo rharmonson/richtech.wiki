@@ -137,6 +137,8 @@ Using a desktop and a browser
 1. Select Update
 1. Complete updates and reboot
 
+###Miscellaneous Configuration
+
 ###SLOG Device Preparation
 
 
