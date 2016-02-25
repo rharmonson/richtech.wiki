@@ -79,7 +79,7 @@ http://serverfault.com/questions/237854/how-to-install-os-remotly-using-supermic
 1. Complete!
 
 ##Connectivity
-If you are using DHCP on your LAN, you should be connected and ready. The IP address the web service is utilizing will be shown on the console after installation. If not, compete the following tasks at the console:
+If you are using DHCP on your LAN, you should be connected and ready. The IP address the web service is utilizing will be shown on the console after installation. If not, compete the following tasks at FreeNAS' console:
 
 1. Select option 1, set the appropriate IP address and subnet mask
 1. Select option 4, set the default route
