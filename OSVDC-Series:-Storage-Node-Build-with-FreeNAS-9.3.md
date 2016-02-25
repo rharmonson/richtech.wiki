@@ -80,7 +80,7 @@ Configure IPMI using BIOS:
 1. Select F4 to save and reboot
 
 ***
-*IMPI User Manual*
+*IPMI User Manual*
 
 ftp://ftp.supermicro.com/utility/IPMIView/IPMIView20.pdf
 ***
