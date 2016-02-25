@@ -150,7 +150,7 @@ Ubiquiti Network's switch models have 5, 8, 16, 24, and 48 ports and range in pr
 
 * Ubiquiti Networks' EdgeRouter
 
-All of the above options would have met the technical requirements for the cluster. My own requirements of cost, open source, and ease of use where met by DD-WRT and pfSense but I was dissatisfied with the number of ports. The most compelling reasons for selecting the Ubiquiti Networks' EdgeRouter was cost and its use the same Network OS as the selected switch. With 3, 4, 5, and 8 port router models, ranging from $95 to $325 USD, and network OS based on Vyatta what is not to like?
+All of the above options would have met the technical requirements for the cluster. My own requirements of cost, open source, and ease of use where met by DD-WRT and pfSense but I was dissatisfied with the number of ports. The most compelling reasons for selecting the Ubiquiti Networks' EdgeRouter was cost and its use of the same Network OS as the selected switch. With 3, 4, 5, and 8 port router models, ranging from $95 to $325 USD, and network OS based on Vyatta what is not to like?
 
 ##Next
 Next article in the series is [Platform Design](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Platform-Design). 
