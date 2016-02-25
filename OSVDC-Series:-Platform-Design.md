@@ -74,7 +74,7 @@ For production work loads, you will want Storage network redundancy. Install eit
 
 ###Proposed Storage node hardware design
 
-* Storage controller LSI 2308 (embedded)
+* Storage controller LSI 2308
 * Intel Core i3 Processor (Haswell) 3.8 GHz with 2 cores, 4 threads, ECC memory support
 * 16 GB USB flash boot drive
 * 32 GB ECC RAM
