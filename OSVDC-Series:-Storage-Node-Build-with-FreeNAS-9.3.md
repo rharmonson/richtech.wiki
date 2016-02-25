@@ -99,9 +99,6 @@ Using a desktop and a browser
 ##FreeNAS Configuration
 
 
-###Management Interfaces
-
-
 ###SLOG Device Preparation
 
 
