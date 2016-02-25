@@ -102,10 +102,10 @@ General instructions for IPMI remote installation:
 
 Assumption. You are using a windows workstation. If so, you are not permitted to browse to an ISO on the local file system but must use a CIFS or SMB share. Odd. Using windows, you can simply select a folder, right mouse click, and select "Share with." In the example below, I am using a CIFS share that permits guest read access. Otherwise, you will need to provide user credentials with the appropriate access.
 
-Share host: 192.168.22.10
-Path to image: \cifsshare\instmedia\isos\freenas\freenas93.iso
-User: guest
-Password: (blank)
+* Share host: 192.168.22.10
+* Path to image: \cifsshare\instmedia\isos\freenas\freenas93.iso
+* User: guest
+* Password: (blank)
 ***
 
 ***
