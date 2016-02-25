@@ -70,7 +70,7 @@ To use the management interface (IPMI), complete the following:
 
 1. Connect an ethernet cable to the dedicated network interface
 1. Power-on or reboot the system
-1. Enter <DEL> at the splash screen to enter the system BIOS
+1. Select the DEL key at the splash screen to enter the system BIOS
 1. Select the IPMI menu
 1. Enter the IP address
 1. Enter the subnet mask
@@ -83,16 +83,30 @@ To use the management interface (IPMI), complete the following:
 ftp://ftp.supermicro.com/utility/IPMIView/IPMIView20.pdf
 ***
 
-***need to verify order and selections below***
+Using Remote Control is useful if you have a lot of systems, however, the fact it does not allow you to browse to an ISO and requires the use of a share, it is easier to install using CD or USB flash drive.
 
-1. Login to IPMI; https://IP/page/login.html
-1. Mount installation image; select "Remote Control" then "Virtual Media"
-1. Open remote control; select "Remote Control" then "Launch Console"
-1. Restart server; select Remote Control" then "Power Control"
-1. Change BIOS boot priority order if necessary
+General instructions for IPMI remote installation:
+
+1. Login to IPMI; https://ip_address, e.g. 192.168.1.20
+1. Mount installation image; select "Virtual Media" and specify host, path to image, and credentials (See Example below)
+1. Open remote control; select "Remote Control," "Console Redirection", then "Launch Console" (Java)
+1. Restart server; select "Remote Control," "Power Control," then "Power Cycle Server"
+1. At the Supermicro splash screen, select F11 to display boot device menu"
+1. Select virtual CDROM (ATEN Virtual CDROM YS0J)
 1. Install operating system
 1. Umount installation Image
 1. Complete!
+
+***
+*Virtual Media Example*
+
+I am using a CIFS share that permit guest read access. Otherwise, you will need to provide user credential with the appropriate access.
+
+Share host: 192.168.22.10
+Path to image: \cifsshare\instmedia\isos\freenas\freenas93.iso
+User: guest
+Password: (blank)
+***
 
 ***
 *Security Consideration*
