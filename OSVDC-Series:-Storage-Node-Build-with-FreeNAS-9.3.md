@@ -70,6 +70,10 @@ To install using the management interface (BMC/IPMI), I would advise installing 
 
 http://www.supermicro.com/solutions/SMS_IPMI.cfm
 
+IMPI User Manual
+
+ftp://ftp.supermicro.com/utility/IPMIView/IPMIView20.pdf
+
 You will need to connect the IPMI interface to the switch, then launch the IPMIView applicaiton or, alternatively, connect 
 
 http://serverfault.com/questions/237854/how-to-install-os-remotly-using-supermicro-ipmi
