@@ -72,7 +72,7 @@ Configure IPMI using BIOS:
 
 1. Connect an ethernet cable to the dedicated network interface
 1. Power-on or reboot the system
-1. Select the DEL key at the splash screen to enter the system BIOS
+1. Select the DEL key at the Supermicro splash screen to enter the system BIOS
 1. Select the IPMI menu
 1. Enter the IP address
 1. Enter the subnet mask
