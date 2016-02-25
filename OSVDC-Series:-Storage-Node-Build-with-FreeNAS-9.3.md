@@ -67,7 +67,7 @@ You can install FreeNAS using a CD, USB flash drive, or Supermicro's [BMC/IPMI](
 ###BMC/IPMI
 http://serverfault.com/questions/237854/how-to-install-os-remotly-using-supermicro-ipmi
 
-***note to verify below***
+***need to verify order and selections below***
 
 1. Login to IPMI; https://IP/page/login.html
 1. Mount installation image; select "Remote Control" then "Virtual Media"
