@@ -88,13 +88,13 @@ Using Remote Control is useful if you have a lot of systems, however, the fact i
 General instructions for IPMI remote installation:
 
 1. Login to IPMI; https://ip_address, e.g. 192.168.1.20
-1. Mount installation image; select "Virtual Media" and specify host, path to image, and credentials (See Example below)
+1. Mount installation image; select "Virtual Media," "CD-ROM Image" and specify host, path to image, credentials, then click "Mount" (See Example below)
 1. Open remote control; select "Remote Control," "Console Redirection", then "Launch Console" (Java)
 1. Restart server; select "Remote Control," "Power Control," then "Power Cycle Server"
 1. At the Supermicro splash screen, select F11 to display boot device menu"
 1. Select virtual CDROM (ATEN Virtual CDROM YS0J)
 1. Install operating system
-1. Umount installation Image
+1. Umount installation image; select "Virtual Media," "CD-ROM Image," then click "Unmount"
 1. Complete!
 
 ***
