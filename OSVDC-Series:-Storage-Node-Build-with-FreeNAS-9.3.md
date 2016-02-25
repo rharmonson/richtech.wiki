@@ -65,6 +65,8 @@ http://doc.freenas.org/9.3/freenas_install.html
 You can install FreeNAS using a CD, USB flash drive, or Supermicro's [BMC/IPMI](ftp://ftp.supermicro.com/CDR-0010_2.10_IPMI_Server_Managment/Manuals/Installation_20.pdf).
 
 ###BMC/IPMI
+To install using the 
+
 http://serverfault.com/questions/237854/how-to-install-os-remotly-using-supermicro-ipmi
 
 ***need to verify order and selections below***
@@ -77,6 +79,14 @@ http://serverfault.com/questions/237854/how-to-install-os-remotly-using-supermic
 1. Install operating system
 1. Umount installation Image
 1. Complete!
+
+***
+*Security Consideration*
+
+Access to BMC/IPMI like all privileged services should be carefully restricted. Firewall dependencies and best practices per Supermicro for BMC/IPMI are found here:
+
+http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pdf
+***
 
 ##Connectivity
 If you are using DHCP on your LAN, you should be connected and ready. The IP address the web service is utilizing will be shown on the console after installation. If not, compete the following tasks at FreeNAS' console:
