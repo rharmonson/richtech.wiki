@@ -68,7 +68,7 @@ The FreeNAS node needs interfaces participating in a management network and stor
 ***
 Note:
 
-For production work loads, you will want Storage network redundancy. Install either a four port 10 Gb NIC or two dual port 10 Gb NICs for a two Compute host cluster. There is a point where further 10 Gb NICs or HBAs cannot be installed on a Storage node. A 10 Gb switch will be needed. Also, I am using the Chelsio T520-SO-CR which supports TCP Offload Engine (TOE) to reduce CPU overhead. For iSCSI, FCoE, or iWarp, consider purchasing the more expensive Chelsio model T520-CR.
+For production work loads, you will want Storage network redundancy. Install either a four port 10 Gb NIC or two dual port 10 Gb NICs for a two Compute host cluster. There is a point where further 10 Gb NICs or HBAs cannot be installed on a Storage node. A 10 Gb switch will be needed. Also, I am using the Chelsio T520-SO-CR which supports TCP Offload Engine (TOE) to reduce CPU overhead. For iSCSI, FCoE, or iWarp offload, consider purchasing the more expensive Chelsio model T520-CR.
 
 ***
 
