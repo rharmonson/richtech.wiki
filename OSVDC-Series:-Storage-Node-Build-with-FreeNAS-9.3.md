@@ -142,15 +142,15 @@ Using a desktop and a browser
 
 ###ZFS Pool
 
-https://cloud.githubusercontent.com/assets/7966126/13029630/3bc9bb26-d246-11e5-9798-1ab3dc6a573a.jpg
+![zfs pool](https://cloud.githubusercontent.com/assets/7966126/13029630/3bc9bb26-d246-11e5-9798-1ab3dc6a573a.jpg)
 
 ###Datasets
 
-https://cloud.githubusercontent.com/assets/7966126/13029629/3a3b745c-d246-11e5-9518-2b5ca3f98f2c.jpg
+![datasets](https://cloud.githubusercontent.com/assets/7966126/13029629/3a3b745c-d246-11e5-9518-2b5ca3f98f2c.jpg)
 
 ###NFS Shares
 
-https://cloud.githubusercontent.com/assets/7966126/13205413/5d71f67e-d89c-11e5-9a30-f6f02f67b00c.JPG
+![nfs shares](https://cloud.githubusercontent.com/assets/7966126/13205413/5d71f67e-d89c-11e5-9a30-f6f02f67b00c.JPG)
 
 ##Next
 Next article in the series is [x](x). 
