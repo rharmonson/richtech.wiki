@@ -126,7 +126,7 @@ Any of Ubiquiti Networks' EdgeRouter products, a small business alternative, or 
 ***
 *Note:*
 
-The selected EdgeRouter rocks but does have two 20 mm fans. The entire setup including the Storage node are by design very quiet. The ERPro-8 is damn noisy. If noise is an issue, I would advise the EdgeRouter Lite, model ERLite-3, which is approximately $90 USD on Amazon with a five star rating, three 1 Gb interfaces, and Enterprise class features.
+The selected EdgeRouter rocks but it does have two 20 mm fans. The entire setup including the Storage node are by design very quiet. The ERPro-8 is damn noisy. If noise is an issue, I would advise the EdgeRouter Lite, model ERLite-3, which is approximately $90 USD on Amazon with a five star rating, three 1 Gb interfaces, and Enterprise class features.
 ***
 
 ##Optional Accessories
