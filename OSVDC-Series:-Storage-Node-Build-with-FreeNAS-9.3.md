@@ -119,14 +119,14 @@ http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pd
 ##FreeNAS Configuration
 
 
-###FreeNAS Connectivity
+###Connectivity
 If you are using DHCP on your LAN, you should be connected and ready. The IP address the web service is utilizing will be shown on the console after installation. If not, compete the following tasks at FreeNAS' console:
 
 1. Select option 1, set the appropriate IP address and subnet mask
 1. Select option 4, set the default route
 1. select option 6, set a DNS host, e.g. 8.8.8.8 (Google)
 
-###Upgrade FreeNAS
+###Upgrade
 
 Using a desktop and a browser
 
