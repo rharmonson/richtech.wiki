@@ -108,7 +108,6 @@ Assumption: You are using a windows workstation. If so, you are not permitted to
 * Path to image: \cifsshare\instmedia\isos\freenas\freenas93.iso
 * User: guest
 * Password: (blank)
-***
 
 ***
 *Security Consideration*
