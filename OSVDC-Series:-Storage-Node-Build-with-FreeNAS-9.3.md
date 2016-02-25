@@ -13,7 +13,7 @@ If you have no or little experience in assembling computer components, please re
 
 ##Update System Board BIOS (firmware)
 
-Per Supermicro's website, flashing or upgrading the system board void the warranty. Sounds like bull**** to me but consider yourself warned. If you do not have the most current BIOS, download the BIOS update here:
+Per Supermicro's website, flashing or upgrading the system board voids the warranty. Sounds like bull**** to me but consider yourself warned. If you do not have the most current BIOS, download the BIOS update here:
 
 http://www.supermicro.com/products/motherboard/Xeon/C220/X10SL7-F.cfm
 
@@ -35,7 +35,7 @@ While you are waiting for the firmware to be updated, consider reading [Best Pra
 
 ##Update LSI (Avago) 2308 Storage Controller Firmware
 
-With FreeNAS 9.3, you will want to flash the firmware from IR mode (RAID) to IT mode (JBOD) and it will complain if it is not version 20 as of February 2016. Download the firmware and read the instructions within the archive found here:
+With FreeNAS 9.3, you will want to flash the firmware from IR mode (RAID) to IT mode (JBOD). FreeNAS will complain if it is not version 20. Download the firmware and read the instructions within the archive found here:
 
 ftp://ftp.supermicro.com/driver/SAS/LSI/2308/Firmware/IT
 
@@ -45,7 +45,7 @@ http://www.supermicro.com/support/faqs/faq.cfm?faq=19429
 
 ##Burn-in
 
-It is never a bad idea to leave the assembled system running for a day or two to burn-in. You can, also, use software to stress test the system but I have not found a good one that does not require installing an operating system first. At a later date I may explore [Phoronix Test Suite](http://www.phoronix-test-suite.com/). It looks to have real potential.
+It is a good idea to leave the assembled system running for a day or two to burn-in. You can, also, use software to stress test the system but I have not found a suitable solution yhat does not require installing an operating system first. At a later date I may explore [Phoronix Test Suite](http://www.phoronix-test-suite.com/). It looks to have real potential.
 
 ##Obtain FreeNAS
 
@@ -66,7 +66,9 @@ You can install FreeNAS using a CD, USB flash drive, or Supermicro's [BMC/IPMI](
 
 ###BMC/IPMI
 
-To use the management interface (IPMI), complete the following:
+Using the management interface (IPMI) is not the easiest nor faster method to install an operating system. However, once it is setup and working, IPMI, provides out-of-band management via redirected consoles (KVM) and devices even when the operating system faults or services are unavailable.
+
+Configure IPMI using BIOS:
 
 1. Connect an ethernet cable to the dedicated network interface
 1. Power-on or reboot the system
@@ -83,9 +85,9 @@ To use the management interface (IPMI), complete the following:
 ftp://ftp.supermicro.com/utility/IPMIView/IPMIView20.pdf
 ***
 
-Using Remote Control is useful if you have a lot of systems, however, the fact it does not allow you to browse to an ISO and requires the use of a share, it is easier to install using CD or USB flash drive.
+Using IPMI's Remote Control requires the use of a share to mount an installation ISO. Alternatively, a CDROM or USB flash drive can be used to install.
 
-General instructions for IPMI remote installation:
+To complete an operating system installation using IPMI:
 
 1. Login to IPMI; https://ip_address, e.g. 192.168.1.20
 1. Mount installation image; select "Virtual Media," "CD-ROM Image" and specify host, path to image, credentials, then click "Mount" (See Example below)
@@ -100,7 +102,7 @@ General instructions for IPMI remote installation:
 ***
 *Virtual Media Example*
 
-Assumption. You are using a windows workstation. If so, you are not permitted to browse to an ISO on the local file system but must use a CIFS or SMB share. Odd. Using windows, you can simply select a folder, right mouse click, and select "Share with." In the example below, I am using a CIFS share that permits guest read access. Otherwise, you will need to provide user credentials with the appropriate access.
+Assumption: You are using a windows workstation. If so, you are not permitted to browse to an ISO on the local file system but must use a CIFS or SMB share. Odd. Using windows, you can simply select a folder, right mouse click, and select "Share with." In the example below, I am using a CIFS share that permits guest read access. Otherwise, you will need to provide user credentials with the appropriate access.
 
 * Share host: 192.168.22.10
 * Path to image: \cifsshare\instmedia\isos\freenas\freenas93.iso
@@ -117,7 +119,6 @@ http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pd
 ***
 
 ##FreeNAS Configuration
-
 
 ###Connectivity
 If you are using DHCP on your LAN, you should be connected and ready. The IP address the web service is utilizing will be shown on the console after installation. If not, compete the following tasks at FreeNAS' console:
