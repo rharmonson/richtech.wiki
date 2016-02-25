@@ -65,14 +65,19 @@ http://doc.freenas.org/9.3/freenas_install.html
 You can install FreeNAS using a CD, USB flash drive, or Supermicro's [BMC/IPMI](ftp://ftp.supermicro.com/CDR-0010_2.10_IPMI_Server_Managment/Manuals/Installation_20.pdf).
 
 ##Connectivity
-If you are using DHCP on your LAN, you should be connected and ready. The IP address the web service is utilizing will be shown on the console after installation. If not, select option 1 from the console and set the appropriate IP address and subnet mask. These settings can be changed later.
+If you are using DHCP on your LAN, you should be connected and ready. The IP address the web service is utilizing will be shown on the console after installation. If not, compete the following tasks at the console:
+
+1. Select option 1, set the appropriate IP address and subnet mask
+1. Select option 4, set the default route
+1. select option 6, set a DNS host, e.g. 8.8.8.8 (Google)
 
 ##Upgrade FreeNAS
+
 Using a desktop and a browser
 
-1. Enter the IP address of the Storage node
+1. Enter the IP address of the Storage node as shown on the console, e.g. http://192.168.1.34
 1. Enter root and the password you set during installation
-1. Close the configuration wizard if it opens
+1. Close the configuration wizard if it appears
 1. Select System
 1. Select Update
 1. Complete updates and reboot
