@@ -65,7 +65,12 @@ http://doc.freenas.org/9.3/freenas_install.html
 You can install FreeNAS using a CD, USB flash drive, or Supermicro's [BMC/IPMI](ftp://ftp.supermicro.com/CDR-0010_2.10_IPMI_Server_Managment/Manuals/Installation_20.pdf).
 
 ###BMC/IPMI
-To install using the 
+
+To install using the management interface (BMC/IPMI), I would advise installing Supermicro's IPMI utilities before proceeding. Supermicro requires the use of a non-public email domain but immediately permits access using any acceptable email address. The specific utility of interest is IPMIView. With three nodes using IPMI, this will simply future management of the hosts.
+
+http://www.supermicro.com/solutions/SMS_IPMI.cfm
+
+You will need to connect the IPMI interface to the switch, then launch the IPMIView applicaiton or, alternatively, connect 
 
 http://serverfault.com/questions/237854/how-to-install-os-remotly-using-supermicro-ipmi
 
