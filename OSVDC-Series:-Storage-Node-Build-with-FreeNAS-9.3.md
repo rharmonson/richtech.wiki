@@ -97,7 +97,7 @@ To complete an operating system installation using IPMI:
 1. Select virtual CDROM (ATEN Virtual CDROM YS0J)
 1. Install operating system
 1. Umount installation image; select "Virtual Media," "CD-ROM Image," then click "Unmount"
-1. Complete!
+1. Complete
 
 ***
 *Virtual Media Example*
