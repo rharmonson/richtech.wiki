@@ -123,7 +123,7 @@ http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pd
 
 **Using a Single Management Interface**
 
-If using DHCP, the interface should be connected and ready. The IP address the web service is utilizing will be shown on the console after installation. If not, skip to the heading entitled "Configure IPv4" below.
+If using DHCP, the interface should be connected and ready. The IP address the web service is utilizing will be shown on the console after installation. If not, skip to the heading entitled "Configure IPv4" below and use igb0 or your desired interface not the LAGG interface. 
 
 **Using a LAGG Management Interface**
 
