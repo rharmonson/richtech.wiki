@@ -175,7 +175,7 @@ After reboot, FreeNAS' console should display the address of the LAGG.
 
 Using a desktop and a browser
 
-1. Enter the IP address of the Storage node as shown on the console, e.g. http://192.168.1.34
+1. Enter the IP address of the Storage node as shown on the console, e.g. http://192.168.101.10
 1. Enter root and the password you set during installation
 1. Close the configuration wizard if it appears
 1. Select System
