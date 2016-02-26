@@ -136,7 +136,7 @@ Do a port count and make sure to have sufficient ports for growth.
 
 For example, assuming redundant 1 Gb links for management, you will need nothing less than six ports for two Compute nodes and one Storage node. Using redundant 1 Gb links for the virtual machine network results with four ports for the two Compute nodes. If using Intelligent Platform Management Interface (IPMI), think iLo or DRAC, an additional three 1 Gb interfaces. If you are not using direct attached storage, make sure to add those as well. Add one port to the router and another port for connecting your laptop or management workstation.
 
-* port count = 6 (mgmt) + 4 (vm) + 1 (mgmt: laptop) + 3 IPMI + 1 (router) = 15
+* port count = 6 (mgmt) + 4 (vm) + 1 (mgmt: laptop) + 3 (ipmi) + 1 (router) = 15
 
 * or 15 (above) + 6 (storage) = 21
 
