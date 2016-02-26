@@ -89,7 +89,7 @@ Using IPMI's Remote Control requires the use of a share to mount an installation
 
 To complete an operating system installation using IPMI:
 
-1. Login to IPMI; https://ip_address, e.g. 192.168.1.20
+1. Login to IPMI; https://ip_address, e.g. 192.168.1.20, using user ADMIN, password ADMIN. Case sensitive!
 1. Mount installation image; select "Virtual Media," "CD-ROM Image" and specify host, path to image, credentials, then click "Mount" (See Example below)
 1. Open remote control; select "Remote Control," "Console Redirection", then "Launch Console" (Java)
 1. Restart server; select "Remote Control," "Power Control," then "Power Cycle Server"
