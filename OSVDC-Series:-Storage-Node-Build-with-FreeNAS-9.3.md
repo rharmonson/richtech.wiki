@@ -85,7 +85,7 @@ Configure IPMI using BIOS:
 ftp://ftp.supermicro.com/utility/IPMIView/IPMIView20.pdf
 ***
 
-Using IPMI's Remote Control requires the use of a share to mount an installation ISO. Alternatively, a CDROM or USB flash drive can be used to install.
+Using IPMI's Remote Control requires the use of a share to mount an installation ISO.
 
 To complete an operating system installation using IPMI:
 
