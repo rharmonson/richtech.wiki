@@ -120,11 +120,49 @@ http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pd
 ##FreeNAS Configuration
 
 ###Connectivity
-If you are using DHCP on your LAN, you should be connected and ready. The IP address the web service is utilizing will be shown on the console after installation. If not, compete the following tasks at FreeNAS' console:
 
-1. Select option 1, set the appropriate IP address and subnet mask
-1. Select option 4, set the default route
-1. select option 6, set a DNS host, e.g. 8.8.8.8 (Google)
+**Using a Single Management Interface**
+If using DHCP, the interface should be connected and ready. The IP address the web service is utilizing will be shown on the console after installation. If not, skip to the heading entitled "Configure IPv4" below.
+
+**Using a LAGG Management Interface**
+To use two or more interfaces, use link aggregation (LAGG). The LAGG can be configured to use a number of protocols but I would advise using failover or LACP. My preference is LACP but prior to connecting both ethernet cables, you will need to configure LACP for both the Storage node and the network switch. In other words, begin with only one ethernet cable to the network switch.
+
+Create LAGG
+1. Enter 2, "Configure Link Aggregation"
+1. Enter 1, "Create Link Aggregation"
+1. Enter 3, "lacp"
+1. Enter 1, interface "igb0"
+1. Enter 1, interface "igb1"
+1. Enter q to quit
+
+Configure IPv4
+1. Enter 1, "Configure Network Interfaces"
+1. Enter the number for "lagg0"
+1. Enter n to "Delete interface?"
+1. Enter n to "Reset network configuration?"
+1. Enter n to "Configure interface to DHCP?"
+1. Enter y to "Configure IPv4?"
+1. Enter using the default interface name lagg0
+1. Enter 192.168.1.10/24 for the IPv4 Address
+1. Enter n to "Configure IPV6?"
+
+Configure Default Route
+1. Enter 4, "Configure Default Routes"
+1. Enter y for "Configure IPv4 Default Route?"
+1. Enter IP address for the default route, 192.168.1.254
+1. Enter n to "Configure IPV6 Default Route?"
+
+Configure DNS
+1. Enter 6 to "Configure DNS"
+1. Accept the default 'local' domain or enter your own like 'mylab.net'
+1. Enter 8.8.8.8 for 'DNS Nameserver 1'
+1. Enter 8.8.4.4 for 'DNS Nameserver 2'
+1. Enter nothing or a blank for 'DNS Nameserver 3' to quit
+
+Reboot
+1. Enter 13 then y to reboot.
+
+After reboot, FreeNAS' console should display the address of the LAGG.
 
 ###Upgrade
 
