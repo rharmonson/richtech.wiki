@@ -128,6 +128,7 @@ If using DHCP, the interface should be connected and ready. The IP address the w
 To use two or more interfaces, use link aggregation (LAGG). The LAGG can be configured to use a number of protocols but I would advise using failover or LACP. My preference is LACP but prior to connecting both ethernet cables, you will need to configure LACP for both the Storage node and the network switch. In other words, begin with only one ethernet cable to the network switch.
 
 Create LAGG
+
 1. Enter 2, "Configure Link Aggregation"
 1. Enter 1, "Create Link Aggregation"
 1. Enter 3, "lacp"
@@ -136,6 +137,7 @@ Create LAGG
 1. Enter q to quit
 
 Configure IPv4
+
 1. Enter 1, "Configure Network Interfaces"
 1. Enter the number for "lagg0"
 1. Enter n to "Delete interface?"
@@ -147,12 +149,14 @@ Configure IPv4
 1. Enter n to "Configure IPV6?"
 
 Configure Default Route
+
 1. Enter 4, "Configure Default Routes"
 1. Enter y for "Configure IPv4 Default Route?"
 1. Enter IP address for the default route, 192.168.1.254
 1. Enter n to "Configure IPV6 Default Route?"
 
 Configure DNS
+
 1. Enter 6 to "Configure DNS"
 1. Accept the default 'local' domain or enter your own like 'mylab.net'
 1. Enter 8.8.8.8 for 'DNS Nameserver 1'
@@ -160,6 +164,7 @@ Configure DNS
 1. Enter nothing or a blank for 'DNS Nameserver 3' to quit
 
 Reboot
+
 1. Enter 13 then y to reboot.
 
 After reboot, FreeNAS' console should display the address of the LAGG.
