@@ -146,7 +146,7 @@ Configure IPv4
 1. Enter n to "Reset network configuration?"
 1. Enter n to "Configure interface to DHCP?"
 1. Enter y to "Configure IPv4?"
-1. Enter using the default interface name lagg0
+1. Enter using the default interface name lagg0 or use "mgmt"
 1. Enter 192.168.1.10/24 for the IPv4 Address
 1. Enter n to "Configure IPV6?"
 
