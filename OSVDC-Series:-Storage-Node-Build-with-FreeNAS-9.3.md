@@ -66,7 +66,7 @@ You can install FreeNAS using a CD, USB flash drive, or Supermicro's [BMC/IPMI](
 
 ###BMC/IPMI
 
-Using the management interface (IPMI) is not the easiest nor faster method to install an operating system. However, once it is setup and working, IPMI, provides out-of-band management via redirected consoles (KVM) and devices even when the operating system faults or services are unavailable.
+Using the Intelligent Platform Management Interface (IPMI) is not the easiest nor faster method to install an operating system. However, once it is setup and working, IPMI, provides out-of-band management via redirected consoles (KVM) and devices even when the operating system faults or services like SSH or RDP are unavailable.
 
 Configure IPMI using BIOS:
 
