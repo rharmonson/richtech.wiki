@@ -161,9 +161,9 @@ Configure DNS
 
 1. Enter 6 to "Configure DNS"
 1. Accept the default 'local' domain or enter your own like 'mylab.net'
-1. Enter 8.8.8.8 for 'DNS Nameserver 1'
-1. Enter 8.8.4.4 for 'DNS Nameserver 2'
-1. Enter nothing or a blank for 'DNS Nameserver 3' to quit
+1. Enter 8.8.8.8 for "DNS Nameserver 1"
+1. Enter 8.8.4.4 for "DNS Nameserver 2"
+1. Enter nothing or a blank for "DNS Nameserver 3" to quit
 
 Reboot
 
@@ -178,9 +178,12 @@ Using a workstation and a browser
 1. Enter the IP address of the Storage node as shown on the console, e.g. http://192.168.101.10
 1. Enter root and the password you set during installation
 1. Close the configuration wizard if it appears
-1. Select System
-1. Select Update
-1. Complete updates and reboot
+1. Select "System"
+1. Select "Update"
+1. Select "Check Now"
+1. Select "OK" to download and apply updates
+1. Select "Reboot" on the left-side menu to restart
+1l Complete!
 
 ###Miscellaneous Configuration
 
