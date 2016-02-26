@@ -2,7 +2,7 @@
 Article x of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ##Prerequisites
-An internet connection and connectivity from a desktop or laptop to the Storage node is necessary to complete the steps in this article. You do not need to have your *finished* network solution in place. We will integrate all the pieces prior to the installation of oVirt.
+An internet connection and connectivity from a workstation or laptop to the Storage node is necessary to complete the steps in this article. You do not need to have your *finished* network solution in place. We will integrate all the pieces prior to the installation of oVirt.
 
 ##Assemble Hardware
 
@@ -173,7 +173,7 @@ After reboot, FreeNAS' console should display the address of the LAGG.
 
 ###Upgrade
 
-Using a desktop and a browser
+Using a workstation and a browser
 
 1. Enter the IP address of the Storage node as shown on the console, e.g. http://192.168.101.10
 1. Enter root and the password you set during installation
