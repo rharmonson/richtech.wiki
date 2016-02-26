@@ -45,7 +45,7 @@ http://www.supermicro.com/support/faqs/faq.cfm?faq=19429
 
 ##Burn-in
 
-It is a good idea to leave the assembled system running for a day or two to burn-in. You can, also, use software to stress test the system but I have not found a suitable solution yhat does not require installing an operating system first. At a later date I may explore [Phoronix Test Suite](http://www.phoronix-test-suite.com/). It looks to have real potential.
+It is a good idea to leave the assembled system running for a day or two to burn-in. You can, also, use software to stress test the system but I have not found a suitable solution that does not require installing an operating system first. At a later date I may explore [Phoronix Test Suite](http://www.phoronix-test-suite.com/). It looks to have real potential.
 
 ##Obtain FreeNAS
 
