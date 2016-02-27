@@ -1,4 +1,4 @@
-# OSVDC Series: How to Build an Open Source Virtual Data Center
+#[DRAFT]OSVDC Series: How to Build an Open Source Virtual Data Center
 Build your own Open Source Virtual Data Center!
 
 ***
