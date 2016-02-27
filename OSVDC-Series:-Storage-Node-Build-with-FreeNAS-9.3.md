@@ -291,7 +291,7 @@ To create separate filesystems, FreeNAS uses datasets. There are two required da
 1. Select "Add Dataset"
 
 Results with
-![freenas-volumestatus](https://cloud.githubusercontent.com/assets/7966126/13370813/b6bdbabc-dcc8-11e5-8897-d50d47c59d42.jpg)
+![freenas-datasets](https://cloud.githubusercontent.com/assets/7966126/13370878/be1c11fc-dccb-11e5-8e32-d617c19c346c.jpg)
 
 ***
 **Note:**
