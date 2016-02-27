@@ -25,7 +25,7 @@ As a point of comparison, FreeNAS' recommended requirements are:
 * 1 NIC
 
 
-###Storage Design Considerations
+###Storage Hardware Considerations
 
 **Processor**
 
@@ -72,7 +72,7 @@ For production work loads, you will want Storage network redundancy. Install eit
 
 ***
 
-###Proposed Storage node hardware design
+###Proposed Storage node hardware
 
 * LSI 2308 storage controller; LSI is now Avago
 * Intel Core i3 Processor (Haswell) 3.8 GHz with 2 cores, 4 threads, ECC memory support
@@ -95,7 +95,7 @@ oVirt Node requirements are:
 * 50 GB Storage
 * 2 x 1 Gb NIC
 
-###Compute Design Considerations
+###Compute Hardware Considerations
 
 Unlike the Storage node, the Compute node and oVirt on CentOS requirements are very rudimentary. Most important considerations are virtualization support, CPU core count and sufficient RAM for virtual machine work loads.
 
@@ -119,7 +119,7 @@ Your work loads may require more processor cores and/or RAM. If so, you will nee
 
 In addition to management and storage networks, one or more virtual machine networks is needed. I have chosen to separate the traffic from other networks by using additional 1 Gb network interfaces.
 
-###Proposed Compute node hardware design
+###Proposed Compute node hardware
 
 * Intel Xeon E3-1230V3 Processor 4 cores, 8 threads, ECC memory support
 * 32 GB USB flash boot drive
