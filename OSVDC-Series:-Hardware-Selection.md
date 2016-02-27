@@ -1,5 +1,14 @@
-#OSVDC: Hardware Selection
+#[DRAFT]OSVDC: Hardware Selection
 Article 4 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
+
+***
+February 17, 2016
+
+**Series authoring in-progess**
+
+Return for updates!
+
+***
 
 Primary considerations in selecting hardware is **cost** and technical requirements. I initial budgeted $4,500 but with the addition of 10 Gb storage network and the Ubiquiti Networks router/firewall, I spent just over $5,500 USD.
 
