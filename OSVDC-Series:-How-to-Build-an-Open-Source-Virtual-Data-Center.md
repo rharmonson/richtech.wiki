@@ -17,7 +17,7 @@ Return for updates!
 1. [Hardware Requirements](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware-Requirements)
 1. [Hardware Selection](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware-Selection)
 1. Cluster Specifications
-1. Physical Network Services Build
+1. Network Services Build
 1. [Storage Node Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Node-Build-with-FreeNAS-9.3)
 1. [Compute and Management Node Builds with oVirt 3.6](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Compute-and-Management-Node-Builds-with-oVirt-3.6)
 1. x
