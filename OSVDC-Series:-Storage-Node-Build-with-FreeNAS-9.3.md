@@ -360,6 +360,18 @@ Results with
 
 ###NFS Service
 
+NFS version 4 has performance benefits over version 3 but does add complexity. Either version of the protocol are supported by oVirt. I will be using NFSv4.
+
+To configure and start the NFS service, complete the following tasks:
+
+1. Select "Services"
+1. Select "NFS"
+1. Select the "Bind IP Addresses" 192.168.111.1 and 192.168.112.1
+1. Select "Enable NFSv4"
+1. Select "OK"
+1. Start the NFS service by select the ON/OFF graphic
+1. Complete!
+
 ***
 
 **Reference:**
