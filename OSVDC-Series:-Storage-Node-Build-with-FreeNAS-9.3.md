@@ -262,7 +262,7 @@ Time to create our array of mirrors (RAID10) with one log device. The general pr
 1. Select "Volume to extend" and select r10vol
 1. Select and drag the "Volume layout" slider for two disks, da6 and da7, which should default to "Mirror"
 1. Select "Add Extra Device"
-1. Select and drag the second "Volume layout" for one disk, ada0, and chanage to "Log (ZIL)" aka SLOG.
+1. Select and drag the second "Volume layout" for one disk, ada0, and change to "Log (ZIL)" aka SLOG.
 1. Select "Extend Volume"
 
 Results with
