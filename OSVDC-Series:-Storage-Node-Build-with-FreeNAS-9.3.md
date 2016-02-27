@@ -381,7 +381,8 @@ An excellent resource for trouble shooting NFS shares used by oVirt can be found
 http://www.ovirt.org/documentation/how-to/troubleshooting/troubleshooting-nfs-storage-issues/
 ***
 
-##Export FreeNAS Configuration
+##Backup FreeNAS Configuration
+
 Time to backup our current configuration.
 
 1. Select "System"
@@ -391,6 +392,7 @@ Time to backup our current configuration.
 1. Done!
 
 ##Other Considerations
+
 I have glossed over a number of useful FreeNAS settings and features that I would advise investigating. The FreeNAS forums and the Guide found in the WebGUI are excellent resources.
 
 * Use of HTTPS and redirecting HTTP: System --> General (See CAs and certificates)
