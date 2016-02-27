@@ -199,7 +199,7 @@ By default, the "WebGUI IPv4 Address" is 0.0.0.0 which denotes listening on all 
 
 **Network --> Global Configuration**
 
-Update with the desired host name and domain.
+Update with the desired host name and domain then select "Save."
 
 ***
 
@@ -380,6 +380,28 @@ An excellent resource for trouble shooting NFS shares used by oVirt can be found
 
 http://www.ovirt.org/documentation/how-to/troubleshooting/troubleshooting-nfs-storage-issues/
 ***
+
+##Export FreeNAS Configuration
+Time to backup our current configuration.
+
+1. Select "System"
+1. Select "General"
+1. Select "Save Config"
+1. Provide a backup location
+1. Done!
+
+##Other Considerations
+I have glossed over a number of useful FreeNAS settings and features that I would advise investigating. The FreeNAS forums and the Guide found in the WebGUI are excellent resources.
+
+* Use of HTTPS and redirecting HTTP: System --> General (See CAs and certificates)
+* Syslog: System --> General
+* Email: System --> Email
+* CAs (Certificate Authority): System --> CAs
+* Certificates: System --> Certificates
+* SMART tests: Tasks --> S.M.A.R.T. Tests
+* Scrub: Storage --> Scrubs
+* Directory Service --> Active Directory or LDAP or Kerberos*
+* Reporting
 
 ##Next
 Next article in the series is [x](x). 
