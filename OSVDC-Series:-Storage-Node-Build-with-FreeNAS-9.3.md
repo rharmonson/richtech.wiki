@@ -163,7 +163,7 @@ Configure DNS
 1. Accept the default 'local' domain or enter your own like 'mylab.net'
 1. Enter 8.8.8.8 for "DNS Nameserver 1"
 1. Enter 8.8.4.4 for "DNS Nameserver 2"
-1. Enter nothing or a blank for "DNS Nameserver 3" to quit
+1. Enter nothing or blank for "DNS Nameserver 3" to quit
 
 Reboot
 
