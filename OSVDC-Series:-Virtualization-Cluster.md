@@ -33,24 +33,11 @@ There are two primary characteristics of storage in an OSVDC. First, it must mee
 * Storage monitoring & reporting
 * Notifications
 
-**Options**
-
-* DRBD
-* FreeNAS
-* Gluster
-* NAS4Free
-* OpenFiler
-* ZFS on FreeBSD
-
-All options are open source and may be installed on relatively inexpensive hardware found on Amazon or eBay. DRBD and Gluster required additional products for GUI management.
-
 **Selection**
 
 * FreeNAS
 
 I selected FreeNAS, however, for production work loads, Gluster is a serious contender. Gluster is specifically designed to be a distributed storage solution. However, Gluster was not a strong contender using the architecture above with a single Storage node due to its complexity and performance was in question with only one node (untested). Also, the cost of two or three Gluster nodes far exceeded my budget, thus removed from consideration.
-
-The other options all had their weaknesses and strengths. Admittedly, my familiarity with and prior use of FreeNAS for virtualization biased my decision. I would advise exploring the other options and decide for yourself.
 
 ##Compute Node
 
@@ -62,30 +49,11 @@ A Compute node executes processes for the management or support of virtual machi
 * Open source
 * Central management
 
-**Options**
-
-* CloudStack
-* Eucalyptus
-* Ganeti
-* OpenNebula
-* OpenStack
-* oVirt (KVM)
-* Proxmox
-* Xen
-
-All of the above are fine products and met the requirements.
-
 **Selection**
 
 * oVirt on Centos 7
 
-After several months of research, I ended up with OpenStack and oVirt as the final contenders. Most of the above Compute options including OpenStack have multi-tenancy as one of their core design goals. I selected oVirt over OpenStack due to oVirt being significantly less complex. As with my discovery to select a storage platform, all the contenders had weaknesses and strengths. All are worth investigating and deciding for yourself.
-
-***
-_Note:_
-
-I am a Red Hat Certified Engineer. The selection of oVirt to research as part of this series was because of my awareness of RHEV the paid version of oVirt. It did not, however, influence my final decision to use oVirt.
-***
+After several months of research, I ended up with OpenStack and oVirt as the final contenders. Most Compute options including OpenStack have multi-tenancy as one of their core design goals. I selected oVirt over OpenStack due to oVirt being significantly less complex.
 
 ##Management Node
 For a single cluster containing two Compute nodes, you could make a case that central management is not needed, however, most commercial and open source virtualization solutions require central management for services such as virtual machine templates, high availability, power management, etc. As such, central management is listed as a requirement.
@@ -95,13 +63,6 @@ For a single cluster containing two Compute nodes, you could make a case that ce
 * Cost
 * Open source
 * Ease of use
-
-**Options**
-
-* Libvirt
-* oVirt Engine
-
-Both options would work, but Libvirt was quckly dismissed as featureless in comparison to oVirt Engine.
 
 **Selection**
 
@@ -124,18 +85,11 @@ The theme of this series is "Open Source" but if you have a managed small busine
 * Ease of use
 * Port count
 
-**Options**
-
-* OpenSwitch on ???
-* Ubiquiti Networks' EdgeSwtich
-
 **Selection**
 
 * Ubiquiti Networks' EdgeSwtich
 
-There is a growing movement to open switch hardware. However, the hardware appears to be focused on 10 & 40 Gb interfaces. As such the cost is beyond my budget. I did find a 1 Gb model by Pica8, but the cost was still over $4,000. One option is Ubiquiti Networks' EdgeSwitches which are not open source but based on the once burgeoning open source community project Vyatta and now defunct due to its acquisition by Brocade and subsequent slaughter of its community.
-
-Ubiquiti Network's switch models have 5, 8, 16, 24, and 48 ports and range in price from $85 to $800. The 24 port lite version where "lite" denotes the absence of power over Ethernet is under $250 USD. It's a steal for its performance and feature set!
+There is a growing movement to open switch hardware. However, the hardware at this date exceeds $4,000 USD and is beyond my budget. Ubiquiti Network's switch models have 5, 8, 16, 24, and 48 ports and range in price from $85 to $800.
 
 ###Router
 
@@ -144,22 +98,13 @@ Ubiquiti Network's switch models have 5, 8, 16, 24, and 48 ports and range in pr
 * Cost
 * Open source
 * Ease of use
-* Port count^1
-
-^1 added requirement after initial evaluation
-
-**Options**
-
-* DD-WRT on WRT54GL
-* ISP's 2Wire
-* pfSense on PCEngines APU
-* Ubiquiti Networks' EdgeRouter
+* Port count
 
 **Selection**
 
 * Ubiquiti Networks' EdgeRouter
 
-All of the above options would have met the technical requirements for the cluster. My own requirements of cost, open source, and ease of use where met by DD-WRT and pfSense but I was dissatisfied with the number of ports. The most compelling reasons for selecting the Ubiquiti Networks' EdgeRouter was cost and its use of the same Network OS as the selected switch. With 3, 4, 5, and 8 port router models, ranging from $95 to $325 USD, and network OS based on Vyatta what is not to like?
+With 3, 4, 5, and 8 port router models, ranging from $95 to $325 USD, and network OS based on Vyatta what is not to like?
 
 ##Next
 Next article in the series is [Hardware Requirements](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware-Requirements). 
