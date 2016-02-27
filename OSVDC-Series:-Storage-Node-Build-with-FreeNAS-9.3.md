@@ -298,9 +298,76 @@ Results with
 
 You may select "Advance" or "Edit Options" to enable quotas, reservations, and deduplication. There is a potential performance penalty with the last.
 
+###File System Permissions
+
+oVirt user vdsm and group kvm but have permissions for the file system and shares. To grant privileges, use the console or shell from the WebGUI to execute the following:
+
+1. cd /mnt/r10vol
+1. Use "ls -l" to verify you see data, export, and iso with owner root
+1. chown 36:36 data
+1. chown 36:36 export
+1. chown 36:36 iso
+1. Use "ls -l" to verify owner and group now read vdsm and kvm
+1. chmod 0755 data export iso
+
+The last step should be unnecessary since it is the default. Would 6755 be advantageous? Something for me to investigate at a later date.
+
 ###NFS Shares
 
+***
+**WARNING**
 
+Author to test. Misplaced my notes :(
+***
+
+Time to create NFS shares by executing:
+
+1. Select "Sharing"
+1. Select "UNIX (NFS)"
+1. Select "Add Unix (NFS) Share"
+1. Select "Advanced Mode"
+1. Select "Browse"
+1. Select /mnt/r10vol/data
+1. For "Comment" enter "Data Storage Domain"
+1. For "Authorized networks: enter "192.168.111.0/30" then new line and "192.168.112.0/30"
+1. For "Mappall User" select user vdsm
+1. For "Mappall Group" select user kvm
+1. Select "OK"
+1. When promoted to "Enable service," select "No"
+1. Select "Add Unix (NFS) Share"
+1. Select "Advanced Mode"
+1. Select "Browse"
+1. Select /mnt/r10vol/export
+1. For "Comment" enter "Export Storage Domain"
+1. For "Authorized networks: enter "192.168.111.0/30" then new line and "192.168.112.0/30"
+1. For "Mappall User" select user vdsm
+1. For "Mappall Group" select user kvm
+1. Select "OK"
+1. When promoted to "Enable service," select "No"
+1. Select "Add Unix (NFS) Share"
+1. Select "Advanced Mode"
+1. Select "Browse"
+1. Select /mnt/r10vol/iso
+1. For "Comment" enter "ISO Storage Domain"
+1. For "Authorized networks: enter "192.168.111.0/30" then new line and "192.168.112.0/30"
+1. For "Mappall User" select user vdsm
+1. For "Mappall Group" select user kvm
+1. Select "OK"
+1. When promoted to "Enable service," select "No"
+
+Results with
+![freenas-nfsshares](https://cloud.githubusercontent.com/assets/7966126/13371007/413dec00-dcd0-11e5-8d52-afa1585d87b3.jpg)
+
+###NFS Service
+
+***
+
+**Reference:**
+
+An excellent resource for trouble shooting NFS shares used by oVirt can be found here:
+
+http://www.ovirt.org/documentation/how-to/troubleshooting/troubleshooting-nfs-storage-issues/
+***
 
 ##Next
 Next article in the series is [x](x). 
