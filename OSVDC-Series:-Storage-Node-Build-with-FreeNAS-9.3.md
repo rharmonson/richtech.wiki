@@ -186,7 +186,7 @@ Using a workstation and a browser
 1. Complete!
 
 ###General Configuration
-The headings below correlate to a menu and submenu selection
+The headings below correlate menu and submenu selections.
 
 **Account --> Group, User**
 
