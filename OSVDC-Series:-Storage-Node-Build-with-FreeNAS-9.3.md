@@ -310,7 +310,7 @@ oVirt user vdsm and group kvm but have permissions for the file system and share
 1. Use "ls -l" to verify owner and group now read vdsm and kvm
 1. chmod 0755 data export iso
 
-The last step should be unnecessary since it is the default. Would 6755 be advantageous? Something for me to investigate at a later date.
+The last step should be unnecessary since it is the default.
 
 ###Create NFS Shares
 
