@@ -232,13 +232,13 @@ Prior to creating our ZFS pool, we will prepare our SLOG device. The SLOG device
 Using either the console at the Storage node or selecting "Shell" from FreeNAS' WebGUI, execute the following:
 
 1. Enter "camcontrol devlist" to identify the SLOG device. Mine is "ada0."
-1. Enter "camcontrol hpa ada0P to verify HPA - Security is no, otherwise, execute "camcontrol security ada0 -e" to disable.
+1. Enter "camcontrol hpa ada0" to verify HPA - Security is no, otherwise, execute "camcontrol security ada0 -e" to disable.
 1. Enter "camcontrol hpa ada0 -P -s 31250000" to resize to 16 GB.
 1. Enter "camcontrol hap ada0" to verify the change to 31250000.
 
 Exit the shell then reboot for the changes to be picked up by FreeNAS.
 
-Results with
+Results after reboot
 ![freenas-viewdisks](https://cloud.githubusercontent.com/assets/7966126/13370667/97e78c94-dcc3-11e5-867d-754113da441d.jpg)
 
 
@@ -268,8 +268,8 @@ Time to create our array of mirrors (RAID10) with one log device. The general pr
 Results with
 ![freenas-volume](https://cloud.githubusercontent.com/assets/7966126/13370757/99c678f6-dcc6-11e5-85d1-af0bcad1f4cb.jpg)
 
-Select the volume r10vol then in the lower-left of the Volumes pane, select the icon that looks like a page that displays "Volume status" on mouse-hover to show the volume's disks.
-
+Select the volume r10vol then in the lower-left of the Volumes pane, select the icon that looks like a page that displays "Volume Status" on mouse-hover to show a more complete picture of the volume and disks.
+f![freenas-volumestatus](https://cloud.githubusercontent.com/assets/7966126/13370813/b6bdbabc-dcc8-11e5-8897-d50d47c59d42.jpg)
 
 ###Datasets
 
