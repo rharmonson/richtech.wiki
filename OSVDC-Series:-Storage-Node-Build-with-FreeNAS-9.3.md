@@ -269,7 +269,9 @@ Results with
 ![freenas-volume](https://cloud.githubusercontent.com/assets/7966126/13370757/99c678f6-dcc6-11e5-85d1-af0bcad1f4cb.jpg)
 
 Select the volume r10vol then in the lower-left of the Volumes pane, select the icon that looks like a page that displays "Volume Status" on mouse-hover to show a more complete picture of the volume and disks.
-f![freenas-volumestatus](https://cloud.githubusercontent.com/assets/7966126/13370813/b6bdbabc-dcc8-11e5-8897-d50d47c59d42.jpg)
+
+Results
+![freenas-volumestatus](https://cloud.githubusercontent.com/assets/7966126/13370813/b6bdbabc-dcc8-11e5-8897-d50d47c59d42.jpg)
 
 ###Datasets
 
