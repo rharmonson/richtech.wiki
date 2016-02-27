@@ -268,13 +268,35 @@ Time to create our array of mirrors (RAID10) with one log device. The general pr
 Results with
 ![freenas-volume](https://cloud.githubusercontent.com/assets/7966126/13370757/99c678f6-dcc6-11e5-85d1-af0bcad1f4cb.jpg)
 
-Select the volume r10vol then in the lower-left of the Volumes pane, select the icon that looks like a page that displays "Volume Status" on mouse-hover to show a more complete picture of the volume and disks.
+Select the volume r10vol then in the lower-left of the Volumes pane select the icon that looks like a page that displays "Volume Status" on mouse-hover. The resulting display will show a more complete picture of the volume and disks.
 
 Results
 ![freenas-volumestatus](https://cloud.githubusercontent.com/assets/7966126/13370813/b6bdbabc-dcc8-11e5-8897-d50d47c59d42.jpg)
 
 ###Datasets
+To create separate filesystems, FreeNAS uses datasets. There are two required datasets for oVirt, data and iso, and one optional, export. The storage domain data is used to store virtual machines, the iso storage domain is where installation media resides, and the export domain is used to import virtual machines.
 
+1. Select Storage, Volumes, View Volumes
+1. Select r10vol (second listed)
+1. Select the second icon from the right that displays "Create Dataset" on mouse-hover
+1. For "Dataset Name: enter "data'
+1. Select "Add Dataset"
+1. Select r10vol
+1. Select the second icon from the right that displays "Create Dataset" on mouse-hover
+1. For "Dataset Name: enter "iso'
+1. Select "Add Dataset"
+1. Select r10vol
+1. Select the second icon from the right that displays "Create Dataset" on mouse-hover
+1. For "Dataset Name: enter "export'
+1. Select "Add Dataset"
+
+Results with
+![freenas-volumestatus](https://cloud.githubusercontent.com/assets/7966126/13370813/b6bdbabc-dcc8-11e5-8897-d50d47c59d42.jpg)
+
+***
+**Note:**
+
+You may select "Advance" or "Edit Options" to enable quotas, reservations, and deduplication. There is a potential performance penalty with the last.
 
 ###NFS Shares
 
