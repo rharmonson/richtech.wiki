@@ -27,7 +27,7 @@ Update the BMC/IPMI firmware if you do not have the current by downloading the a
 
 http://www.supermicro.com/products/motherboard/Xeon/C220/X10SL7-F.cfm
 
-* Select BMC/IPMI Firmware
+* Select "BMC/IPMI Firmware"
 
 After download, open the archive and read and follow the instructions carefully.
 
