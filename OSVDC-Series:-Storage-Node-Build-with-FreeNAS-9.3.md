@@ -222,6 +222,16 @@ Advisable to reboot and verify nothing has been broken, but not required.
 
 ###SLOG Device Preparation
 
+Prior to creating our ZFS pool, we will prepare our SLOG device. The SLOG device size should be either one-half RAM or as large as two workloads. We don't know the latter, thus we will use 16 GB which is one-half of the installed RAM (32 GB).
+
+Using either the console at the Storage node or selecting "Shell" from FreeNAS' WebGUI, execute the following:
+
+1. Enter "camcontrol devlist" to identify the SLOG device. Mine is "ada0."
+1. Enter "camcontrol hpa ada0P to verify HPA - Security is no, otherwise, execute "camcontrol security ada0 -e" to disable.
+1. Enter "camcontrol hpa ada0 -P -s 31250000" to resize to 16 GB.
+1. Enter "camcontrol hap ada0" to verify the change to 31250000.
+
+Exit the shell then reboot for the changes to be picked up by FreeNAS.
 
 ###ZFS Pool
 
