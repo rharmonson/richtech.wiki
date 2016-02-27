@@ -15,8 +15,8 @@ Return for updates!
 1. How to Build an Open Source Virtual Data Center (Introduction)
 1. [Virtualization Cluster](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Virtualization-Cluster)
 1. [Platform Design](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Platform-Design)
-1. [Hardware Selection](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware-Selection)
 1. Cluster Design Specifications
+1. [Hardware Selection](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware-Selection)
 1. Physical Network Services Build
 1. [Storage Node Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Node-Build-with-FreeNAS-9.3)
 1. [Compute and Management Node Builds with oVirt 3.6](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Compute-and-Management-Node-Builds-with-oVirt-3.6)
