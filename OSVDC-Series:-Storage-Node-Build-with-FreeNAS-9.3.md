@@ -243,16 +243,40 @@ Results with
 
 
 ###ZFS Pool
+Time to create our array of mirrors (RAID10) with one log device. The general process is create one mirror and save changes. Create extent of the mirror with another mirror. Repeat until all disks added then add the SLOG device.
 
-![zfs pool](https://cloud.githubusercontent.com/assets/7966126/13029630/3bc9bb26-d246-11e5-9798-1ab3dc6a573a.jpg)
+1. Select Storage, Volumes, then Volume Manager
+1. Enter the "Volume Name" of r10vol or whatever you like but keep it to alpha-numerical
+1. Select and drag the "Volume layout" slider for two disks, da0 and da1.
+1. Verify "Mirror"
+1. Select "Add Volume" and wait..
+1. Select "Volume Manager"
+1. Select "Volume to extend" and select r10vol
+1. Select and drag the "Volume layout" slider for two disks, da2 and da3, which should default to "Mirror"
+1. Select "Extend Volume"
+1. Select "Volume Manager"
+1. Select "Volume to extend" and select r10vol
+1. Select and drag the "Volume layout" slider for two disks, da4 and da5, which should default to "Mirror"
+1. Select "Extend Volume"
+1. Select "Volume Manager"
+1. Select "Volume to extend" and select r10vol
+1. Select and drag the "Volume layout" slider for two disks, da6 and da7, which should default to "Mirror"
+1. Select "Add Extra Device"
+1. Select and drag the second "Volume layout" for one disk, ada0, and chanage to "Log (ZIL)" aka SLOG.
+1. Select "Extend Volume"
+
+Results with
+![freenas-volume](https://cloud.githubusercontent.com/assets/7966126/13370757/99c678f6-dcc6-11e5-85d1-af0bcad1f4cb.jpg)
+
+Select the volume r10vol then in the lower-left of the Volumes pane, select the icon that looks like a page that displays "Volume status" on mouse-hover to show the volume's disks.
+
 
 ###Datasets
 
-![datasets](https://cloud.githubusercontent.com/assets/7966126/13029629/3a3b745c-d246-11e5-9518-2b5ca3f98f2c.jpg)
 
 ###NFS Shares
 
-![nfs shares](https://cloud.githubusercontent.com/assets/7966126/13205413/5d71f67e-d89c-11e5-9a30-f6f02f67b00c.JPG)
+
 
 ##Next
 Next article in the series is [x](x). 
