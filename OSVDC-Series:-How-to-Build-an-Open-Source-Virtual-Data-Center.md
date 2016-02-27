@@ -16,7 +16,8 @@ Return for updates!
 1. [Virtualization Cluster](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Virtualization-Cluster)
 1. [Platform Design](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Platform-Design)
 1. [Hardware Selection](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware-Selection)
-1. x
+1. Design Specifications
+1. Physical Network Services Build
 1. [Storage Node Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Node-Build-with-FreeNAS-9.3)
 1. [Compute Node Build with oVirt 3.6](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Compute-Node-Build-with-oVirt-3.6)
 
