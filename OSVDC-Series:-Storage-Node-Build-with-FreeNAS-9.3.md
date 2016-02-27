@@ -273,7 +273,7 @@ Select the volume r10vol then in the lower-left of the Volumes pane select the i
 Results
 ![freenas-volumestatus](https://cloud.githubusercontent.com/assets/7966126/13370813/b6bdbabc-dcc8-11e5-8897-d50d47c59d42.jpg)
 
-###Datasets
+###Create Datasets
 To create separate filesystems, FreeNAS uses datasets. There are two required datasets for oVirt, data and iso, and one optional, export. The storage domain data is used to store virtual machines, the iso storage domain is where installation media resides, and the export domain is used to import virtual machines.
 
 1. Select Storage, Volumes, View Volumes
@@ -312,7 +312,7 @@ oVirt user vdsm and group kvm but have permissions for the file system and share
 
 The last step should be unnecessary since it is the default. Would 6755 be advantageous? Something for me to investigate at a later date.
 
-###NFS Shares
+###Create NFS Shares
 
 ***
 **WARNING**
