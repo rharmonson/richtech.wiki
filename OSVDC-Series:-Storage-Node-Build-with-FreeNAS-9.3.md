@@ -238,6 +238,10 @@ Using either the console at the Storage node or selecting "Shell" from FreeNAS' 
 
 Exit the shell then reboot for the changes to be picked up by FreeNAS.
 
+Results with
+![freenas-viewdisks](https://cloud.githubusercontent.com/assets/7966126/13370633/baf41668-dcc2-11e5-9fef-3df0c6420bc9.jpg)
+
+
 ###ZFS Pool
 
 ![zfs pool](https://cloud.githubusercontent.com/assets/7966126/13029630/3bc9bb26-d246-11e5-9798-1ab3dc6a573a.jpg)
