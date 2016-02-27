@@ -1,4 +1,4 @@
-#[DRAFT]OSVDC Series: Compute Node Build with oVirt 3.6
+#[DRAFT]OSVDC Series: Compute and Management Node Builds with oVirt 3.6
 Article x of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ##Prerequisites
