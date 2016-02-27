@@ -282,11 +282,11 @@ To create separate filesystems, FreeNAS uses datasets. There are two required da
 1. For "Dataset Name: enter "data'
 1. Select "Add Dataset"
 1. Select r10vol
-1. Select the second icon from the right that displays "Create Dataset" on mouse-hover
+1. Select "Create Dataset"
 1. For "Dataset Name: enter "iso'
 1. Select "Add Dataset"
 1. Select r10vol
-1. Select the second icon from the right that displays "Create Dataset" on mouse-hover
+1. Select "Create Dataset"
 1. For "Dataset Name: enter "export'
 1. Select "Add Dataset"
 
