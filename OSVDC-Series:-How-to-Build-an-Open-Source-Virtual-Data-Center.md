@@ -19,7 +19,8 @@ Return for updates!
 1. Design Specifications
 1. Physical Network Services Build
 1. [Storage Node Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Node-Build-with-FreeNAS-9.3)
-1. [Compute Node Build with oVirt 3.6](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Compute-Node-Build-with-oVirt-3.6)
+1. [Compute Node Build and Engine with oVirt 3.6](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Compute-Node-Build-and-Engine-with-oVirt-3.6)
+1. 
 
 ## Purpose
 
