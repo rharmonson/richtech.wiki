@@ -18,6 +18,7 @@ Return for updates!
 1. [Hardware Selection](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware-Selection)
 1. x
 1. [Storage Node Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Node-Build-with-FreeNAS-9.3)
+1. [Compute Node Build with oVirt 3.6](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Compute-Node-Build-with-oVirt-3.6)
 
 ## Purpose
 
