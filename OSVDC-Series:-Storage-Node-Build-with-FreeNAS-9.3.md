@@ -242,7 +242,7 @@ Results after reboot
 ![freenas-viewdisks](https://cloud.githubusercontent.com/assets/7966126/13370667/97e78c94-dcc3-11e5-867d-754113da441d.jpg)
 
 
-###ZFS Pool
+###Create Volume
 Time to create our array of mirrors (RAID10) with one log device. The general process is to create one mirror and save. Select the extent and add another mirror pair. Repeat until all disk pairs are added and the SLOG device.
 
 1. Select Storage, Volumes, then Volume Manager
