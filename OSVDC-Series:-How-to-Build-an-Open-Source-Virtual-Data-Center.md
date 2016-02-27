@@ -51,3 +51,6 @@ To demonstrate to the audience that open source virtualization is a viable alter
 ## Objective
 
 Build an open source virtual data center that can be used for education, development and testing, and small to medium business production work loads.
+
+##Next
+Next article in the series is [Virtualization Cluster](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Virtualization-Cluster). 
