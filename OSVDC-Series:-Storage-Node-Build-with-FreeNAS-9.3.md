@@ -185,7 +185,40 @@ Using a workstation and a browser
 1. Select "Reboot" on the left-side menu to restart
 1. Complete!
 
-###Miscellaneous Configuration
+###General Configuration
+The headings below correlate to a menu and submenu selection
+
+**Account --> Group, User**
+Create a new group with GID 36 called kvm.
+Create users for administration with sudo access, then an oVirt management account with UID 36 and "Primary Group" kvm.
+
+**System --> General**
+By default, the "WebGUI IPv4 Address" is 0.0.0.0 which denotes listening on all IP address. Update for only the management interface IP address. Also, verify the correct timezone is selected.
+
+**Network --> Global Configuration**
+Update with the desired host name and domain.
+
+***
+
+*Note:*
+
+"Host name data base" is where you enter an entry per row to add to /etc/hosts if name resolution is required without DNS.
+***
+
+**Network --> Interfaces**
+
+Let us add the storage interfaces.
+
+1. Select "Add Interface"
+1. Select cxl0 (Chelsio 10 Gb interface)
+1. Interface Name: stor1
+1. IPv4 Address: 192.168.111.1
+1. IPv4 Netmask: /30
+1. Select "OK" then "Yes"
+
+Repeat the steps above for the second storage interface but use the values cxl1, stor2, 192.168.112.1, & /30.
+
+Advisable to reboot and verify nothing has been broken, but not required.
 
 ###SLOG Device Preparation
 
