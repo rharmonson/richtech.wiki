@@ -189,13 +189,16 @@ Using a workstation and a browser
 The headings below correlate to a menu and submenu selection
 
 **Account --> Group, User**
+
 Create a new group with GID 36 called kvm.
 Create users for administration with sudo access, then an oVirt management account with UID 36 and "Primary Group" kvm.
 
 **System --> General**
+
 By default, the "WebGUI IPv4 Address" is 0.0.0.0 which denotes listening on all IP address. Update for only the management interface IP address. Also, verify the correct timezone is selected.
 
 **Network --> Global Configuration**
+
 Update with the desired host name and domain.
 
 ***
@@ -222,7 +225,9 @@ Advisable to reboot and verify nothing has been broken, but not required.
 
 ###SLOG Device Preparation
 
-Prior to creating our ZFS pool, we will prepare our SLOG device. The SLOG device size should be either one-half RAM or as large as two workloads. We don't know the latter, thus we will use 16 GB which is one-half of the installed RAM (32 GB).
+Using a SLOG device or resizing the SLOG device is optional. Search the FreeNAS forum if you are curious why resizing is a consideration.
+
+Prior to creating our ZFS pool, we will prepare our SLOG device. The SLOG device size should be either one-half RAM or only as large as two workloads. We don't know the latter, thus we will use 16 GB which is one-half of the installed 32 GB RAM.
 
 Using either the console at the Storage node or selecting "Shell" from FreeNAS' WebGUI, execute the following:
 
