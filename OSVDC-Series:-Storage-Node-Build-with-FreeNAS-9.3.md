@@ -243,7 +243,7 @@ Results after reboot
 
 
 ###ZFS Pool
-Time to create our array of mirrors (RAID10) with one log device. The general process is create one mirror and save changes. Create extent of the mirror with another mirror. Repeat until all disks added then add the SLOG device.
+Time to create our array of mirrors (RAID10) with one log device. The general process is to create one mirror and save. Select the extent and add another mirror pair. Repeat until all disk pairs are added and the SLOG device.
 
 1. Select Storage, Volumes, then Volume Manager
 1. Enter the "Volume Name" of r10vol or whatever you like but keep it to alpha-numerical
