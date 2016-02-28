@@ -138,7 +138,7 @@ Initial testing will be to use a self-hosted (virtual machine) oVirt Engine.
 
 Management ports = (2 + 1 IPMI from Storage host) + (4 + 2 IPMI from Compute hosts) + 1 from administrator workstation = 10
 
-VM ports = 4 with 2 for each Compute Node
+VM ports = 4 with 2 per Compute host
 
 If not using 10 Gb for *direct attached storage network*, then 6 storage ports = 2 Storage host + 4 from Compute hosts for a total of 20 ports.
 ***
