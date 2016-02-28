@@ -43,42 +43,38 @@ Return for updates!
 
 ##Compute Host Specifications
 
-###Functional Requirements
-
-* 
-
-###Technical Requirements
+###Hardware Requirements
 
 * 
 
 ###References
+
+* [CentOS 7 Release Notes](https://wiki.centos.org/Manuals/ReleaseNotes/CentOS7)
+* [CentOS Product Specifications](https://wiki.centos.org/About/Product)
+* [RHEL 7.2 Release Notes](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/7.2_Release_Notes/index.html)
+* [oVirt Quick Start Guide](http://www.ovirt.org/documentation/quickstart/quickstart-guide/)
+* [oVirt Administration Guide](http://www.ovirt.org/documentation/admin-guide/administration-guide/) 
 
 ##Management Host Specifications
 
-###Functional Requirements
-
-* 
-
-###Technical Requirements
+###Hardware Requirements
 
 * 
 
 ###References
 
-
+* [oVirt Quick Start Guide](http://www.ovirt.org/documentation/quickstart/quickstart-guide/)
+* [oVirt Administration Guide](http://www.ovirt.org/documentation/admin-guide/administration-guide/)
 
 ##Network Services Specifications
 
-###Functional Requirements
-
-* 
-
-###Technical Requirements
+###Hardware Requirements
 
 * 
 
 ###References
 
+* 
 
 ##Next
 Next article in the series is [Cluster Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Hardware).
