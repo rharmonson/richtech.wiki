@@ -37,7 +37,7 @@ There are two primary characteristics of storage in an OSVDC. First, it must mee
 
 * FreeNAS
 
-I selected FreeNAS, however, for production work loads, Gluster is a serious contender. Gluster is specifically designed to be a distributed storage solution. However, Gluster was not a strong contender using the architecture above with a single Storage host due to its complexity and performance was in question with only one host (untested). Also, the cost of two or three Gluster hosts far exceeded my budget, thus removed from consideration.
+I selected FreeNAS, however, for production work loads, Gluster is a serious contender. Gluster is specifically designed to be a distributed storage solution. However, Gluster was not a strong contender using the architecture above with a single Storage host due to its complexity and performance was in question with only one Gluster host. Also, the cost of two or three Gluster hosts far exceeds my budget, thus removed from consideration.
 
 ##Compute Host
 
