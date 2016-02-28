@@ -106,11 +106,37 @@ Initial testing will be to use a self-hosted (virtual machine) oVirt Engine.
 
 ###Hardware Requirements
 
-* 
+**Switch & Router
+
+* Cost
+* Managed
+* Open source
+* Port count
+* Quiet
+* Ease of use
+* 802.1q: VLAN
+* 802.3ad: LACP
+* Switch: layer 3
+* 6 storage ports
+* 10 management ports
+* 4 virtual machine ports
+
+***
+*Ports Requirement:*
+
+The 10 management ports = (2 + 1 IPMI from Storage host) + (4 + 2 IPMI from Compute hosts) + 1 from administrator workstation. If not using 10 Gb for *direct attached storage network*, then 6 storage ports = 2 Storage host + 4 from Compute hosts for a total of 16 ports.
+***
+
+***
+*Quiet & Router:*
+
+The router I have selected is not quiet. Knowing what I know now, I probably purchased a fanless unit with less port and poorer performance.
+***
 
 ###References
 
 * [oVirt Quick Start Guide, Network](http://www.ovirt.org/documentation/quickstart/quickstart-guide/)
+* [oVirt Administration Guide](http://www.ovirt.org/documentation/admin-guide/administration-guide/)
 
 ##Next
 Next article in the series is [Cluster Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Hardware).
