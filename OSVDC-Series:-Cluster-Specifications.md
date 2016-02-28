@@ -180,7 +180,7 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 | node2 | | sto2 | 192.168.112.2 | 1 | direct attached |
 | eng1 | Management host | mgmt | 192.168.101.21 | 1 | VM |
 | csw | Switch | mgmt | 192.168.101.254 |  |  |
-| ifw | Router | mgmt | 192.168.69.254 |  | Firewall |
+| ifw | Router | mgmt | 192.168.69.254 |  | firewall |
 |  |  |  |  |  |
 
 ###References
