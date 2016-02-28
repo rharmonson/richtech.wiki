@@ -116,6 +116,12 @@ Any of Ubiquiti Networks' EdgeRouter products or a small business alternative.
 
 * 1 unit, $325.00 USD, Ubiquiti Networks EdgeRouter Pro, model ERPro-8
 
+***
+**Note:**
+
+The ERPro-8 has two 20 mm fans. It is noisy. Very much so relative to all the other hardware. I would advise purchasing one of Ubiquiti Networks' fanless units and take a hit on port density and performance.
+***
+
 ##UPS
 
 * 1 unit, $205.00 USD, CyberPower PFC Sinewave UPS 1500VA 900W, model CP1500PFCLCD; research carefully for your location and PSU compatibility
