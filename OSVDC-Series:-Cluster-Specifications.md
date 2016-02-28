@@ -85,7 +85,9 @@ I am estimating 3 vCPU to each CPU thread and 1.5 GB RAM to each 1 GB of physica
 
 ##Management Host Specifications
 
-###<del>Hardware </del>Requirements
+###Requirements
+
+Initial testing will be to use a self-hosted (virtual machine) oVirt Engine.
 
 * Low cost
 * Open source
