@@ -169,7 +169,14 @@ The router I have selected is not quiet. Knowing what I know now, I probably wou
 | ----- | ----- | ----- |
 | Management | 1 - 10 | including IPMI |
 | Virtual Machines | 11 - 14 | all VM traffic |
-| Router | 24 | to router |
+| Router | 24 | to router inf1 |
+
+**IP Addresses**
+| Host | IP Addr | No. Inf | Notes |
+| ----- | ----- | ----- | ----- | ----- |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
 
 ###References
 
