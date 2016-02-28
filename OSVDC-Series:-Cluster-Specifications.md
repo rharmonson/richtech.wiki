@@ -145,11 +145,8 @@ The router I have selected is not quiet. Knowing what I know now, I probably pur
 
 ###Additional Specifications
 
-<table>
-| Desc | Abbr | VLAN | Network | Mask |
-|---------------:|:----------:|:-------:|:----------|
-| Management | mgmt | 101 | 192.168.101.0 | /24 |
-</table>
+| Description | Abbr | VLAN | Network |	Mask | Gateway | Notes |
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- |
 
 ###References
 
