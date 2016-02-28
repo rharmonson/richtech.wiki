@@ -122,9 +122,9 @@ Initial testing will be to use a self-hosted (virtual machine) oVirt Engine.
 
 * Cost
 * Managed
-* <del>Open source</del>
+* Open source
 * Port count
-* <del>Quiet</del>
+* Quiet
 * Ease of use
 * 802.1q: VLAN
 * 802.3ad: LACP
