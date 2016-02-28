@@ -26,7 +26,6 @@ Return for updates!
 * Storage controller supporting JBOD
 * Storage controller supporting eight SATA/SAS devices
 * 8 TB usable storage
-* SLOG device
 * Supercapacitor SSD (SLOG)
 * Separation of management and storage traffic
 * 1 Gb redundant management interfaces
@@ -42,7 +41,10 @@ For production work loads, you want the storage network to be redundant. Due to 
 
 ###Additional Specifications
 
-x
+* Direct attached storage network
+* Array of mirrors (similar to RAID 10)
+* NFS version 4
+* SLOG device
 
 ###References
 
@@ -81,7 +83,7 @@ I am estimating 3 vCPU to each CPU thread and 1.5 GB RAM to each 1 GB of physica
 
 ###Additional Specifications
 
-x
+* Direct attached storage network
 
 ###References
 
@@ -103,7 +105,7 @@ Initial testing will be to use a self-hosted (virtual machine) oVirt Engine.
 * Dual core processor
 * 3 GB RAM
 * 3 GB disk space
-* 1 Gp NIC
+* 1 Gb NIC
 
 ###References
 
@@ -143,7 +145,9 @@ The router I have selected is not quiet. Knowing what I know now, I probably pur
 
 ###Additional Specifications
 
-x
+---
+| Desc          | x | x | x |
+---
 
 ###References
 
