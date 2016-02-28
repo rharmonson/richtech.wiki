@@ -16,9 +16,9 @@ Return for updates!
 1. [Virtualization Cluster](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Virtualization-Cluster)
 1. [Cluster Specifications](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Specifications)
 1. [Cluster Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Hardware)
-1. [Network Services Build with Ubiquiti Networks](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Network-Services-Build-with-Ubiquiti-Networks)
-1. [Storage Host Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Host-Build-with-FreeNAS-9.3)
-1. [Compute and Management Host Builds with oVirt 3.6](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Compute-and-Management-Host-Builds-with-oVirt-3.6)
+1. [Network Services Build with Ubiquiti Networks](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Network-Services-Build-with-Ubiquiti-Networks) (in-progress)
+1. [Storage Host Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Host-Build-with-FreeNAS-9.3) (complete?)
+1. [Compute and Management Host Builds with oVirt 3.6](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Compute-and-Management-Host-Builds-with-oVirt-3.6) (pending)
 1. x
 
 ## Purpose
