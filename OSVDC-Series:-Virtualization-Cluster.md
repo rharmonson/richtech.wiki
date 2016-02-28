@@ -107,4 +107,4 @@ There is a growing movement to open switch hardware. However, the hardware at th
 With 3, 4, 5, and 8 port router models, ranging from $95 to $325 USD, and network OS based on Vyatta what is not to like?
 
 ##Next
-Next article in the series is [x](x). 
+Next article in the series is [Cluster Specifications](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Specifications). 
