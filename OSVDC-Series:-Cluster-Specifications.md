@@ -75,7 +75,7 @@ Return for updates!
 
 ###References
 
-* 
+* [oVirt Quick Start Guide, Network](http://www.ovirt.org/documentation/quickstart/quickstart-guide/)
 
 ##Next
 Next article in the series is [Cluster Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Hardware).
