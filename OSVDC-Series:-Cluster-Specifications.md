@@ -129,12 +129,16 @@ Initial testing will be to use a self-hosted (virtual machine) oVirt Engine.
 * Switch: layer 3
 * 6 storage ports
 * 10 management ports
-* 4 virtual machine ports
+* 4 VM ports
 
 ***
 *Ports Requirement:*
 
-The 10 management ports = (2 + 1 IPMI from Storage host) + (4 + 2 IPMI from Compute hosts) + 1 from administrator workstation. If not using 10 Gb for *direct attached storage network*, then 6 storage ports = 2 Storage host + 4 from Compute hosts for a total of 16 ports.
+Management ports = (2 + 1 IPMI from Storage host) + (4 + 2 IPMI from Compute hosts) + 1 from administrator workstation = 10
+
+VM ports = 4 with 2 for each Compute Node
+
+If not using 10 Gb for *direct attached storage network*, then 6 storage ports = 2 Storage host + 4 from Compute hosts for a total of 20 ports.
 ***
 
 ***
@@ -145,6 +149,7 @@ The router I have selected is not quiet. Knowing what I know now, I probably wou
 
 ###Additional Specifications
 
+**Networks**
 | Description | Abbr | VLAN | Network |	Mask | Gateway | Notes |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
 | Management | mgmt | 101 | 192.168.101.0 | 24 | 192.168.101.254 | |
@@ -156,6 +161,13 @@ The router I have selected is not quiet. Knowing what I know now, I probably wou
 | Intranet | intr | 151 | 192.168.151.0 | 24 | 192.168.151.254 | non-public svcs |
 | DMZ 1 | dmz1 | 201 | 192.168.201.0 | 24 | 192.168.201.254 | perimeter |
 | DMZ 2 | dmz2 | 211 | 192.168.211.0 | 24 | 192.168.211.254 | public svcs |
+
+**Switch Port Allocation**
+| Description | Ports | Notes |
+| ----- | ----- | ----- |
+| Management | 1 - 10 | including IPMI |
+| Virtual Machines | 11 - 14 | all VM traffic |
+| Router | 24 | to router |
 
 ###References
 
