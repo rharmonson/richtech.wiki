@@ -118,7 +118,7 @@ Initial testing will be to use a self-hosted (virtual machine) oVirt Engine.
 
 ###Hardware Requirements
 
-**Switch & Router
+**Switch & Router**
 
 * Cost
 * Managed
