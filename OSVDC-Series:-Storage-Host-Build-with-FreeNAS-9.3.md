@@ -415,4 +415,4 @@ I have glossed over a number of useful FreeNAS settings and features that I woul
 * Reporting
 
 ##Next
-Next article in the series is [x](x). 
+Next article in the series is [Compute and Management Host-Builds with oVirt 3.6](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Compute-and-Management-Host-Builds-with-oVirt-3.6). 
