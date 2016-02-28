@@ -43,7 +43,7 @@ For production work loads, you want the storage network to be redundant. Due to 
 
 ###Additional Specifications
 
-* Direct attached storage network
+* host-to-host network attached storage
 * Array of mirrors (similar to RAID 10)
 * NFS version 4
 * SLOG device
@@ -85,7 +85,7 @@ I am estimating 3 vCPU to each CPU thread and 1.5 GB RAM to each 1 GB of physica
 
 ###Additional Specifications
 
-* Direct attached storage network
+* host-to-host network attached storage
 
 ###References
 
@@ -150,8 +150,8 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 | Description | Abbr | VLAN | Network |	Mask | Gateway | Notes |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
 | Management | mgmt | 101 | 192.168.101.0 | 24 | 192.168.101.254 | |
-| Storage 1 | stor1 | 111 | 192.168.111.0 | 30 | N/A | direct attached |
-| Storage 2 | stor2 | 112 | 192.168.112.0 | 30 | N/A | direct attached |
+| Storage 1 | stor1 | 111 | 192.168.111.0 | 30 | N/A | h2h nas |
+| Storage 2 | stor2 | 112 | 192.168.112.0 | 30 | N/A | h2h nas |
 | Security | sec | 121 | 192.168.121.0 | 24 | 192.168.121.254 | syslog, snort, etc |
 | Infrastructure | infr | 131 | 192.168.131.0 | 24 | 192.168.131.254 | core infr svcs |
 | Development | dev | 141 | 192.168.141.0 | 24 | 192.168.141.254 | dev & test |
@@ -171,17 +171,18 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 
 | Host | Desc | Network | IP Addr | No. Inf | Notes |
 | ----- | ----- | ----- | ----- | ----- | ----- |
+|  |  |  |  |  |
 | nasv | Storage host | mgmt | 192.168.101.10 | 2 | default route |
-| nasv | | sto1 | 192.168.111.1 | 1 | direct attached |
-| nasv | | sto2 | 192.168.112.1 | 1 | direct attached |
+| nasv | | sto1 | 192.168.111.1 | 1 | h2h nas |
+| nasv | | sto2 | 192.168.112.1 | 1 | h2h nas |
 | node1 | Compute host | mgmt | 192.168.101.11 | 2 |  |
-| node1 | | sto1 | 192.168.111.2 | 1 | direct attached |
+| node1 | | sto1 | 192.168.111.2 | 1 | h2h nas |
 | node2 | Compute host | mgmt | 192.168.101.12 | 2 |  |
-| node2 | | sto2 | 192.168.112.2 | 1 | direct attached |
+| node2 | | sto2 | 192.168.112.2 | 1 | h2h nas |
 | eng1 | Management host | mgmt | 192.168.101.21 | 1 | VM |
 | csw | Switch | mgmt | 192.168.101.254 |  |  |
 | ifw | Router | mgmt | 192.168.69.254 |  | firewall |
-|  |  |  |  |  |
+
 
 ###References
 
