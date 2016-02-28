@@ -121,4 +121,4 @@ Any of Ubiquiti Networks' EdgeRouter products or a small business alternative.
 * 1 unit, $205.00 USD, CyberPower PFC Sinewave UPS 1500VA 900W, model CP1500PFCLCD; research carefully for your location and PSU compatibility
 
 ##Next
-Next article in the series is X. 
+Next article in the series is [Network Services Build](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Network-Services-Build). 
