@@ -141,8 +141,6 @@ VM ports = 4 with 2 for each Compute Node
 If not using 10 Gb for *direct attached storage network*, then 6 storage ports = 2 Storage host + 4 from Compute hosts for a total of 20 ports.
 ***
 
-***
-
 ###Additional Specifications
 
 **Networks**
