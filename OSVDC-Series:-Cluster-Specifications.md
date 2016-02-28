@@ -23,8 +23,10 @@ Return for updates!
 * Intel VT-x processor
 * Processor supporting ECC
 * 32 GB ECC RAM
-* 8 TB usable storage
+* Storage controller supporting JBOD
+* Storage controller supporting eight SATA/SAS devices
 * RAID 10
+* 8 TB usable storage
 * Eight disk storage volume
 * SLOG device
 * Supercapacitor SSD (SLOG)
@@ -32,7 +34,6 @@ Return for updates!
 * 1 Gb redundant management interfaces
 * 10 Gb storage network
 * Storage TOE interfaces
-* LSI 2308 with IT mode and eight
 
 ###References
 
