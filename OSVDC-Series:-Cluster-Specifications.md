@@ -40,6 +40,10 @@ Return for updates!
 For production work loads, you want the storage network to be redundant. Due to cost, I chose to build and test with a single point of failure on the Storage host but to test high availability between the two Compute host. If the test fails, I will purchase an addition dual 10 Gb HBA.
 ***
 
+###Additional Specifications
+
+x
+
 ###References
 
 * [FreeNAS Requirements](http://www.freenas.org/hardware-requirements/)
@@ -74,6 +78,10 @@ For production work loads, you want the storage network to be redundant. Due to 
 
 I am estimating 3 vCPU to each CPU thread and 1.5 GB RAM to each 1 GB of physical RAM. If your workloads require more processor cores and/or RAM, you will need to scale-out by increasing the number Compute hosts or scale-up by purchasing hardware that permits dual processor sockets and/or more installed RAM.
 ***
+
+###Additional Specifications
+
+x
 
 ###References
 
@@ -132,6 +140,10 @@ The 10 management ports = (2 + 1 IPMI from Storage host) + (4 + 2 IPMI from Comp
 
 The router I have selected is not quiet. Knowing what I know now, I probably purchased a fanless unit with less port and poorer performance.
 ***
+
+###Additional Specifications
+
+x
 
 ###References
 
