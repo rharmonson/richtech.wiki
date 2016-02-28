@@ -12,7 +12,7 @@ Return for updates!
 
 ## Series Index
 
-1. How to Build an Open Source Virtual Data Center (Introduction)
+1. How to Build an Open Source Virtual Data Center
 1. [Virtualization Cluster](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Virtualization-Cluster)
 1. [Cluster Specifications](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Specifications)
 1. [Cluster Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Hardware)
