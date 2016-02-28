@@ -1,4 +1,4 @@
-#[DRAFT]OSVDC Series: Storage Node Build with FreeNAS 9.3
+#[DRAFT]OSVDC Series: Storage Host Build with FreeNAS 9.3
 Article x of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ***
@@ -11,7 +11,7 @@ Return for updates!
 ***
 
 ##Prerequisites
-An internet connection and connectivity from a workstation or laptop to the Storage node is necessary to complete the steps in this article. Connect one ethernet cable from a 1 Gb interface from the system board to the network switch. You do not need to have your *finished* network solution in place. We will integrate all the pieces prior to the installation of oVirt.
+An internet connection and connectivity from a workstation or laptop to the Storage host is necessary to complete the steps in this article. Connect one ethernet cable from a 1 Gb interface from the system board to the network switch. You do not need to have your *finished* network solution in place. We will integrate all the pieces prior to the installation of oVirt.
 
 ##Assemble Hardware
 
@@ -136,7 +136,7 @@ If using DHCP, the interface should be connected and ready. The IP address the w
 
 **Using a LAGG Management Interface**
 
-To use two or more interfaces, use link aggregation (LAGG). The LAGG can be configured to use a number of protocols but I would advise using failover or LACP. My preference is LACP but prior to connecting both ethernet cables, you will need to configure LACP for both the Storage node and the network switch. In other words, begin with only one ethernet cable to the network switch. We will configure the switch in a later article entitled Network Services Build.
+To use two or more interfaces, use link aggregation (LAGG). The LAGG can be configured to use a number of protocols but I would advise using failover or LACP. My preference is LACP but prior to connecting both ethernet cables, you will need to configure LACP for both the Storage host and the network switch. In other words, begin with only one ethernet cable to the network switch. We will configure the switch in a later article entitled Network Services Build.
 
 Create LAGG
 
@@ -184,7 +184,7 @@ After reboot, FreeNAS' console should display the address of the LAGG.
 
 Using a workstation and a browser
 
-1. Enter the IP address of the Storage node as shown on the console, e.g. http://192.168.101.10
+1. Enter the IP address of the Storage host as shown on the console, e.g. http://192.168.101.10
 1. Enter root and the password you set during installation
 1. Close the configuration wizard if it appears
 1. Select "System"
@@ -238,7 +238,7 @@ Using a SLOG device or resizing the SLOG device is optional. Search the FreeNAS 
 
 Prior to creating our ZFS pool, we will prepare our SLOG device. The SLOG device size should be either one-half RAM or only as large as two workloads. We don't know the latter, thus we will use 16 GB which is one-half of the installed 32 GB RAM.
 
-Using either the console at the Storage node or selecting "Shell" from FreeNAS' WebGUI, execute the following:
+Using either the console at the Storage host or selecting "Shell" from FreeNAS' WebGUI, execute the following:
 
 1. Enter "camcontrol devlist" to identify the SLOG device. Mine is "ada0."
 1. Enter "camcontrol hpa ada0" to verify HPA - Security is no, otherwise, execute "camcontrol security ada0 -e" to disable.
