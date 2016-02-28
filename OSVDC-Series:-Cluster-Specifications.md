@@ -20,9 +20,9 @@ Return for updates!
 * Intel multi-core 64 bit processor 
 * Dual core processor
 * Threading processor
-* Intel VT-x processor
 * Processor supporting ECC
 * 32 GB ECC RAM
+* 16 GB USB flash drive
 * Storage controller supporting JBOD
 * Storage controller supporting eight SATA/SAS devices
 * 8 TB usable storage
@@ -30,9 +30,15 @@ Return for updates!
 * Supercapacitor SSD (SLOG)
 * Separation of management and storage traffic
 * 1 Gb redundant management interfaces
-* <del>10 Gb rdundant storage interfaces</del>
 * 10 Gb storage network
-* Storage TOE interfaces
+* <del>10 Gb redundant storage interfaces</del>
+* Storage network TOE
+
+***
+*Note:*
+
+For production work loads, you want the storage network to be redundant. Due to cost, I chose to build and test with a single point of failure on the Storage host but to test high availability between the two Compute host. If the test fails, I will purchase an addition dual 10 Gb HBA.
+***
 
 ###References
 
@@ -45,7 +51,29 @@ Return for updates!
 
 ###Hardware Requirements
 
-* 
+* Low cost
+* Open source
+* Quiet
+* Intel multi-core 64 bit processor 
+* Quad core processor
+* Threading processor
+* Intel VT-x processor
+* Processor supporting ECC
+* Single socket
+* 32 GB ECC RAM
+* 32 GB USB flash drive
+* Separation of management, storage, and virtual machine traffic
+* 1 Gb redundant management interfaces
+* 10 Gb storage network
+* <del>10 Gb redundant storage interfaces</del>
+* Storage network TOE
+* 1 Gb redundant virtual machine interfaces
+
+***
+*Note:*
+
+I am estimating 3 vCPU to each CPU thread and 1.5 GB RAM to each 1 GB of physical RAM. If your workloads require more processor cores and/or RAM, you will need to scale-out by increasing the number Compute hosts or scale-up by purchasing hardware that permits dual processor sockets and/or more installed RAM.
+***
 
 ###References
 
