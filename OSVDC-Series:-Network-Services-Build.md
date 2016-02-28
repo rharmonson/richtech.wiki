@@ -14,4 +14,4 @@ Return for updates!
 
 
 ##Next
-Next article in the series is [Network Services Build](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Network-Services-Build). 
+Next article in the series is [Storage Host Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Host-Build-with-FreeNAS-9.3). 
