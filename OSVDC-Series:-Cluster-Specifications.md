@@ -150,6 +150,12 @@ The router I have selected is not quiet. Knowing what I know now, I probably wou
 | Management | mgmt | 101 | 192.168.101.0 | 24 | 192.168.101.254 | |
 | Storage 1 | stor1 | 111 | 192.168.111.0 | 30 | N/A | Direct attached |
 | Storage 2 | stor2 | 112 | 192.168.112.0 | 30 | N/A | Direct attached |
+| Security | sec | 121 | 192.168.121.0 | 24 | 192.168.121.254 | syslog, snort, etc |
+| Infrastructure | infr | 131 | 192.168.131.0 | 24 | 192.168.131.254 | core infr svcs |
+| Development | dev | 141 | 192.168.141.0 | 24 | 192.168.141.254 | dev & test |
+| Intranet | intr | 151 | 192.168.151.0 | 24 | 192.168.151.254 | non-public svcs |
+| DMZ 1 | dmz1 | 201 | 192.168.201.0 | 24 | 192.168.201.254 | perimeter |
+| DMZ 2 | dmz2 | 211 | 192.168.211.0 | 24 | 192.168.211.254 | public svcs |
 
 ###References
 
