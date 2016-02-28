@@ -17,8 +17,8 @@ Return for updates!
 1. [Cluster Specifications](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Specifications)
 1. [Cluster Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Hardware) (final draft?)
 1. Network Services Build
-1. [Storage Node Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Node-Build-with-FreeNAS-9.3)
-1. [Compute and Management Node Builds with oVirt 3.6](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Compute-and-Management-Node-Builds-with-oVirt-3.6)
+1. [Storage Host Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Host-Build-with-FreeNAS-9.3)
+1. [Compute and Management Host Builds with oVirt 3.6](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Compute-and-Management-Host-Builds-with-oVirt-3.6)
 1. x
 
 ## Purpose
@@ -30,11 +30,11 @@ The series will encompass the following:
 * Illustrate an OSVDC cluster
 * Discuss platform design
 * Provide guidance on hardware selection
-* Design and build a FreeNAS Storage node
+* Design and build a FreeNAS Storage host
 * Configure Networking
-* Design and build a oVirt Compute node
-* Install a Self-hosted oVirt Engine Management node
-* Build a second oVirt Compute node
+* Design and build a oVirt Compute host
+* Install a Self-hosted oVirt Engine Management host
+* Build a second oVirt Compute host
 * Create your first virtual machine
 
 At the completion of the series, we will have built the first virtualization cluster within an Open Source Virtual Data Center.
