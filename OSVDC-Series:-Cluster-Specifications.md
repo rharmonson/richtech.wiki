@@ -169,18 +169,18 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 
 **IP Addresses**
 
-| Host | Network | IP Addr | No. Inf | Notes |
-| ----- | ----- | ----- | ----- | ----- |
-| nasv | mgmt | 192.168.101.10 | 2 | default route |
-| nasv | sto1 | 192.168.111.1 | 1 | direct attached |
-| nasv | sto2 | 192.168.112.1 | 1 | direct attached |
-| node1 | mgmt | 192.168.101.11 | 2 |  |
-| node1 | sto1 | 192.168.111.2 | 1 | direct attached |
-| node2 | mgmt | 192.168.101.12 | 2 |  |
-| node2 | sto2 | 192.168.112.2 | 1 | direct attached |
-| eng1 | mgmt | 192.168.101.21 | 1 | VM |
-| csw | mgmt | 192.168.101.254 |  |  |
-| ifw | mgmt | 192.168.69.254 |  |  |
+| Host | Desc | Network | IP Addr | No. Inf | Notes |
+| ----- | ----- | ----- | ----- | ----- | ----- |
+| nasv | Storage host | mgmt | 192.168.101.10 | 2 | default route |
+| nasv | | sto1 | 192.168.111.1 | 1 | direct attached |
+| nasv | | sto2 | 192.168.112.1 | 1 | direct attached |
+| node1 | Compute host | mgmt | 192.168.101.11 | 2 |  |
+| node1 | | sto1 | 192.168.111.2 | 1 | direct attached |
+| node2 | Compute host | mgmt | 192.168.101.12 | 2 |  |
+| node2 | | sto2 | 192.168.112.2 | 1 | direct attached |
+| eng1 | Management host | mgmt | 192.168.101.21 | 1 | VM |
+| csw | Switch | mgmt | 192.168.101.254 |  |  |
+| ifw | Router | mgmt | 192.168.69.254 |  | Firewall |
 |  |  |  |  |  |
 
 ###References
