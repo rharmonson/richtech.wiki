@@ -85,9 +85,15 @@ I am estimating 3 vCPU to each CPU thread and 1.5 GB RAM to each 1 GB of physica
 
 ##Management Host Specifications
 
-###Hardware Requirements
+###<del>Hardware </del>Requirements
 
-* 
+* Low cost
+* Open source
+* Ease of use
+* Dual core processor
+* 3 GB RAM
+* 3 GB disk space
+* 1 Gp NIC
 
 ###References
 
