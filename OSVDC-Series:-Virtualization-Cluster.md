@@ -12,16 +12,16 @@ Return for updates!
 
 ##Physical Architecture
 
-A Virtual Data Center smallest building block is a virtualization cluster. A cluster is comprised of computer hosts that are commonly referred to as nodes. A basic virtualization cluster will have one or more shared Storage nodes and two or more Compute nodes, hardware and software based network services (nodes), and one or more management nodes.
+A Virtual Data Center smallest building block is a virtualization cluster. A cluster is comprised of computer hosts. A basic virtualization cluster will have one or more shared Storage hosts and two or more Compute hosts, hardware and software based network services (hosts), and one or more management hosts.
 
-For production workloads, redundancy of most if not all components may be necessary. For example, redundant storage components implies two or more storage nodes, two or more interfaces for each Compute node to Storage nodes, redundant power supplies, redundant storage controllers, etc. All of which increases the final solution's cost. Typically, how much redundancy is needed will be determined by business requirements. As we move forward, I will "note" opportunities for increasing high-availability through redundancy, but the architecture below is sufficient for a lab or non-production work loads.
+For production workloads, redundancy of most if not all components may be necessary. For example, redundant storage components implies two or more storage hosts, two or more interfaces for each Compute host to Storage hosts, redundant power supplies, redundant storage controllers, etc. All of which increases the final solution's cost. Typically, how much redundancy is needed will be determined by business requirements. As we move forward, I will "note" opportunities for increasing high-availability through redundancy, but the architecture below is sufficient for a lab or non-production work loads.
 
 ![High-level Architecture](https://cloud.githubusercontent.com/assets/7966126/13108554/b0beaf10-d528-11e5-9422-60dc1b9b55a1.jpg)
 
-What follows is a brief discussion of each cluster node and platform selection.
+What follows is a brief discussion of each cluster host and platform selection.
 
-##Storage Node
-There are two primary characteristics of storage in an OSVDC. First, it must meet the input and output operations per seconds (IOPS) of the supported products. For example, high transaction databases or virtual desktops have higher IOPS requirements than a typical web server. Second, it must be accessible by all Compute nodes within a cluster and the management node to insure high-availability.
+##Storage Host
+There are two primary characteristics of storage in an OSVDC. First, it must meet the input and output operations per seconds (IOPS) of the supported products. For example, high transaction databases or virtual desktops have higher IOPS requirements than a typical web server. Second, it must be accessible by all Compute hosts within a cluster and the management host to insure high-availability.
 
 **Requirements**
 
@@ -37,11 +37,11 @@ There are two primary characteristics of storage in an OSVDC. First, it must mee
 
 * FreeNAS
 
-I selected FreeNAS, however, for production work loads, Gluster is a serious contender. Gluster is specifically designed to be a distributed storage solution. However, Gluster was not a strong contender using the architecture above with a single Storage node due to its complexity and performance was in question with only one node (untested). Also, the cost of two or three Gluster nodes far exceeded my budget, thus removed from consideration.
+I selected FreeNAS, however, for production work loads, Gluster is a serious contender. Gluster is specifically designed to be a distributed storage solution. However, Gluster was not a strong contender using the architecture above with a single Storage host due to its complexity and performance was in question with only one host (untested). Also, the cost of two or three Gluster hosts far exceeded my budget, thus removed from consideration.
 
-##Compute Node
+##Compute Host
 
-A Compute node executes processes for the management or support of virtual machines. Its primary components are processors and memory. Processors need to support a set of instructions specifically designed for virtualization. Intel and AMD processors designed for virtualization have VT-x and RVI, respectively. Also, there must be a sufficient number of CPU cores and memory for the host operating system, management, and hosted virtual machines. Virtual machines access the Compute node's resources through the use of a hypervisor which abstracts physical devices or resources for consumption via native or installed device drivers within the virtual machine.
+A Compute Host executes processes for the management or support of virtual machines. Its primary components are processors and memory. Processors need to support a set of instructions specifically designed for virtualization. Intel and AMD processors designed for virtualization have VT-x and RVI, respectively. Also, there must be a sufficient number of CPU cores and memory for the host operating system, management, and hosted virtual machines. Virtual machines access the Compute host's resources through the use of a hypervisor which abstracts physical devices or resources for consumption via native or installed device drivers within the virtual machine.
 
 **Requirements**
 
@@ -55,8 +55,8 @@ A Compute node executes processes for the management or support of virtual machi
 
 After several months of research, I ended up with OpenStack and oVirt as the final contenders. Most Compute options including OpenStack have multi-tenancy as one of their core design goals. I selected oVirt over OpenStack due to oVirt being significantly less complex.
 
-##Management Node
-For a single cluster containing two Compute nodes, you could make a case that central management is not needed, however, most commercial and open source virtualization solutions require central management for services such as virtual machine templates, high availability, power management, etc. As such, central management is listed as a requirement.
+##Management Host
+For a single cluster containing two Compute hosts, you could make a case that central management is not needed, however, most commercial and open source virtualization solutions require central management for services such as virtual machine templates, high availability, power management, etc. As such, central management is listed as a requirement.
 
 **Requirements**
 
@@ -68,7 +68,7 @@ For a single cluster containing two Compute nodes, you could make a case that ce
 
 * oVirt Engine
 
-There are many options to managing the KVM hypervisor, but using oVirt Engine is really the most logical choice with oVirt Compute nodes.
+There are many options to managing the KVM hypervisor, but using oVirt Engine is really the most logical choice with oVirt Compute hosts.
 
 ##Networking Services
 
