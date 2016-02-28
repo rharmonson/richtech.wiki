@@ -119,7 +119,7 @@ Any of Ubiquiti Networks' EdgeRouter products or a small business alternative.
 ***
 **Note:**
 
-The ERPro-8 has two 20 mm fans. It is noisy. Very much so relative to all the other hardware. I would advise purchasing one of Ubiquiti Networks' fanless units and take a hit on port density and performance.
+The ERPro-8 has two 40 mm fans that run between 60 to 65 decibels. I would advise purchasing one of Ubiquiti Networks' fanless units or replace the stock fans.
 ***
 
 ##UPS
