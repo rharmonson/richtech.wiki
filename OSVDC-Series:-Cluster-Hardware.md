@@ -127,4 +127,4 @@ The ERPro-8 has two 20 mm fans. It is noisy. Very much so relative to all the ot
 * 1 unit, $205.00 USD, CyberPower PFC Sinewave UPS 1500VA 900W, model CP1500PFCLCD; research carefully for your location and PSU compatibility
 
 ##Next
-Next article in the series is [Network Services Build](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Network-Services-Build). 
+Next article in the series is [Network Services Build with Ubiquiti Networks](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Network-Services-Build-with-Ubiquiti-Networks). 
