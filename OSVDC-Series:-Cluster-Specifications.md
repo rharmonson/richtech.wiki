@@ -172,6 +172,7 @@ The router I have selected is not quiet. Knowing what I know now, I probably wou
 | Router | 24 | to router inf1 |
 
 **IP Addresses**
+
 | Host | IP Addr | No. Inf | Notes |
 | ----- | ----- | ----- | ----- | ----- |
 |  |  |  |  |  |
