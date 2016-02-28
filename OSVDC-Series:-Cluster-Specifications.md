@@ -27,4 +27,4 @@ Return for updates!
 
 
 ##Next
-Next article in the series is [Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Hardware).
+Next article in the series is [Cluster Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Hardware).
