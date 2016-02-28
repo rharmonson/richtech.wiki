@@ -10,6 +10,8 @@ Return for updates!
 
 ***
 
+![Cluster](https://cloud.githubusercontent.com/assets/7966126/13108562/baee6534-d528-11e5-87e9-13a655d06924.jpg)
+
 ##Storage Host Specifications
 
 ###Hardware Requirements
