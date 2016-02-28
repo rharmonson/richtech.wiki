@@ -150,6 +150,7 @@ The router I have selected is not quiet. Knowing what I know now, I probably wou
 ###Additional Specifications
 
 **Networks**
+
 | Description | Abbr | VLAN | Network |	Mask | Gateway | Notes |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
 | Management | mgmt | 101 | 192.168.101.0 | 24 | 192.168.101.254 | |
@@ -163,6 +164,7 @@ The router I have selected is not quiet. Knowing what I know now, I probably wou
 | DMZ 2 | dmz2 | 211 | 192.168.211.0 | 24 | 192.168.211.254 | public svcs |
 
 **Switch Port Allocation**
+
 | Description | Ports | Notes |
 | ----- | ----- | ----- |
 | Management | 1 - 10 | including IPMI |
