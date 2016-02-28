@@ -37,7 +37,9 @@ Return for updates!
 ###References
 
 *[FreeNAS Requirements](http://www.freenas.org/hardware-requirements/)
+
 *[FreeNAS Hardware Recommendations](https://forums.freenas.org/index.php?threads/hardware-requirements.38929/)
+
 *[FreeNAS Hardware Recommendations 2](https://forums.freenas.org/index.php?threads/hardware-recommendations-read-this-first.23069/)
 *[oVirt Quick Start Guide, Storage](http://www.ovirt.org/documentation/quickstart/quickstart-guide/)
 
