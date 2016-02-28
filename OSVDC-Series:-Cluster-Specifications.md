@@ -25,13 +25,12 @@ Return for updates!
 * 32 GB ECC RAM
 * Storage controller supporting JBOD
 * Storage controller supporting eight SATA/SAS devices
-* RAID 10
 * 8 TB usable storage
-* Eight disk storage volume
 * SLOG device
 * Supercapacitor SSD (SLOG)
 * Separation of management and storage traffic
 * 1 Gb redundant management interfaces
+* <del>10 Gb rdundant storage interfaces</del>
 * 10 Gb storage network
 * Storage TOE interfaces
 
