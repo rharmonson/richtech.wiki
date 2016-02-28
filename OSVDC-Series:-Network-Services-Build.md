@@ -1,4 +1,4 @@
-#[DRAFT]OSVDC Series: Network Services Build
+#[DRAFT]OSVDC Series: Network Services Build with Ubiquiti Networks
 
 Article 5 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
