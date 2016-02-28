@@ -179,7 +179,7 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 | node1 | | sto1 | 192.168.111.2 | 1 | h2h nas |
 | node2 | Compute host | mgmt | 192.168.101.12 | 2 |  |
 | node2 | | sto2 | 192.168.112.2 | 1 | h2h nas |
-| eng1 | Management host | mgmt | 192.168.101.21 | 1 | VM |
+| eng1 | Management host | mgmt | 192.168.101.21 | 1 | vm |
 | csw | Switch | mgmt | 192.168.101.254 |  |  |
 | ifw | Router | mgmt | 192.168.69.254 |  | firewall |
 
