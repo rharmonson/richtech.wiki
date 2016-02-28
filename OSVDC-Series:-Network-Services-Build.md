@@ -10,3 +10,8 @@ February 27, 2016
 Return for updates!
 
 ***
+
+
+
+##Next
+Next article in the series is [Network Services Build](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Network-Services-Build). 
