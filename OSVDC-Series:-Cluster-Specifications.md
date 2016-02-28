@@ -142,10 +142,6 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 ***
 
 ***
-*Quiet Requirement & Router:*
-
-The router I have selected is not quiet. Knowing what I know now, I probably would have purchased a fanless unit with less ports and, relatively, poorer performance. It is damn noisy!
-***
 
 ###Additional Specifications
 
@@ -173,16 +169,16 @@ The router I have selected is not quiet. Knowing what I know now, I probably wou
 
 **IP Addresses**
 
-| Host | IP Addr | No. Inf | Notes |
+| Host | Network | IP Addr | No. Inf | Notes |
 | ----- | ----- | ----- | ----- | ----- |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
+| nasv | mgmt | 192.168.101.10 | 2 | default route |
+| nasv | sto1 | 192.168.111.1 | 1 |  |
+| nasv | sto2 | 192.168.112.1 | 1 |  |
+| node1 | mgmt | 192.168.101.11 | 2 |  |
+| node2 | mgmt | 192.168.101.12 | 2 |  |
+| eng1 | mgmt | 192.168.101.21 | 1 | VM |
+| csw | mgmt | 192.168.101.254 |  |  |
+| ifw | mgmt | 192.168.69.254 |  |  |
 |  |  |  |  |  |
 |  |  |  |  |  |
 
