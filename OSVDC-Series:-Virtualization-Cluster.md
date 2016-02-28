@@ -89,7 +89,7 @@ The theme of this series is "Open Source" but if you have a managed small busine
 
 * Ubiquiti Networks' EdgeSwtich
 
-There is a growing movement to open switch hardware. However, the hardware at this date exceeds $4,000 USD and is beyond my budget. Ubiquiti Network's switch models have 5, 8, 16, 24, and 48 ports and range in price from $85 to $800.
+Ubiquiti Network's switch models have 5, 8, 16, 24, and 48 ports and range in price from $85 to $800. Its network OS is not open source, but is based on a fork of Vyatta. Vyatta *was* a open source community Network OS.
 
 ###Router
 
@@ -104,7 +104,7 @@ There is a growing movement to open switch hardware. However, the hardware at th
 
 * Ubiquiti Networks' EdgeRouter
 
-With 3, 4, 5, and 8 port router models, ranging from $95 to $325 USD, and network OS based on Vyatta what is not to like?
+With 3, 4, 5, and 8 port router models, ranging from $95 to $325 USD, and its network OS based is also based Vyatta.
 
 ##Next
 Next article in the series is [Cluster Specifications](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Specifications). 
