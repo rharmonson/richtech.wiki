@@ -138,15 +138,18 @@ The 10 management ports = (2 + 1 IPMI from Storage host) + (4 + 2 IPMI from Comp
 ***
 
 ***
-*Quiet & Router:*
+*Quiet Requirement & Router:*
 
-The router I have selected is not quiet. Knowing what I know now, I probably purchased a fanless unit with less port and poorer performance.
+The router I have selected is not quiet. Knowing what I know now, I probably would have purchased a fanless unit with less ports and, relatively, poorer performance. It is damn noisy!
 ***
 
 ###Additional Specifications
 
 | Description | Abbr | VLAN | Network |	Mask | Gateway | Notes |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| Management | mgmt | 101 | 192.168.101.0 | 24 | 192.168.101.254 | |
+| Storage 1 | stor1 | 111 | 192.168.111.0 | 30 | N/A | Direct attached |
+| Storage 2 | stor2 | 112 | 192.168.112.0 | 30 | N/A | Direct attached |
 
 ###References
 
