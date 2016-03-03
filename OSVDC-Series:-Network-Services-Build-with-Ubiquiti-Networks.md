@@ -176,7 +176,8 @@ Assumption is you will be using SSH to manage the switch.
 1. Select "OK"
 1. Select "Close"
 
-(Optional)
+**(Optional)**
+
 1. Select "Basic" tab
 1. Select "Restart switch"
 1. Select "Restart"
