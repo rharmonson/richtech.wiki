@@ -11,6 +11,8 @@ Return for updates!
 
 ***
 
+Ubiquiti Networks refers to their switche models as EdgeSwitch, router models as EdgeRouter, and network operating system as EdgeMAX. I will start with the router, but it is not required. Having Internet access early saves me time.
+
 ##EdgeRouter
 
 Before beginning, obtain the Quick Start Guide and current firmware from here:
@@ -32,7 +34,7 @@ Next, open a browser to 192.168.1.1 and enter the credentials
 
 ###Firmware Upgrade
 
-After login, note the version of the installed firmware show in the upper-left corner next to the EdgeMAX logo. Assuming you don't have the most current firmware:
+After login, note the version of the installed firmware shown in the upper-left corner next to the EdgeMAX logo. Assuming you don't have the most current firmware:
 
 1. Select the "System" tab or button found in the lower-left corner
 1. Scroll towards the bottom to "Upgrade System Image"
