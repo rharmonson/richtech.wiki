@@ -44,6 +44,12 @@ After login, note the version of the installed firmware shown in the upper-left 
 1. Select reboot when prompted
 1. login and verify the firmware version
 
+***
+**Note:**
+
+The EdgeSwitch LED is blue when booting. After boot completion, the LED is white
+***
+
 ###Wizard
 
 To create a base configuration, lets use the Wizard. Select the Wizards tab found in the upper-right corner. Then select either "WAN+2LAN" or "WAN+2LAN2." I will be using the latter.
@@ -116,6 +122,122 @@ After login, note the version of the installed firmware show in the upper-left c
 
 ## Settings
 
+###Create Admin User
+
+1. Select "System" tab
+1. Select "Users"
+1. Select "Add" button
+1. Specify user name, password, and read/write access level.
+1. Select "Submit"
+1. Select "Log Out" upper-right corner and login with the new account.
+1. Select "System" tab
+1. Select "Users"
+1. Select the default user "ubnt" and either "Remove" or "Edit" to update password.
+1. Select "Save Configuration" in the upper-right corner
+1. Select "Save" button
+1. Select "OK"
+1. Select "Close"
+
+###System Connectivity
+
+**HTTPS**
+
+1. Select "System" tab
+1. Select "Management Access"
+1. Select "HTTPS"
+1. Note for "Certificate Status" the value is "Absent"
+1. Selecting the cog button result with prompt "Do you want to generate the certificate?"
+1. Select "OK" to create a self-signed certificate
+1. After a brief wait, the "Certificate Status" will change to "Present"
+1. Update "HTTPS Admin Mode" from Disable to Enable
+1. Select "Submit"
+
+**SSH**
+Assumption is you will be using SSH to manage the switch.
+
+1. Select "System" tab
+1. Select "Management Access"
+1. Select "SSH"
+1. Remove check mark from SSH Version 1. 
+1. Select the cog button to generate both RSA and DSA keys
+1. Wait briefly for both to display status "Present"
+1. Update "SSH Admin Mode" from Disable to Enable
+1. Select "Submit"
+
+**System Connectivity**
+
+1. Select "System" tab
+1. Select "Disable" for Telnet
+1. Verify or select "Enable" for Secure HTTP
+1. Verify or select "Enable" for Secure Shell
+1. Select "Submit" button
+1. Select "Save Configuration" in the upper-right corner
+1. Select "Save" button
+1. Select "OK"
+1. Select "Close"
+
+(Optional)
+1. Select "Basic" tab
+1. Select "Restart switch"
+1. Select "Restart"
+1. Select "OK"
+1. After restart, login to the switch via HTTPS to SSH to validate operation
+
+###System IPv4
+
+1. Select "System" tab
+1. Select "Connectivity"
+1. Select "IPv4" tab
+1. Network Configuration Protocol: "None"
+1. IP Address: 192.168.101.254
+1. Subnet Mask: 255.255.255.0
+1. Select "Submit" button
+1. Update workstation interface as show below
+1. Change browser IP address from 192.168.1.2 to 192.168.101.254 and login to continue
+1. Select "Save Configuration" in the upper-right corner
+1. Select "Save" button
+1. Select "OK"
+1. Select "Close"
+
+**Workstation Interface**
+
+* IP address: 192.168.101.100
+* Subnet mask: 255.255.255.0
+* Gateway: 192.168.101.254
+
+###Switch Host Name
+
+1. Select "System" tab
+1. Select "Summary"
+1. Select "Description" tab
+1. Update "System Name"
+1. Select "Submit" button
+1. Select "Save Configuration" in the upper-right corner
+1. Select "Save" button
+1. Select "OK"
+1. Select "Close"
+
+###Enable Routing (Layer 3 Switch)
+
+1. Select "Routing" tab
+1. Select "IP"
+1. Select "Interface Configuration"
+1. Interface: 0/24
+1. Routing mode: Enable
+1. IP Address Configuration Method: Manual
+1. IP Address: 192.168.69.2
+1. Subnet Mask: 255.255.255.252
+1. Select "Submit" button
+1. Select "Configuration" tab
+1. Routing Mode: "Enable"
+1. Global Default Gateway: 192.168.69.1
+1. Select "Submit" button
+1. Select "Save Configuration" in the upper-right corner
+1. Select "Save" button
+1. Select "OK"
+1. Select "Close"
+
+###VLANs
 
 ##Next
 Next article in the series is [Storage Host Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Host-Build-with-FreeNAS-9.3). 
