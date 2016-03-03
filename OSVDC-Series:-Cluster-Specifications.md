@@ -164,7 +164,7 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 | Description | Ports | Notes |
 | ----- | ----- | ----- |
 | Management | 1 - 10 | including IPMI |
-| Virtual Machines | 11 - 14 | all VM traffic |
+| Virtual Machines | 13 - 16 | all VM traffic |
 | Router | 24 | to router inf1 |
 
 **IP Addresses**
