@@ -27,7 +27,7 @@ After downloading the firmware, power-on the EdgeRouter without any connected de
 * Subnet mask: 255.255.255.0
 * Gateway: 192.168.1.1 (optional)
 
-Next, open a browser to 192.168.1.1 and enter the credentials
+Next, open a browser to 192.168.1.1 and enter the credentials:
 
 * user: ubnt
 * password: ubnt
@@ -84,13 +84,12 @@ https://www.ubnt.com/download/edgemax
 
 The firmware is under the section "Firmware" and the Quick Start Guide is found under "Documentation." Note there is an unobtrusive button "See More Documents" at the bottom of the page.
 
-After downloading the firmware, power-on the EdgeRouter without any connected devices. Once boot is completed, connect a workstation to eth0 port. Configure the workstation's interface as:
+After downloading the firmware, power-on the EdgeSwitch without any connected devices. Once boot is completed, connect a workstation to eth0 port. Configure the workstation's interface as:
 
 * IP address: 192.168.1.10
 * Subnet mask: 255.255.255.0
-* Gateway: 192.168.1.1 (optional)
 
-Next, open a browser to 192.168.1.2 and enter the credentials
+Next, open a browser to 192.168.1.2 and enter the credentials:
 
 * user: ubnt
 * password: ubnt
