@@ -47,7 +47,7 @@ After login, note the version of the installed firmware shown in the upper-left 
 ***
 **Note:**
 
-The EdgeSwitch LED is blue when booting. After boot completion, the LED is white
+The EdgeSwitch LED is blue when restarting. After completion, the LED turns white and you may login.
 ***
 
 ###Wizard
