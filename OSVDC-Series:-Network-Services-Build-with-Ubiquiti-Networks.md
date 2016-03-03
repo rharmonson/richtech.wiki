@@ -50,7 +50,7 @@ To create a base configuration, lets use the Wizard. Select the Wizards tab foun
 
 1. Open a browser to 192.168.1.1 and enter credentials
 1. Internet port (eth0): accept the defaults
-1. LAN port (eth1): interface will be the next hope from the cluster's EdgeSwitch. My settings are  192.168.102.254/255.255.255.252
+1. LAN port (eth1): interface will be the next hope from the cluster's EdgeSwitch. My settings are  192.168.69.1/255.255.255.252
 1. Secondary LAN port (eth2): interface will be for an existing access. My settings are 192.168.22.254/255.255.255.0 with DHCP enabled
 1. User setup: advise creating a new admin user. It will replace user ubnt.
 1. Select "Apply"
