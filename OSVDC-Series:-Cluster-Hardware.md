@@ -119,7 +119,7 @@ Any of Ubiquiti Networks' EdgeRouter products or a small business alternative.
 ***
 **Note:**
 
-The ERPro-8 has two 40 mm fans that run between 60 to 65 decibels. I would advise purchasing one of Ubiquiti Networks' fanless units or replace the stock fans.
+The ERPro-8 has two 40 mm fans that run between 60 to 65 decibels. Loud! After paying $7 USD each for two Scythe Mini KAZE ULTRA 40mm Silent Mini Fans, model SY124020L, and replacing the stock fans, the ERPro-8 fan noise dropped approximately 15 decibels. I had hoped for more but it is a vast improvement. 
 ***
 
 ##UPS
