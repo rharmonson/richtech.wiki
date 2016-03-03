@@ -25,7 +25,7 @@ After downloading the firmware, power-on the EdgeRouter without any connected de
 
 * IP address: 192.168.1.10
 * Subnet mask: 255.255.255.0
-* Gateway: 192.168.1.1 (optional)
+* Gateway: 192.168.1.1
 
 Next, open a browser to 192.168.1.1 and enter the credentials:
 
