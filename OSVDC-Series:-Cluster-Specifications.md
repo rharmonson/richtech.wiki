@@ -149,13 +149,12 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 
 | Description | Abbr | VLAN | Network |	Mask | Gateway | Notes |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
-| Management | mgmt | 101 | 192.168.101.0 | 24 | 192.168.101.254 | |
+| Management | mgmt | 1 | 192.168.1.0 | 24 | 192.168.1.254 | |
+| Infrastructure | infr | 101 | 192.168.101.0 | 24 | 192.168.101.254 | core infr svcs |
 | Storage 1 | stor1 | 111 | 192.168.111.0 | 30 | N/A | h2h nas |
 | Storage 2 | stor2 | 112 | 192.168.112.0 | 30 | N/A | h2h nas |
 | Security | sec | 121 | 192.168.121.0 | 24 | 192.168.121.254 | syslog, snort, etc |
-| Infrastructure | infr | 131 | 192.168.131.0 | 24 | 192.168.131.254 | core infr svcs |
-| Development | dev | 141 | 192.168.141.0 | 24 | 192.168.141.254 | dev & test |
-| Intranet | intr | 151 | 192.168.151.0 | 24 | 192.168.151.254 | non-public svcs |
+| Intranet | intr | 131 | 192.168.131.0 | 24 | 192.168.131.254 | non-public svcs |
 | DMZ 1 | dmz1 | 201 | 192.168.201.0 | 24 | 192.168.201.254 | perimeter |
 | DMZ 2 | dmz2 | 211 | 192.168.211.0 | 24 | 192.168.211.254 | public svcs |
 
@@ -163,9 +162,9 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 
 | Description | Ports | Notes |
 | ----- | ----- | ----- |
-| Management | 1 - 10 | including IPMI |
+| Trunk | 1 | to router eth1
+| Infrastructure | 3 - 12 | including IPMI |
 | Virtual Machines | 13 - 16 | all VM traffic |
-| Router | 24 | to router inf1 |
 
 **IP Addresses**
 
@@ -180,8 +179,9 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 | node2 | Compute host | mgmt | 192.168.101.12 | 2 |  |
 | node2 | | sto2 | 192.168.112.2 | 1 | h2h nas |
 | eng1 | Management host | mgmt | 192.168.101.21 | 1 | vm |
-| csw | Switch | mgmt | 192.168.101.254 |  |  |
-| ifw | Router | mgmt | 192.168.69.254 |  | firewall |
+| ifw | Router | mgmt | 192.168.1.254 | 1 | eth1 |
+| csw | Switch | mgmt | 192.168.1.253 | 1 | eth0 |
+
 
 
 ###References
