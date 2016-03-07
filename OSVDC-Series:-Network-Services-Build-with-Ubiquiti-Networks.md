@@ -74,7 +74,7 @@ After login, note the version of the installed firmware show in the upper-left c
 1. Select "System" tab
 1. Select "Management Access"
 1. Select "HTTP" tab
-1. Update "HTTP Admin Mode" from Disable to Enable
+1. Update "HTTP Admin Mode" from Enable to Disable
 1. Select "Submit" button
 
 **HTTPS**
