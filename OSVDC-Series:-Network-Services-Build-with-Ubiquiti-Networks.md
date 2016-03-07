@@ -69,14 +69,6 @@ After login, note the version of the installed firmware show in the upper-left c
 
 ###System Connectivity
 
-**HTTP**
-
-1. Select "System" tab
-1. Select "Management Access"
-1. Select "HTTP" tab
-1. Update "HTTP Admin Mode" from Enable to Disable
-1. Select "Submit" button
-
 **HTTPS**
 
 1. Select "System" tab
@@ -114,7 +106,7 @@ Assumption is you will be using SSH to manage the switch.
 **System Connectivity**
 
 1. Select "System" tab
-1. Verify or select "Disable" for "HTTP Admin Mode"
+1. Select "Disable" for "HTTP Admin Mode"
 1. Verify or select "Disable" for "Telnet Server Admin Mode"
 1. Verify or select "Enable" for "HTTPS Admin Mode"
 1. Verify or select "Enable" for "SSH Admin Mode"
