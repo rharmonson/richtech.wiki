@@ -11,7 +11,262 @@ Return for updates!
 
 ***
 
-???
+![Network Service with Ubiquiti Networks](https://cloud.githubusercontent.com/assets/7966126/13560598/f81ad2b0-e3d5-11e5-8dcf-b8c0effa81d9.jpg)
+
+##EdgeSwitch
+
+Before beginning, obtain the Quick Start Guide, Administrator Manual, and current firmware from here:
+
+https://www.ubnt.com/download/edgemax
+
+The firmware is under the section "Firmware" and the Guide and Manual are found under "Documentation." Note there is an unobtrusive button "See More Documents" at the bottom of the page.
+
+After downloading the firmware, power-on the EdgeSwitch without any connected devices. Once boot is completed, connect a workstation to eth0 port. Configure the workstation's interface as:
+
+* IP address: 192.168.1.100
+* Subnet mask: 255.255.255.0
+
+Next, open a browser to 192.168.1.2 and enter the credentials:
+
+* user: ubnt
+* password: ubnt
+
+###Firmware Upgrade
+
+After login, note the version of the installed firmware show in the upper-left corner next to the EdgeMAX logo. Assuming you don't have the most current firmware:
+
+1. Select the "System" tab or button found in the upper-right corner
+1. Select "Firmware"
+1. Select "Configuration and Upgrade"
+1. Select the icon with the up-arrow next to the inactive image within the "Firmware Upgrade" dialogue window
+1. Select "Browse" and locate the firmware file ending in 'stk'
+1. Select "Begin Transfer"
+1. Wait for transfer to complete for exiting dialogue or browser will stop the process. It takes a while but you will see the status change to "Transfer completed"
+1. Select "Close" within the "Firmware Upgrade" dialogue window
+1. Under "Images" note the "Next Active" and select the radio button for the new firmware version
+1. Select "Submit" button
+1. Select the "Status" tab and verify "Next Active" shows the firmware version you installed
+1. Select "System" tab, "Utilities," then "Restart Switch"
+1. Select "Restart"
+1. Select "OK" to begin restart
+1. login and verify the firmware version
+
+###Create Admin User
+
+1. Select "System" tab
+1. Select "Users"
+1. Select "Add" button
+1. Specify user name, password, and read/write access level.
+1. Select "Submit"
+1. Select "Log Out" upper-right corner and login with the new account.
+1. Select "System" tab
+1. Select "Users"
+1. Select the default user "ubnt" and either "Remove" or "Edit" to update password.
+1. Select "Save Configuration" in the upper-right corner
+1. Select "Save" button
+1. Select "OK"
+1. Select "Close"
+
+###System Connectivity
+
+**HTTP**
+
+1. Select "System" tab
+1. Select "Management Access"
+1. Select "HTTP" tab
+1. Update the "HTTP Session Soft Time Out (Minutes)" to 15 minutes.
+1. Select "Submit" button
+
+**HTTPS**
+
+1. Select "System" tab
+1. Select "Management Access"
+1. Select "HTTPS" tab
+1. Update the "HTTP Session Soft Time Out (Minutes)" to 15 minutes.
+1. Note for "Certificate Status" the value is "Absent"
+1. Selecting the cog button result with prompt "Do you want to generate the certificate?"
+1. Select "OK" to create a self-signed certificate
+1. After a brief wait, the "Certificate Status" will change to "Present"
+1. Update "HTTPS Admin Mode" from Disable to Enable
+1. Select "Submit"
+
+**SSH**
+Assumption is you will be using SSH to manage the switch.
+
+1. Select "System" tab
+1. Select "Management Access"
+1. Select "SSH" tab
+1. Remove check mark from SSH Version 1. 
+1. Update the "HTTP Session Soft Time Out (Minutes)" to 15 minutes.
+1. Select the cog button to generate both RSA and DSA keys
+1. Wait briefly for both to display status "Present"
+1. Update "SSH Admin Mode" from Disable to Enable
+1. Select "Submit"
+
+**Telnet**
+
+1. Select "System" tab
+1. Select "Management Access"
+1. Select "Telnet" tab
+1. Update "Admin Mode" from Enable to Disable
+1. Select "Submit"
+
+**System Connectivity**
+
+1. Select "System" tab
+1. Verify or select "Disable" for "HTTP Admin Mode"
+1. Verify or select "Disable" for "Telnet Server Admin Mode"
+1. Verify or select "Enable" for "HTTPS Admin Mode"
+1. Verify or select "Enable" for "SSH Admin Mode"
+1. Select "Submit" button
+1. Select "Save Configuration" in the upper-right corner
+1. Count to 10 slowly
+1. Update the browser from HTTP to HTTPS and login using the new credentials you created
+
+###System IPv4
+
+1. Select "System" tab
+1. Select "Connectivity"
+1. Select "IPv4" tab
+1. Network Configuration Protocol: "None"
+1. IP Address: 192.168.11.253
+1. Subnet Mask: 255.255.255.0
+1. Gateway: 192.168.11.254
+1. Select "Submit" button
+1. Update workstation interface as show below
+1. Change browser IP address from 192.168.1.2 to 192.168.11.253 and login to continue
+1. Select "Save Configuration" in the upper-right corner
+1. Select "Save" button
+1. Select "OK"
+1. Select "Close"
+
+**Workstation Interface**
+
+* IP address: 192.168.11.100
+* Subnet mask: 255.255.255.0
+* Gateway: 192.168.11.254
+
+###Switch Host Name
+
+1. Select "System" tab
+1. Select "Summary"
+1. Select "Description" tab
+1. Update "System Name" to *whatever*
+1. Select "Submit" button
+1. Select "Save Configuration" in the upper-right corner
+1. Select "Save" button
+1. Select "OK"
+1. Select "Close"
+
+###VLAN Wizard
+
+**Create VLANs**
+
+1. Select "Switching" tab
+1. Select "VLAN"
+1. Select "Wizard"
+1. Note the field next to the "Add" button
+1. Enter 101 and select "Add"
+1. Repeat for VLANs 121, 131, 201, and 211
+1. Update the VLAN "Name" or use the default values
+1. Select "Submit" button
+
+**Assign VLANs**
+
+1. For the section "Trunk Port" select port 1
+1. For "VLAN0101" select "T" (tagged) for ports 1 through and including 10 and ports 13 through and including 16
+1. For "VLAN0121" select "T" (tagged) for port 1 and ports 13 through and including 16
+1. For "VLAN0131" select "T" (tagged) for port 1 and ports 13 through and including 16
+1. For "VLAN0201" select "T" (tagged) for port 1 and ports 13 through and including 16
+1. For "VLAN0211" select "T" (tagged) for port 1 and ports 13 through and including 16
+1. Select "Submit" button
+
+Results with
+
+![VLAN Wizard](https://cloud.githubusercontent.com/assets/7966126/13560602/0f28c4b2-e3d6-11e5-93e8-7d2963ac74c9.jpg)
+
+***
+**Note**
+
+To review or *see* the port and VLAN settings made using the "Wizard", select Switching > VLAN > Port Configuration to review.
+***
+
+###VLAN Routing
+
+To avoid hair-pinning trusted traffic to a router interface, enable trusted VLANs for routing on the EdgeSwitch. Untrusted VLANS will be forwarded and filtered by the EdgeRouter.
+
+Trusted VLANs are 101, 121, and 131 and untrusted VLANs are 201 and 211.
+
+1. Select "Switching" tab
+1. Select "VLAN"
+1. Select "Status"
+1. Select "VLAN ID" 101
+1. Select "Edit"
+1. VLAN Routing: Enable
+1. Select "Submit"
+1. Repeat the steps above for VLANs 121 and 131
+1. Done
+
+##Routing IP Interface
+
+1. Select "Routing"
+1. Select "IP"
+1. Select "Interface Configuration"
+1. Interface: VLAN-101
+1. Routing Mode: Enable
+1. IP Address Configuration Method: Manual
+1. IP Address: 192.168.101.254
+1. Subnet Mask: 255.255.255.0
+1. Select "Submit"
+1. Complete the above steps for VLAN-121 using 192.168.121.254/255.255.255.0
+1. Complete the above steps for VLAN-131 using 192.168.131.254/255.255.255.0
+
+##Set Routing Mode
+
+1. Select "Routing"
+1. Select "IP"
+1. Select "Configuration"
+1. Routing Mode: Enable
+1. Select "Submit"
+
+![VLAN Routes](https://cloud.githubusercontent.com/assets/7966126/13560603/133503cc-e3d6-11e5-8c24-2fbb9c1c10c3.jpg)
+
+***
+**Note**
+
+Use Switching > VLAN > "Port Summary" and "Switchport Summary" to place restrictions on the VLAN traffic.
+***
+
+###Test VLAN Routing
+
+1. Select "System" tab
+1. Select "Utilities"
+1. Select "Ping" tab
+1. Host Name or IP Address: 192.168.101.254
+1. Source: None
+1. Select "Start"
+1. Repeat for 192.168.121.254 and 192.168.131.254
+
+VLANs 201 and 211 will fail until an interface is created on the EdgeRouter.
+
+###Save Configuration
+
+1. Select "Save Configuration"
+1. Select "Save"
+1. Select "OK"
+1. Select "Close"
+
+###Backup aka "Transfer"
+
+Advisable to export the configuration as a restore point.
+
+1. Select "System" tab
+1. Select "Utilities"
+1. Select "Transfer"
+1. Select "Startup Configuration"
+1. Select "Begin Transfer"
+1. Specify save location then select "Close"
+
 
 ##Next
 Next article in the series is [Storage Host Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Host-Build-with-FreeNAS-9.3). 
