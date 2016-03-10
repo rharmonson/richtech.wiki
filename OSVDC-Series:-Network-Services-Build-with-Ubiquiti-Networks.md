@@ -360,7 +360,95 @@ Advisable to export the configuration as a restore point.
 1. Specify save location then select "Close"
 
 ##EdgeRouter
-to be continued..
+
+Before beginning, obtain the Quick Start Guide and current firmware from here:
+
+https://www.ubnt.com/download/edgemax
+
+The firmware is under the section "Firmware" and the Quick Start Guide is found under "Documentation." Note there is an unobtrusive button "See More Documents" at the bottom of the page.
+
+After downloading the firmware, power-on the EdgeRouter without any connected devices. Once boot is completed, connect a workstation to eth0 port. Configure the workstation's interface as:
+
+* IP address: 192.168.1.100
+* Subnet mask: 255.255.255.0
+* Gateway: 192.168.1.1
+
+Next, open a browser to 192.168.1.1 and enter the credentials:
+
+* user: ubnt
+* password: ubnt
+
+###Firmware Upgrade
+
+After login, note the version of the installed firmware shown in the upper-left corner next to the EdgeMAX logo. Assuming you don't have the most current firmware:
+
+1. Select the "System" tab or button found in the lower-left corner
+1. Scroll towards the bottom to "Upgrade System Image"
+1. Select "Upload a file"
+1. Browse to the location you saved the firmware file
+1. Wait, briefly, for the file to upload
+1. Select reboot when prompted
+1. login and verify the firmware version
+
+###Wizard
+
+To create a base configuration, lets use the Wizard. Select the Wizards tab found in the upper-right corner. Then select either "WAN+2LAN" or "WAN+2LAN2." I will be using the latter.
+
+1. Open a browser to 192.168.1.1 and enter credentials
+1. Internet port (eth0): accept the defaults
+1. LAN port (eth1): interface will be the next hope from the cluster's EdgeSwitch. My settings are  192.168.69.1/255.255.255.252
+1. Secondary LAN port (eth2): interface will be for an existing access switch. My settings are 192.168.22.254/255.255.255.0 with DHCP enabled
+1. User setup: advise creating a new admin user. It will replace user ubnt.
+1. Select "Apply"
+1. Read the dialogue and select "Apply Changes"
+1. Select "Reboot"
+1. Select "Yes, I'm sure"
+1. Move the workstation Ethernet cable to eth2
+1. Update the workstation interface to use DHCP
+
+###Basic Settings
+
+1. Connected to interface eth2 and using DHCP
+1. Open a browser to 192.168.22.254 and enter credentials
+1. Select the "System" tab or button found in the lower-left corner
+1. Update Host "Name," "Doman Name," "Time Zone," and "Name Server"
+1. Scroll down and select "Save" button found in the lower left corner 
+
+###DMZ VLAN Interfaces
+
+1. Select "Dashboard" tab
+1. Select "Add Interface" button
+1. Select "Add VLAN"
+1. VLAN ID: 201
+1. Interface: eth1
+1. Description: dmz1
+1. Address: 192.168.201.254/24
+1. Select "Save"
+1. Note the creation of eth1.201
+1. Select "Add VLAN"
+1. VLAN ID: 211
+1. Interface: eth1
+1. Description: dmz2
+1. Address: 192.168.211.254/24
+1. Select "Save"
+1. Note the creation of eth1.211
+
+###Static Routes
+Create static routes for the EdgeSwitch VLAN gateways.
+
+1. Select "Routing" tab
+1. Select "Add Static Route" button
+1. Select Route Type: Gateway
+1. Destination network: 192.168.101.0/24
+1. Next hop address: 192.168.69.2
+1. Select "Save" button
+1. Repeat the above for 192.168.121.0/24 and 192.168.131.0/24 with next hop 192.168.69.2.
+
+###Backup Configuration
+
+1. Select the "System" tab or button found in the lower-left corner
+1. Back up config: select Download button
+1. Backup done!
 
 ##Next
 Next article in the series is [Storage Host Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Host-Build-with-FreeNAS-9.3). 
