@@ -84,6 +84,7 @@ After login, note the version of the installed firmware show in the upper-left c
 1. Note that there may be a brief pause, less than ten seconds, where HTTP is not responsive.
 
 **SSH**
+
 Assumption is you will be using SSH to manage the switch.
 
 1. Select "System" tab
