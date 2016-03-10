@@ -81,6 +81,7 @@ After login, note the version of the installed firmware show in the upper-left c
 1. After a brief wait, the "Certificate Status" will change to "Present"
 1. Update "HTTPS Admin Mode" from Disable to Enable
 1. Select "Submit"
+1. Note that there may be a brief pause, less than ten seconds, where HTTP is not responsive.
 
 **SSH**
 Assumption is you will be using SSH to manage the switch.
@@ -112,7 +113,7 @@ Assumption is you will be using SSH to manage the switch.
 1. Verify or select "Enable" for "SSH Admin Mode"
 1. Select "Submit" button
 1. Select "Save Configuration" in the upper-right corner
-1. Count to 10 slowly
+1. Wait ten seconds, then
 1. Update the browser from HTTP to HTTPS and login using the new credentials you created
 
 ###System IPv4
@@ -121,12 +122,11 @@ Assumption is you will be using SSH to manage the switch.
 1. Select "Connectivity"
 1. Select "IPv4" tab
 1. Network Configuration Protocol: "None"
-1. IP Address: 192.168.11.253
+1. IP Address: 192.168.11.254
 1. Subnet Mask: 255.255.255.0
-1. Gateway: 192.168.11.254
 1. Select "Submit" button
 1. Update workstation interface as show below
-1. Change browser IP address from 192.168.1.2 to 192.168.11.253 and login to continue
+1. Change browser IP address from 192.168.1.2 to 192.168.11.254 and login to continue
 1. Select "Save Configuration" in the upper-right corner
 1. Select "Save" button
 1. Select "OK"
@@ -173,6 +173,12 @@ Assumption is you will be using SSH to manage the switch.
 1. For "VLAN0211" select "T" (tagged) for port 1 and ports 13 through and including 16
 1. Select "Submit" button
 
+**Excluding VLAN**
+
+To prevent access to the management VLAN, exclude it on unnecessary ports.
+
+1. For "default" or VLAN 1 select "E" (exclude) for ports 2 through and including 10 and ports 13 through and including 16
+
 Results with
 
 ![VLAN Wizard](https://cloud.githubusercontent.com/assets/7966126/13560602/0f28c4b2-e3d6-11e5-93e8-7d2963ac74c9.jpg)
@@ -199,7 +205,39 @@ Trusted VLANs are 101, 121, and 131 and untrusted VLANs are 201 and 211.
 1. Repeat the steps above for VLANs 121 and 131
 1. Done
 
+###PVID
+There are cases where you will be connecting to a switch port and want untagged traffic to not default to VLAN 1. In my case, I have connected devices that either do not support tagging or for convenience.
+
+1. Select "Switching" tab
+1. Select "VLAN"
+1. Select "Port Summary" tab
+1. Select ports 0/2 to 0/10
+1. Select "Edit" button
+1. Port VLAN ID: 101
+1. Select "Submit" button
+
+In addition, you may want to limit frames to tagged frames.
+
+1. Select ports 0/13 to 0/16
+1. Select "Edit" button
+1. Acceptable Frame Type: Only Tagged
+1. Select "Submit" button
+
 ##Routing IP Interface
+
+Assign interface for connection to EdgeRouter
+
+1. Select "Routing"
+1. Select "IP"
+1. Select "Interface Configuration"
+1. Interface: 0/1
+1. Routing Mode: Enable
+1. IP Address Configuration Method: Manual
+1. IP Address: 192.168.69.2
+1. Subnet Mask: 255.255.255.252
+1. Select "Submit"
+
+##VLAN Routing IP Interfaces
 
 1. Select "Routing"
 1. Select "IP"
@@ -231,15 +269,71 @@ Use Switching > VLAN > "Port Summary" and "Switchport Summary" to place restrict
 
 ###Test VLAN Routing
 
-1. Select "System" tab
-1. Select "Utilities"
-1. Select "Ping" tab
-1. Host Name or IP Address: 192.168.101.254
-1. Source: None
-1. Select "Start"
-1. Repeat for 192.168.121.254 and 192.168.131.254
+**Test #1**
+
+Test untagged connection on VLAN 101 for ports 2 - 10
+
+1. Connect workstation to any port between 2 and 10
+1. Update network interface to use IP address/subnet mask, 192.168.101.100/255.255.255.0 and gateway 192.168.101.254
+1. From the cmd prompt or bash shell, ping 192.168.101.254
+1. Success!
+1. From the cmd prompt or bash shell, ping 192.168.69.2
+1. Expected outcome is success
+
+**Test #2**
+
+Test tagged connection on VLAN 101 for ports 2 - 10
+
+1. Update the network interface to tag using vlan "101" 
+1. From the cmd prompt or bash shell, ping 192.168.101.254
+1. Success!
+1. From the cmd prompt or bash shell, ping 192.168.69.2
+1. Expected outcome is success
+
+***
+**Note**
+
+VLAN tagging on a workstation interface is generally supported by current network interface cards. Configuration will differ based on the operating system. For Linux use the interface configuration file that may be found /etc/sysconfig/network-scripts. For Windows select "Network and Internet" within the "Control Panel," properties for the connection, select "Configure" for the device, "Advanced" tab, then update the value for "VLAN" from 0 to 101.
+***
+
+
+**Test #3**
+
+Test tagged connection on VLAN 101 for ports 13 - 16
+
+1. Connect workstation to any port between 13 and 16
+1. Repeat **Test #2**
+1. Expected outcome is success
+
+**Test #4**
+
+Test untagged connection on VLAN 101 for ports 13 - 16
+
+1. Update workstation interface to not use VLAN tagging.
+1. Repeat **Test #1#**
+1. Expected outcome is failure
+
+**Test #5**
+
+Test tagged connection on VLAN 121 for ports 13 - 16
+
+1. Update network interface to use IP address/subnet mask, 192.168.121.100/255.255.255.0 and gateway 192.168.121.254
+1. From the cmd prompt or bash shell, ping 192.168.121.254
+1. From the cmd prompt or bash shell, ping 192.168.101.254
+1. From the cmd prompt or bash shell, ping 192.168.131.254
+1. Success!
+1. From the cmd prompt or bash shell, ping 192.168.69.2
+1. Expected outcome is success
+
+***
+**Note**
 
 VLANs 201 and 211 will fail until an interface is created on the EdgeRouter.
+***
+
+Results with
+
+insert image here
 
 ###Save Configuration
 
