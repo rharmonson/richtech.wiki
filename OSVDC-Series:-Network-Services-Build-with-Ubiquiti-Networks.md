@@ -310,7 +310,7 @@ Test tagged connection on VLAN 101 for ports 13 - 16
 Test untagged connection on VLAN 101 for ports 13 - 16
 
 1. Update workstation interface to not use VLAN tagging.
-1. Repeat **Test #1#**
+1. Repeat **Test #1**
 1. Expected outcome is failure
 
 **Test #5**
