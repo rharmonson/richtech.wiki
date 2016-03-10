@@ -263,7 +263,7 @@ Assign interface for connection to EdgeRouter
 ***
 **Note**
 
-Use Switching > VLAN > "Port Summary" and "Switchport Summary" to place restrictions on the VLAN traffic.
+Need to document the creation of the static default route. Oops.
 ***
 
 ###Test VLAN Routing
