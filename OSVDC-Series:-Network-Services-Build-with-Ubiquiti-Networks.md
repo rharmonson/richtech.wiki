@@ -461,7 +461,9 @@ Results with
 1. Backup done!
 
 ##Testing
-At this point, I would recommend using a combination of the EdgeSwitch ping utility found at System > Utilities > Ping and the EdgeRouter's "Toolbox" found in the upper-right corner. In addition, connect your workstation to test tagged and untagged traffic. Remember! On the EdgeSwitch, VLAN gateways will not be active or in an up state until you connect to a physical port using the gateway.
+Before testing, connect a cable from EdgeSwitch interface 1 to EdgeRouter interface 1. Next, I would recommend using a combination of the EdgeSwitch ping utility found at System > Utilities > Ping and the EdgeRouter's "Toolbox" found in the upper-right corner. In addition, connect your workstation to test tagged and untagged traffic.
+
+Remember! On the EdgeSwitch, VLAN interfaces 4/0, 4/1, and 4/2 will not be active or in an up state until you connect to a physical port that uses the interface.
 
 ##Next
 Next article in the series is [Storage Host Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Host-Build-with-FreeNAS-9.3). 
