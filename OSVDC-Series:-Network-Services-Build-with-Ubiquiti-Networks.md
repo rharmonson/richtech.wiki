@@ -11,7 +11,7 @@ Return for updates!
 
 ***
 
-![Network Service with Ubiquiti Networks](https://cloud.githubusercontent.com/assets/7966126/13660702/4ccd1724-e641-11e5-82d0-ba85e504685d.jpg)
+![Network Service with Ubiquiti Networks](https://cloud.githubusercontent.com/assets/7966126/13675962/b670b81e-e698-11e5-9e79-879b55500136.jpg)
 
 ##EdgeSwitch
 
@@ -443,6 +443,10 @@ Create static routes for the EdgeSwitch VLAN gateways.
 1. Next hop address: 192.168.69.2
 1. Select "Save" button
 1. Repeat the above for 192.168.121.0/24 and 192.168.131.0/24 with next hop 192.168.69.2.
+
+Results with
+
+![routes](https://cloud.githubusercontent.com/assets/7966126/13675915/8b94af1a-e698-11e5-8f55-cc115f8cf4d7.jpg)
 
 ###Backup Configuration
 
