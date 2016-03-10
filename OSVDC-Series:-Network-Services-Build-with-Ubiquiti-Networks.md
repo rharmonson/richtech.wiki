@@ -260,12 +260,6 @@ Assign interface for connection to EdgeRouter
 
 ![VLAN Routes](https://cloud.githubusercontent.com/assets/7966126/13660705/580f90f8-e641-11e5-9c9d-80449954de45.jpg)
 
-***
-**Note**
-
-Need to document the creation of the static default route. Oops.
-***
-
 ###Test VLAN Routing
 
 **Test #1**
@@ -333,6 +327,18 @@ VLANs 201 and 211 will fail until an interface is created on the EdgeRouter.
 Results with
 
 ![ping test](https://cloud.githubusercontent.com/assets/7966126/13660746/a6db3f3e-e641-11e5-80da-01bfd9d7b906.jpg)
+
+###Default Route
+
+In preparation for configuring the EdgeRouter, create a default route for the EdgeSwitch to the EdgeRouter.
+
+1. Select "Routing" tab
+1. Select "Router"
+1. Select "Configured Routes" tab
+1. Select "Add" button
+1. Route Type: Default
+1. Next Hop IP Address: 192.168.69.1
+1. Select "Submit" button
 
 ###Save Configuration
 
