@@ -11,7 +11,7 @@ Return for updates!
 
 ***
 
-![Network Service with Ubiquiti Networks](https://cloud.githubusercontent.com/assets/7966126/13560598/f81ad2b0-e3d5-11e5-8dcf-b8c0effa81d9.jpg)
+![Network Service with Ubiquiti Networks](https://cloud.githubusercontent.com/assets/7966126/13660702/4ccd1724-e641-11e5-82d0-ba85e504685d.jpg)
 
 ##EdgeSwitch
 
@@ -181,7 +181,7 @@ To prevent access to the management VLAN, exclude it on unnecessary ports.
 
 Results with
 
-![VLAN Wizard](https://cloud.githubusercontent.com/assets/7966126/13560602/0f28c4b2-e3d6-11e5-93e8-7d2963ac74c9.jpg)
+![VLAN Wizard](https://cloud.githubusercontent.com/assets/7966126/13660703/53003e32-e641-11e5-9ea6-1d38de524834.jpg)
 
 ***
 **Note**
@@ -259,7 +259,7 @@ Assign interface for connection to EdgeRouter
 1. Routing Mode: Enable
 1. Select "Submit"
 
-![VLAN Routes](https://cloud.githubusercontent.com/assets/7966126/13560603/133503cc-e3d6-11e5-8c24-2fbb9c1c10c3.jpg)
+![VLAN Routes](https://cloud.githubusercontent.com/assets/7966126/13660705/580f90f8-e641-11e5-9c9d-80449954de45.jpg)
 
 ***
 **Note**
@@ -333,7 +333,7 @@ VLANs 201 and 211 will fail until an interface is created on the EdgeRouter.
 
 Results with
 
-insert image here
+![ping test](https://cloud.githubusercontent.com/assets/7966126/13660746/a6db3f3e-e641-11e5-80da-01bfd9d7b906.jpg)
 
 ###Save Configuration
 
