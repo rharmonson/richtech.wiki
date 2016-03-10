@@ -273,6 +273,12 @@ Test untagged connection on VLAN 101 for ports 2 - 10
 1. From the cmd prompt or bash shell, ping 192.168.69.2
 1. Expected outcome is success
 
+***
+**Warning**
+
+Before proceeding, connect a device to one of the ports 13 - 16. Otherwise, the VLAN interface (gateway) will be "inactive" and attempts to ping x.x.x.254 will fail. You can review the current status of interfaces using Routing > IP > Interface Summary.
+***
+
 **Test #2**
 
 Test tagged connection on VLAN 101 for ports 2 - 10
@@ -453,6 +459,9 @@ Results with
 1. Select the "System" tab or button found in the lower-left corner
 1. Back up config: select Download button
 1. Backup done!
+
+##Testing
+At this point, I would recommend using a combination of the EdgeSwitch ping utility found at System > Utilities > Ping and the EdgeRouter's "Toolbox" found in the upper-right corner. In addition, connect your workstation to test tagged and untagged traffic. Remember! On the EdgeSwitch, VLAN gateways will not be active or in an up state until you connect to a physical port using the gateway.
 
 ##Next
 Next article in the series is [Storage Host Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Host-Build-with-FreeNAS-9.3). 
