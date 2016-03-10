@@ -165,12 +165,11 @@ Assumption is you will be using SSH to manage the switch.
 
 **Assign VLANs**
 
-1. For the section "Trunk Port" select port 1
-1. For "VLAN0101" select "T" (tagged) for ports 1 through and including 10 and ports 13 through and including 16
-1. For "VLAN0121" select "T" (tagged) for port 1 and ports 13 through and including 16
-1. For "VLAN0131" select "T" (tagged) for port 1 and ports 13 through and including 16
-1. For "VLAN0201" select "T" (tagged) for port 1 and ports 13 through and including 16
-1. For "VLAN0211" select "T" (tagged) for port 1 and ports 13 through and including 16
+1. For "VLAN0101" select "T" (tagged) for ports 2 through and including 10 and ports 13 through and including 16
+1. For "VLAN0121" select "T" (tagged) for ports 13 through and including 16
+1. For "VLAN0131" select "T" (tagged) for ports 13 through and including 16
+1. For "VLAN0201" select "T" (tagged) for ports 13 through and including 16
+1. For "VLAN0211" select "T" (tagged) for ports 13 through and including 16
 1. Select "Submit" button
 
 **Excluding VLAN**
