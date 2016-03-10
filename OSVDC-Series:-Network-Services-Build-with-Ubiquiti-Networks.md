@@ -3,8 +3,7 @@
 Article 5 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ***
-February 27, 2016
-
+March 9, 2016
 **Series authoring in-progess**
 
 Return for updates!
@@ -353,6 +352,8 @@ Advisable to export the configuration as a restore point.
 1. Select "Begin Transfer"
 1. Specify save location then select "Close"
 
+##EdgeRouter
+to be continued..
 
 ##Next
 Next article in the series is [Storage Host Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Host-Build-with-FreeNAS-9.3). 
