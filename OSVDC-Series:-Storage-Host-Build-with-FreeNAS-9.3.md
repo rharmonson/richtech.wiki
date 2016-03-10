@@ -11,7 +11,7 @@ Return for updates!
 ***
 
 ##Prerequisites
-An internet connection and connectivity from a workstation or laptop to the Storage host is necessary to complete the steps in this article. Connect one ethernet cable from a 1 Gb interface from the system board to the network switch. You do not need to have your *finished* network solution in place. We will integrate all the pieces prior to the installation of oVirt.
+An internet connection and connectivity from a workstation to the Storage host is necessary to complete the steps in this article. Connect one ethernet cable from a 1 Gb interface from the system board to the network switch.
 
 ##Assemble Hardware
 
