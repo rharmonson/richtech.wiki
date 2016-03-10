@@ -321,7 +321,7 @@ Test tagged connection on VLAN 121 for ports 13 - 16
 ***
 **Note**
 
-VLANs 201 and 211 will fail until an interface is created on the EdgeRouter.
+VLANs 201 and 211 will fail until interfaces are created on the EdgeRouter.
 ***
 
 Results with
