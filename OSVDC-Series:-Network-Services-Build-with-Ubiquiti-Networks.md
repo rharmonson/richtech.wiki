@@ -310,13 +310,14 @@ Test untagged connection on VLAN 101 for ports 13 - 16
 
 Test tagged connection on VLAN 121 for ports 13 - 16
 
-1. Update network interface to use IP address/subnet mask, 192.168.121.100/255.255.255.0 and gateway 192.168.121.254
+1. Update network interface to use IP address/subnet mask, 192.168.121.100/255.255.255.0, gateway 192.168.121.254, and VLAN tag 121
 1. From the cmd prompt or bash shell, ping 192.168.121.254
 1. From the cmd prompt or bash shell, ping 192.168.101.254
 1. From the cmd prompt or bash shell, ping 192.168.131.254
 1. Success!
 1. From the cmd prompt or bash shell, ping 192.168.69.2
 1. Expected outcome is success
+1. Repeat test for VLAN 131 using IP address/subnet mask, 192.168.131.100/255.255.255.0, gateway 192.168.131.254, and VLAN tag 131
 
 ***
 **Note**
