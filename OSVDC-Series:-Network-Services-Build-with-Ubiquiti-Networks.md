@@ -174,12 +174,6 @@ Assumption is you will be using SSH to manage the switch.
 1. For "VLAN0211" select "T" (tagged) for ports 13 through and including 16
 1. Select "Submit" button
 
-**Excluding VLAN**
-
-To prevent access to the management VLAN, exclude it on unnecessary ports.
-
-1. For "default" or VLAN 1 select "E" (exclude) for ports 2 through and including 10 and ports 13 through and including 16
-
 Results with
 
 ![VLAN Wizard](https://cloud.githubusercontent.com/assets/7966126/13706890/f36c8a36-e75b-11e5-86c1-fdfb52b428a6.jpg)
