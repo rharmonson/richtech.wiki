@@ -207,7 +207,6 @@ Trusted VLANs are 101, 121, and 131 and untrusted VLANs are 201 and 211.
 1. Done
 
 ###PVID
-There are cases where you will be connecting to a switch port and want untagged traffic to not default to VLAN 1. In my case, I have connected devices that either do not support tagging or for convenience.
 
 1. Select "Switching" tab
 1. Select "VLAN"
@@ -223,6 +222,16 @@ In addition, you may want to limit frames to tagged frames.
 1. Select "Edit" button
 1. Acceptable Frame Type: Only Tagged
 1. Select "Submit" button
+
+##Access VLAN ID
+
+1. Select "Switching" tab
+1. Select "VLAN"
+1. Select "Switchport Summary"
+1. Select interface 0/2 through 0/10
+1. Select "Access"
+1. Access VLAN ID: 101
+1. Select "Submit"
 
 ##Routing IP Interface
 
