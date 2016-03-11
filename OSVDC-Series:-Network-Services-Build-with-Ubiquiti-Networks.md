@@ -166,7 +166,8 @@ Assumption is you will be using SSH to manage the switch.
 
 **Assign VLANs**
 
-1. For "VLAN0101" select "T" (tagged) for ports 2 through and including 10 and ports 13 through and including 16
+1. For "default" select "E" (exclude) for ports 2 through and including 10
+1. For "VLAN0101" select "U" (untagged) for ports 2 through and including 10 and "T" (tagged) for ports 13 through and including 16
 1. For "VLAN0121" select "T" (tagged) for ports 13 through and including 16
 1. For "VLAN0131" select "T" (tagged) for ports 13 through and including 16
 1. For "VLAN0201" select "T" (tagged) for ports 13 through and including 16
@@ -181,7 +182,7 @@ To prevent access to the management VLAN, exclude it on unnecessary ports.
 
 Results with
 
-![VLAN Wizard](https://cloud.githubusercontent.com/assets/7966126/13660703/53003e32-e641-11e5-9ea6-1d38de524834.jpg)
+![VLAN Wizard](https://cloud.githubusercontent.com/assets/7966126/13706890/f36c8a36-e75b-11e5-86c1-fdfb52b428a6.jpg)
 
 ***
 **Note**
