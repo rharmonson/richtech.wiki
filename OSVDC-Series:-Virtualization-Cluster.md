@@ -89,7 +89,7 @@ The theme of this series is "Open Source" but if you have a managed small busine
 
 * Ubiquiti Networks' EdgeSwtich
 
-Ubiquiti Network's switch models have 5, 8, 16, 24, and 48 ports and range in price from $85 to $800. Its network OS is not open source, but is based on a fork of Vyatta. Vyatta **was** a open source community Network OS.
+Ubiquiti Network's switch models have 5, 8, 16, 24, and 48 ports and range in price from $85 to $800. Its network OS is not open source, but is based on a fork of Vyatta. Vyatta **was** an open source community Network OS.
 
 ###Router
 
