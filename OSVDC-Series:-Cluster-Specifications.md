@@ -162,7 +162,7 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 
 | Description | Ports | Notes |
 | ----- | ----- | ----- |
-| Trunk | 1 | to router eth1
+| Default Route | 1 | to router eth1
 | Infrastructure | 3 - 12 | including IPMI |
 | Virtual Machines | 13 - 16 | all VM traffic |
 
