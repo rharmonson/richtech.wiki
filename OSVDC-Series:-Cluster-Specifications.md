@@ -171,16 +171,16 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 | Host | Desc | Network | IP Addr | No. Inf | Notes |
 | ----- | ----- | ----- | ----- | ----- | ----- |
 |  |  |  |  |  |
-| nasv | Storage host | mgmt | 192.168.101.10 | 2 | default route |
+| nasv | Storage host | infra | 192.168.101.10 | 2 | default route |
 | nasv | | sto1 | 192.168.111.1 | 1 | h2h nas |
 | nasv | | sto2 | 192.168.112.1 | 1 | h2h nas |
-| node1 | Compute host | mgmt | 192.168.101.11 | 2 |  |
+| node1 | Compute host | infra | 192.168.101.11 | 2 |  |
 | node1 | | sto1 | 192.168.111.2 | 1 | h2h nas |
-| node2 | Compute host | mgmt | 192.168.101.12 | 2 |  |
+| node2 | Compute host | infra | 192.168.101.12 | 2 |  |
 | node2 | | sto2 | 192.168.112.2 | 1 | h2h nas |
-| eng1 | Management host | mgmt | 192.168.101.21 | 1 | vm |
-| ifw | Router | mgmt | 192.168.1.254 | 1 | eth1 |
-| csw | Switch | mgmt | 192.168.1.253 | 1 | eth0 |
+| eng1 | VM Mgmt host | infra | 192.168.101.21 | 1 | vm |
+| ifw | Router | infra | 192.168.69.1 | 1 | eth1 |
+| csw | Switch | infra | 192.168.69.2 | 1 | eth1 |
 
 
 
