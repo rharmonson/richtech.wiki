@@ -68,7 +68,7 @@ For a single cluster containing two Compute hosts, you could make a case that ce
 
 * oVirt Engine
 
-There are many options to managing the KVM hypervisor, but using oVirt Engine is really the most logical choice with oVirt Compute hosts.
+There are many options for managing the KVM hypervisor, but using oVirt Engine is really the most logical choice with oVirt Compute hosts.
 
 ##Networking Services
 
