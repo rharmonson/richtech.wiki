@@ -2,7 +2,7 @@
 Article 7 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ***
-February 27, 2016
+March 16, 2016
 
 **Series authoring in-progess**
 
@@ -11,16 +11,14 @@ Return for updates!
 ***
 
 ##Prerequisites
-An internet connection and connectivity from a workstation to the Compute host is necessary to complete the steps in this article. Connect one ethernet cable from a 1 Gb interface from the system board to the network switch that is a member of VLAN 101.
+An internet connection and connectivity from a workstation to the Compute host is necessary to complete the steps in this article.
 
 ##Assemble Hardware
 
+If you have no or little experience in assembling computer components, please review the following for help. Youtube is an excellent resource, too. Prevention of ESD is *very* important!
 
-##Update System Board BIOS (firmware)
-
-
-##Update IPMI Firmware
-
+* [ElectroStatic Discharge](http://www.computerhope.com/esd.htm)
+* [Lifehacker's How to Build a Computer](http://lifehacker.com/5827491/how-to-build-a-computer-from-scratch-lesson-3-building-the-computer)
 
 ##Burn-in
 
