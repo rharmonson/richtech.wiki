@@ -83,9 +83,9 @@ Configure IPMI using BIOS:
 1. Power-on or reboot the system
 1. Select the DEL key at the Supermicro splash screen to enter the system BIOS
 1. Select the IPMI menu
-1. Enter the IP address
-1. Enter the subnet mask
-1. Enter the default gateway
+1. Enter the IP address, 192.168.101.1
+1. Enter the subnet mask, 255.255.255.0
+1. Enter the default gateway, 192.168.101.254
 1. Select F4 to save and reboot
 
 ***
@@ -98,7 +98,7 @@ Using IPMI's Remote Control requires the use of a share to mount an installation
 
 To complete an operating system installation using IPMI:
 
-1. Login to IPMI; https://ip_address, e.g. 192.168.1.20, using user ADMIN, password ADMIN. Case sensitive!
+1. Login to IPMI; https://ip_address, e.g. 192.168.1.1, using user ADMIN, password ADMIN. Case sensitive!
 1. Mount installation image; select "Virtual Media," "CD-ROM Image" and specify host, path to image, credentials, then click "Mount" (See Example below)
 1. Open remote control; select "Remote Control," "Console Redirection", then "Launch Console" (Java)
 1. Restart server; select "Remote Control," "Power Control," then "Power Cycle Server"
