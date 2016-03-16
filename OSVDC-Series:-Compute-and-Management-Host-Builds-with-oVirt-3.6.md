@@ -51,27 +51,27 @@ It is a good idea to leave the assembled system running for a day or two to burn
 
 I am using Centos 7 build 1511 which is equivalent to RHEL 7.2. The most current release and checksums can be found here:
 
-* https://www.centos.org/download/
+https://www.centos.org/download/
 
 Release 1511 at this time is here:
 
-* http://isoredirect.centos.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1511.iso
+http://isoredirect.centos.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1511.iso
 
 Documentation and help are found on CentOS wiki and forums:
 
 **Wiki**
 
-* https://wiki.centos.org/
+https://wiki.centos.org/
 
 **Forum**
 
-* https://www.centos.org/forums/
+https://www.centos.org/forums/
 
 ##Install & Update CentOS
 
 Please use my guide found at the URL below for the initial installation and configuration of CentOS 7.
 
-* https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-x86_64-Base-Installation-Guide
+https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-x86_64-Base-Installation-Guide
 
 You can install CentOS using a CD, USB flash drive, or Supermicro's [BMC/IPMI](ftp://ftp.supermicro.com/CDR-0010_2.10_IPMI_Server_Managment/Manuals/Installation_20.pdf). I will be using IPMI.
 
@@ -93,7 +93,7 @@ Configure IPMI using BIOS:
 ***
 *IPMI User Manual*
 
-* ftp://ftp.supermicro.com/utility/IPMIView/IPMIView20.pdf
+ftp://ftp.supermicro.com/utility/IPMIView/IPMIView20.pdf
 ***
 
 Using IPMI's Remote Control requires the use of a share to mount an installation ISO.
@@ -125,7 +125,7 @@ Assumption: You are using a windows workstation. If so, you are not permitted to
 
 Access to BMC/IPMI like all privileged services should be carefully restricted. Firewall dependencies and best practices per Supermicro for BMC/IPMI are found here:
 
-* http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pdf
+http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pdf
 ***
 
 ##Install oVirt 3.6 Repository
