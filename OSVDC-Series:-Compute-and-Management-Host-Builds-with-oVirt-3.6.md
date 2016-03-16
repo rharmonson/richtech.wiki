@@ -20,13 +20,113 @@ If you have no or little experience in assembling computer components, please re
 * [ElectroStatic Discharge](http://www.computerhope.com/esd.htm)
 * [Lifehacker's How to Build a Computer](http://lifehacker.com/5827491/how-to-build-a-computer-from-scratch-lesson-3-building-the-computer)
 
+##Update System Board BIOS (firmware)
+
+Per Supermicro's website, flashing or upgrading the system board voids the warranty! If you do not have the most current BIOS, download the BIOS update here:
+
+http://www.supermicro.com/products/motherboard/Xeon/C220/X10SLL_-F.cfm
+
+* Select "Update Your BIOS"
+
+After download, open the archive and read and follow the instructions carefully.
+
+##Update "BMC/IPMI Firmware"
+
+Update the BMC/IPMI firmware if you do not have the current by downloading the archive from here:
+
+http://www.supermicro.com/products/motherboard/Xeon/C220/X10SLL_-F.cfm
+
+* Select "BMC/IPMI Firmware"
+
+After download, open the archive and read and follow the instructions carefully.
+
+While you are waiting for the firmware to be updated, consider reading [Best Practices BMC Security](http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pdf).
+
 ##Burn-in
+
+It is a good idea to leave the assembled system running for a day or two to burn-in. You can, also, use software to stress test the system but I have not found a suitable solution that does not require installing an operating system first. At a later date I may explore [Phoronix Test Suite](http://www.phoronix-test-suite.com/). It looks to have potential.
 
 
 ##Obtain CentOS
 
+I am using Centos 7 build 1511 which is equivalent to RHEL 7.2. The most current release and checksums can be found here:
+
+https://www.centos.org/download/
+
+Release 1511 at this time is here:
+
+http://isoredirect.centos.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1511.iso
+
+Documentation and help is found on CentOS wiki and forums:
+
+**Wiki**
+
+https://wiki.centos.org/
+
+**Forum**
+
+https://www.centos.org/forums/
 
 ##Install & Update CentOS
+
+Please use my guide found at the URL below for the initial installation and configuration of CentOS 7.
+
+https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-x86_64-Base-Installation-Guide
+
+You can install CentOS using a CD, USB flash drive, or Supermicro's [BMC/IPMI](ftp://ftp.supermicro.com/CDR-0010_2.10_IPMI_Server_Managment/Manuals/Installation_20.pdf). I will be using IPMI.
+
+###BMC/IPMI
+
+Using the Intelligent Platform Management Interface (IPMI) is not the easiest nor faster method to install an operating system. However, once it is setup and working, IPMI, provides out-of-band management via redirected consoles (KVM) and devices even when the operating system faults or services like SSH or RDP are unavailable.
+
+Configure IPMI using BIOS:
+
+1. Connect an ethernet cable to the dedicated network interface
+1. Power-on or reboot the system
+1. Select the DEL key at the Supermicro splash screen to enter the system BIOS
+1. Select the IPMI menu
+1. Enter the IP address, 192.168.101.2
+1. Enter the subnet mask, 255.255.255.0
+1. Enter the default gateway, 192.168.101.254
+1. Select F4 to save and reboot
+
+***
+*IPMI User Manual*
+
+ftp://ftp.supermicro.com/utility/IPMIView/IPMIView20.pdf
+***
+
+Using IPMI's Remote Control requires the use of a share to mount an installation ISO.
+
+To complete an operating system installation using IPMI:
+
+1. Login to IPMI; https://ip_address, e.g. 192.168.101.2, using user ADMIN, password ADMIN. Case sensitive!
+1. Mount installation image; select "Virtual Media," "CD-ROM Image" and specify host, path to image, credentials, then click "Mount" (See Example below)
+1. Open remote control; select "Remote Control," "Console Redirection", then "Launch Console" (Java)
+1. Restart server; select "Remote Control," "Power Control," then "Power Cycle Server"
+1. At the Supermicro splash screen, select F11 to display boot device menu"
+1. Select virtual CDROM (ATEN Virtual CDROM YS0J)
+1. Install operating system
+1. Umount installation image; select "Virtual Media," "CD-ROM Image," then click "Unmount"
+1. Complete!
+
+***
+*Virtual Media Example*
+
+Assumption: You are using a windows workstation. If so, you are not permitted to browse to an ISO on the local file system but must use a CIFS or SMB share. Odd. Using windows, you can simply select a folder, right mouse click, and select "Share with." In the example below, I am using a CIFS share that permits guest read access. Otherwise, you will need to provide user credentials with the appropriate access.
+
+* Share host: 192.168.22.10
+* Path to image: \cifsshare\instmedia\isos\centos\7\1511\centos7min-1511.iso
+* User: guest
+* Password: (blank)
+
+***
+*Security Consideration*
+
+Access to BMC/IPMI like all privileged services should be carefully restricted. Firewall dependencies and best practices per Supermicro for BMC/IPMI are found here:
+
+http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pdf
+***
 
 ##Install oVirt 3.6 Repository
 
