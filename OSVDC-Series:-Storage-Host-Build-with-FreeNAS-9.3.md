@@ -11,7 +11,7 @@ Return for updates!
 ***
 
 ##Prerequisites
-An internet connection and connectivity from a workstation to the Storage host is necessary to complete the steps in this article. Connect one ethernet cable from a 1 Gb interface from the system board to the network switch that is a member of VLAN 101.
+An internet connection and connectivity from a workstation to the Storage host is necessary to complete the steps in this article.
 
 ##Assemble Hardware
 
