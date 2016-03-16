@@ -57,7 +57,7 @@ Release 1511 at this time is here:
 
 http://isoredirect.centos.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1511.iso
 
-Documentation and help is found on CentOS wiki and forums:
+Documentation and help are found on CentOS wiki and forums:
 
 **Wiki**
 
