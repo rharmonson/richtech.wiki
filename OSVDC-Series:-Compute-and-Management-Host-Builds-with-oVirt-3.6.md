@@ -69,7 +69,7 @@ https://www.centos.org/forums/
 
 ##Install & Update CentOS
 
-Please use my guide found at the URL below for the initial installation and configuration of CentOS 7.
+Please use my guide found at the URL below for the initial installation and configuration of CentOS 7. Note the setup of the EPEL repository in the guide is not a prerequisite and can be disregarded.
 
 https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-x86_64-Base-Installation-Guide
 
@@ -81,7 +81,7 @@ During installation, specify the following:
 1. Set your timezone
 1. Enable/disable security profile
 
-The above settings can be set or modified after OS installation.
+The above settings can be set or modified after OS installation. After installation and reboot, execute "yum update" before proceeding.
 
 You can install CentOS using a CD, USB flash drive, or Supermicro's [BMC/IPMI](ftp://ftp.supermicro.com/CDR-0010_2.10_IPMI_Server_Managment/Manuals/Installation_20.pdf). I will be using IPMI.
 
@@ -142,8 +142,11 @@ http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pd
 
 ##CentOS Configuration
 
+After installation and updating the base operating system, we have a number of tasks to complete prior to installing and configuring oVirt.
 
-##Install oVirt 3.6 Repository
+##oVirt 3.6
+
+x
 
 ##Next
 Next article in the series is [x](x). 
