@@ -152,14 +152,14 @@ Prior to disabling NetworkManager we are going to use the 'nmtui' to configure t
 1. Select "Edit a connection"
 1. Select the interface. Mine is enp1s0f4
 1. Select "Show" for IPv$ Configuration
-1. Select and change from <Automatic> to <Manual>
+1. Select and change from "Automatic" to "Manual"
 1. Addresses: 192.168.111.2/30
 1. Never use this network for the default route: X
-1. Select <OK>
+1. Select "OK"
 1. Execute nmtui
 1. Select the interface
-1. Select <Activate>
-1. Select <Quit>
+1. Select "Activate"
+1. Select "Quit"
 
 Review the result by execute "cat /etc/sysconfig/network-scripts/ifcfg-enp1s0f4 <-- or your NIC label. Ping the next hop, 192.168.111.1, to verify its working.
 
@@ -189,7 +189,6 @@ Disable until reboot
 Execute the following to install the oVirt Yum Repo
 
 1. # yum install -y http://resources.ovirt.org/pub/yumrepo/ovirt-release36.rpm
-
 
 ##Next
 Next article in the series is [x](x). 
