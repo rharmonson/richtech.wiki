@@ -184,11 +184,32 @@ Disable until reboot
 
 ##oVirt 3.6
 
+Before beginning, you may want to take out some time to review the section below titled <i>References</i>. It is not a requirement, but may be useful to bookmark them for reading later.
+
 ###oVirt Repository
 
 Execute the following to install the oVirt Yum Repo
 
 1. # yum install -y http://resources.ovirt.org/pub/yumrepo/ovirt-release36.rpm
+
+##References
+
+###oVirt References
+
+http://www.ovirt.org/Architecture
+http://www.ovirt.org/Quick_Start_Guide
+http://www.ovirt.org/Features/Self_Hosted_Engine
+http://www.ovirt.org/Hosted_Engine_Console
+http://community.redhat.com/blog/2014/10/up-and-running-with-ovirt-3-5/
+http://community.redhat.com/blog/2014/11/up-and-running-with-ovirt-3-5-part-two/
+
+###RHEL 7 General Storage Administration Guide
+
+https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/pdf/Storage_Administration_Guide/Red_Hat_Enterprise_Linux-7-Storage_Administration_Guide-en-US.pdf
+
+###RHEL 7 Networking Guide
+
+https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/pdf/Networking_Guide/Red_Hat_Enterprise_Linux-7-Networking_Guide-en-US.pdf
 
 ##Next
 Next article in the series is [x](x). 
