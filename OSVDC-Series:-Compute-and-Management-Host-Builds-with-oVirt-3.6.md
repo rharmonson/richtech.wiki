@@ -84,10 +84,12 @@ Configure IPMI using BIOS:
 1. Connect an ethernet cable to the dedicated network interface
 1. Power-on or reboot the system
 1. Select the DEL key at the Supermicro splash screen to enter the system BIOS
-1. Select the IPMI menu
-1. Enter the IP address, 192.168.101.2
-1. Enter the subnet mask, 255.255.255.0
-1. Enter the default gateway, 192.168.101.254
+1. Select the "IPMI" menu
+1. Select "BMC Network Configuration"
+1. Select "Update IPMI LAN Configuration" to toggle No to Yes
+1. Enter the IP address 192.168.101.2
+1. Enter the subnet mask 255.255.255.0
+1. Enter the default gateway 192.168.101.254
 1. Select F4 to save and reboot
 
 ***
