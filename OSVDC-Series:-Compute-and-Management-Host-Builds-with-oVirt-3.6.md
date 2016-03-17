@@ -73,6 +73,16 @@ Please use my guide found at the URL below for the initial installation and conf
 
 https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-x86_64-Base-Installation-Guide
 
+During installation, specify the following:
+
+1. Host name: node1.yourdomain.local
+1. Configure the management interface IPv4 Settings: IP 192.168.101.11, mask 24, gateway 192.168.101.254, DNS 8.8.8.8
+1. Toggle network interface from Off to On
+1. Set your timezone
+1. Enable/disable security profile
+
+The above settings can be set or modified after OS installation.
+
 You can install CentOS using a CD, USB flash drive, or Supermicro's [BMC/IPMI](ftp://ftp.supermicro.com/CDR-0010_2.10_IPMI_Server_Managment/Manuals/Installation_20.pdf). I will be using IPMI.
 
 ###BMC/IPMI
@@ -129,6 +139,9 @@ Access to BMC/IPMI like all privileged services should be carefully restricted. 
 
 http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pdf
 ***
+
+##CentOS Configuration
+
 
 ##Install oVirt 3.6 Repository
 
