@@ -2,7 +2,7 @@
 Article 7 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ***
-March 16, 2016
+March 17, 2016
 
 **Series authoring in-progess**
 
@@ -81,7 +81,7 @@ During installation, specify the following:
 1. Set your timezone
 1. Enable/disable security profile
 
-The above settings can be set or modified after OS installation. After installation and reboot, execute "yum update" before proceeding.
+The above settings can be set or modified after OS installation. After installation and reboot, execute "yum update" and reboot, again, before proceeding.
 
 You can install CentOS using a CD, USB flash drive, or Supermicro's [BMC/IPMI](ftp://ftp.supermicro.com/CDR-0010_2.10_IPMI_Server_Managment/Manuals/Installation_20.pdf). I will be using IPMI.
 
@@ -142,7 +142,26 @@ http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pd
 
 ##CentOS Configuration
 
-After installation and updating the base operating system, we have a number of tasks to complete prior to installing and configuring oVirt.
+After installation and updating the base operating system, we have a number of tasks to complete prior to installing and configuring oVirt. To be blunt, the prerequisite are not clear nor concise. Documentation from the oVirt project, oVirt mailing lists, oVirt's developers, and third parties are often vague and ambiguous. Often they contradict each other. Essentially, I am sharing what I did, but in no way am I purporting that it is the 'one' or the 'right' way. For example, I kill a bunch of really useful security features which I personally find offensive. My suggestion is to get the cluster up and running, document your implementation, then re-enable the security services and test. Not ideal and time consuming, but necessary. In time the product and documentation will mature.
+
+**Firewall: Disable**
+
+1. # systemctl stop firewalld
+1. # systemctl disable firewalld 
+
+**NetworkManager: Disable**
+
+1. # systemctl stop NetworkManager
+1. # systemctl disable NetworkManager
+
+**SELinux: Disable**
+
+1. # cp /etc/selinux/config /etc/selinux/config.bak
+1. # sed -i s/SELINUX=enforcing/SELINUX=disabled/g /etc/selinux/config
+
+Disable until reboot
+
+1. # setenforce 0
 
 ##oVirt 3.6
 
