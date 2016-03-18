@@ -10,15 +10,15 @@ Return for updates!
 
 ***
 
-My primary considerations in selecting hardware is **cost** and technical requirements. I initial budgeted $4,500 but with the addition of a 10 Gb storage network and router, I spent just over $5,500 USD.
+My primary considerations in selecting hardware is **cost** and technical requirements. I initial budgeted $4,500 but with the addition of a 10 Gb storage network and router, I spent just over $6,100 USD.
 
-**Grand Total: $5450 USD + tax or approximately $5,670 with tax**
+**Grand Total: $5688 USD + tax or approximately $6,100 with tax**
 
 Pricing last updated February 2016
 
 ##Storage Host
 
-**Total: $2,489 USD + tax**
+**Total: $2,842 USD + tax**
 
 If you have access to enterprise servers like HP or Dell that meet the prerequisites, then by all means use them.
 
@@ -58,17 +58,17 @@ I sought a balance between cost, capacity, and performance, but I advise using "
 
 ###Network Interface Card
 
-* 1 unit, $209 USD, Chelsio T4/T5 10 Gb models; selected T520-SO-CR (ebay)
-* 2 units, $30 USD, Chelsio SM10GSR 10 Gb Transceivers (ebay)
-* 2 units, $42 USD, Chelsio SRCable3M (ebay)
+* 2 unit, $209 USD, Chelsio T4/T5 10 Gb models; selected T520-SO-CR (ebay)
+* 4 units, $30 USD, Chelsio SM10GSR 10 Gb Transceivers (ebay)
+* 4 units, $42 USD, Chelsio SRCable3M (ebay)
 
-**subtotal: $353.00**
+**subtotal: $706.00**
 
 ##Compute Host
 
-**Total: $2196 USD + tax**
+**Total: $2256 USD + tax**
 
-**Cost per host: $1098 USD + tax**
+**Cost per host: $1123 USD + tax**
 
 ###Case
 
@@ -95,14 +95,14 @@ I sought a balance between cost, capacity, and performance, but I advise using "
 ###Network Interface Card
 
 * 1 unit, $209 USD, Chelsio T4/T5 10 Gb models; selected T520-SO-CR (ebay)
-* 1 units, $30 USD, Chelsio SM10GSR 10 Gb Transceiver (ebay)
+* 2 units, $30 USD, Chelsio SM10GSR 10 Gb Transceiver (ebay)
 * 1 unit, $42 USD, Intel PRO/1000 Pt Dual Port Server Adapter
 
 **subtotal: $281.00**
 
 ##Network
 
-**Total: $560 USD + tax**
+**Total: $590 USD + tax**
 
 ###Switching
 
