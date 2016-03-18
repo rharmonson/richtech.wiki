@@ -144,7 +144,7 @@ http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pd
 
 After installation and updating the base operating system, we have a number of tasks to complete prior to installing and configuring oVirt. To be blunt, oVirt's prerequisite are not clear nor concise. Documentation from the oVirt project, oVirt mailing lists, oVirt's developers, and third parties are often vague and ambiguous. They contradict each other! Essentially, I am sharing what I did, but in no way am I purporting that it is the 'one' or the 'right' way. For example, I kill a bunch of really useful security features which I personally find offensive. My suggestion is to get the cluster up and running, document your implementation, then re-enable the security services and test. Not ideal and time consuming, but necessary. oVirt has matured immensely over the last few years and it is my hope its documentation will mature as well.
 
-**Storage Interface**
+<del>**Storage Interface**
 
 Prior to disabling NetworkManager we are going to use the 'nmtui' to configure the storage interface. If you already disabled NetworkManager, you can edit the appropriate file directly which is found in /etc/sysconfig/network-scripts.
 
@@ -161,7 +161,7 @@ Prior to disabling NetworkManager we are going to use the 'nmtui' to configure t
 1. Select "Activate"
 1. Select "Quit"
 
-Review the result by execute "cat /etc/sysconfig/network-scripts/ifcfg-enp1s0f4 <-- or your NIC label. Ping the next hop, 192.168.111.1, to verify its working.
+Review the result by execute "cat /etc/sysconfig/network-scripts/ifcfg-enp1s0f4 <-- or your NIC label. Ping the next hop, 192.168.111.1, to verify its working.</del>
 
 **Firewall: Disable**
 
