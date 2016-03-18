@@ -134,11 +134,11 @@ http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pd
 
 **Using a Single Management Interface**
 
-If using DHCP, the interface should be connected and ready. The IP address the web service is utilizing will be shown on the console after installation. If not, skip to the heading entitled "Configure IPv4" below and use igb0 or your desired interface not the LAGG interface. 
+If using DHCP, the interface should be connected and ready. The IP address the web service is utilizing will be shown on the console after installation. If not, skip to the heading titled "Configure IPv4" below and use igb0 or your desired interface not the LAGG interface. 
 
 **Using a LAGG Management Interface**
 
-To use two or more interfaces, use link aggregation (LAGG). The LAGG can be configured to use a number of protocols but I would advise using failover or LACP. My preference is LACP but prior to connecting both ethernet cables, you will need to configure LACP for both the Storage host and the network switch. In other words, begin with only one ethernet cable to the network switch. We will configure the switch in a later article entitled Network Services Build.
+To use two or more interfaces, use link aggregation (LAGG). The LAGG can be configured to use a number of protocols but I would advise using failover or LACP. My preference is LACP when using a switch but prior to connecting both ethernet cables, you will need to configure LACP for both the Storage host and the network switch. In other words, begin with only one ethernet cable to the network switch. We will configure the switch in a later article entitled Network Services Build.
 
 Create LAGG
 
@@ -175,6 +175,31 @@ Configure DNS
 1. Enter 8.8.8.8 for "DNS Nameserver 1"
 1. Enter 8.8.4.4 for "DNS Nameserver 2"
 1. Enter nothing or blank for "DNS Nameserver 3" to quit
+
+**Storage Interfaces**
+
+Create LAGG
+
+1. Enter 2, "Configure Link Aggregation"
+1. Enter 1, "Create Link Aggregation"
+1. Enter 3, "failover"
+1. Enter 1, interface "cxl0" (Chelsio 10 Gb interface)
+1. Enter 1, interface "cxl1"
+1. Enter q to quit
+1. Repeat steps to create an additional LAGG for the second Compute host using cxl2 and cxl3
+
+Configure IPv4
+
+1. Enter 1, "Configure Network Interfaces"
+1. Enter the number for "lagg1"
+1. Enter n to "Delete interface?"
+1. Enter n to "Reset network configuration?"
+1. Enter n to "Configure interface to DHCP?"
+1. Enter y to "Configure IPv4?"
+1. Enter using the default interface name lagg1 or use "stor1"
+1. Enter 192.168.111.1/30 for the IPv4 Address
+1. Enter n to "Configure IPV6?"
+1. Repeat the steps to configure lagg2 using name "stor2" and IP 192.168.112.1/30
 
 Reboot
 
@@ -218,21 +243,6 @@ Update with the desired host name and domain then select "Save."
 
 "Host name data base" is where you enter an entry per row to add to /etc/hosts if name resolution is required without DNS.
 ***
-
-**Network --> Interfaces**
-
-Let us add the storage interfaces.
-
-1. Select "Add Interface"
-1. Select cxl0 (Chelsio 10 Gb interface)
-1. Interface Name: stor1
-1. IPv4 Address: 192.168.111.1
-1. IPv4 Netmask: /30
-1. Select "OK" then "Yes"
-
-Repeat the steps above for the second storage interface but use the values cxl1, stor2, 192.168.112.1, & /30.
-
-Advisable to reboot and verify nothing has been broken, but not required.
 
 ###SLOG Device Preparation
 
