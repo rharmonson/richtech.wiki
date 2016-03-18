@@ -10,7 +10,7 @@ Return for updates!
 
 ***
 
-![Cluster](https://cloud.githubusercontent.com/assets/7966126/13884165/07af53fa-ecea-11e5-8b75-6681dc126db4.jp)
+![Platforms](https://cloud.githubusercontent.com/assets/7966126/13884165/07af53fa-ecea-11e5-8b75-6681dc126db4.jpg)
 
 ##Storage Host Specifications
 
