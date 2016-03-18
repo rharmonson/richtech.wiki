@@ -32,14 +32,8 @@ Return for updates!
 * Separation of management and storage traffic
 * 1 Gb redundant management interfaces
 * 10 Gb storage network
-* <del>10 Gb redundant storage interfaces</del>
+* 10 Gb redundant storage interfaces
 * Storage network TOE
-
-***
-*Note:*
-
-For production work loads, you want the storage network to be redundant. Due to cost, I chose to build and test with a single point of failure on the Storage host but to test high availability between the two Compute host. If the test fails, I will purchase an addition dual 10 Gb HBA.
-***
 
 ###Additional Specifications
 
@@ -73,7 +67,7 @@ For production work loads, you want the storage network to be redundant. Due to 
 * Separation of management, storage, and virtual machine traffic
 * 1 Gb redundant management interfaces
 * 10 Gb storage network
-* <del>10 Gb redundant storage interfaces</del>
+* 10 Gb redundant storage interfaces
 * Storage network TOE
 * 1 Gb redundant virtual machine interfaces
 
@@ -173,19 +167,17 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 |  |  |  |  |  |
 | nasv | Storage host | infra | 192.168.101.10 | 2 | default route |
 | nasv | IPMI | infra | 192.168.101.1 | 2 | |
-| nasv | | sto1 | 192.168.111.1 | 1 | h2h nas |
-| nasv | | sto2 | 192.168.112.1 | 1 | h2h nas |
+| nasv | | stor1 | 192.168.111.1 | 1 | h2h nas |
+| nasv | | stor2 | 192.168.112.1 | 1 | h2h nas |
 | node1 | Compute host | infra | 192.168.101.11 | 2 |  |
 | node1 | IPMI | infra | 192.168.101.2 | 2 |  |
-| node1 | | sto1 | 192.168.111.2 | 1 | h2h nas |
+| node1 | | stor1 | 192.168.111.2 | 1 | h2h nas |
 | node2 | Compute host | infra | 192.168.101.12 | 2 |  |
 | node2 | IPMI | infra | 192.168.101.12 | 2 |  |
-| node2 | | sto2 | 192.168.112.2 | 1 | h2h nas |
+| node2 | | stor2 | 192.168.112.2 | 1 | h2h nas |
 | eng1 | VM Mgmt host | infra | 192.168.101.21 | 1 | vm |
 | ifw | Router | infra | 192.168.69.1 | 1 | eth1 |
 | csw | Switch | infra | 192.168.69.2 | 1 | eth1 |
-
-
 
 ###References
 
