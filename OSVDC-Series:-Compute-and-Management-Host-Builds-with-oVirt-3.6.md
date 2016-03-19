@@ -207,6 +207,7 @@ Bonding is not supported using direct connection between hosts. See https://acce
 ***
 
 **Team Testing**
+
 Use a combination of nmcli and teamdctl commands and physical disconnects to test. 
 
 ```
