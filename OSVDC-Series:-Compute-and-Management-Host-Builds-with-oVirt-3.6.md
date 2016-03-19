@@ -2,7 +2,7 @@
 Article 7 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ***
-March 17, 2016
+March 19, 2016
 
 **Series authoring in-progess**
 
@@ -147,16 +147,58 @@ http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pd
 
 After installation and updating the base operating system, we have a number of tasks to complete prior to installing and configuring oVirt. 
 
-**Management Interface**
+###Networking
 
+**Management Team**
 
-**Storage Interface**
+# nmcli con show
+# nmcli con add type team ifname mgmt
+# nmcli con add type team-slave con-name team-mgmt-port1 ifname enp6s0f0 master team-mgmt
+# nmcli con add type team-slave con-name team-mgmt-port2 ifname enp6s0f1 master team-mgmt
+# nmcli con mod team-mgmt ipv4.addresses 192.168.101.11/24 ipv4.gateway 192.168.101.254 ipv4.dns "8.8.8.8 8.8.4.4" ipv4.dns-search intranet.harmonson.net
+# nmcli con mod team-mgmt ipv4.method manual
+# nmcli con up team-mgmt
 
+Review results using
 
-**Firewall: Disable**
+# nmcli con show
+# nmcli con show team-mgmt
+# nmcli con show team-mgmt | grep team.config
+# ip add show mgmt
+# teamdctl mgmt state
+# teamnl mgmt ports
+
+**Storage Team**
+
+# nmcli con show
+# nmcli con add type team ifname stor1 config '{"runner": {"name": "loadbalance"}}'
+# nmcli con add type team-slave con-name team-stor1-port1 ifname enp1s0f4 master team-stor1
+# nmcli con add type team-slave con-name team-stor1-port2 ifname enp1s0f4d1 master team-stor1
+# nmcli con mod team-stor1 ipv4.addresses 192.168.111.2/30 ipv4.never-default
+# nmcli con mod team-stor1 ipv4.method manual
+# nmcli con up team-stor1
+
+Review results using
+
+# nmcli con show
+# nmcli con show team-stor1
+# nmcli con show team-stor1 | grep team.config
+# ip add show stor1
+# teamdctl stor1 state
+# teamnl stor1 ports
+
+***
+**Warning!**
+
+Bonding is not supported using direct connection between hosts. See https://access.redhat.com/solutions/202583 for details. I suspect the same is true with teaming due to both using of 802.3ad which implies the use of a switch supporting 802.3ad. I am accepting the risk that things may go badly with the above storage network configuration.
+***
+
+###Firewall
+
+There continue to be problems with firewalld and oVirt. oVirt works fine with good-all iptables.
 
 1. # systemctl stop firewalld
-1. # systemctl disable firewalld 
+1. # systemctl mask firewalld 
 
 ##oVirt 3.6
 
