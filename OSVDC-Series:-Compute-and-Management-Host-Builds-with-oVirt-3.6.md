@@ -151,6 +151,7 @@ After installation and updating the base operating system, we have a number of t
 
 **Management Team**
 
+```
 # nmcli con show
 # nmcli con add type team ifname mgmt
 # nmcli con add type team-slave con-name team-mgmt-port1 ifname enp6s0f0 master team-mgmt
@@ -158,18 +159,22 @@ After installation and updating the base operating system, we have a number of t
 # nmcli con mod team-mgmt ipv4.addresses 192.168.101.11/24 ipv4.gateway 192.168.101.254 ipv4.dns "8.8.8.8 8.8.4.4" ipv4.dns-search intranet.harmonson.net
 # nmcli con mod team-mgmt ipv4.method manual
 # nmcli con up team-mgmt
+```
 
 Review results using
 
+```
 # nmcli con show
 # nmcli con show team-mgmt
 # nmcli con show team-mgmt | grep team.config
 # ip add show mgmt
 # teamdctl mgmt state
 # teamnl mgmt ports
+```
 
 **Storage Team**
 
+```
 # nmcli con show
 # nmcli con add type team ifname stor1 config '{"runner": {"name": "loadbalance"}}'
 # nmcli con add type team-slave con-name team-stor1-port1 ifname enp1s0f4 master team-stor1
@@ -177,15 +182,18 @@ Review results using
 # nmcli con mod team-stor1 ipv4.addresses 192.168.111.2/30 ipv4.never-default
 # nmcli con mod team-stor1 ipv4.method manual
 # nmcli con up team-stor1
+```
 
 Review results using
 
+```
 # nmcli con show
 # nmcli con show team-stor1
 # nmcli con show team-stor1 | grep team.config
 # ip add show stor1
 # teamdctl stor1 state
 # teamnl stor1 ports
+```
 
 ***
 **Warning!**
@@ -196,10 +204,12 @@ Bonding is not supported using direct connection between hosts. See https://acce
 **Team Testing**
 Use a combination of nmcli and teamdctl commands and physical disconnects to test. 
 
+```
 # teamdctl mgmt state
 # nmcli dev dis enp6s0f0
 # teamdctl mgtm state
 # nmcli dev con enps0f0
+```
 
 **References**
 
@@ -213,8 +223,10 @@ Use a combination of nmcli and teamdctl commands and physical disconnects to tes
 
 There continue to be problems with firewalld and oVirt. oVirt works fine with good-all iptables.
 
-1. # systemctl stop firewalld
-1. # systemctl mask firewalld 
+```
+# systemctl stop firewalld
+# systemctl mask firewalld 
+```
 
 ##oVirt 3.6
 
@@ -224,8 +236,9 @@ Before beginning, you may want to take out some time to review the section below
 
 Execute the following to install the oVirt Yum Repo
 
-1. # yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm
-1. #
+```
+# yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm
+```
 
 ##References
 
