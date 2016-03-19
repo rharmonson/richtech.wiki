@@ -193,6 +193,22 @@ Review results using
 Bonding is not supported using direct connection between hosts. See https://access.redhat.com/solutions/202583 for details. I suspect the same is true with teaming due to both using of 802.3ad which implies the use of a switch supporting 802.3ad. I am accepting the risk that things may go badly with the above storage network configuration.
 ***
 
+**Team Testing**
+Use a combination of nmcli and teamdctl commands and physical disconnects to test. 
+
+# teamdctl mgmt state
+# nmcli dev dis enp6s0f0
+# teamdctl mgtm state
+# nmcli dev con enps0f0
+
+**References**
+
+* https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/sec-Configure_a_Network_Team_Using-the_Command_Line.html
+* https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/sec-Using_the_NetworkManager_Command_Line_Tool_nmcli.html
+* https://docs.fedoraproject.org/en-US//Fedora/23/html/Networking_Guide/sec-Configure_a_Network_Team_Using-the_Command_Line.html
+* http://vinzlinux.blogspot.com/2014/12/configuring-network-teaming-using-nmcli.html
+* http://linoxide.com/linux-command/interface-nics-bonding-linux/
+
 ###Firewall
 
 There continue to be problems with firewalld and oVirt. oVirt works fine with good-all iptables.
