@@ -76,10 +76,13 @@ https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-x86_64-Base-Install
 During installation, specify the following:
 
 1. Host name: node1.yourdomain.local
-1. Configure the management interface IPv4 Settings: IP 192.168.101.11, mask 24, gateway 192.168.101.254, DNS 8.8.8.8
+1. If not using DHCP, configure an interface
 1. Toggle network interface from Off to On
 1. Set your timezone
-1. Enable/disable security profile
+1. After install and reboot, execute "yum update"
+1. Optional: "yum install screen" or "yum install tmux"
+1. Optional: "yum install NetworkManager-team"
+1. Install additional packages as desired
 
 The above settings can be set or modified after OS installation. After installation and reboot, execute "yum update" and reboot, again, before proceeding.
 
@@ -143,6 +146,9 @@ http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pd
 ##CentOS Configuration
 
 After installation and updating the base operating system, we have a number of tasks to complete prior to installing and configuring oVirt. 
+
+** Management Interface**
+
 
 **Storage Interface**
 
