@@ -147,51 +147,16 @@ http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pd
 
 After installation and updating the base operating system, we have a number of tasks to complete prior to installing and configuring oVirt. 
 
-** Management Interface**
+**Management Interface**
 
 
 **Storage Interface**
 
-***
-**NEEDS WORK**
-Bonding?
-***
-
-Prior to disabling NetworkManager we are going to use the 'nmtui' to configure the storage interface. If you already disabled NetworkManager, you can edit the appropriate file directly which is found in /etc/sysconfig/network-scripts.
-
-1. Execute nmtui
-1. Select "Edit a connection"
-1. Select the interface. Mine is enp1s0f4
-1. Select "Show" for IPv4 Configuration
-1. Select and change from "Automatic" to "Manual"
-1. Addresses: 192.168.111.2/30
-1. Never use this network for the default route: X
-1. Select "OK"
-1. Execute nmtui
-1. Select the interface
-1. Select "Activate"
-1. Select "Quit"
-
-Review the result by execute "cat /etc/sysconfig/network-scripts/ifcfg-enp1s0f4 <-- or your NIC label. Ping the next hop, 192.168.111.1, to verify its working.</del>
 
 **Firewall: Disable**
 
 1. # systemctl stop firewalld
 1. # systemctl disable firewalld 
-
-**NetworkManager: Disable**
-
-1. # systemctl stop NetworkManager
-1. # systemctl mask NetworkManager
-
-**SELinux: Disable**
-
-1. # cp /etc/selinux/config /etc/selinux/config.bak
-1. # sed -i s/SELINUX=enforcing/SELINUX=disabled/g /etc/selinux/config
-
-Disable until reboot
-
-1. # setenforce 0
 
 ##oVirt 3.6
 
