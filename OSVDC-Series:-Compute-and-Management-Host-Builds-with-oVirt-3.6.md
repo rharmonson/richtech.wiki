@@ -136,7 +136,7 @@ After installation and updating the base operating system, we have a number of t
 
 ###Networking
 
-We have several options in creating redundant network connections. My observation is the use of "bonds" is the prevalent implementation with oVirt & oVirt Engine supports managing bonds. In reviewing bond and team functionality and performance, teaming is the winner. Besides, I like challenges.
+We have several options in creating redundant network connections. My observation is the use of "bonds" is the prevalent implementation with oVirt and oVirt Engine supports managing bonds. In reviewing bond and team functionality and performance, teaming is the winner. Besides, I like challenges.
 
 I will be using Network Manager for teaming configuration. As such, we need to install the team plugin.
 
@@ -228,7 +228,7 @@ Bonding is not supported using direct connection between hosts. See https://acce
 
 **Team Testing**
 
-Use nmcli or physical disconnects to test. The use of `nmcli dev dis` emulates disconnecting an ethernet cable. Either method works. The process I used was to initiate ping or hping accross the team, use teamdctl to review the state of the team, use nmcli to disconnect an device (interface), review the state, and reconnnect the device.
+Use nmcli or physical disconnects to test. The use of `nmcli dev dis` emulates disconnecting an ethernet cable. Either method works. The process is to ping across the team interface, use teamdctl to review the state of the team, use nmcli to disconnect a device (interface), review the state, and reconnnect the device.
 
 ```
 # ping 192.168.101.254
