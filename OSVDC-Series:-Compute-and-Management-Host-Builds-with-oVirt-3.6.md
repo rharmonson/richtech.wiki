@@ -2,7 +2,7 @@
 Article 7 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ***
-March 19, 2016
+March 20, 2016
 
 **Series authoring in-progess**
 
@@ -136,35 +136,47 @@ After installation and updating the base operating system, we have a number of t
 
 ###Networking
 
-We have a few options to create redundant network connections. My observation is the use of "bonds" is the prevalent implementation and oVirt & oVirt Engine support bonds. I like challenges, so I am pursuing teaming.
+We have several options in creating redundant network connections. My observation is the use of "bonds" is the prevalent implementation with oVirt & oVirt Engine supports managing bonds. In reviewing bond and team functionality and performance, teaming is the winner. Besides, I like challenges.
 
-Before continuing, install Network Managers team plugin.
+I will be using Network Manager for teaming configuration. As such, we need to install the team plugin.
 
 ```
 # yum install NetworkManager-team
 ```
 
-results with jansson, libnl3-cli, libteam, and teamd deps
+Results with jansson, libnl3-cli, libteam, and teamd package dependencies.
 
 ***
 **Error!**
 
 "Could not activate connection: NetworkManager plugin for 'team' unavailable"
 
-Means you forgot to execute the command above to install "NetworkManager-team."
+When using nmtui, the above error results when attempting to "activate" a team interface if "NetworkManager-team" package was not installed.
 ***
 
 **Management Team**
+
+Our primary concern for oVirt management interfaces is high-availability. In addition, it will be the default gateway for the host, so we will need to specify IPv4 options.
+
+Team interface: mgmt
+Team: team-mgmt (you can specify using con-name)
+Interfaces: enp6s0f0 & inp6s0f1
+Team-slave: team-mgmt-port1
+Team-slave: team-mgmt-port2
+
+Team
 
 ```
 # nmcli con show
 # nmcli con add type team ifname mgmt
 # nmcli con add type team-slave con-name team-mgmt-port1 ifname enp6s0f0 master team-mgmt
 # nmcli con add type team-slave con-name team-mgmt-port2 ifname enp6s0f1 master team-mgmt
-# nmcli con mod team-mgmt ipv4.addresses 192.168.101.11/24 ipv4.gateway 192.168.101.254 ipv4.dns "8.8.8.8 8.8.4.4" ipv4.dns-search intranet.harmonson.net
+# nmcli con mod team-mgmt ipv4.addresses 192.168.101.11/24 ipv4.gateway 192.168.101.254 ipv4.dns "8.8.8.8 8.8.4.4" ipv4.dns-search yourdomain.net
 # nmcli con mod team-mgmt ipv4.method manual
 # nmcli con up team-mgmt
 ```
+
+For DNS, we are using Google's DNS hosts. Once a DNS host has been created with zones for your domains, update with `nmcli con mod team-mgmt ipv4.dns "192.168.101.92 192.168.101.93".`
 
 Review results using
 
@@ -178,6 +190,14 @@ Review results using
 ```
 
 **Storage Team**
+
+Our primary concern with storage networks is high-availability, but capacity is a concern as well. As such, will be using the passive loadbalance runner. In addition, the storage team will be set to never be the default gateway. Please see the "Warning" below before proceeding.
+
+Team interface: stor1
+Team: team-stor1 (you can specify using con-name)
+Interfaces: enp1s0f4 & inp6s0f1d1
+Team-slave: team-stor1-port1
+Team-slave: team-stor1-port2
 
 ```
 # nmcli con show
@@ -208,9 +228,10 @@ Bonding is not supported using direct connection between hosts. See https://acce
 
 **Team Testing**
 
-Use a combination of nmcli and teamdctl commands and physical disconnects to test. 
+Use nmcli or physical disconnects to test. The use of `nmcli dev dis` emulates disconnecting an ethernet cable. Either method works. The process I used was to initiate ping or hping accross the team, use teamdctl to review the state of the team, use nmcli to disconnect an device (interface), review the state, and reconnnect the device.
 
 ```
+# ping 192.168.101.254
 # teamdctl mgmt state
 # nmcli dev dis enp6s0f0
 # teamdctl mgtm state
@@ -227,20 +248,20 @@ Use a combination of nmcli and teamdctl commands and physical disconnects to tes
 
 ###Firewall
 
-There continue to be problems with firewalld and oVirt. oVirt works fine with good-all iptables.
+There continue to be problems with firewalld and oVirt unless manually creating ACLs. oVirt auto-creates ACLs with iptables.
 
 ```
 # systemctl stop firewalld
-# systemctl mask firewalld 
+# systemctl mask firewalld
 ```
 
 ##oVirt 3.6
 
-Before beginning, you may want to take out some time to review the section below titled <i>References</i>. It is not a requirement, but may be useful to bookmark them for reading later.
+Before beginning, you may want to take out some time to review the section below titled <i>References</i>. It is not a requirement, but may be useful to bookmark them for later reading.
 
 ###oVirt Repository
 
-Execute the following to install the oVirt Yum Repo
+Execute the following to install the oVirt Yum Repository.
 
 ```
 # yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm
