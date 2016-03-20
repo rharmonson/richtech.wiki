@@ -1,1 +1,0 @@
-#[DRAFT]oVirt 3.6 and oVirt Engine Appliance
