@@ -4,10 +4,9 @@ Article 7 of the [Open Source Virtual Data Center Series](https://github.com/rha
 ***
 March 20, 2016
 
-**Series authoring in-progess**
+**Series authoring in-progress**
 
 Return for updates!
-
 ***
 
 ##Prerequisites
@@ -266,4 +265,4 @@ There continue to be problems with firewalld and oVirt unless manually creating 
 * https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/pdf/Networking_Guide/Red_Hat_Enterprise_Linux-7-Networking_Guide-en-US.pdf
 
 ##Next
-Next article in the series is [x](x). 
+Next article in the series is [Virtualization Services with oVirt 3.6 and oVirt Engine Appliance](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Virtualization-Services-with-oVirt-3.6-and-oVirt-Engine-Appliance). 
