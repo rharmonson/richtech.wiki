@@ -156,7 +156,7 @@ When using nmtui, the above error results when attempting to "activate" a team i
 
 **Management Team**
 
-Our primary concern for oVirt management interfaces is high-availability. In addition, it will be the default gateway for the host, so we will need to specify IPv4 options.
+Our primary concern for oVirt management interfaces is high-availability. Also, it will be the default gateway for the host, so we will need to specify IPv4 options.
 
 Team interface: mgmt
 Team: team-mgmt (you can specify using con-name)
