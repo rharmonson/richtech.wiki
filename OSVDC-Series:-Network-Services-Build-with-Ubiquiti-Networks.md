@@ -466,13 +466,11 @@ Results with
 1. Backup done!
 
 ##Testing
-Before testing, connect a cable from EdgeSwitch interface 1 to EdgeRouter interface 1. Next, I would recommend using a combination of the EdgeSwitch ping utility found at System > Utilities > Ping, the EdgeRouter's "Toolbox" found in the upper-right corner, and a workstation to test tagged and untagged traffic. One interesting characteristic of EdgeSwitch's is that pinging VLAN interface, i.e. 4/0, will result in higher latency. Here is an except from one of my posts on the Ubiquiti's forums.
+Before testing, connect a cable from EdgeSwitch interface 1 to EdgeRouter interface 1. Next, I would recommend using a combination of the EdgeSwitch ping utility found at System > Utilities > Ping, the EdgeRouter's "Toolbox" found in the upper-right corner, and a workstation to test tagged and untagged traffic. One interesting characteristic of EdgeSwitch's is that pinging a VLAN interface, i.e. 4/0, will result in higher latency than crossing the interface to another VLAN. Here is an excerpt from one of my posts on the Ubiquiti's forums.
 
 > All traffic sent to a VLAN interface, e.g. 4/0, suffers a performance penalty for it is using CPU versus an ASIC due to being categorized as "management traffic." This is by design. This can be verified using ping or hping for listening ports on interface 4/0 which will result with 1+ ms times.
 >
 >However, pinging another host through 4/0 will not be categorized as management traffic and will use the ASIC, thus does not suffer a performance penalty. Again, use ping or hping to verify.
-
-
 
 Remember! On the EdgeSwitch, VLAN interfaces 4/0, 4/1, and 4/2 will not be active or in an up state until you connect to a physical port that uses the interface.
 
