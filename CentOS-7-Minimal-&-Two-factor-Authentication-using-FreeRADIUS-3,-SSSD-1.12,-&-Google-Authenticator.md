@@ -535,6 +535,14 @@ account    include      password-auth
 session    include      password-auth
 ```
 
+***
+**Note**
+
+Alternative configuration is to remove 'pam_sss.so' and set 'pam_google_authenticator.so' as required. This results in being prompted for the token only. When integrating with applications, you would chain authentication for different authentication sources. For example, a VPN solution could query Active Directory (AD) for user credentials, pass forward the user account and prompt for the token.
+
+Account lock-outs need to be taken into consideration. For example, if querying AD first, if you don't take precautions to set thresholds lower than AD, the user account could be locked. Results with the user unable to use their AD credentials to access any services.
+***
+
 ##SELinux = permissive
 By default SELinux is set to "enforcing" which will prevent access for the FreeRadius service, radiusd, accessing user directories. However, radiusd needs access to `~/.google_authenticator` and as such we need to change from "enforcing" to "permissive."
 
