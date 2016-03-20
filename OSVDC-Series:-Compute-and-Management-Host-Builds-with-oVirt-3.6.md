@@ -1,4 +1,4 @@
-#[DRAFT]OSVDC Series: Compute and Management Host Builds with oVirt 3.6
+#[DRAFT]OSVDC Series: Compute Host Build
 Article 7 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ***
@@ -255,28 +255,7 @@ There continue to be problems with firewalld and oVirt unless manually creating 
 # systemctl mask firewalld
 ```
 
-##oVirt 3.6
-
-Before beginning, you may want to take out some time to review the section below titled <i>References</i>. It is not a requirement, but may be useful to bookmark them for later reading.
-
-###oVirt Repository
-
-Execute the following to install the oVirt Yum Repository.
-
-```
-# yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm
-```
-
 ##References
-
-###oVirt References
-
-* http://www.ovirt.org/Architecture
-* http://www.ovirt.org/Quick_Start_Guide
-* http://www.ovirt.org/Features/Self_Hosted_Engine
-* http://www.ovirt.org/Hosted_Engine_Console
-* http://community.redhat.com/blog/2014/10/up-and-running-with-ovirt-3-5/
-* http://community.redhat.com/blog/2014/11/up-and-running-with-ovirt-3-5-part-two/
 
 ###RHEL 7 General Storage Administration Guide
 
