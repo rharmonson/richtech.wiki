@@ -22,7 +22,7 @@ Execute the following to install the oVirt Yum Repository.
 # yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm
 ```
 
-###oVirt References
+###References
 
 * http://www.ovirt.org/Architecture
 * http://www.ovirt.org/Quick_Start_Guide
