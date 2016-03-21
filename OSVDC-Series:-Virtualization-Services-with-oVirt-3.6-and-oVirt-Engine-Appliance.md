@@ -22,6 +22,47 @@ Execute the following to install the oVirt Yum Repository.
 # yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm
 ```
 
+###Hosted Engine Package
+
+Install the hosted engine package and tmux.
+
+```
+# yum install -y ovirt-hosted-engine-setup tmux
+```
+
+
+***
+**HTTPS Error 404**
+If you receive a 404 error with `Retrieving key from https://download.gluster.org/pub/gluster/glusterfs/LATEST/pub.key`, import the key using rpm and the syntax given below:
+
+```
+# rpm --import https://download.gluster.org/pub/gluster/glusterfs/LATEST/rsa.pub
+```
+*** 
+
+
+GPG key retrieval failed: [Errno 14] HTTPS Error 404 - Not Found
+
+
+
+###oVirt Engine Appliance Package
+
+```
+# yum install -y ovirt-engine-appliance
+```
+
+Results with
+
+```
+Transaction Summary
+=================================================================================
+Install  1 Package (+349 Dependent packages)
+
+Total download size: 102 M
+Installed size: 326 M
+Is this ok [y/d/N]:
+```
+
 ###References
 
 * http://www.ovirt.org/Architecture
