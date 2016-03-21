@@ -75,8 +75,13 @@ Installed size: 1.0 G
 Is this ok [y/d/N]:
 ```
 
+###oVirt Deploy
 
 
+```
+# tmux new-session -s ovirtdeploy
+# hosted-engine --deploy
+```
 ###References
 
 * http://www.ovirt.org/Architecture
