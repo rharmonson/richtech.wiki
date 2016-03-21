@@ -163,8 +163,6 @@ Our primary concern for oVirt management interfaces is high-availability. Also, 
 * Team-slave: team-mgmt-port1
 * Team-slave: team-mgmt-port2
 
-Team
-
 ```
 # nmcli con show
 # nmcli con add type team ifname mgmt
