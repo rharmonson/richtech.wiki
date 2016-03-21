@@ -30,27 +30,6 @@ Install the hosted engine package and tmux.
 # yum install -y ovirt-hosted-engine-setup tmux
 ```
 
-
-***
-**HTTPS Error 404**
-If you receive a 404 error with `Retrieving key from https://download.gluster.org/pub/gluster/glusterfs/LATEST/pub.key`, import the key using rpm and the syntax given below:
-
-```
-# rpm --import https://download.gluster.org/pub/gluster/glusterfs/LATEST/rsa.pub
-```
-*** 
-
-
-GPG key retrieval failed: [Errno 14] HTTPS Error 404 - Not Found
-
-
-
-###oVirt Engine Appliance Package
-
-```
-# yum install -y ovirt-engine-appliance
-```
-
 Results with
 
 ```
@@ -62,6 +41,40 @@ Total download size: 102 M
 Installed size: 326 M
 Is this ok [y/d/N]:
 ```
+
+***
+**HTTPS Error 404**
+If you receive a 404 error when `Retrieving key from https://download.gluster.org/pub/gluster/glusterfs/LATEST/pub.key`, import the key using rpm and the syntax given below:
+
+```
+# rpm --import https://download.gluster.org/pub/gluster/glusterfs/LATEST/rsa.pub
+```
+***
+
+###oVirt Engine Appliance Package
+
+```
+# yum install -y ovirt-engine-appliance
+```
+
+Results with
+```
+===================================================================================================================
+ Package                          Arch             Version                               Repository           Size
+===================================================================================================================
+Installing:
+ ovirt-engine-appliance           noarch           3.6-20160301.1.el7.centos             ovirt-3.6           987 M
+
+Transaction Summary
+===================================================================================================================
+Install  1 Package
+
+Total download size: 987 M
+Installed size: 1.0 G
+Is this ok [y/d/N]:
+```
+
+
 
 ###References
 
