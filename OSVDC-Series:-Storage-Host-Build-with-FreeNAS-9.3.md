@@ -158,7 +158,7 @@ Configure IPv4
 1. Enter n to "Configure interface to DHCP?"
 1. Enter y to "Configure IPv4?"
 1. Enter using the default interface name lagg0 or use "mgmt"
-1. Enter 192.168.1.10/24 for the IPv4 Address
+1. Enter 192.168.101.10/24 for the IPv4 Address
 1. Enter n to "Configure IPV6?"
 
 Configure Default Route
@@ -177,29 +177,24 @@ Configure DNS
 1. Enter nothing or blank for "DNS Nameserver 3" to quit
 
 **Storage Interfaces**
+Unfortunately, LAGG requires 802.3ad support which implies the use of a switch. I am not using a 10 Gb switch for the storage networks. As a consequence, I will use a single physical interface for each storage network.
 
-Create LAGG
-
-1. Enter 2, "Configure Link Aggregation"
-1. Enter 1, "Create Link Aggregation"
-1. Enter 3, "failover"
-1. Enter 1, interface "cxl0" (Chelsio 10 Gb interface)
-1. Enter 1, interface "cxl1"
-1. Enter q to quit
-1. Repeat steps to create an additional LAGG for the second Compute host using cxl2 and cxl3
+***
+Author: need to research how to implement redundancy without the use of bonds and teams which require 802.3ad.
+***
 
 Configure IPv4
 
 1. Enter 1, "Configure Network Interfaces"
-1. Enter the number for "lagg1"
+1. Enter the number for "cxl0" (Chelsio 10 Gb interface)
 1. Enter n to "Delete interface?"
 1. Enter n to "Reset network configuration?"
 1. Enter n to "Configure interface to DHCP?"
 1. Enter y to "Configure IPv4?"
-1. Enter using the default interface name lagg1 or use "stor1"
+1. Enter using the default interface name or use "stor1"
 1. Enter 192.168.111.1/30 for the IPv4 Address
 1. Enter n to "Configure IPV6?"
-1. Repeat the steps to configure lagg2 using name "stor2" and IP 192.168.112.1/30
+1. Repeat the steps to configure cxl2 using name "stor2" and IP 192.168.112.1/30
 
 Reboot
 
