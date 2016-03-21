@@ -157,11 +157,11 @@ When using nmtui, the above error results when attempting to "activate" a team i
 
 Our primary concern for oVirt management interfaces is high-availability. Also, it will be the default gateway for the host, so we will need to specify IPv4 options.
 
-Team interface: mgmt
-Team: team-mgmt (you can specify using con-name)
-Interfaces: enp6s0f0 & inp6s0f1
-Team-slave: team-mgmt-port1
-Team-slave: team-mgmt-port2
+* Team interface: mgmt
+* Team: team-mgmt (you can specify using con-name)
+* Interfaces: enp6s0f0 & inp6s0f1
+* Team-slave: team-mgmt-port1
+* Team-slave: team-mgmt-port2
 
 Team
 
@@ -192,11 +192,11 @@ Review results using
 
 Our primary concern with storage networks is high-availability, but capacity is a concern as well. As such, will be using the passive loadbalance runner. In addition, the storage team will be set to never be the default gateway. Please see the "Warning" below before proceeding.
 
-Team interface: stor1
-Team: team-stor1 (you can specify using con-name)
-Interfaces: enp1s0f4 & inp6s0f1d1
-Team-slave: team-stor1-port1
-Team-slave: team-stor1-port2
+* Team interface: stor1
+* Team: team-stor1 (you can specify using con-name)
+* Interfaces: enp1s0f4 & inp6s0f1d1
+* Team-slave: team-stor1-port1
+* Team-slave: team-stor1-port2
 
 ```
 # nmcli con show
