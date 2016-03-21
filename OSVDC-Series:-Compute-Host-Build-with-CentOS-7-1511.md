@@ -58,13 +58,9 @@ http://isoredirect.centos.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1511.
 
 Documentation and help are found on CentOS wiki and forums:
 
-**Wiki**
+**Wiki:** https://wiki.centos.org/
 
-https://wiki.centos.org/
-
-**Forum**
-
-https://www.centos.org/forums/
+**Forum:** https://www.centos.org/forums/
 
 ##Install & Update CentOS
 
