@@ -14,6 +14,8 @@ Return for updates!
 
 Before beginning, you may want to take out some time to review the section below titled <i>References</i>. It is not a requirement, but may be useful to bookmark them for later reading.
 
+Begin by authenticating via console or SSH to the first Compute host with root credentials. 
+
 ###oVirt Repository
 
 Execute the following to install the oVirt Yum Repository.
@@ -77,11 +79,19 @@ Is this ok [y/d/N]:
 
 ###oVirt Deploy
 
+Time to deploy oVirt on the first Compute
 
 ```
 # tmux new-session -s ovirtdeploy
 # hosted-engine --deploy
 ```
+
+***
+**Error!**
+
+If you recieve `[ ERROR ] Failed to execute stage 'Programs detection': hosted-engine cannot be deployed while NetworkManager is running, please stop and disable it before proceeding` during the deployment, please review the prior article in the series <i>Compute Host Build with Centos 7 1511</i> and review section titled <i>Network Manager</i>.
+***
+
 ###References
 
 * http://www.ovirt.org/Architecture
