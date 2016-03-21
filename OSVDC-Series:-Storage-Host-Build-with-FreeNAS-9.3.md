@@ -177,10 +177,12 @@ Configure DNS
 1. Enter nothing or blank for "DNS Nameserver 3" to quit
 
 **Storage Interfaces**
+
 Unfortunately, LAGG requires 802.3ad support which implies the use of a switch. I am not using a 10 Gb switch for the storage networks. As a consequence, I will use a single physical interface for each storage network.
 
 ***
-Author: need to research how to implement redundancy without the use of bonds and teams which require 802.3ad.
+
+Author: need to research how to implement redundancy without the use of 802.3ad which precludes bonds and teams.
 ***
 
 Configure IPv4
