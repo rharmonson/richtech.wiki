@@ -127,11 +127,11 @@ http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pd
 
 ##CentOS Configuration
 
-After installation and updating the base operating system, we have a number of tasks to complete prior to installing and configuring oVirt. 
+After install and update of the base operating system, we have a number of tasks to complete prior to installation of oVirt.
 
 ###Networking
 
-To configure networking interfaces, use `nmtui`, `nmcli`, or edit if-cfg files by hand. The use of `nmtui` and `nmcli` requires that NetworkManager enabled and started but `nmtui` is very intuitive and easy to use. Alternatively, use `vi` and edit the files found `/etc/sysconfig/network-scripts/`.
+Network interfaces are configured using `nmtui`, `nmcli`, or edit ifcfg files by hand. The use of `nmtui` and `nmcli` requires that NetworkManager enabled and started but `nmtui` is very intuitive and easy to use. Alternatively, use `vi` to edit the files found `/etc/sysconfig/network-scripts/`.
 
 **Management Interface**
 
