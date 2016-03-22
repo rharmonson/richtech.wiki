@@ -204,7 +204,7 @@ If you have a DNS host, you will need to add records for the Storage host and Co
 `root@node1 ~:# vi /etc/hosts`
 
 ```
-192.168.101.11 node2.mydomain.net node1
+192.168.101.11 node1.mydomain.net node1
 192.168.111.1 nasv.mydomain.net nasv
 ```
 
