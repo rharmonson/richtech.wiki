@@ -170,7 +170,7 @@ GATEWAY=192.168.101.254
 
 **Storage Interface**
 
-The storage interface, could be setup during the installation, but I used `nmtui`, initially, and for subsequent installations during testing, I simply copied the configuration below. Not the use of `PREFIX=30` and `DEFROUTE=no`.
+The storage interface can be setup during the installation, but I used `nmtui`, initially, and for subsequent installations, I copy the configuration below. Note the use of `PREFIX=30` and `DEFROUTE=no`.
 
 ```
 [root@node1 ~]# cat /etc/sysconfig/network-scripts/ifcfg-enp1s0f4
