@@ -134,7 +134,8 @@ After installation and updating the base operating system, we have a number of t
 To configure networking interfaces, use `nmtui`, `nmcli`, or edit if-cfg files by hand. The use of `nmtui` and `nmcli` requires that NetworkManager enabled and started but `nmtui` is very intuitive and easy to use. Alternatively, use `vi` and edit the files found `/etc/sysconfig/network-scripts/`.
 
 **Management Interface**
-My management interfaces are enp6s0f0 and enp6s0f1. If I configured during CentOS installation, it may be configured already. Initially, configure using nmtui or by hand only enp6s0f0. Note the settings `BOOTPROTO=none`, `DEFROUTE=yes`, and `IPV6INIT=no`. Assuming you don't have a DNS host to resolve, specify DNS1=127.0.0.1 for use with `dnsmasq`.
+
+My management interfaces are enp6s0f0 and enp6s0f1. If I configured during CentOS installation, it will be configured already. If not, configure using nmtui or by hand only enp6s0f0. Note the settings `BOOTPROTO=none`, `DEFROUTE=yes`, and `IPV6INIT=no`. Assuming you don't have a DNS host to resolve, specify DNS1=127.0.0.1 for use with `dnsmasq`.
 
 ```
 [root@node1 ~]# cat /etc/sysconfig/network-scripts/ifcfg-enp6s0f0
