@@ -211,7 +211,7 @@ If you have a DNS host, you will need to add records for the Storage host and Co
 `dnsmasq` should already be installed, but we need to enable and start.
 
 ```
-# systemctl  enable dnsmasq
+# systemctl enable dnsmasq
 # systemctl start dnsmasq
 ```
 
