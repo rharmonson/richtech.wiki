@@ -131,9 +131,70 @@ After installation and updating the base operating system, we have a number of t
 
 ###Networking
 
+To configure networking interfaces, use `nmtui`, `nmcli`, or edit if-cfg files by hand. The use of `nmtui` and `nmcli` requires that NetworkManager enabled and started but `nmtui` is very intuitive and easy to use. Alternatively, use `vi` and edit the files found `/etc/sysconfig/network-scripts/`.
+
 **Management Interface**
+My management interfaces are enp6s0f0 and enp6s0f1. If I configured during CentOS installation, it may be configured already. Initially, configure using nmtui or by hand only enp6s0f0. Note the settings `BOOTPROTO=none`, `DEFROUTE=yes`, and `IPV6INIT=no`.
+
+```
+[root@node1 ~]# cat /etc/sysconfig/network-scripts/ifcfg-enp6s0f0
+```
+
+Results with
+
+```
+TYPE=Ethernet
+BOOTPROTO=none
+DEFROUTE=yes
+IPV4_FAILURE_FATAL=no
+IPV6INIT=no
+IPV6_AUTOCONF=yes
+IPV6_DEFROUTE=yes
+IPV6_FAILURE_FATAL=no
+NAME=enp6s0f0
+UUID=0ba5915f-b28f-4720-a501-349fe61503b2
+DEVICE=enp6s0f0
+ONBOOT=yes
+DNS1=8.8.8.8
+DNS2=8.8.4.4
+DOMAIN=intranet.harmonson.net
+IPV6_PEERDNS=yes
+IPV6_PEERROUTES=yes
+IPV6_PRIVACY=no
+IPADDR=192.168.101.11
+PREFIX=24
+GATEWAY=192.168.101.254
+[root@node1 ~]#
+```
 
 **Storage Interface**
+
+The storage interface, could be setup during the installation, but I used `nmtui`, initially, and for subsequent installations during testing, I simply copied the configuration below. Not the use of `PREFIX=30` and `DEFROUTE=no`.
+
+```
+[root@node1 ~]# cat /etc/sysconfig/network-scripts/ifcfg-enp1s0f4
+```
+
+Results with
+
+```
+TYPE=Ethernet
+BOOTPROTO=none
+DEFROUTE=no
+IPV4_FAILURE_FATAL=no
+IPV6INIT=no
+IPV6_AUTOCONF=yes
+IPV6_DEFROUTE=yes
+IPV6_PEERDNS=yes
+IPV6_PEERROUTES=yes
+IPV6_FAILURE_FATAL=no
+NAME=enp1s0f4
+UUID=9bd69304-4a74-4d75-a1ab-c9fac644b88f
+DEVICE=enp1s0f4
+ONBOOT=yes
+IPADDR=192.168.111.2
+PREFIX=30
+```
 
 **References**
 
