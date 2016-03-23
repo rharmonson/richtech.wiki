@@ -26,10 +26,10 @@ Execute the following to install the oVirt Yum Repository.
 
 ###Hosted Engine Package
 
-Install the hosted engine package and tmux.
+Install the hosted engine package.
 
 ```
-# yum install -y ovirt-hosted-engine-setup tmux
+# yum install -y ovirt-hosted-engine-setup
 ```
 
 Results with
@@ -79,7 +79,7 @@ Is this ok [y/d/N]:
 
 ###oVirt Deploy
 
-Time to deploy oVirt on the first Compute
+Time to deploy oVirt on the first Compute host. I would advise using either screen or tmux. I prefer tmux and installed using 'yum install tmux'.
 
 ```
 # tmux new-session -s ovirtdeploy
