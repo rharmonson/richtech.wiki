@@ -382,7 +382,6 @@ To configure and start the NFS service, complete the following tasks:
 
 1. Select "Services"
 1. Select "NFS"
-1. Select "Serve UDP NFS clients"
 1. Select the "Bind IP Addresses" 192.168.111.1 and 192.168.112.1
 1. Select "Enable NFSv4"
 1. Select "OK"
