@@ -251,7 +251,7 @@ The oVirt `hosted-engine --deploy` will error out unless Network Manager has bee
 ```
 
 ##NFS Testing
-Prior to installing oVirt, test your storage connectivity. oVirt website provides a brief and excellent guide found here:
+Prior to installing oVirt, test your storage connectivity. oVirt's website provides a brief and excellent guide found here:
 
 * http://www.ovirt.org/documentation/how-to/troubleshooting/troubleshooting-nfs-storage-issues/
 
