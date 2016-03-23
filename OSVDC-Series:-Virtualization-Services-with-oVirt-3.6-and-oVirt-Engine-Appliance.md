@@ -51,6 +51,8 @@ If you receive a 404 error when `Retrieving key from https://download.gluster.or
 
 ```
 # rpm --import https://download.gluster.org/pub/gluster/glusterfs/LATEST/rsa.pub
+
+Within twenty-four hours of authoring the above, I saw oVirt maintainers post an update indicating they fixed the key location. I have not tested, so will leave the above until verified.
 ```
 ***
 
@@ -79,7 +81,7 @@ Is this ok [y/d/N]:
 
 ###oVirt Deploy
 
-Time to deploy oVirt on the first Compute host. I would advise using either screen or tmux. I prefer tmux and installed using 'yum install tmux'.
+Time to deploy oVirt on the first Compute host. I would advise using either screen or tmux. I prefer tmux and it is installed using 'yum install tmux'.
 
 ```
 # tmux new-session -s ovirtdeploy
