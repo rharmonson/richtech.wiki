@@ -91,7 +91,7 @@ Time to deploy oVirt on the first Compute host. I would advise using either scre
 ***
 **Error!**
 
-If you recieve `[ ERROR ] Failed to execute stage 'Programs detection': hosted-engine cannot be deployed while NetworkManager is running, please stop and disable it before proceeding` during the deployment, please review the prior article in the series <i>Compute Host Build with Centos 7 1511</i> and review section titled <i>Network Manager</i>.
+If you recieve `[ ERROR ] Failed to execute stage 'Programs detection': hosted-engine cannot be deployed while NetworkManager is running, please stop and disable it before proceeding` during the deployment, please review the prior article in the series <i>Compute Host Build with Centos 7 1511</i> and section titled <i>Network Manager</i>.
 ***
 
 ###References
