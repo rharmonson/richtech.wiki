@@ -243,6 +243,23 @@ The oVirt `hosted-engine --deploy` will error out unless Network Manager has bee
 # systemctl mask NetworkManager
 ```
 
+##NFS Testing
+Prior to installing oVirt, I advise testing your storage connectivity. oVirt has provided an brief and excellent guide here:
+
+* http://www.ovirt.org/documentation/how-to/troubleshooting/troubleshooting-nfs-storage-issues/
+
+The basic process is to su to user vdsm, mount the NFS export, then create a file to verify access and own.
+
+```
+[root@node1 ~]# su - vdsm -s /bin/bash
+Last login: Tue Mar 22 23:36:03 PDT 2016 on pts/2
+-bash-4.2$ sudo -n /bin/mount -t nfs -o soft,nosharecache,timeo=600,retrans=6,nfsvers=4 192.168.111.1:/mnt/r10vol/data /tmp/tmpmnt
+-bash-4.2$ touch /tmp/tmpmnt/test
+-bash-4.2$ ll /tmp/tmpmnt/test
+-rw-r--r--. 1 vdsm kvm 0 Mar 22 21:47 /tmp/tmpmnt/test
+-bash-4.2$
+```
+
 ##References
 
 ###RHEL 7 General Storage Administration Guide
