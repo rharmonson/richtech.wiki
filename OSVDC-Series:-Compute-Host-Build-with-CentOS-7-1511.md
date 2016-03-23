@@ -244,11 +244,11 @@ The oVirt `hosted-engine --deploy` will error out unless Network Manager has bee
 ```
 
 ##NFS Testing
-Prior to installing oVirt, I advise testing your storage connectivity. oVirt has provided an brief and excellent guide here:
+Prior to installing oVirt, I advise testing your storage connectivity. oVirt has provided a brief and excellent guide here:
 
 * http://www.ovirt.org/documentation/how-to/troubleshooting/troubleshooting-nfs-storage-issues/
 
-The basic process is to su to user vdsm, mount the NFS export, then create a file to verify access and own.
+The basic process is to su to user vdsm, mount the NFS export, then create a file to verify access and ownership.
 
 ```
 [root@node1 ~]# su - vdsm -s /bin/bash
