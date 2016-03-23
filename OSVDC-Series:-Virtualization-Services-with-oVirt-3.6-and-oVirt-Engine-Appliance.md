@@ -51,9 +51,8 @@ If you receive a 404 error when `Retrieving key from https://download.gluster.or
 
 ```
 # rpm --import https://download.gluster.org/pub/gluster/glusterfs/LATEST/rsa.pub
-
-Within twenty-four hours of authoring the above, I saw oVirt maintainers post an update indicating they fixed the key location. I have not tested, so will leave the above until verified.
 ```
+Within twenty-four hours of authoring the above, I saw oVirt maintainers post an update indicating they fixed the key location. I have not tested, so will leave the above until verified.
 ***
 
 ###oVirt Engine Appliance Package
