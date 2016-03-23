@@ -225,6 +225,12 @@ nameserver 8.8.8.8
 nameserver 8.8.4.4
 ```
 
+***
+**Warning!**
+
+If name resolution is not correctly working, NFSv4 should not function as desired. For example when testing a NFS export and creating a file, you may observer owner nobody:nobody instead of vdsm:kvm.
+***
+
 ###Firewall
 
 There continue to be problems with firewalld and oVirt unless manually creating ACLs. oVirt auto-creates ACLs with iptables.
