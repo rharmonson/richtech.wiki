@@ -199,7 +199,7 @@ PREFIX=30
 
 ###Name Resolution
 
-If you have a DNS host, you will need to add records for the Storage host and Compute host(s). If not, we will need a temporary(?) solution prior to building out a DNS host.
+If you have a DNS host, you will need to add records for the Storage host and Compute host(s). If not, we will need a temporary(?) solution prior to building out a DNS host using `/etc/hosts` and `dnsmasq`.
 
 `root@node1 ~:# vi /etc/hosts`
 
