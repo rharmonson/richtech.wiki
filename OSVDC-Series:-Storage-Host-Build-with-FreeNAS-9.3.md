@@ -1,15 +1,6 @@
 #[DRAFT]OSVDC Series: Storage Host Build with FreeNAS 9.3
 Article 6 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
-***
-March 10, 2016
-
-**Series authoring in-progess**
-
-Return for updates!
-
-***
-
 ##Prerequisites
 An internet connection and connectivity from a workstation to the Storage host is necessary to complete the steps in this article.
 
