@@ -2,7 +2,7 @@
 Build your own Open Source Virtual Data Center!
 
 ***
-March 10, 2016
+March 24, 2016
 
 **Series authoring in-progess**
 
