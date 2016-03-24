@@ -242,6 +242,30 @@ The oVirt `hosted-engine --deploy` will error out unless Network Manager has bee
 # systemctl mask NetworkManager
 ```
 
+###SELinux
+
+Previously, the oVirt installation and SELinux was problematic. At this time, the prior problems may have been fixed, so this step may be optional. My practice is to set SELinux from enforcing to permissive or disabled, complete initial configuration and installation, clear the audit log, smoke test services to generate log entries, review the audit log, create a security module (if needed) as described [HERE](https://github.com/rharmonson/richtech/wiki/SELinux-&-Building-Security-Modules), then set SELinux to enforcing.
+
+**Disable SELinux**
+
+```
+[root@node1 ~]# sed -i 's/enforcing/permissive/g' /etc/selinux/config /etc/selinux/config && cat /etc/selinux/config
+
+# This file controls the state of SELinux on the system.
+# SELINUX= can take one of these three values:
+#     permissive - SELinux security policy is enforced.
+#     permissive - SELinux prints warnings instead of permissive.
+#     disabled - No SELinux policy is loaded.
+SELINUX=permissive
+# SELINUXTYPE= can take one of three two values:
+#     targeted - Targeted processes are protected,
+#     minimum - Modification of targeted policy. Only selected processes are protected.
+#     mls - Multi Level Security protection.
+SELINUXTYPE=targeted
+```
+
+To set to permissive or enabled, replace `permissive` with `disabled` or `enabled`. Note a new session or reboot is needed to effect the change or you can execute `setenforce 0` to disable for the current session.
+
 ##NFS Testing
 Prior to installing oVirt, test your storage connectivity. oVirt's website provides a brief and excellent guide found here:
 
