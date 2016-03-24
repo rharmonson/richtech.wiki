@@ -244,7 +244,9 @@ The oVirt `hosted-engine --deploy` will error out unless Network Manager has bee
 
 ###SELinux
 
-Previously, the oVirt installation and SELinux was problematic. At this time, the prior problems may have been fixed, so this step may be optional. My practice is to set SELinux from enforcing to permissive or disabled, complete initial configuration and installation, clear the audit log, smoke test services to generate log entries, review the audit log, create a security module (if needed) as described [HERE](https://github.com/rharmonson/richtech/wiki/SELinux-&-Building-Security-Modules), then set SELinux to enforcing.
+Previously, the oVirt installation and SELinux were problematic. At this time, the prior problems may have been fixed, so this step may be optional. My practice is to set SELinux from enforcing to permissive or disabled, complete initial configuration and installation, clear the audit log, smoke test services to generate log entries, review the audit log, create a security module (if needed) as described [HERE](https://github.com/rharmonson/richtech/wiki/SELinux-&-Building-Security-Modules), then set SELinux to enforcing.
+
+Prior to installation of oVirt, I will set SELinux to permissive.
 
 **Disable SELinux**
 
@@ -264,7 +266,7 @@ SELINUX=permissive
 SELINUXTYPE=targeted
 ```
 
-The important bit above is `'s/enforcing/permissive/g'`. The string `enforcing` is the string to match and `permissive` is the replacement string. Note a new session or reboot is needed to effect the change or you can execute `setenforce 0` to disable for the current session.
+The important bit above is `'s/enforcing/permissive/g'`. The string `enforcing` is the string to match and `permissive` is the replacement string. Note a new session or reboot is needed to effect the change or you can execute `setenforce 1` to set SELinux to permissive for the current session.
 
 ##NFS Testing
 Prior to installing oVirt, test your storage connectivity. oVirt's website provides a brief and excellent guide found here:
