@@ -1,15 +1,6 @@
 #[DRAFT]OSVDC: Cluster Hardware
 Article 4 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
-***
-February 27, 2016
-
-**Series authoring in-progess**
-
-Return for updates!
-
-***
-
 My primary considerations in selecting hardware is **cost** and technical requirements. I initial budgeted $4,500 but with the addition of a 10 Gb storage network and router, I spent just over $6,100 USD.
 
 **Grand Total: $5688 USD + tax or approximately $6,100 with tax**
