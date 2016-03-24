@@ -1,14 +1,6 @@
 #[DRAFT]OSVDC Series: Compute Host Build with CentOS 7 1511
 Article 7 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
-***
-March 22, 2016
-
-**Series authoring in-progress**
-
-Return for updates!
-***
-
 ##Prerequisites
 An internet connection and connectivity from a workstation to the Compute host is necessary to complete the steps in this article.
 
