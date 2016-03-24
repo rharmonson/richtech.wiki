@@ -23,7 +23,7 @@ Article 3 of the [Open Source Virtual Data Center Series](https://github.com/rha
 * Separation of management and storage traffic
 * 1 Gb redundant management interfaces
 * 10 Gb storage network
-* 10 Gb redundant storage interfaces
+<del>* 10 Gb redundant storage interfaces</del>
 * Storage network TOE
 
 ###Additional Specifications
@@ -32,6 +32,11 @@ Article 3 of the [Open Source Virtual Data Center Series](https://github.com/rha
 * Array of mirrors (similar to RAID 10)
 * NFS version 4
 * SLOG device
+
+***
+**Note**
+
+Due to the cost of a 10 Gb switch, redundant storage network requirement per host has been dropped. For production environment, I would advise spending the $5,000+ for an enterprise 10 GB switch supporting VLANs, LACP, etc.
 
 ###References
 
@@ -58,7 +63,7 @@ Article 3 of the [Open Source Virtual Data Center Series](https://github.com/rha
 * Separation of management, storage, and virtual machine traffic
 * 1 Gb redundant management interfaces
 * 10 Gb storage network
-* 10 Gb redundant storage interfaces
+<del>* 10 Gb redundant storage interfaces</del>
 * Storage network TOE
 * 1 Gb redundant virtual machine interfaces
 
