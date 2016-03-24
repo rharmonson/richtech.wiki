@@ -23,7 +23,7 @@ Article 3 of the [Open Source Virtual Data Center Series](https://github.com/rha
 * Separation of management and storage traffic
 * 1 Gb redundant management interfaces
 * 10 Gb storage network
-<del>* 10 Gb redundant storage interfaces</del>
+* <del>10 Gb redundant storage interfaces</del>
 * Storage network TOE
 
 ###Additional Specifications
@@ -63,7 +63,7 @@ Due to the cost of a 10 Gb switch, redundant storage network requirement per hos
 * Separation of management, storage, and virtual machine traffic
 * 1 Gb redundant management interfaces
 * 10 Gb storage network
-<del>* 10 Gb redundant storage interfaces</del>
+* <del>10 Gb redundant storage interfaces</del>
 * Storage network TOE
 * 1 Gb redundant virtual machine interfaces
 
