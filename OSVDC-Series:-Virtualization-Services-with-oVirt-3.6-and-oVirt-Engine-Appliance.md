@@ -1,5 +1,7 @@
 #[DRAFT]Virtualization Services with oVirt 3.6 and oVirt Engine Appliance
 
+Revised: March 24, 2016
+
 Article 8 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ***
