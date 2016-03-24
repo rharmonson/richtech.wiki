@@ -69,13 +69,9 @@ Is this ok [y/d/N]:
 
 ###oVirt Deploy
 
-Time to deploy oVirt on the first Compute host. I would advise using either screen or tmux. I prefer tmux and it is installed using 'yum install tmux'.
+Time to deploy oVirt and oVirt Engine on the first Compute host. I will be using the minimum requirements, 2 CPU cores and 4 GB RAM as described http://wiki.ovirt.org/documentation/quickstart/quickstart-guide/.
 
-***
-**Reminder**
-
-Did you create a host record for oVirt Engine in DNS or /etc/hosts?
-***
+I will be using tmux during the installation. It is similar to `screen` and is optional. It is installed using 'yum install tmux'. 
 
 ```
 # tmux new-session
@@ -85,7 +81,7 @@ Did you create a host record for oVirt Engine in DNS or /etc/hosts?
 ***
 **Error!**
 
-If you recieve `[ ERROR ] Failed to execute stage 'Programs detection': hosted-engine cannot be deployed while NetworkManager is running, please stop and disable it before proceeding` during the deployment, please review the prior article in the series <i>Compute Host Build with Centos 7 1511</i> and section titled <i>Network Manager</i>.
+If you receive `[ ERROR ] Failed to execute stage 'Programs detection': hosted-engine cannot be deployed while NetworkManager is running, please stop and disable it before proceeding` during the deployment, please review the prior article in the series <i>Compute Host Build with Centos 7 1511</i> and section titled <i>Network Manager</i>.
 ***
 
 ###References
