@@ -69,7 +69,7 @@ Is this ok [y/d/N]:
 
 ###oVirt Deploy
 
-Time to deploy oVirt and oVirt Engine on the first Compute host. I will be using the minimum requirements, 2 CPU cores and 4 GB RAM as described http://wiki.ovirt.org/documentation/quickstart/quickstart-guide/.
+Time to deploy oVirt and oVirt Engine on the first Compute host. I will be using the minimum requirements, 2 CPU cores and 4 GB RAM as described at http://wiki.ovirt.org/documentation/quickstart/quickstart-guide/.
 
 I will be using tmux during the installation. It is similar to `screen` and is optional. It is installed using 'yum install tmux'. 
 
