@@ -1,4 +1,5 @@
 #OSVDC: Virtualization Cluster
+Revised: March 24, 2016
 Article 2 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ##Physical Architecture
