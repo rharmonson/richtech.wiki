@@ -196,9 +196,10 @@ If you have a DNS host that resides outside of the cluster, you need to add reco
 `root@node1 ~:# vi /etc/hosts`
 
 ```
+192.168.111.1 nasv.mydomain.net nasv
 192.168.101.11 node1.mydomain.net node1
 192.168.101.12 node2.mydomain.net node2
-192.168.111.1 nasv.mydomain.net nasv
+192.168.101.21 eng.mydomain.net eng
 ```
 
 The `dnsmasq` package should already be installed, but it needs to enabled and started.
