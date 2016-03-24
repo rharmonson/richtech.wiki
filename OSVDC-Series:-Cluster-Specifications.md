@@ -1,4 +1,8 @@
 #OSVDC: Cluster Specifications
+
+
+Revised: March 24, 2016
+
 Article 3 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ![Platforms](https://cloud.githubusercontent.com/assets/7966126/13884165/07af53fa-ecea-11e5-8b75-6681dc126db4.jpg)
