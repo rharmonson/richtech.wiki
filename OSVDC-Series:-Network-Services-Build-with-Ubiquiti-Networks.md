@@ -2,15 +2,6 @@
 
 Article 5 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
-***
-March 10, 2016
-
-**Series authoring in-progess**
-
-Return for updates!
-
-***
-
 ![Network Service with Ubiquiti Networks](https://cloud.githubusercontent.com/assets/7966126/13675962/b670b81e-e698-11e5-9e79-879b55500136.jpg)
 
 ##EdgeSwitch
