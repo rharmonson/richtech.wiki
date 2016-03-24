@@ -266,7 +266,7 @@ SELINUX=permissive
 SELINUXTYPE=targeted
 ```
 
-The important bit above is `'s/enforcing/permissive/g'`. The string `enforcing` is the string to match and `permissive` is the replacement string. Note a new session or reboot is needed to effect the change or you can execute `setenforce 1` to set SELinux to permissive for the current session.
+The important bit above is `'s/enforcing/permissive/g'`. The string `enforcing` is the string to match and `permissive` is the replacement string. Note a new session or reboot is needed to effect the change or you can execute `setenforce 0` to set SELinux to permissive for the current session.
 
 ##NFS Testing
 Prior to installing oVirt, test your storage connectivity. oVirt's website provides a brief and excellent guide found here:
