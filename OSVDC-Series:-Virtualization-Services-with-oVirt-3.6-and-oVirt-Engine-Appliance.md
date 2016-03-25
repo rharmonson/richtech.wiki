@@ -38,7 +38,7 @@ Results with
 X
 ```
 
-![oVirt Manager](![ovirtmanager](https://cloud.githubusercontent.com/assets/7966126/14038470/6a99d00c-f20e-11e5-86a0-ecf250792237.jpg))
+![ovirtmanager](https://cloud.githubusercontent.com/assets/7966126/14038470/6a99d00c-f20e-11e5-86a0-ecf250792237.jpg))
 
 ###oVirt Deploy
 
