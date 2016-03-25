@@ -84,6 +84,62 @@ I will be using tmux during the installation. It is similar to `screen` and is o
 If you receive `[ ERROR ] Failed to execute stage 'Programs detection': hosted-engine cannot be deployed while NetworkManager is running, please stop and disable it before proceeding` during the deployment, please review the prior article in the series <i>Compute Host Build with Centos 7 1511</i> and section titled <i>Network Manager</i>.
 ***
 
+##oVirt Removal
+
+In the process of designing the cluster and authoring this document, it was invaluable to be able to remove oVirt and take, yet, another run at the installation. Depending on how far you get into the installation, resuming the deployment may not be plausible. Below is an example of a cleanup process with the assumption that the oVirt Engine Appliance was deployed.
+
+```
+# hosted-engine --set-maintenance --mode=global
+# hosted-engine --vm-poweroff
+```
+
+Copy the bash script below then `vi ovirtcleanup.sh` and paste.
+
+```
+#!/bin/bash
+
+echo "stopping services"
+service vdsmd stop 2>/dev/null
+service supervdsmd stop 2>/dev/null
+initctl stop libvirtd 2>/dev/null
+
+echo "removing packages"
+yum remove \*ovirt\* \*vdsm\* \*libvirt\*
+
+rm -fR /etc/*ovirt* /etc/*vdsm* /etc/*libvirt* /etc/pki/vdsm
+
+FILES=" /etc/init/libvirtd.conf"
+FILES+=" /etc/libvirt/nwfilter/vdsm-no-mac-spoofing.xml"
+FILES+=" /etc/ovirt-hosted-engine/answers.conf"
+FILES+=" etc/vdsm/vdsm.conf"
+FILES+=" etc/pki/vdsm/*/*.pem"
+FILES+=" etc/pki/CA/cacert.pem"
+FILES+=" etc/pki/libvirt/*.pem"
+FILES+=" etc/pki/libvirt/private/*.pem"
+for f in $FILES
+do
+   [ ! -e $f ] && echo "? $f already missing" && continue
+   echo "- removing $f"
+   rm -f $f && continue
+   echo "! error removing $f"
+   exit 1
+done
+
+DIRS="/etc/ovirt-hosted-engine /var/lib/libvirt/ /var/lib/vdsm/ /var/lib/ovirt-hosted-engine-* /var/log/ovirt-hosted-engine-setup/ /var/cache/libvirt/"
+for d in $DIRS
+do
+   [ ! -d $f ] && echo "? $d already missing" && continue
+   echo "- removing $d"
+   rm -fR $d && continue
+   echo "! error removing $d"
+   exit 1
+done
+```
+
+Set the file to be executable via `chmod 700 ovirtcleanup.sh` then `./ovirtcleanup.sh`. The result is the removal of packages and cleanup of local file system.
+ 
+The last step is to clean up the NFS Data storage. In my case, I execute `rm -fr /mnt/r10vol/data/*`.
+
 ###References
 
 * http://www.ovirt.org/Architecture
