@@ -140,7 +140,7 @@ done
 
 Set the file to be executable via `chmod 700 ovirtcleanup.sh` then `./ovirtcleanup.sh`. The result is the removal of packages and cleanup of local file system.
  
-The last step is to clean up the NFS Data storage. In my case, I execute `rm -fr /mnt/r10vol/data/*`.
+The last step is to clean up the NFS Data storage. In my case, I connect to FreeNAS via SSH and execute `rm -fr /mnt/r10vol/data/*`.
 
 ###References
 
