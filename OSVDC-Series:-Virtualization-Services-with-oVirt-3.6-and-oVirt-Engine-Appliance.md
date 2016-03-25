@@ -50,9 +50,13 @@ tmux new-session -s ovdeploy
 ```
 
 ***
-**Error!**
+**[ERROR] Failed to execute stage 'Programs detection': hosted-engine cannot be deployed while NetworkManager is running**
 
-If you receive `[ ERROR ] Failed to execute stage 'Programs detection': hosted-engine cannot be deployed while NetworkManager is running, please stop and disable it before proceeding` during the deployment, please review the prior article in the series <i>Compute Host Build with Centos 7 1511</i> and section titled <i>Network Manager</i>.
+You forgot to stop and disable NetworkManager.
+
+```
+# systemctl stop NetworkManager
+# systemctl disable NetworkManager
 ***
 
 ##oVirt Removal
