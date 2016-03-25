@@ -74,7 +74,7 @@ Time to deploy oVirt and oVirt Engine Appliance on the first Compute host. I wil
 I will be using tmux during the installation. It is similar to `screen` and is optional. It is installed using 'yum install tmux'. 
 
 ```
-# tmux new-session
+# tmux
 # hosted-engine --deploy
 ```
 
