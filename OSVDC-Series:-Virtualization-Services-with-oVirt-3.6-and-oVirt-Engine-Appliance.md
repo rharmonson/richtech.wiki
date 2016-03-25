@@ -69,12 +69,9 @@ Is this ok [y/d/N]:
 
 ###oVirt Deploy
 
-Time to deploy oVirt and oVirt Engine Appliance on the first Compute host. I will be using the minimum requirements, 2 CPU cores and 4 GB RAM as described at http://wiki.ovirt.org/documentation/quickstart/quickstart-guide/.
-
-I will be using tmux during the installation. It is similar to `screen` and is optional. It is installed using 'yum install tmux'. 
+Time to deploy oVirt and oVirt Engine Appliance on the first Compute host. The minimum requirements are 2 CPU cores and 4 GB RAM and recommended requirements are 4 CPU cores and 16 GB RAM as described at http://wiki.ovirt.org/documentation/quickstart/quickstart-guide/. Initial attempts using the minimum requirements were painful, so as a compromise, I will be using 4 CPU cores and 8 GB RAM.
 
 ```
-# tmux
 # hosted-engine --deploy
 ```
 
