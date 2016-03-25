@@ -57,6 +57,7 @@ You forgot to stop and disable NetworkManager.
 ```
 # systemctl stop NetworkManager
 # systemctl mask NetworkManager
+```
 ***
 
 ##oVirt Removal
