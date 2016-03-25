@@ -71,7 +71,10 @@ Is this ok [y/d/N]:
 
 Time to deploy oVirt and oVirt Engine Appliance on the first Compute host. The minimum requirements are 2 CPU cores and 4 GB RAM and recommended requirements are 4 CPU cores and 16 GB RAM as described at http://wiki.ovirt.org/documentation/quickstart/quickstart-guide/. Initial attempts using the minimum requirements were painful, so as a compromise, I will be using 4 CPU cores and 8 GB RAM.
 
+If using SSH and not using `screen` or `tmux` the deployment will complain and advise to use screen. I prefer tmux and it can be installed using `yum install tmux`.
+
 ```
+tmux new-session -s ovdeploy
 # hosted-engine --deploy
 ```
 
@@ -82,6 +85,8 @@ If you receive `[ ERROR ] Failed to execute stage 'Programs detection': hosted-e
 ***
 
 ##oVirt Removal
+
+reference: https://www.ovirt.org/documentation/how-to/hosted-engine/
 
 In the process of designing the cluster and authoring this document, it was invaluable to be able to remove oVirt and take, yet, another run at the installation. Depending on how far you get into the installation, resuming the deployment may not be plausible. Below is an example of a cleanup process with the assumption that the oVirt Engine Appliance was deployed.
 
