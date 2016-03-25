@@ -86,7 +86,10 @@ If you receive `[ ERROR ] Failed to execute stage 'Programs detection': hosted-e
 
 ##oVirt Removal
 
-reference: https://www.ovirt.org/documentation/how-to/hosted-engine/
+references:
+
+* https://www.ovirt.org/documentation/how-to/hosted-engine/
+* http://lists.ovirt.org/pipermail/users/2014-May/024423.html
 
 In the process of designing the cluster and authoring this document, it was invaluable to be able to remove oVirt and take, yet, another run at the installation. Depending on how far you get into the installation, resuming the deployment may not be plausible. Below is an example of a cleanup process with the assumption that the oVirt Engine Appliance was deployed.
 
