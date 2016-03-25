@@ -24,47 +24,18 @@ Execute the following to install the oVirt Yum Repository.
 # yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm
 ```
 
-###Hosted Engine Package
+###Hosted Engine & Appliance
 
 Install the hosted engine package.
 
 ```
-# yum install -y ovirt-hosted-engine-setup
+# yum install -y ovirt-hosted-engine-setup ovirt-engine-appliance
 ```
 
 Results with
 
 ```
-Transaction Summary
-=================================================================================
-Install  1 Package (+349 Dependent packages)
-
-Total download size: 102 M
-Installed size: 326 M
-Is this ok [y/d/N]:
-```
-
-###oVirt Engine Appliance Package
-
-```
-# yum install -y ovirt-engine-appliance
-```
-
-Results with
-```
-===================================================================================================================
- Package                          Arch             Version                               Repository           Size
-===================================================================================================================
-Installing:
- ovirt-engine-appliance           noarch           3.6-20160301.1.el7.centos             ovirt-3.6           987 M
-
-Transaction Summary
-===================================================================================================================
-Install  1 Package
-
-Total download size: 987 M
-Installed size: 1.0 G
-Is this ok [y/d/N]:
+X
 ```
 
 ###oVirt Deploy
