@@ -50,13 +50,13 @@ tmux new-session -s ovdeploy
 ```
 
 ***
-**[ERROR] Failed to execute stage 'Programs detection': hosted-engine cannot be deployed while NetworkManager is running**
+**ERROR NetworkManager is running**
 
 You forgot to stop and disable NetworkManager.
 
 ```
 # systemctl stop NetworkManager
-# systemctl disable NetworkManager
+# systemctl mask NetworkManager
 ***
 
 ##oVirt Removal
