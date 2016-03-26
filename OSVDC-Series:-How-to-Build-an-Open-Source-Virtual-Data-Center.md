@@ -1,13 +1,12 @@
 #[DRAFT]OSVDC Series: How to Build an Open Source Virtual Data Center
 Build your own Open Source Virtual Data Center!
 
-***
-March 24, 2016
+Revised: March 24, 2016
 
-**Series authoring in-progess**
+***
+**Series authoring in-progress**
 
 Return for updates!
-
 ***
 
 ## Series Index
