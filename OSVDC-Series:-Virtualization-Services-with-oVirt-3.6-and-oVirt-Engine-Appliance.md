@@ -62,7 +62,7 @@ If you receice an error thar NetworkManager is running, you forgot to stop and d
 
 ##INSERT STUFF HERE
 
-Hang in there folks! I am building the second compute node then I will wipe and rebuild to check documentation. If things go as usual, I will probably make corrections to the design and implementatio documensts (these articles). Give me a week or so..
+Hang in there folks! I am assumbling the second Compute host then I will wipe and rebuild everything to check documentation. As things progress, I will revise and make corrections to the design and implementation documents (these articles). Give me a week or so.. My estimate are typical off and need to be multiplied by 200 to 300 percents. Hopefully, not!
 
 ![ovirtmanager](https://cloud.githubusercontent.com/assets/7966126/14038470/6a99d00c-f20e-11e5-86a0-ecf250792237.jpg)
 
