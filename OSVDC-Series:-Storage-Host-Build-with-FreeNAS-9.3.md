@@ -30,7 +30,7 @@ http://www.supermicro.com/products/motherboard/Xeon/C220/X10SL7-F.cfm
 
 After download, open the archive and read and follow the instructions carefully.
 
-xxx
+I updated with x10sl75.C17 which results with the BIOS displaying version 3.0 build date 04/24/2015.
 
 ##Update "BMC/IPMI Firmware"
 
@@ -43,6 +43,8 @@ http://www.supermicro.com/products/motherboard/Xeon/C220/X10SL7-F.cfm
 After download, open the archive and read and follow the instructions carefully.
 
 While you are waiting for the firmware to be updated, consider reading [Best Practices BMC Security](http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pdf).
+
+
 
 ##Update LSI (Avago) 2308 Storage Controller Firmware
 
