@@ -32,6 +32,12 @@ After download, open the archive and read and follow the instructions carefully.
 
 I updated with x10sl75.C17 which results with the BIOS displaying version 3.0 build date 04/24/2015.
 
+***
+**Note**
+
+If using solid state drives, update the BIOS > Advance > SATA for each SSD from Hard Disk Drive to Solid State Drive. Why is this important? No idea, but I did it anyway and gave up after a five minutes google hunt.
+***
+
 ##Update "BMC/IPMI Firmware"
 
 Update the BMC/IPMI firmware if you do not have the current by downloading the archive from here:
