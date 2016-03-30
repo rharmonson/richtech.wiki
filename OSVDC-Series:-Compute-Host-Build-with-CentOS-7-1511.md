@@ -40,6 +40,85 @@ I updated with SMT_X10_192.bin which results with the BIOS displaying for IPMI v
 
 While you are waiting for the firmware to be updated, consider reading [Best Practices BMC Security](http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pdf).
 
+##Update Chelsio
+
+Drivers, ROMs, and documentation can be found at [Chelsio Support website](http://service.chelsio.com/). 
+
+I am using the DOS download version 1.0.0.85, dated 07/07/2015, and with the file name Chelsio-Uboot-1.0.0.85.zip which uses the firmware file t5fw-1.13.32.0.bin.
+
+Since the flash is more convoluted than most, I am providing the instructions as found in the readme.txt file. Please review before flashing to verify nothing has changed.
+
+```
+. Preparing USB flash drive
+-----------------------------
+
+This document assumes that you are using an USB flash drive as a storage 
+media for the necessary files. Follow the steps below to prepare the drive:
+
+a. Create a DOS bootable USB flash drive.
+b. Create a directory "CHELSIO" on USB flash drive.
+c. If you haven't done already, download Chelsio-Uboot-x.x.x.xx.zip from Chelsio
+   Download Center, service.chelsio.com
+d. Unzip the downloaded package and change your working directory to "OptionROM"
+   directory. 
+e. Copy all the files and place them in the CHELSIO directory created on the USB 
+   flash drive.
+f. Plug-in the USB flash drive in the system on which the Chelsio CNA is 
+   installed.
+g. Reboot the system and enter the system BIOS setup.
+h. Make the USB flash drive as the primary boot device. 
+i. Save the changes and exit.
+
+   
+   
+II. Legacy 
+----------
+
+a. Configure the system having Chelsio CNA to boot in Legacy mode. 
+
+b. Once the system boots from the USB flash drive, change your working directory
+   to CHELSIO directory:
+
+   C:\>cd CHELSIO
+
+c. Run the following command to list all Chelsio CNAs present in the 
+   system. The list displays a unique index for each CNA found.
+
+   C:\CHELSIO>cfut4 -l
+
+d. Delete any previous version of Option ROM flashed onto the CNA:
+
+   C:\CHELSIO>cfut4 -d <idx> -xb 
+   
+Here, idx is the CNA index found in step (c) 
+
+e. Delete any previous firmware using the following command:
+
+   C:\CHELSIO>cfut4 -d <idx> -xh -xf 
+  
+f. Delete any previous Option ROM settings:
+
+   C:\CHELSIO>cfut4 -d <idx> -xc
+
+g. Run the following command to flash the appropriate firmware 
+   (t5fw-x.xx.xx.x.bin for T5 adapters;t4fw-x.xx.xx.x.bin for T4 adapters). 
+
+   C:\CHELSIO>cfut4 -d <idx> -uf <firmware_file>.bin
+   
+h. Flash the Option ROM onto the Chelsio CNA using the following command:
+
+   C:\CHELSIO>cfut4 -d <idx> -ub cubt4.bin  
+
+Here, "cubt4.bin" is the unified option ROM image file present in the CHELSIO 
+directory.   
+ 
+i. Flash the default boot configuration file.  
+
+   C:\CHELSIO>cfut4 -d <idx> -uc bootcfg
+
+j. Reboot the system for changes to take effect.
+```
+
 ##Burn-in
 
 It is a good idea to leave the assembled system running for a day or two to burn-in. You can, also, use software to stress test the system but I have not found a suitable solution that does not require installing an operating system first. At a later date I may explore [Phoronix Test Suite](http://www.phoronix-test-suite.com/). It looks to have potential.
