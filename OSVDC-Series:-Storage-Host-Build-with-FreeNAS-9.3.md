@@ -35,7 +35,7 @@ I updated with x10sl75.C17 which results with the BIOS displaying version 3.0 bu
 ***
 **Note**
 
-If using solid state drives, update the BIOS > Advance > SATA for each SSD from Hard Disk Drive to Solid State Drive. Why is this important? No idea, but I did it anyway and gave up after a five minutes google hunt.
+If using solid state drives, update the BIOS > Advance > SATA for each SSD from Hard Disk Drive to Solid State Drive. Is this important? No idea, but disclosing the settings I used.
 ***
 
 ##Update "BMC/IPMI Firmware"
