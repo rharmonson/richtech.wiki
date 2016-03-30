@@ -46,7 +46,7 @@ Drivers, ROMs, and documentation can be found at [Chelsio Support website](http:
 
 I am using the DOS download version 1.0.0.85, dated 07/07/2015, and with the file name Chelsio-Uboot-1.0.0.85.zip which uses the firmware file t5fw-1.13.32.0.bin.
 
-Since the flash is more convoluted than most, I am providing the instructions as found in the readme.txt file. Please review before flashing to verify nothing has changed.
+Since the flash is more convoluted than most, I am providing the instructions as found in the doc/README.txt file. Please review before flashing to verify nothing has changed.
 
 ```
 . Preparing USB flash drive
@@ -122,7 +122,6 @@ j. Reboot the system for changes to take effect.
 ##Burn-in
 
 It is a good idea to leave the assembled system running for a day or two to burn-in. You can, also, use software to stress test the system but I have not found a suitable solution that does not require installing an operating system first. At a later date I may explore [Phoronix Test Suite](http://www.phoronix-test-suite.com/). It looks to have potential.
-
 
 ##Obtain CentOS
 
