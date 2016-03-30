@@ -24,6 +24,8 @@ http://www.supermicro.com/products/motherboard/Xeon/C220/X10SLL_-F.cfm
 
 After download, open the archive and read and follow the instructions carefully.
 
+I updated with x10sllp5.424 which results with the BIOS displaying version 3.0 build date 04/24/2015.
+
 ##Update "BMC/IPMI Firmware"
 
 Update the BMC/IPMI firmware if you do not have the current by downloading the archive from here:
@@ -33,6 +35,8 @@ http://www.supermicro.com/products/motherboard/Xeon/C220/X10SLL_-F.cfm
 * Select "BMC/IPMI Firmware"
 
 After download, open the archive and read and follow the instructions carefully.
+
+I updated with SMT_X10_192.bin which results with the BIOS displaying for IPMI version 1.92.
 
 While you are waiting for the firmware to be updated, consider reading [Best Practices BMC Security](http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pdf).
 
