@@ -61,7 +61,7 @@ I am using the DOS download version 1.0.0.85, dated 07/07/2015, and with the fil
 Since the flash is more convoluted than most, I am providing the instructions as found in the doc/README.txt file. Please review before flashing to verify nothing has changed.
 
 ```
-. Preparing USB flash drive
+I. Preparing USB flash drive
 -----------------------------
 
 This document assumes that you are using an USB flash drive as a storage 
