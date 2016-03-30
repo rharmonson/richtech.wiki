@@ -1,6 +1,6 @@
 #OSVDC Series: Compute Host Build with CentOS 7 1511
 
-Revised: March 29, 2016
+Revised: March 30, 2016
 
 Article 7 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
@@ -371,6 +371,14 @@ Last login: Tue Mar 22 23:36:03 PDT 2016 on pts/2
 -bash-4.2$ exit
 [root@node1 ~]# rmdir /tmp/tmpmnt
 ```
+
+##Compute Host No. 2
+
+At this point you may proceed to building the Storage host or you can repeat the above steps for second Compute host. Everything will remain the same except that the interface configurations and `/etc/hosts` file will use these values:
+
+enp6s0f0: 192.168.101.12/24
+enps0f4: 191.168.112.2/30
+nasv: 192.168.112.1/30 <-- `/etc/hosts`
 
 ##References
 
