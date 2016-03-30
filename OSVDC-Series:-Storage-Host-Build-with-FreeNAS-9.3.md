@@ -1,6 +1,6 @@
 #OSVDC Series: Storage Host Build with FreeNAS 9.3
 
-Revised: March 24, 2016
+Revised: March 29, 2016
 
 ***
 **Series authoring in-progress**
@@ -30,6 +30,8 @@ http://www.supermicro.com/products/motherboard/Xeon/C220/X10SL7-F.cfm
 
 After download, open the archive and read and follow the instructions carefully.
 
+xxx
+
 ##Update "BMC/IPMI Firmware"
 
 Update the BMC/IPMI firmware if you do not have the current by downloading the archive from here:
@@ -52,11 +54,13 @@ Before proceeding, review Supermicro's FAQ "How do I upgrade firmware for onboar
 
 http://www.supermicro.com/support/faqs/faq.cfm?faq=19429
 
+I am using Avago MPT2BIOS-7.39 which is dated 2014.09.18.
+
 ##Update Chelsio
 
 Drivers, ROMs, and documentation can be found at [Chelsio Support website](http://service.chelsio.com/). 
 
-I am using the DOS download version 1.0.0.85, dated 07/07/2015, and with the file name Chelsio-Uboot-1.0.0.85.zip which uses the firmware file t5fw-1.13.32.0.bin.
+I am using the DOS download version 1.0.0.85, dated 07/07/2015, and with the file name Chelsio-Uboot-1.0.0.85.zip which uses the firmware file t5fw-1.13.32.0.bin. Results with boot ver. 1.0.0.85, firmware ver. 1.13.32.0, and config ver. 1.0.0.85.
 
 Since the flash is more convoluted than most, I am providing the instructions as found in the doc/README.txt file. Please review before flashing to verify nothing has changed.
 
