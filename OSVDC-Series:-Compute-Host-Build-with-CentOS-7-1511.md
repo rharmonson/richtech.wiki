@@ -1,6 +1,6 @@
 #OSVDC Series: Compute Host Build with CentOS 7 1511
 
-Revised: March 30, 2016
+Revised: March 31, 2016
 
 Article 7 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
@@ -352,7 +352,17 @@ SELINUXTYPE=targeted
 
 The important bit above is `'s/enforcing/permissive/g'`. The string `enforcing` is the string to match and `permissive` is the replacement string. Note a new session or reboot is needed to effect the change or you can execute `setenforce 0` to set SELinux to permissive for the current session.
 
+###36:36
+Not strictly a requirement at this stage, however, to test NFS we will need to create user vdsm and group kvm with uid:gid = 36:36.
+
+Execute the following:
+```
+# groupadd kvm -g 36
+# useradd vdsm -u 36 -g kvm
+```
+
 ##NFS Testing
+
 Prior to installing oVirt, test your storage connectivity. oVirt's website provides a brief and excellent guide found here:
 
 * http://www.ovirt.org/documentation/how-to/troubleshooting/troubleshooting-nfs-storage-issues/
