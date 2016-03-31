@@ -1,6 +1,5 @@
 # CentOS 7 Minimal x86_64 Base Installation Guide
-Revised: March 31, 2016
-Added the "Note" below. No other changes.
+Revised: March 31, 2016. Added the "Note" below. No other changes.
 
 The purpose of this guide is provide the steps to build a standardized CentOS 7 build 1503 aka Red Hat Enterprise Linux (RHEL) 7.1 Minimal x86_64 base operating system.
 
