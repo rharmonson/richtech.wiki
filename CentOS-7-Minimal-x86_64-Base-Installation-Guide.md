@@ -5,6 +5,7 @@ The purpose of this guide is provide the steps to build a standardized CentOS 7 
 
 ***
 **Note**
+
 I am observing changes between minor versions that are significant. More specifically the Red Hat's emphasis on systemd, firewalld, and NetworkManager (<-- ICK!). In the future, I will provide guides that specify the version in the title to distinguish them from each other. For example, I will be authoring "CentOS 7 1511 Minimal x86_64 Base Installation Guide," shortly.
 ***
 
