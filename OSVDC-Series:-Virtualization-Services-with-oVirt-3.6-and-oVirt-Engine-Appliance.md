@@ -66,6 +66,27 @@ Hang in there folks! I am assembling the second Compute host then I will wipe an
 
 ![ovirtmanager](https://cloud.githubusercontent.com/assets/7966126/14038470/6a99d00c-f20e-11e5-86a0-ecf250792237.jpg)
 
+##NFS Testing
+
+Assuming ran into problems with storage during the initial deploy, test your storage connectivity. oVirt's website provides a brief and excellent guide found here:
+
+* http://www.ovirt.org/documentation/how-to/troubleshooting/troubleshooting-nfs-storage-issues/
+
+The basic process is to su to user vdsm, mount the NFS export, then create a file to verify access and ownership. The deploy script creates user vdsm and group kvm with uid and gid of 36.
+
+```
+[root@node1 ~]# mkdir /tmp/tmpmnt
+[root@node1 ~]# su - vdsm -s /bin/bash
+Last login: Tue Mar 22 23:36:03 PDT 2016 on pts/2
+-bash-4.2$ sudo -n /bin/mount -t nfs -o soft,nosharecache,timeo=600,retrans=6,nfsvers=4 192.168.101.10:/mnt/r10vol/data /tmp/tmpmnt
+-bash-4.2$ touch /tmp/tmpmnt/test
+-bash-4.2$ ll /tmp/tmpmnt/test
+-rw-r--r--. 1 vdsm kvm 0 Mar 22 21:47 /tmp/tmpmnt/test
+-bash-4.2$ rm /tmp/tmpmnt/test
+-bash-4.2$ exit
+[root@node1 ~]# rmdir /tmp/tmpmnt
+```
+
 ##oVirt Removal
 
 references:
