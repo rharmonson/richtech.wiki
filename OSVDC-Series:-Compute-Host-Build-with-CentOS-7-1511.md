@@ -352,36 +352,6 @@ SELINUXTYPE=targeted
 
 The important bit above is `'s/enforcing/permissive/g'`. The string `enforcing` is the string to match and `permissive` is the replacement string. Note a new session or reboot is needed to effect the change or you can execute `setenforce 0` to set SELinux to permissive for the current session.
 
-###36:36
-Not strictly a requirement at this stage, however, to test NFS we will need to create user vdsm and group kvm with uid:gid = 36:36.
-
-Execute the following:
-```
-# groupadd kvm -g 36
-# useradd vdsm -u 36 -g kvm
-```
-
-##NFS Testing
-
-Prior to installing oVirt, test your storage connectivity. oVirt's website provides a brief and excellent guide found here:
-
-* http://www.ovirt.org/documentation/how-to/troubleshooting/troubleshooting-nfs-storage-issues/
-
-The basic process is to su to user vdsm, mount the NFS export, then create a file to verify access and ownership.
-
-```
-[root@node1 ~]# mkdir /tmp/tmpmnt
-[root@node1 ~]# su - vdsm -s /bin/bash
-Last login: Tue Mar 22 23:36:03 PDT 2016 on pts/2
--bash-4.2$ sudo -n /bin/mount -t nfs -o soft,nosharecache,timeo=600,retrans=6,nfsvers=4 192.168.101.10:/mnt/r10vol/data /tmp/tmpmnt
--bash-4.2$ touch /tmp/tmpmnt/test
--bash-4.2$ ll /tmp/tmpmnt/test
--rw-r--r--. 1 vdsm kvm 0 Mar 22 21:47 /tmp/tmpmnt/test
--bash-4.2$ rm /tmp/tmpmnt/test
--bash-4.2$ exit
-[root@node1 ~]# rmdir /tmp/tmpmnt
-```
-
 ##Compute Host No. 2
 
 At this point you may proceed to building the Storage host or you can repeat the above steps for the second Compute host. Everything will remain the same except that the interface configurations and `/etc/hosts` file will use these values:
