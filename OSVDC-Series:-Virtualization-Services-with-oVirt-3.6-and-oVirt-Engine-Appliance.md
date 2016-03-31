@@ -1,6 +1,6 @@
 #[DRAFT]Virtualization Services with oVirt 3.6 and oVirt Engine Appliance
 
-Revised: March 24, 2016
+Revised: March 31, 2016
 
 Article 8 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
@@ -45,14 +45,14 @@ Time to deploy oVirt and oVirt Engine Appliance on the first Compute host. The m
 If using SSH and not using `screen` or `tmux` the deployment will complain and advise to use screen. I prefer tmux and it can be installed using `yum install tmux`.
 
 ```
-tmux new-session -s ovdeploy
+# tmux
 # hosted-engine --deploy
 ```
 
 ***
 **ERROR**
 
-If you receice an error thar NetworkManager is running, you forgot to stop and disable NetworkManager.
+If you receive an error than NetworkManager is running. You failed to stop and disable NetworkManager as described in the prior article in the series.
 
 ```
 # systemctl stop NetworkManager
@@ -62,7 +62,7 @@ If you receice an error thar NetworkManager is running, you forgot to stop and d
 
 ##INSERT STUFF HERE
 
-Hang in there folks! I am assumbling the second Compute host then I will wipe and rebuild everything to check documentation. As things progress, I will revise and make corrections to the design and implementation documents (these articles). Give me a week or so.. My estimate are typical off and need to be multiplied by 200 to 300 percents. Hopefully, not!
+Hang in there folks! I am assembling the second Compute host then I will wipe and rebuild everything to check documentation. As things progress, I will revise and make corrections to the design and implementation documents (these articles). Give me a week or so.. My estimates are typical off and need to be multiplied by 200 to 300 percent. Hopefully, not!
 
 ![ovirtmanager](https://cloud.githubusercontent.com/assets/7966126/14038470/6a99d00c-f20e-11e5-86a0-ecf250792237.jpg)
 
