@@ -354,7 +354,7 @@ The important bit above is `'s/enforcing/permissive/g'`. The string `enforcing` 
 
 ##Compute Host No. 2
 
-At this point you may proceed to building the Storage host or you can repeat the above steps for the second Compute host. Everything will remain the same except that the interface configurations and `/etc/hosts` file will use these values:
+At this point you may proceed to build either the second Compute host prior to oVirt installation or return later after completing the next article in the series. The second Compute host installation is a repeat and rinse of the above except that the interface configurations and `/etc/hosts` file will use these values given below.
 
 * enp6s0f0: 192.168.101.12/24
 * enps0f4: 191.168.112.2/30
