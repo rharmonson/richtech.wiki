@@ -1,7 +1,7 @@
 #OSVDC: Cluster Specifications
 
 
-Revised: March 24, 2016
+Revised: April 1, 2016
 
 Article 3 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
@@ -173,7 +173,7 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 | node1 | IPMI | infr | 192.168.101.2 | 2 |  |
 | node1 | | stor1 | 192.168.111.2 | 1 | h2h nas |
 | node2 | Compute host | infra | 192.168.101.12 | 2 |  |
-| node2 | IPMI | infr | 192.168.101.12 | 2 |  |
+| node2 | IPMI | infr | 192.168.101.3 | 2 |  |
 | node2 | | stor2 | 192.168.112.2 | 1 | h2h nas |
 | eng1 | VM Mgmt host | infra | 192.168.101.21 | 1 | vm |
 | ifw | Router | infr | 192.168.69.1 | 1 | eth1 |
