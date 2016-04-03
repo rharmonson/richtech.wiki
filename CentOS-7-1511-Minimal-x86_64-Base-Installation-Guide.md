@@ -7,9 +7,9 @@ I will do one or two CentOS 7 installations to validate and refine the article. 
 
 The purpose of this guide is provide the steps to build a standardized CentOS 7 build 1511 aka Red Hat Enterprise Linux (RHEL) 7.2 Minimal x86_64 base operating system.
 
-Current CentOS-7 Release Notes can be found HERE: `https://wiki.centos.org/Manuals/ReleaseNotes/CentOS7`
+Current CentOS-7 Release Notes can be found at `https://wiki.centos.org/Manuals/ReleaseNotes/CentOS7`
 
-CentOS FAQ can be found HERE: `http://wiki.centos.org/FAQ/CentOS7`
+CentOS FAQ can be found at `http://wiki.centos.org/FAQ/CentOS7`
 
 Base CentOS Installation Task Overview
 * Obtain media
