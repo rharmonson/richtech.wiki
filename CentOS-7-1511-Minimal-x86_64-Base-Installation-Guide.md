@@ -13,15 +13,12 @@ CentOS FAQ can be found at `http://wiki.centos.org/FAQ/CentOS7`
 
 Base CentOS Installation Task Overview
 * Obtain media
-* CentOS Installation
-* Hostname settings
+* Installation
+* Network
+* Hostname
 * Time zone
-* Network Interface configuration
-* Name Resolution configuration
-* Network Manager Text User Interface
-* Verify operation
-
-* Time
+* Time & Date
+* Network Time
 * EPEL
 * Update
 
@@ -38,6 +35,7 @@ Boot from media and, generally, accept the defaults. You have an opportunity to 
 
 During installation and under "Installation Source" you have an option or button "Verify" to run a "Media Verification." If this is your first use of the media, I advise using this feature. Nothing worse then losing hours corrupted installation media. If you have previously verified the media at its current storage location, you can, generally, safely skip verification.
 
+##Network
 ###Network Manager
 
 Red Hat has been changing how networking is configured and managed with the last couple versions with an emphasis on the use of Network Manager. Network Manager is installed and in use by default on CentOS 7. Configure using either `nmtui` or `nmcli`. `nmtui` has a very intuitive interface but `nmcli` is useful for scripting.
@@ -414,14 +412,12 @@ You can either accept the exising NTP servers or update them to your preference.
 [root@myhost ~]# vi /etc/ntp.conf
 ```
 
-Comment out the existing lines with "server" then add one line for time source. If integration with Microsoft Windows Active Directory, it is advisable to use the IP address or host name for each domain controller or use the time sources used by the domain controller with the FSMO PDC Emulator role.
+Comment out the existing lines with "server" then add one line for your prefered time source(s). For the example below, I have commented out CentOS NTP hsots and using the United Stated pool from ntp.org.
 ```
-...
-server 0.us.pool.ntp.org
-server 1.us.pool.ntp.org
-server 2.us.pool.ntp.org
-server 3.us.pool.ntp.org
-...
+server 0.us.pool.ntp.org iburst
+server 1.us.pool.ntp.org iburst
+server 2.us.pool.ntp.org iburst
+server 3.us.pool.ntp.org iburst
 ```
 
 Enable NTP
