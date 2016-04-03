@@ -372,9 +372,9 @@ http://www.server-world.info/en/note?os=CentOS_7&p=timezone
 
 ##Time & Date
 
-View the current date and time using `date`
+View the current date and time using `date`.
 
-Set the current date using `date 0402174816` where 0402174816 is MMDDhhmmYY using the locate time zone.
+Set the current date using `date 0402174816` where 0402174816 is MMDDhhmmYY using the local time zone as set in the above section titled "Time Zone." The result is `Sat Apr  2 17:48:12 PDT 2016`.
 
 ##Network Time
 Time synchronization can play a big role in kerberos authentication and other services.
