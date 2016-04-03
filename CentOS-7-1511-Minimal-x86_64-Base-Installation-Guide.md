@@ -11,8 +11,8 @@ CentOS FAQ can be found at `http://wiki.centos.org/FAQ/CentOS7`.
 
 * Obtain media
 * Installation
-* Network
 * Hostname
+* Network
 * Time zone
 * Time & Date
 * Network Time
@@ -32,6 +32,45 @@ Boot from media and, generally, accept the defaults. You have an opportunity to 
 
 During installation and under "Installation Source" you have an option or button "Verify" to run a "Media Verification." If this is your first use of the media, I advise using this feature. Nothing worse then losing hours due to corrupted installation media. If you have previously verified the media at its current storage location, you can skip verification.
 ***
+
+##Host Name
+
+View current host name
+
+```
+[root@localhost ~]# hostnamectl
+   Static hostname: localhost.localdomain
+         Icon name: computer-desktop
+           Chassis: desktop
+        Machine ID: b2dc04fb1430417cad1042a40ac5189f
+           Boot ID: daaed889abfa4b45ad4120d25ff493d8
+  Operating System: CentOS Linux 7 (Core)
+       CPE OS Name: cpe:/o:centos:centos:7
+            Kernel: Linux 3.10.0-327.el7.x86_64
+      Architecture: x86-64
+```
+
+Set the hostname
+
+```
+[root@localhost ~]# 
+
+```
+
+Results with
+
+```
+[root@localhost ~]# hostnamectl
+   Static hostname: myhost.mydomain.net
+         Icon name: computer-desktop
+           Chassis: desktop
+        Machine ID: b2dc04fb1430417cad1042a40ac5189f
+           Boot ID: daaed889abfa4b45ad4120d25ff493d8
+  Operating System: CentOS Linux 7 (Core)
+       CPE OS Name: cpe:/o:centos:centos:7
+            Kernel: Linux 3.10.0-327.el7.x86_64
+      Architecture: x86-64
+```
 
 ##Network
 ###Network Manager
@@ -278,45 +317,6 @@ net.ipv6.conf.enp1s0f4d1.disable_ipv6 = 1
 net.ipv6.conf.enp6s0f0.disable_ipv6 = 1
 net.ipv6.conf.enp6s0f1.disable_ipv6 = 1
 net.ipv6.conf.lo.disable_ipv6 = 1
-```
-
-##Host Name
-
-View current host name
-
-```
-[root@localhost ~]# hostnamectl
-   Static hostname: localhost.localdomain
-         Icon name: computer-desktop
-           Chassis: desktop
-        Machine ID: b2dc04fb1430417cad1042a40ac5189f
-           Boot ID: daaed889abfa4b45ad4120d25ff493d8
-  Operating System: CentOS Linux 7 (Core)
-       CPE OS Name: cpe:/o:centos:centos:7
-            Kernel: Linux 3.10.0-327.el7.x86_64
-      Architecture: x86-64
-```
-
-Set the hostname
-
-```
-[root@localhost ~]# 
-
-```
-
-Results with
-
-```
-[root@localhost ~]# hostnamectl
-   Static hostname: myhost.mydomain.net
-         Icon name: computer-desktop
-           Chassis: desktop
-        Machine ID: b2dc04fb1430417cad1042a40ac5189f
-           Boot ID: daaed889abfa4b45ad4120d25ff493d8
-  Operating System: CentOS Linux 7 (Core)
-       CPE OS Name: cpe:/o:centos:centos:7
-            Kernel: Linux 3.10.0-327.el7.x86_64
-      Architecture: x86-64
 ```
 
 ##Time zone
