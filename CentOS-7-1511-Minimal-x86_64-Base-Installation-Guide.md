@@ -53,7 +53,7 @@ View current host name
 Set the hostname
 
 ```
-[root@localhost ~]# 
+[root@localhost ~]# hostnamectl set-hostname myhost.mydomain.net
 
 ```
 
