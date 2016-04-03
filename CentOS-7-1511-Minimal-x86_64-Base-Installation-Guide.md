@@ -1,17 +1,18 @@
 #[DRAFT]CentOS 7 1511 Minimal x86_64 Base Installation Guide
 Revised: April 2, 2016
 
-***
+---
 I will do one or two CentOS 7 installations to validate and refine the article. However, it should be ready to go as-is.
-***
+---
 
-The purpose of this guide is provide the steps to build a standardized CentOS 7 build 1511 aka Red Hat Enterprise Linux (RHEL) 7.2 Minimal x86_64 base operating system.
+The purpose of this guide is provide the steps to install and configure a standardized CentOS 7 build 1511 aka Red Hat Enterprise Linux (RHEL) 7.2 Minimal x86_64 base operating system.
 
-Current CentOS-7 Release Notes can be found at `https://wiki.centos.org/Manuals/ReleaseNotes/CentOS7`
+Current CentOS-7 Release Notes can be found at `https://wiki.centos.org/Manuals/ReleaseNotes/CentOS7`.
 
-CentOS FAQ can be found at `http://wiki.centos.org/FAQ/CentOS7`
+CentOS FAQ can be found at `http://wiki.centos.org/FAQ/CentOS7`.
 
-Base CentOS Installation Task Overview
+**Base CentOS Installation Task Overview**
+
 * Obtain media
 * Installation
 * Network
@@ -22,25 +23,25 @@ Base CentOS Installation Task Overview
 * EPEL
 * Update
 
-##Obtain media
+##Obtain Media
 If you are new to Linux or new to CentOS minimal installations, I would advise reviewing all the information at the URL below. For this article, I am using x86_64 version, also, known as 64 bit.
 
 Download: http://wiki.centos.org/Download
 
 ##Installation
-Boot from media and, generally, accept the defaults. You have an opportunity to provide time zone, a host name, configure network interfaces, provide DNS IP addresses, domain search, etc. If configured at this point, the installation script automatically configures the resulting installation using these settings. It is a time saver, however, I am going to assume these setting have not been set or changes will be needed.
+Boot from media and, generally, accept the defaults. You have an opportunity to provide time zone, a host name, configure network interfaces, provide DNS IP addresses, domain search, etc. If configured at this point, the installation script automatically configures the resulting installation using these settings. It is a time saver, however, I am going to assume these settings have not been set or changes will be needed.
 
 ***
 **Note:**
 
-During installation and under "Installation Source" you have an option or button "Verify" to run a "Media Verification." If this is your first use of the media, I advise using this feature. Nothing worse then losing hours corrupted installation media. If you have previously verified the media at its current storage location, you can, generally, safely skip verification.
+During installation and under "Installation Source" you have an option or button "Verify" to run a "Media Verification." If this is your first use of the media, I advise using this feature. Nothing worse then losing hours due to corrupted installation media. If you have previously verified the media at its current storage location, you can skip verification.
 
 ##Network
 ###Network Manager
 
-Red Hat has been changing how networking is configured and managed with the last couple versions with an emphasis on the use of Network Manager. Network Manager is installed and in use by default on CentOS 7. Configure using either `nmtui` or `nmcli`. `nmtui` has a very intuitive interface but `nmcli` is useful for scripting.
+Red Hat has been changing how networking is configured and managed with an emphasis on the use of Network Manager. Network Manager is installed and in use by default on CentOS 7. Configure using either `nmtui` or `nmcli`. `nmtui` has a very intuitive interface but `nmcli` is useful for scripting.
 
-If you have multiple interfaces, connecting and Ethernet cable to the desired port, then execute `ip addr` to identify the interface. If using DHCP, it will show an IP address assigned. If not using DHCP, you should see 'up' status. Execute `nmtui` and "Edit" the interface then using `nmtui`, again, to "Activate".
+If you have multiple interfaces, connect an Ethernet cable to the desired port, then execute `ip addr` to identify the interface. If using DHCP, it will show an IP address assigned. If not using DHCP, you should see 'up' status. Execute `nmtui` and "Edit" the interface then using `nmtui`, again, to "Activate".
 
 ***
 **Route?**
@@ -48,7 +49,7 @@ If you have multiple interfaces, connecting and Ethernet cable to the desired po
 
 ###Hand Crafting `ifcfg` Files
 
-For servers, I generally create ifcfg files for interfaces versus using Network Manager. In fact, I remove Network Manager. By default, the CentOS installation will have created ifcfg for detected interfaces, so the first step is to backup the original files. Using `*.orig` will result in the ifcfg files being ignored. Alternatively, move them to a safe location like `~/backup`.
+For servers, I generally create ifcfg files for interfaces versus using Network Manager. In fact, I remove Network Manager on minimal installations. By default, the CentOS installation will have created ifcfg for detected interfaces, so the first step is to backup the original files with the exception of `ifcfg-lo` which will remain unmodified. All files starting with "ifcfg" will be processed at start of the network service unless appending `*.orig`.
 
 **View Interfaces**
 
@@ -82,12 +83,7 @@ Note interface enp6s0f0 is in an `UP` state. This is the interface to be configu
 
 **Configure Interface**
 
-Red Hat has an excellent resource found here:
-
-``` https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/ch-Network_Interfaces.html#s1-networkscripts-files
-```
-
-Create and edit a configuration file using `vi /etc/sysconfig/network-scripts/ifcfg-enp6s0f0` an replace the values given in the example below with yours; IPADDR, PREFIX, GATEWAY, and DNS#.
+Create and edit a configuration file using `vi /etc/sysconfig/network-scripts/ifcfg-enp6s0f0` and replace the values given in the example below with yours; IPADDR, PREFIX, GATEWAY, and DNS#.
 
 ```
 DEVICE=enp6s0f0
@@ -139,11 +135,12 @@ Results with
 ***
 **Notes**
 
-1. `NM_MANAGED=no` disables Network Manager for an interface
+1. `NM_MANAGED=no` disables Network Manager for an interface, if using Network Manager
 1. `IPV6INIT=no` disables IPv6 for an interface
-1. If using Network Manager, `DEFROUTE=no` or `DEFROUTE=yes` exludes or sets an interface as the default route, respectively
+1. `DEFROUTE=no` or `DEFROUTE=yes` excludes or sets an interface as the default route, respectively, if using Network Manager
 1. `PEERDNS=yes` adds the interface's DNS settings to the `/etc/resolv.conf`
 1. `NETMASK` is an alternative to `PREFIX`
+
 ***
 
 Additional interfaces if needed have a much simpler configuration.
@@ -162,6 +159,12 @@ If using bonds, bridges, or teams, details can be found here:
 
 ```
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/index.html
+```
+
+Reference
+
+```
+https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/ch-Network_Interfaces.html#s1-networkscripts-files
 ```
 
 ###Network Testing
@@ -412,7 +415,7 @@ You can either accept the exising NTP servers or update them to your preference.
 [root@myhost ~]# vi /etc/ntp.conf
 ```
 
-Comment out the existing lines with "server" then add one line for your prefered time source(s). For the example below, I have commented out CentOS NTP hsots and using the United Stated pool from ntp.org.
+Comment out the existing lines with "server" then add one line for your preferred time source(s). For the example below, I have commented out CentOS NTP hosts and using the United Stated pool from ntp.org.
 ```
 server 0.us.pool.ntp.org iburst
 server 1.us.pool.ntp.org iburst
@@ -468,7 +471,7 @@ Updating / installing...
 Once installed, you can use the default settings; EPEL base is enabled.
 
 ##Update
-Update CentOS using base and EPEL repositories, then reboot.
+Update CentOS. Note the example below is from a host without the EPEL Repo installed, thus no references to EPEL's repository.
 ```
 # yum update -y; reboot
 ```
