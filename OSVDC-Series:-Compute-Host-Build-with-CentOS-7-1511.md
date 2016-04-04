@@ -1,11 +1,11 @@
 #OSVDC Series: Compute Host Build with CentOS 7 1511
 
-Revised: April 2, 2016
+Revised: April 3, 2016
 
 Article 7 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ##Prerequisites
-An internet connection and connectivity from a workstation to the Compute host is necessary to complete the steps in this article.
+Access to the internet for use by the Compute host. Also, the section titled <i>Install & Update CentOS</i> directs the use of my <i>CentOS 7 1511 Minimal x86_64 Base Installation Guide</i>. A workstation or laptop to use as a SSH client is very useful if not a requirement per se.
 
 ##Assemble Hardware
 
@@ -204,81 +204,74 @@ http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pd
 
 After install and update of the base operating system, we have a number of tasks to complete prior to installation of oVirt.
 
+###Host Name
+
+The first Compute host is named node1. Update and view the changes using the `hostnamectl` command.
+
+```
+[root@localhost ~]# hostnamectl set-hostname node1.mydomain.net
+[root@localhost ~]# hostnamectl
+   Static hostname: node1.mydomain.net
+         Icon name: computer-desktop
+           Chassis: desktop
+        Machine ID: b2dc04fb1430417cad1042a40ac5189f
+           Boot ID: a56313ff13e442b1b0e06edbd293277c
+  Operating System: CentOS Linux 7 (Core)
+       CPE OS Name: cpe:/o:centos:centos:7
+            Kernel: Linux 3.10.0-327.13.1.el7.x86_64
+      Architecture: x86-64
+```
+
 ###Networking
 
-Network interfaces are configured using `nmtui`, `nmcli`, or editing ifcfg files by hand. The use of `nmtui` and `nmcli` requires NetworkManager be enabled and started but `nmtui` is very intuitive and easy to use. Alternatively, use `vi` to edit the files found `/etc/sysconfig/network-scripts/`.
+Network interfaces are configured using `nmtui`, `nmcli`, or editing ifcfg files by hand. The use of `nmtui` and `nmcli` requires NetworkManager be enabled and started but `nmtui` is very intuitive and easy to use. However, I am not a fan of NetworkManager on minimal installations and question is usefulness in general. As such, I will be using `vi` to edit or <i>hand-craft</i> ifcfg files found `/etc/sysconfig/network-scripts/`.
+
+If you followed my <i>CentOS 7 1511 Minimal x86_64 Base Installation Guide</i>, you may have already completed most of the work.
 
 **Management Interface**
 
-My management interfaces are enp6s0f0 (and, later, enp6s0f1). If I configured enp6s0f0 during CentOS installation, it will be configured already. If not, configure using nmtui or by hand. Note the settings `BOOTPROTO=none`, `DEFROUTE=yes`, and `IPV6INIT=no`. Assuming you don't have a DNS host to resolve, specify DNS1=127.0.0.1 for use with `dnsmasq`.
+The management interfaces are enp6s0f0 (and, later, enp6s0f1). If I configured enp6s0f0 during CentOS installation, it will be configured already. If not, configure using nmtui or by hand. Note the settings `BOOTPROTO=none`, `DEFROUTE=yes`, and `IPV6INIT=no`. Assuming you don't have or plan to have an external DNS host to resolve, specify DNS1=127.0.0.1 for use with `dnsmasq`. By "external" it is meant a DNS host that will not be a virtual machine hosted by this cluster.
 
 ```
-[root@node1 ~]# cat /etc/sysconfig/network-scripts/ifcfg-enp6s0f0
-```
-
-Results with
-
-```
+[root@node1 ~]# vi /etc/sysconfig/network-scripts/ifcfg-enp6s0f0
+DEVICE=enp6s0f0
 TYPE=Ethernet
 BOOTPROTO=none
-DEFROUTE=yes
-IPV4_FAILURE_FATAL=no
-IPV6INIT=no
-IPV6_AUTOCONF=yes
-IPV6_DEFROUTE=yes
-IPV6_FAILURE_FATAL=no
-NAME=enp6s0f0
-UUID=0ba5915f-b28f-4720-a501-349fe61503b2
-DEVICE=enp6s0f0
 ONBOOT=yes
-DNS1=127.0.0.1
-DNS2=8.8.8.8
-DOMAIN=mydomain.net
-IPV6_PEERDNS=yes
-IPV6_PEERROUTES=yes
-IPV6_PRIVACY=no
 IPADDR=192.168.101.11
 PREFIX=24
 GATEWAY=192.168.101.254
-[root@node1 ~]#
+DEFROUTE=yes
+DNS1=127.0.0.1
+DNS2=8.8.8.8
+DOMAIN=mydomain.net
+PEERDNS=yes
 ```
 
 **Storage Interface**
 
-The storage interface can be setup during the installation, but I use `nmtui`, initially, and for subsequent installations, I copy the configuration below. Note the use of `PREFIX=30` and `DEFROUTE=no`.
+The storage interface is enp1s0f4. Note the use of `PREFIX=30` and `DEFROUTE=no`.
 
 ```
-[root@node1 ~]# cat /etc/sysconfig/network-scripts/ifcfg-enp1s0f4
-```
-
-Results with
-
-```
+[root@node1 ~]# vi /etc/sysconfig/network-scripts/ifcfg-enp1s0f4
+DEVICE=enp1s0f4
 TYPE=Ethernet
 BOOTPROTO=none
-DEFROUTE=no
-IPV4_FAILURE_FATAL=no
-IPV6INIT=no
-IPV6_AUTOCONF=yes
-IPV6_DEFROUTE=yes
-IPV6_PEERDNS=yes
-IPV6_PEERROUTES=yes
-IPV6_FAILURE_FATAL=no
-NAME=enp1s0f4
-UUID=9bd69304-4a74-4d75-a1ab-c9fac644b88f
-DEVICE=enp1s0f4
 ONBOOT=yes
 IPADDR=192.168.111.2
 PREFIX=30
+DEFROUTE=no
 ```
 
 ###Name Resolution
 
-If you have a DNS host that resides outside of the cluster, you need to add records for the Storage host and Compute host(s). If not or if you intent is to run the DNS hosts within the cluster, we will need a solution using a combination of `/etc/hosts` and `dnsmasq`. Note that I added our second node in preparation for its build, later.
+Typically, if you have a DNS host that resides outside of the cluster, you need to add records for the Storage host and Compute host(s). If not or if you intent is to run the DNS hosts within the cluster, we will need a solution using a combination of `/etc/hosts` and `dnsmasq' due to a "Chicken and the Egg" scenario at initial boot of the cluster. I am, also, using the hosts file versus DNS to remedy not having a 10 Gb switch (fingers-crossed). Note the entry for the second node and engine in preparation for later.
 
-`root@node1 ~:# vi /etc/hosts`
+`root@node1 ~]# vi /etc/hosts`
 
 ```
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
 192.168.111.1 nasv.mydomain.net nasv
 192.168.101.11 node1.mydomain.net node1
 192.168.101.12 node2.mydomain.net node2
@@ -288,15 +281,26 @@ If you have a DNS host that resides outside of the cluster, you need to add reco
 The `dnsmasq` package should already be installed, but it needs to enabled and started.
 
 ```
-# systemctl enable dnsmasq
-# systemctl start dnsmasq
+[root@node1 ~]# systemctl enable dnsmasq
+Created symlink from /etc/systemd/system/multi-user.target.wants/dnsmasq.service to /usr/lib/systemd/system/dnsmasq.service.
+[root@node1 ~]# systemctl start dnsmasq
 ```
 
-During our task above configuring DNS with 127.0.0.1, 8.8.8.8, and 8.8.4.4. on the management interface, `/etc/resolv.conf` should have resulted with:
+During our task above configuring DNS with 127.0.0.1 and 8.8.8.8 on the management interface, `/etc/resolv.conf` should have resulted with:
 
 ```
 # Generated by NetworkManager
 search mydomain.net
+nameserver 127.0.0.1
+nameserver 8.8.8.8
+```
+
+It is advisable but not required to add an additional entry for a third DNS host. Using vi, add `nameserver 8.8.4.4`.
+
+```
+[root@node1 network-scripts]# cat /etc/resolv.conf
+# Generated by NetworkManager
+search intranet.harmonson.net
 nameserver 127.0.0.1
 nameserver 8.8.8.8
 nameserver 8.8.4.4
