@@ -437,6 +437,15 @@ Total download size: 1.1 G
 Installed size: 1.3 G
 ```
 
+***
+**Warning!**
+
+I have been experiencing a number of warnings due to key retrieval failures. For example, oVirts! Simplest method to remedy the problem is browse their yum repo for a public folder and identify the key file(s) and import using rpm.
+
+```
+# rpm --import http://resources.ovirt.org/pub/keys/RPM-GPG-ovirt
+```
+
 ###oVirt Deploy
 
 Time to deploy oVirt and oVirt Engine Appliance on the first Compute host. The minimum requirements are 2 CPU cores and 4 GB RAM and recommended requirements are 4 CPU cores and 16 GB RAM as described at http://wiki.ovirt.org/documentation/quickstart/quickstart-guide/. I will be using 4 CPU cores and 8 GB RAM.
