@@ -457,6 +457,38 @@ If using SSH and not using `screen` or `tmux` the deployment will complain and a
 # hosted-engine --deploy
 ```
 
+After responding to a number of questions, a summary will be displayed before installation and configuration.
+
+```
+[ INFO  ] Stage: Setup validation
+
+          --== CONFIGURATION PREVIEW ==--
+
+          Bridge interface                   : enp6s0f0
+          Engine FQDN                        : eng.mydomain.net
+          Bridge name                        : ovirtmgmt
+          Host address                       : node1.mydomain.net
+          SSH daemon port                    : 22
+          Firewall manager                   : iptables
+          Gateway address                    : 192.168.101.254
+          Host name for web application      : hosted_engine_1
+          Host ID                            : 1
+          Image size GB                      : 10
+          GlusterFS Share Name               : hosted_engine_glusterfs
+          GlusterFS Brick Provisioning       : False
+          Storage connection                 : nasv.mydomain:/mnt/r10vol/eng
+          Console type                       : qxl
+          Memory size MB                     : 8192
+          MAC address                        : 00:16:3e:45:f9:43
+          Boot type                          : disk
+          Number of CPUs                     : 4
+          OVF archive (for disk boot)        : /usr/share/ovirt-engine-appliance/ovirt-engine-appliance-3.6-20160301.1.el7.centos.ova
+          Restart engine VM after engine-setup: True
+          CPU Type                           : model_SandyBridge
+
+          Please confirm installation settings (Yes, No)[Yes]:
+```
+
 ***
 **ERROR**
 
