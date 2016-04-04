@@ -500,9 +500,25 @@ If you receive an error than NetworkManager is running. You failed to stop and d
 ```
 ***
 
-##INSERT STUFF HERE
+After deploy completes, you will be back at a prompt, however, the oVirt Engine Appliance is busy in the background. Use the `hosted-engine --vm-status` to review. Once it is up, the management portal for the engine should respond within two or three minutes.
 
-Hang in there folks! I am assembling the second Compute host then I will wipe and rebuild everything to check documentation. As things progress, I will revise and make corrections to the design and implementation documents (these articles). Give me a week or so.. My estimates are typical off and need to be multiplied by 200 to 300 percent. Hopefully, not!
+```
+[root@node1 ~]# hosted-engine --vm-status
+
+
+--== Host 1 status ==--
+
+Status up-to-date                  : True
+Hostname                           : node1.intranet.harmonson.net
+Host ID                            : 1
+Engine status                      : {"health": "good", "vm": "up", "detail": "up"}
+Score                              : 3400
+stopped                            : False
+Local maintenance                  : False
+crc32                              : 7ca0e241
+Host timestamp                     : 2120
+```
+Connect using your browser and the following should be displayed.
 
 ![ovirtmanager](https://cloud.githubusercontent.com/assets/7966126/14038470/6a99d00c-f20e-11e5-86a0-ecf250792237.jpg)
 
