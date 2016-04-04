@@ -486,7 +486,7 @@ After responding to a number of questions, a summary will be displayed before in
 ***
 **ERROR**
 
-If you receive an error that NetworkManager is running. You failed to stop and disable NetworkManager as referenced in prior articles in the series.
+If you receive an error that NetworkManager is running. You failed to remove NetworkManager as referenced in previously referenced CentOS 7 1511 build guide. Alternatively, you can stop and mask the NetworkManager service to meet the installation requirements.
 
 ```
 # systemctl stop NetworkManager
