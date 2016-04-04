@@ -265,7 +265,7 @@ DEFROUTE=no
 
 ###Name Resolution
 
-Typically, if you have a DNS host that resides outside of the cluster, you need to add records for the Storage host, Compute hosts, and oVirt Management Engine. If not or if you intent is to run the DNS hosts within the cluster, a solution using a combination of `/etc/hosts` and `dnsmasq' due to a "Chicken and the Egg" scenario at initial boot of the cluster. I am, also, using the hosts file versus DNS to remedy not having a 10 Gb switch (fingers-crossed). Note the entry for the second node and engine in preparation for later.
+Typically, if you have a DNS host that resides outside of the cluster, you need to add records for the Storage host, Compute hosts, and oVirt Management Engine. If not or if you intent is to run the DNS hosts within the cluster, a solution using a combination of `/etc/hosts` and `dnsmasq' due to a "Chicken and the Egg" scenario at initial boot of the cluster. I am, also, using the hosts file versus DNS to remedy not having a 10 Gb switch. Note the entry for the second node and engine in preparation for later.
 
 `root@node1 ~]# vi /etc/hosts`
 
