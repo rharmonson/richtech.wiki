@@ -512,7 +512,7 @@ Local maintenance                  : False
 crc32                              : 7ca0e241
 Host timestamp                     : 2120
 ```
-Once it is up, do not be alarmed if it takes the management portal initially take five to ten minutes to respond with a prompt for credentials. It will be a matter seconds once it up and running completely.
+Once it is up, do not be alarmed if it takes five to ten minutes to respond with a prompt for credentials. It will be a matter seconds once it up and running completely.
 
 Connect using your browser, select "Administration Portal, then authenticate using "admin" and the password you set during the installation. You should be rewarded with this page displaying:
 
