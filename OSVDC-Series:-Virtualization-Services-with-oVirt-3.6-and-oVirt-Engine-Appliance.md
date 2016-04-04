@@ -555,7 +555,7 @@ Also, you will be prompted for a configuration file.
 >           If you do not want to download it automatically you can abort the setup answering no to the following question.
 >           Do you want to scp the answer file from another HE host? (Yes, No)[Yes]:
 
-When prompted for the host name or IP address, use the first Compute host not the oVirt Engine Appliance.
+When prompted for the host name or IP address, use the first Compute host's not the oVirt Engine Appliance.
 
 Now execute the commands below to install, execute, and complete the installation.
 
@@ -573,9 +573,9 @@ Results with
 
           --== CONFIGURATION PREVIEW ==--
 
-          Engine FQDN                        : eng.intranet.harmonson.net
+          Engine FQDN                        : eng.mydomain.net
           Bridge name                        : ovirtmgmt
-          Host address                       : node2.intranet.harmonson.net
+          Host address                       : node2.mydomain.net
           SSH daemon port                    : 22
           Firewall manager                   : iptables
           Gateway address                    : 192.168.101.254
@@ -584,7 +584,7 @@ Results with
           Image size GB                      : 10
           GlusterFS Share Name               : hosted_engine_glusterfs
           GlusterFS Brick Provisioning       : False
-          Storage connection                 : nasv.intranet.harmonson.net:/mnt/r10vol/eng
+          Storage connection                 : nasv.mydomain.net:/mnt/r10vol/eng
           Console type                       : qxl
           Memory size MB                     : 8192
           MAC address                        : 00:16:3e:45:f9:43
