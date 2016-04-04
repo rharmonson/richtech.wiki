@@ -1,4 +1,4 @@
-#[DRAFT]OSVDC Series: How to Build an Open Source Virtual Data Center
+#OSVDC Series: How to Build an Open Source Virtual Data Center
 
 Revised: April 3, 2016
 
@@ -20,7 +20,7 @@ Return for updates!
 1. [Storage Host Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Host-Build-with-FreeNAS-9.3)
 1. [Compute Host Build with CentOS 7 1511](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Compute-Host-Build-with-CentOS-7-1511)
 1. [Virtualization Services with oVirt 3.6 and oVirt Engine Appliance](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Virtualization-Services-with-oVirt-3.6-and-oVirt-Engine-Appliance)
-1. oVirt Cluster Startup & Shutdown (in-progress)
+1. [Cluster Shutdown and Startup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Shutdown-and-Startup)
 1. x
 
 ## Purpose
