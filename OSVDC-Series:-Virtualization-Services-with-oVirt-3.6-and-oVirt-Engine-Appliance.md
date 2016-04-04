@@ -700,4 +700,4 @@ The last step is to clean up the NFS Data storage. In my case, I connect to Free
 * http://community.redhat.com/blog/2014/11/up-and-running-with-ovirt-3-5-part-two/
 
 ##Next
-Next article in the series is [x](x). 
+Next article in the series is [Cluster Shutdown and Startup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Shutdown-and-Startup). 
