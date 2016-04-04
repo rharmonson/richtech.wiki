@@ -525,9 +525,10 @@ Adding an additional Compute host is pretty simple, however, there a couple gotc
 First, you may remember seeing the following from the deployment of the first Compute host.
 
 > Add lines for the appliance itself and for this host to /etc/hosts on the engine VM?
+>
 > Note: ensuring that this host could resolve the engine VM hostname is still up to you
 
-What is not clearly stated is that you must, also, add to the appliance's `/etc/hosts` an additional Compute hosts. If you do not, you will be presented with this error.
+What is not clearly stated is that you must, also, add to the appliance's `/etc/hosts` any additional Compute hosts. If you do not, you will be presented with this error when executing ``hosted-engine --deploy`.
 
 > [ ERROR ] Cannot automatically add the host to cluster Default: Cannot add Host. Connecting to host via SSH has failed, verify that the host is reachable (IP address, routable address etc.) You may refer to the engine.log file for further details.
 
@@ -537,9 +538,9 @@ Before you begin the deployment, use SSH to connect to the appliance and update 
 [root@eng ~]# cat /etc/hosts
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
 ::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
-192.168.101.11 node1.intranet.harmonson.net
-192.168.101.12 node2.intranet.harmonson.net
-192.168.101.21 eng.intranet.harmonson.net
+192.168.101.11 node1.mydomain.net
+192.168.101.12 node2.mydomain.net
+192.168.101.21 eng.mydomain.net
 ```
 
 Also, you will be prompted for a configuration file.
