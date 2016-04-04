@@ -1,4 +1,4 @@
-#[DRAFT]Virtualization Services with oVirt 3.6 and oVirt Engine Appliance
+#Virtualization Services with oVirt 3.6 and oVirt Engine Appliance
 
 Revised: April 3, 2016
 
