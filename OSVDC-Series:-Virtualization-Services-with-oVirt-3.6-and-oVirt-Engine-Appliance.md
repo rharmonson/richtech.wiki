@@ -460,7 +460,7 @@ If using SSH and not using `screen` or `tmux` the deployment will complain and a
 ***
 **ERROR**
 
-If you receive an error than NetworkManager is running. You failed to stop and disable NetworkManager as described in the prior article in the series.
+If you receive an error than NetworkManager is running. You failed to stop and disable NetworkManager as referenced in prior articles in the series.
 
 ```
 # systemctl stop NetworkManager
