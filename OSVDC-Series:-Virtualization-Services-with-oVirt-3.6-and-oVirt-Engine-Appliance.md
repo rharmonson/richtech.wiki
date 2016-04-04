@@ -492,7 +492,7 @@ After responding to a number of questions, a summary will be displayed before in
 ***
 **ERROR**
 
-If you receive an error than NetworkManager is running. You failed to stop and disable NetworkManager as referenced in prior articles in the series.
+If you receive an error that NetworkManager is running. You failed to stop and disable NetworkManager as referenced in prior articles in the series.
 
 ```
 # systemctl stop NetworkManager
