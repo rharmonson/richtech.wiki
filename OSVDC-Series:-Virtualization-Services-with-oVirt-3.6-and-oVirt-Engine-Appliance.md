@@ -524,6 +524,95 @@ Connect using your browser, select "Administration Portal, then authenticate usi
 
 ![ovirtmanager](https://cloud.githubusercontent.com/assets/7966126/14038470/6a99d00c-f20e-11e5-86a0-ecf250792237.jpg)
 
+##Adding 2nd Compute Host
+
+Adding an additional Compute host is pretty simple, however, there a couple gotchas.
+
+First, you may remember seeing the following from the deployment of the first Compute host.
+
+> Add lines for the appliance itself and for this host to /etc/hosts on the engine VM?
+> Note: ensuring that this host could resolve the engine VM hostname is still up to you
+
+What is not clearly stated is that you must, also, add to the appliance's `/etc/hosts` an additional Compute hosts. If you do not, you will be presented with this error.
+
+> [ ERROR ] Cannot automatically add the host to cluster Default: Cannot add Host. Connecting to host via SSH has failed, verify that the host is reachable (IP address, routable address etc.) You may refer to the engine.log file for further details.
+
+Before you begin the deployment, use SSH to connect to the appliance and update `/etc/hosts`.
+
+```
+[root@eng ~]# cat /etc/hosts
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
+192.168.101.11 node1.intranet.harmonson.net
+192.168.101.12 node2.intranet.harmonson.net
+192.168.101.21 eng.intranet.harmonson.net
+```
+
+Also, you will be prompted for a configuration file.
+
+> [WARNING] A configuration file must be supplied to deploy Hosted Engine on an additional host.
+>           The answer file may be fetched from an active HE host using scp.
+>           If you do not want to download it automatically you can abort the setup answering no to the following question.
+>           Do you want to scp the answer file from another HE host? (Yes, No)[Yes]:
+
+When prompted for the host name or IP address, use the first Compute host not the oVirt Engine Appliance.
+
+Now execute the commands below to install, execute, and complete the installation.
+
+```
+[root@node2 ~]# yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm
+[root@node2 ~]# yum install -y ovirt-hosted-engine-setup
+[root@node2 ~]# tmux
+[root@node2 ~]# hosted-engine --deploy
+```
+
+Results with
+
+```
+[ INFO  ] Stage: Setup validation
+
+          --== CONFIGURATION PREVIEW ==--
+
+          Engine FQDN                        : eng.intranet.harmonson.net
+          Bridge name                        : ovirtmgmt
+          Host address                       : node2.intranet.harmonson.net
+          SSH daemon port                    : 22
+          Firewall manager                   : iptables
+          Gateway address                    : 192.168.101.254
+          Host name for web application      : hosted_engine_2
+          Host ID                            : 2
+          Image size GB                      : 10
+          GlusterFS Share Name               : hosted_engine_glusterfs
+          GlusterFS Brick Provisioning       : False
+          Storage connection                 : nasv.intranet.harmonson.net:/mnt/r10vol/eng
+          Console type                       : qxl
+          Memory size MB                     : 8192
+          MAC address                        : 00:16:3e:45:f9:43
+          Boot type                          : disk
+          Number of CPUs                     : 4
+          Restart engine VM after engine-setup: True
+          CPU Type                           : model_SandyBridge
+```
+
+If everything goes well, the deployment script with end displaying:
+
+```
+[ INFO  ] Engine replied: DB Up!Welcome to Health Status!
+[ INFO  ] Waiting for the host to become operational in the engine. This may take several minutes...
+[ INFO  ] The VDSM Host is now operational
+[ INFO  ] Enabling and starting HA services
+[ INFO  ] Stage: Clean up
+[ INFO  ] Generating answer file '/var/lib/ovirt-hosted-engine-setup/answers/answers-20160403213745.conf'
+[ INFO  ] Generating answer file '/etc/ovirt-hosted-engine/answers.conf'
+[ INFO  ] Stage: Pre-termination
+[ INFO  ] Stage: Termination
+[ INFO  ] Hosted Engine successfully set up
+```
+
+When connecting to the Administration Portal on the oVirt Management Appliance, both Compute hosts are displayed.
+
+
+
 ##NFS Testing
 
 If you ran into problems with storage during the initial deploy, test your storage connectivity. oVirt's website provides a brief and excellent guide found here:
