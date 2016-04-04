@@ -2,12 +2,6 @@
 
 Revised: March 29, 2016
 
-***
-**Series authoring in-progress**
-
-Return for updates!
-***
-
 Article 6 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ##Prerequisites
