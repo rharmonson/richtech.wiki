@@ -26,7 +26,7 @@ Article 9 of the [Open Source Virtual Data Center Series](https://github.com/rha
 
 ##Compute Host Shutdown & Startup
 
-To shutdown one Compute host, use oVirt and navigate to Cluster > Hosts > and right mouse-click the Compute host to enter "Maintenance" or "Activate." SSH to the Compute host and execute `poweroff`.
+To shutdown one Compute host, use oVirt and navigate to Clusters > Default > Hosts, right mouse-click the Compute host to enter "Maintenance" then SSH to the Compute host and execute `poweroff`. To startup one Compute host, power on then wait until services are all running. As before, connect to oVirt, navigate to the Compute host, then select "Activate."
 
 ##Storage Host
 
