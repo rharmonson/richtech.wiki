@@ -21,7 +21,7 @@ Article 9 of the [Open Source Virtual Data Center Series](https://github.com/rha
 1. Execute `hosted-engine --vm-status` until "status-up-to-date: True" and
 "score: 2400"
 1. Execute `hosted-engine --set-maintenance --mode=none`
-1. Wait five or so for the appliance to finish loading
+1. Wait five or so minutes for the appliance to finish loading
 1. oVirts web portal should be up and requesting authentication credentials
 
 ##Compute Host Shutdown & Startup
