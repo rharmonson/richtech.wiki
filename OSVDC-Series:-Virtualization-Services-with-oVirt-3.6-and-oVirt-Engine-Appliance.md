@@ -611,7 +611,7 @@ If everything goes well, the deployment script with end displaying:
 
 When connecting to the Administration Portal on the oVirt Management Appliance, both Compute hosts are displayed.
 
-
+![osvdc-2ndcomphost](https://cloud.githubusercontent.com/assets/7966126/14238766/742615bc-f9e9-11e5-8980-d31dd6b088c7.jpg)
 
 ##NFS Testing
 
