@@ -21,7 +21,42 @@ Begin by authenticating via console or SSH to the first Compute host with root c
 Execute the following to install the oVirt Yum Repository.
 
 ```
-# yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm
+[root@node1 ~]#  yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm
+Loaded plugins: fastestmirror
+ovirt-release36.rpm                                      | 9.5 kB     00:00
+Examining /var/tmp/yum-root-zlR68p/ovirt-release36.rpm: ovirt-release36-007-1.noarch
+Marking /var/tmp/yum-root-zlR68p/ovirt-release36.rpm to be installed
+Resolving Dependencies
+--> Running transaction check
+---> Package ovirt-release36.noarch 0:007-1 will be installed
+--> Finished Dependency Resolution
+
+Dependencies Resolved
+
+================================================================================
+ Package               Arch         Version        Repository              Size
+================================================================================
+Installing:
+ ovirt-release36       noarch       007-1          /ovirt-release36       8.1 k
+
+Transaction Summary
+================================================================================
+Install  1 Package
+
+Total size: 8.1 k
+Installed size: 8.1 k
+Downloading packages:
+Running transaction check
+Running transaction test
+Transaction test succeeded
+Running transaction
+  Installing : ovirt-release36-007-1.noarch                                 1/1
+  Verifying  : ovirt-release36-007-1.noarch                                 1/1
+
+Installed:
+  ovirt-release36.noarch 0:007-1
+
+Complete!
 ```
 
 ###Hosted Engine & Appliance
@@ -35,7 +70,7 @@ Install the hosted engine package.
 Results with
 
 ```
-X
+x
 ```
 
 ###oVirt Deploy
