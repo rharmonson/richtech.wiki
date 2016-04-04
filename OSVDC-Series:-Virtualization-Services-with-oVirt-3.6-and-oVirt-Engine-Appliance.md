@@ -518,7 +518,7 @@ Local maintenance                  : False
 crc32                              : 7ca0e241
 Host timestamp                     : 2120
 ```
-Connect using your browser and the following should be displayed.
+Connect using your browser, select "Administration Portal, then authenticate using "admin" and the password you set during the installation. You should be rewarded with this page displaying:
 
 ![ovirtmanager](https://cloud.githubusercontent.com/assets/7966126/14038470/6a99d00c-f20e-11e5-86a0-ecf250792237.jpg)
 
