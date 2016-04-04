@@ -315,7 +315,7 @@ If name resolution is not correctly working, NFSv4 should not function as desire
 ===
 START (possible deletion, testing now)
 ---
-POSSIBLE DELETION
+
 ###Firewall
 
 There continue to be problems with firewalld and oVirt unless manually creating ACLs. oVirt auto-creates ACLs with iptables.
