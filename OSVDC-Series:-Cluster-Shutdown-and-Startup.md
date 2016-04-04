@@ -30,7 +30,7 @@ To shutdown one Compute host, use oVirt and navigate to Cluster > Hosts > and ri
 
 ##Storage Host
 
-The Storage host cannot be shutdown as long as a virtual machine including the oVirt Appliance is operational. As a precaution, I would advise shutting down the Compute hosts then the Storage host. Not strictly required but if you make it a practice, you will will reduce the possibility of abruptly powering off storage and, potentially, corrupting virtual machines.
+The Storage host cannot be shutdown as long as a virtual machine including the oVirt Appliance is operational. As a precaution, I would advise shutting down the Compute hosts then the Storage host. Not strictly required but if you make it a practice, you will reduce the possibility of abruptly powering off storage and, potentially, corrupting virtual machines.
 
 ##Next
 Next article in the series is [x](x).
