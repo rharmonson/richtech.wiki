@@ -500,7 +500,7 @@ If you receive an error than NetworkManager is running. You failed to stop and d
 ```
 ***
 
-After deploy completes, you will be back at a prompt, however, the oVirt Engine Appliance is busy in the background. Use the `hosted-engine --vm-status` to review. Once it is up, the management portal for the engine should respond within two or three minutes.
+After deploy completes, you will be back at a prompt, however, the oVirt Engine Appliance is busy in the background including rebooting. Use the `hosted-engine --vm-status` to review. 
 
 ```
 [root@node1 ~]# hosted-engine --vm-status
@@ -518,6 +518,8 @@ Local maintenance                  : False
 crc32                              : 7ca0e241
 Host timestamp                     : 2120
 ```
+Once it is up, do not be alarmed if it takes the management portal initially take five to ten minutes to respond with a prompt for credentials. It will be a matter seconds once it up and running completely.
+
 Connect using your browser, select "Administration Portal, then authenticate using "admin" and the password you set during the installation. You should be rewarded with this page displaying:
 
 ![ovirtmanager](https://cloud.githubusercontent.com/assets/7966126/14038470/6a99d00c-f20e-11e5-86a0-ecf250792237.jpg)
