@@ -4,12 +4,6 @@ Revised: April 3, 2016
 
 Article 8 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
-***
-**Series authoring in-progress**
-
-Return for updates!
-***
-
 ##oVirt 3.6
 
 Before beginning, you may want to take out some time to review the section below titled <i>References</i>. It is not a requirement, but may be useful to bookmark them for later reading.
