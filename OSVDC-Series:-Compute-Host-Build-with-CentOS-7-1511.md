@@ -312,59 +312,7 @@ nameserver 8.8.4.4
 If name resolution is not correctly working, NFSv4 should not function as desired. For example when testing a NFS export and creating a file, you may observer owner nobody:nobody instead of vdsm:kvm.
 ***
 
-===
-START (possible deletion, testing now)
----
-
-###Firewall
-
-There continue to be problems with firewalld and oVirt unless manually creating ACLs. oVirt auto-creates ACLs with iptables.
-
-```
-# systemctl stop firewalld
-# systemctl mask firewalld
-```
-
-###Network Manager
-
-The oVirt `hosted-engine --deploy` will error out unless Network Manager has been stopped and disabled.
-
-```
-# systemctl stop NetworkManager
-# systemctl mask NetworkManager
-```
-
-###SELinux
-
-Previously, the oVirt installation and SELinux were problematic. At this time, the prior problems may have been fixed, so this step may be optional. My practice is to set SELinux from enforcing to permissive or disabled, complete initial configuration and installation, clear the audit log, smoke test services to generate log entries, review the audit log, create a security module (if needed) as described [HERE](https://github.com/rharmonson/richtech/wiki/SELinux-&-Building-Security-Modules), then set SELinux to enforcing.
-
-Prior to installation of oVirt, I will set SELinux to permissive.
-
-**Disable SELinux**
-
-```
-[root@node1 ~]# sed -i 's/enforcing/permissive/g' /etc/selinux/config /etc/selinux/config && cat /etc/selinux/config
-
-# This file controls the state of SELinux on the system.
-# SELINUX= can take one of these three values:
-#     permissive - SELinux security policy is enforced.
-#     permissive - SELinux prints warnings instead of permissive.
-#     disabled - No SELinux policy is loaded.
-SELINUX=permissive
-# SELINUXTYPE= can take one of three two values:
-#     targeted - Targeted processes are protected,
-#     minimum - Modification of targeted policy. Only selected processes are protected.
-#     mls - Multi Level Security protection.
-SELINUXTYPE=targeted
-```
-
-The important bit above is `'s/enforcing/permissive/g'`. The string `enforcing` is the string to match and `permissive` is the replacement string. Note a new session or reboot is needed to effect the change or you can execute `setenforce 0` to set SELinux to permissive for the current session.
-
----
-END
-===
-
-##Compute Host No. 2
+##Compute Host #2
 
 At this point you may proceed to build either the second Compute host prior to oVirt installation or return later after completing the next article in the series. The second Compute host installation is a repeat and rinse of the above except that the interface configurations and `/etc/hosts` file will use these values given below.
 
