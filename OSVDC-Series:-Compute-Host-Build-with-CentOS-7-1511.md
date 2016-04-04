@@ -265,7 +265,7 @@ DEFROUTE=no
 
 ###Name Resolution
 
-Typically, if you have a DNS host that resides outside of the cluster, you need to add records for the Storage host and Compute host(s). If not or if you intent is to run the DNS hosts within the cluster, we will need a solution using a combination of `/etc/hosts` and `dnsmasq' due to a "Chicken and the Egg" scenario at initial boot of the cluster. I am, also, using the hosts file versus DNS to remedy not having a 10 Gb switch (fingers-crossed). Note the entry for the second node and engine in preparation for later.
+Typically, if you have a DNS host that resides outside of the cluster, you need to add records for the Storage host, Compute hosts, and oVirt Management Engine. If not or if you intent is to run the DNS hosts within the cluster, a solution using a combination of `/etc/hosts` and `dnsmasq' due to a "Chicken and the Egg" scenario at initial boot of the cluster. I am, also, using the hosts file versus DNS to remedy not having a 10 Gb switch (fingers-crossed). Note the entry for the second node and engine in preparation for later.
 
 `root@node1 ~]# vi /etc/hosts`
 
@@ -312,6 +312,10 @@ nameserver 8.8.4.4
 If name resolution is not correctly working, NFSv4 should not function as desired. For example when testing a NFS export and creating a file, you may observer owner nobody:nobody instead of vdsm:kvm.
 ***
 
+===
+START (possible deletion, testing now)
+---
+POSSIBLE DELETION
 ###Firewall
 
 There continue to be problems with firewalld and oVirt unless manually creating ACLs. oVirt auto-creates ACLs with iptables.
@@ -355,6 +359,10 @@ SELINUXTYPE=targeted
 ```
 
 The important bit above is `'s/enforcing/permissive/g'`. The string `enforcing` is the string to match and `permissive` is the replacement string. Note a new session or reboot is needed to effect the change or you can execute `setenforce 0` to set SELinux to permissive for the current session.
+
+---
+END
+===
 
 ##Compute Host No. 2
 
