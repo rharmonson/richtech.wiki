@@ -6,12 +6,12 @@ Article 9 of the [Open Source Virtual Data Center Series](https://github.com/rha
 
 ##Cluster Shutdown
 
-	1. Using oVirt, shutdown all virtual machines but oVirt Engine Appliance
-	1. Execute from a Compute host, `hosted-engine --set-maintenance --mode=global`
-	1. Execute from a Compute host, `hosted-engine --vm-shutdown`
-	1. Execute `hosted-engine --vm-status` until stat is "down"
-	1. Execute `poweroff` on each Compute host
-	1. Using either SSH or Web Portal, shutdown Storage host
+1. Using oVirt, shutdown all virtual machines but oVirt Engine Appliance
+1. Execute from a Compute host, `hosted-engine --set-maintenance --mode=global`
+1. Execute from a Compute host, `hosted-engine --vm-shutdown`
+1. Execute `hosted-engine --vm-status` until stat is "down"
+1. Execute `poweroff` on each Compute host
+1. Using either SSH or Web Portal, shutdown Storage host
 	 
 ##Cluster Startup
 
