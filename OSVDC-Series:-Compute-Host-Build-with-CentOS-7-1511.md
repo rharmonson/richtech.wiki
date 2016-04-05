@@ -230,7 +230,7 @@ If you followed my <i>CentOS 7 1511 Minimal x86_64 Base Installation Guide</i>, 
 
 **Management Interface**
 
-The management interfaces are enp6s0f0 (and, later, enp6s0f1). If I configured enp6s0f0 during CentOS installation, it will be configured already. If not, configure using nmtui or by hand. Note the settings `BOOTPROTO=none`, `DEFROUTE=yes`, and `IPV6INIT=no`. Assuming you don't have or plan to have an external DNS host to resolve, specify DNS1=127.0.0.1 for use with `dnsmasq`. By "external" it is meant a DNS host that will not be a virtual machine hosted by this cluster.
+The management interfaces are enp6s0f0 (and, later, enp6s0f1). Note the settings `BOOTPROTO=none` and `DEFROUTE=yes`. Assuming you don't have or plan to have an external DNS host to resolve, specify DNS1=127.0.0.1 for use with `dnsmasq`. By "external" it is meant a DNS host that will not be a virtual machine hosted by this cluster.
 
 ```
 [root@node1 ~]# vi /etc/sysconfig/network-scripts/ifcfg-enp6s0f0
