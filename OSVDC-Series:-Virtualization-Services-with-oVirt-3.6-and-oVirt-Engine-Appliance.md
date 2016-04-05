@@ -520,7 +520,7 @@ Connect using your browser, select "Administration Portal, then authenticate usi
 
 ##Adding 2nd Compute Host
 
-Adding an additional Compute host is pretty simple, however, there a couple gotchas.
+Adding an additional Compute host is pretty simple, however, there are a couple gotchas.
 
 First, you may remember seeing the following from the deployment of the first Compute host.
 
