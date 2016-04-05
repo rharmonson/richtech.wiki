@@ -309,7 +309,7 @@ nameserver 8.8.4.4
 ***
 **Warning!**
 
-If name resolution is not correctly working, NFSv4 should not function as desired. For example when testing a NFS export and creating a file, you may observer owner nobody:nobody instead of vdsm:kvm.
+If name resolution is not correctly working, NFSv4 should not function as desired. For example when testing a NFS export and creating a file, you may observer owner nobody:nobody instead of vdsm:kvm. If using NFSv3, there is no such requirment.
 ***
 
 ##Compute Host #2
