@@ -340,7 +340,6 @@ Exit the shell then reboot for the changes to be picked up by FreeNAS.
 Results after reboot
 ![freenas-viewdisks](https://cloud.githubusercontent.com/assets/7966126/13370667/97e78c94-dcc3-11e5-867d-754113da441d.jpg)
 
-
 ###Create Volume
 Time to create our array of mirrors (RAID10) with one log device. The general process is to create one mirror and save. Select the extent and add another mirror pair. Repeat until all disk pairs are added and the SLOG device.
 
@@ -373,7 +372,7 @@ Results
 ![freenas-volumestatus](https://cloud.githubusercontent.com/assets/7966126/13370813/b6bdbabc-dcc8-11e5-8897-d50d47c59d42.jpg)
 
 ###Create Datasets
-To create separate filesystems, FreeNAS uses datasets. There are two required datasets for oVirt, data and iso, and one optional, export. The storage domain data is used to store virtual machines, the iso storage domain is where installation media resides, and the export domain is used to import virtual machines.
+To create separate filesystems, FreeNAS uses datasets. There are two required datasets for oVirt, data and iso, and eng. The storage domain data is used to store virtual machines, the iso storage domain is where installation media resides, and the eng dataset is for oVirt Appliance.
 
 1. Select Storage, Volumes, View Volumes
 1. Select r10vol (second listed)
@@ -386,7 +385,7 @@ To create separate filesystems, FreeNAS uses datasets. There are two required da
 1. Select "Add Dataset"
 1. Select r10vol
 1. Select "Create Dataset"
-1. For "Dataset Name: enter "export'
+1. For "Dataset Name: enter "eng'
 1. Select "Add Dataset"
 
 Results with
@@ -402,22 +401,16 @@ You may select "Advance" or "Edit Options" to enable quotas, reservations, and d
 oVirt user vdsm and group kvm but have permissions for the file system and shares. To grant privileges, use the console or shell from the WebGUI to execute the following:
 
 1. cd /mnt/r10vol
-1. Use "ls -l" to verify you see data, export, and iso with owner root
+1. Use "ls -l" to verify you see data, eng, and iso with owner root
 1. chown 36:36 data
-1. chown 36:36 export
+1. chown 36:36 eng
 1. chown 36:36 iso
 1. Use "ls -l" to verify owner and group now read vdsm and kvm
-1. chmod 0755 data export iso
+1. chmod 0755 data eng iso
 
 The last step should be unnecessary since it is the default.
 
 ###Create NFS Shares
-
-***
-**WARNING**
-
-Author to test. Misplaced my notes :(
-***
 
 Time to create NFS shares by executing:
 
