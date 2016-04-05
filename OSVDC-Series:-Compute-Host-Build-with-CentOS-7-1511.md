@@ -320,7 +320,54 @@ At this point you may proceed to build either the second Compute host prior to o
 * enps0f4: 191.168.112.2/30
 * nasv: 192.168.112.1/30 <-- `/etc/hosts`
 
-##References
+##Multipathing Errors
+
+After the installation of oVirt, spurious `kernel: device-mapper: table: 253:3: multipath: error getting device` errors are generated. The fix is to black list the device using its wwid in `/etc/multipath.conf`. Note the blacklist section I created with the wwid for my boot device, Sandisk USB flash drive.
+
+```
+[root@node1 yum.repos.d]# cat /etc/multipath.conf
+# VDSM REVISION 1.3
+
+defaults {
+    polling_interval            5
+    no_path_retry               fail
+    user_friendly_names         no
+    flush_on_last_del           yes
+    fast_io_fail_tmo            5
+    dev_loss_tmo                30
+    max_fds                     4096
+}
+
+# Remove devices entries when overrides section is available.
+devices {
+    device {
+        # These settings overrides built-in devices settings. It does not apply
+        # to devices without built-in settings (these use the settings in the
+        # "defaults" section), or to devices defined in the "devices" section.
+        # Note: This is not available yet on Fedora 21. For more info see
+        # https://bugzilla.redhat.com/1253799
+        all_devs                yes
+        no_path_retry           fail
+    }
+}
+
+# Enable when this section is available on all supported platforms.
+# Options defined here override device specific options embedded into
+# multipathd.
+#
+# overrides {
+#      no_path_retry           fail
+# }
+
+blacklist {
+        wwid SanDisk_Ultra_Fit_4C531001600429120084-0:0
+}
+```
+
+Reference:
+https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/DM_Multipath/config_file_blacklist.html
+
+##Additional References
 
 ###RHEL 7 General Storage Administration Guide
 
