@@ -1,6 +1,6 @@
 #OSVDC Series: Compute Host Build with CentOS 7 1511
 
-Revised: April 3, 2016
+Revised: April 4, 2016
 
 Article 7 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
