@@ -261,7 +261,7 @@ Configure DNS
 
 **Storage Interfaces**
 
-Unfortunately, LAGG requires 802.3ad support which implies the use of a switch. I am not using a 10 Gb switch for the storage networks. As a consequence, I will use a single physical interface for each storage network. **For production environments, buy a 10 Gb switch to utilize redundant storage network links. Better yet, purchase two 10 Gb switch for an additional level of redundancy.**
+Unfortunately, LAGG requires 802.3ad support which implies the use of a switch. I am not using a 10 Gb switch for the storage networks. As a consequence, I will use a single physical interface for each storage network. **For production environments, buy a 10 Gb switch to utilize redundant storage network links. Better yet, purchase two 10 Gb switches for an additional level of redundancy.**
 
 Configure IPv4
 
