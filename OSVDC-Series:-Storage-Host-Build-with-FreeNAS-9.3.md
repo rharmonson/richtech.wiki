@@ -387,7 +387,7 @@ Results with
 ![freenas-datasets](https://cloud.githubusercontent.com/assets/7966126/14270780/6f090e1e-faa6-11e5-9f3c-9f03e8a5b8ca.jpg)
 
 The temp dataset was created for an unrelated project.
-You may not have a jail dataset.
+You may not have a jails dataset.
 
 ***
 **Note:**
