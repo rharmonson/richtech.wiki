@@ -448,7 +448,7 @@ Time to create NFS shares by executing:
 1. When promoted to "Enable service," select "No"
 
 Results with
-![freenas-nfsshares](https://cloud.githubusercontent.com/assets/7966126/13371007/413dec00-dcd0-11e5-8d52-afa1585d87b3.jpg)
+![freenas-nfsshares](https://cloud.githubusercontent.com/assets/7966126/14270706/9a0ec474-faa5-11e5-8c36-25c1e9009b9c.jpg)
 
 ###NFS Service
 
