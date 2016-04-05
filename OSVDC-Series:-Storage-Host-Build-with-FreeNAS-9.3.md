@@ -384,7 +384,10 @@ To create separate filesystems, FreeNAS uses datasets. There are two required da
 1. Select "Add Dataset"
 
 Results with
-![freenas-datasets](https://cloud.githubusercontent.com/assets/7966126/13370878/be1c11fc-dccb-11e5-8e32-d617c19c346c.jpg)
+![freenas-datasets](https://cloud.githubusercontent.com/assets/7966126/14270780/6f090e1e-faa6-11e5-9f3c-9f03e8a5b8ca.jpg)
+
+The temp dataset was created for an unrelated project.
+You may not have a jail dataset.
 
 ***
 **Note:**
