@@ -1,6 +1,6 @@
 #OSVDC Series: Storage Host Build with FreeNAS 9.3
 
-Revised: March 29, 2016
+Revised: April 4, 2016
 
 Article 6 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
@@ -427,8 +427,8 @@ Time to create NFS shares by executing:
 1. Select "Add Unix (NFS) Share"
 1. Select "Advanced Mode"
 1. Select "Browse"
-1. Select /mnt/r10vol/export
-1. For "Comment" enter "Export Storage Domain"
+1. Select /mnt/r10vol/eng
+1. For "Comment" enter "Engine Appliance"
 1. For "Authorized networks: enter "192.168.111.0/30" then new line and "192.168.112.0/30"
 1. For "Mappall User" select user vdsm
 1. For "Mappall Group" select user kvm
