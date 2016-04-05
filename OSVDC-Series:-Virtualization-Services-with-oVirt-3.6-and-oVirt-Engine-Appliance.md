@@ -451,7 +451,7 @@ If using SSH and not using `screen` or `tmux` the deployment will complain and a
 # hosted-engine --deploy
 ```
 
-After responding to a number of questions, a summary will be displayed before installation and configuration.
+After responding to a number of questions, a summary will be displayed before installation and configuration. My summary is shown below, but it fails to reflect several options. I, typically, accepted the defaults but the notable exceptions are NFSv4 for the storage connection, storage location nasv.mydomain.net:/mnt/r10vol/eng, iptables which disables firewalld, spice (qxl) for remote management of the appliance, and static IP address of 192.168.101.21 for the appliance.
 
 ```
 [ INFO  ] Stage: Setup validation
