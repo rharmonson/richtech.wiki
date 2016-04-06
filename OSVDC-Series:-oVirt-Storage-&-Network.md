@@ -39,7 +39,7 @@ The ISO Storage domain is used to store installation ISO files.
 
 ![newdomainiso](https://cloud.githubusercontent.com/assets/7966126/14303353/c70aac2c-fb5e-11e5-9b5d-436b0151735b.jpg)
 
-A summary of storage domains can be viewed anywhere you see a Storage tab or by selecting Storage under any cluster.
+A summary of storage domains can be viewed anywhere you see a Storage tab or by selecting Storage under any cluster. Note the "hosted_storage" domain. It is the domain we specified during the `--deploy` and where the oVirt Engine Appliance is installed. I choose to separate it from other virtual machines.
 
 ![storagesummary](https://cloud.githubusercontent.com/assets/7966126/14303357/ce0491d2-fb5e-11e5-8126-c10b3be32a42.jpg)
 
