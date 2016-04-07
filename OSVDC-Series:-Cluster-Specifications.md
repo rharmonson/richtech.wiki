@@ -144,7 +144,7 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 | Description | Abbr | VLAN | Network |	Mask | Gateway | Notes |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
 | Management | mgmt | 1 | 192.168.1.0 | 24 | 192.168.1.254 | |
-| Infrastructure | infra | 101 | 192.168.101.0 | 24 | 192.168.101.254 | core infr svcs |
+| Infrastructure | infra | 101 | 192.168.101.0 | 24 | 192.168.101.254 | core infra svcs |
 | Storage 1 | stor1 | 111 | 192.168.111.0 | 30 | N/A | h2h nas |
 | Storage 2 | stor2 | 112 | 192.168.112.0 | 30 | N/A | h2h nas |
 | Security | sec | 121 | 192.168.121.0 | 24 | 192.168.121.254 | syslog, snort, etc |
