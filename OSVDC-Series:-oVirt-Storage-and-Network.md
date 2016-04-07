@@ -1,6 +1,6 @@
 #oVirt Storage and Network
 
-Revised: April 4, 2016
+Revised: April 7, 2016
 
 Article 10 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
@@ -49,6 +49,63 @@ A summary of storage domains can be viewed anywhere you see a Storage tab or by 
 
 ##Network
 
+###Create Networks
+
+1. Connect and authenticate to oVirt
+1. Select "Data Centers"
+1. Select "Default" or your data center
+1. Select "Networks"
+1. Select "New" button
+1. Data Center: Default
+1. Name: infra101
+1. Description: Infrastructure Network
+1. Network Label: infra101
+1. Enable VLAN tagging: 101
+1. Note VM network is enabled
+1. Select "OK" button
+
+Repeat for sec121, intra131, dmz201, and dmz211.
+
+###Create Network Bonds
+
+***
+**Warning!**
+
+When working with a bond that the oVirt Appliance is using, be careful. Otherwise, oVirt and you may lose connectivity to managed the cluster.
+***
+
+1. Connect and authenticate to oVirt
+1. Select "Data Centers"
+1. Select "Default" or your data center
+1. Select "Clusters"
+1. Select "Default" or your cluster
+1. Select "Hosts"
+1. Select "hosted_engine_1"
+1. Should default to "Hosts" tab otherwise select "Hosts"
+1. Select "Network Interfaces" tab
+1. Select "Setup Host Networks" button
+1. Right-mouse click "enp6s0f0"
+1. Select "Bond enp6s0f0 with" and "enp6s0f1" which creates "bond0"
+1. Accept the defaults and select "OK"
+1. Right-mouse click "eno1"
+1. Select "Bond eno1 with" and "eno2" which creats "bond1"
+1. Accept the defaults and select "OK"
+1. Select "OK" to save changes or continue to the next section.
+
+###Assign Logical Networks
+
+1. Connect and authenticate to oVirt
+1. Select "Data Centers"
+1. Select "Default" or your data center
+1. Select "Clusters"
+1. Select "Default" or your cluster
+1. Select "Hosts"
+1. Select "hosted_engine_1"
+1. Should default to "Hosts" tab otherwise select "Hosts"
+1. Select "Network Interfaces" tab
+1. Select "Setup Host Networks" button
+1. Drag infra101, sec121, intra131, dmz201, and dmz211 to bond1
+1. Select "OK" to save changes
 
 ##Next
 Next article in the series is [x](x).
