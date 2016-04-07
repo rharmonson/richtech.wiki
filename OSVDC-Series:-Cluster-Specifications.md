@@ -1,7 +1,7 @@
 #OSVDC: Cluster Specifications
 
 
-Revised: April 1, 2016
+Revised: April 7, 2016
 
 Article 3 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
@@ -144,11 +144,11 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 | Description | Abbr | VLAN | Network |	Mask | Gateway | Notes |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
 | Management | mgmt | 1 | 192.168.1.0 | 24 | 192.168.1.254 | |
-| Infrastructure | infr | 101 | 192.168.101.0 | 24 | 192.168.101.254 | core infr svcs |
+| Infrastructure | infra | 101 | 192.168.101.0 | 24 | 192.168.101.254 | core infr svcs |
 | Storage 1 | stor1 | 111 | 192.168.111.0 | 30 | N/A | h2h nas |
 | Storage 2 | stor2 | 112 | 192.168.112.0 | 30 | N/A | h2h nas |
 | Security | sec | 121 | 192.168.121.0 | 24 | 192.168.121.254 | syslog, snort, etc |
-| Intranet | intr | 131 | 192.168.131.0 | 24 | 192.168.131.254 | non-public svcs |
+| Intranet | intra | 131 | 192.168.131.0 | 24 | 192.168.131.254 | non-public svcs |
 | DMZ 1 | dmz1 | 201 | 192.168.201.0 | 24 | 192.168.201.254 | perimeter |
 | DMZ 2 | dmz2 | 211 | 192.168.211.0 | 24 | 192.168.211.254 | public svcs |
 
@@ -165,19 +165,19 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 | Host | Desc | Network | IP Addr | No. Inf | Notes |
 | ----- | ----- | ----- | ----- | ----- | ----- |
 |  |  |  |  |  |
-| nasv | Storage host | infr | 192.168.101.10 | 2 | default route |
-| nasv | IPMI | infr | 192.168.101.1 | 2 | |
+| nasv | Storage host | infra | 192.168.101.10 | 2 | default route |
+| nasv | IPMI | infra | 192.168.101.1 | 2 | |
 | nasv | | stor1 | 192.168.111.1 | 1 | h2h nas |
 | nasv | | stor2 | 192.168.112.1 | 1 | h2h nas |
 | node1 | Compute host | infra | 192.168.101.11 | 2 |  |
-| node1 | IPMI | infr | 192.168.101.2 | 2 |  |
+| node1 | IPMI | infra | 192.168.101.2 | 2 |  |
 | node1 | | stor1 | 192.168.111.2 | 1 | h2h nas |
 | node2 | Compute host | infra | 192.168.101.12 | 2 |  |
-| node2 | IPMI | infr | 192.168.101.3 | 2 |  |
+| node2 | IPMI | infra | 192.168.101.3 | 2 |  |
 | node2 | | stor2 | 192.168.112.2 | 1 | h2h nas |
 | eng1 | VM Mgmt host | infra | 192.168.101.21 | 1 | vm |
-| ifw | Router | infr | 192.168.69.1 | 1 | eth1 |
-| csw | Switch | infr | 192.168.69.2 | 1 | eth1 |
+| ifw | Router | infra | 192.168.69.1 | 1 | eth1 |
+| csw | Switch | infra | 192.168.69.2 | 1 | eth1 |
 
 ###References
 
