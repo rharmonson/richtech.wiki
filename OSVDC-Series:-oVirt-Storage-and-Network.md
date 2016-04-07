@@ -71,7 +71,7 @@ Repeat for sec121, intra131, dmz201, and dmz211.
 ***
 **Warning!**
 
-When working with the bond used by oVirt Appliance on the Compute host it is running, be careful. As a precaution, you configure the bond on the other Computer host. When complete, enter maintenance mode for the Compute Host in use by the appliance to live migration it then configure the bond.
+When working with the bond used by oVirt Appliance on the Compute host it is running, be careful. As a precaution, configure the bond on the other Computer host. When complete, enter maintenance mode for the Compute Host in use by the appliance to live migrate it then configure bonde.
 ***
 
 1. Connect and authenticate to oVirt
