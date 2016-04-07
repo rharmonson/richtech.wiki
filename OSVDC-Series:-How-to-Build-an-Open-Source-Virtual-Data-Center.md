@@ -21,7 +21,7 @@ Return for updates!
 1. [Compute Host Build with CentOS 7 1511](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Compute-Host-Build-with-CentOS-7-1511)
 1. [Virtualization Services with oVirt 3.6 and oVirt Engine Appliance](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Virtualization-Services-with-oVirt-3.6-and-oVirt-Engine-Appliance)
 1. [Cluster Shutdown and Startup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Shutdown-and-Startup)
-1. x
+1. [oVirt Storage and Network](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-Storage-and-Network)
 
 ## Purpose
 
