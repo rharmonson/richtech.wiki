@@ -1,4 +1,8 @@
-#oVirt Storage & Network
+#oVirt Storage and Network
+
+Revised: April 4, 2016
+
+Article 10 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ##Storage
 When creating storage domains, you must create a Data domain, first. You will need at least one Data domain and ISO domain.
@@ -44,3 +48,7 @@ A summary of storage domains can be viewed anywhere you see a Storage tab or by 
 ![storagesummary](https://cloud.githubusercontent.com/assets/7966126/14303357/ce0491d2-fb5e-11e5-8126-c10b3be32a42.jpg)
 
 ##Network
+
+
+##Next
+Next article in the series is [x](x).
