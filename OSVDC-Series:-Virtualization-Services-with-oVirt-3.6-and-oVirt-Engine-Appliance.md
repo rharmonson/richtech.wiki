@@ -1,6 +1,6 @@
 #Virtualization Services with oVirt 3.6 and oVirt Engine Appliance
 
-Revised: April 4, 2016
+Revised: April 6, 2016
 
 Article 8 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
@@ -522,17 +522,17 @@ Connect using your browser, select "Administration Portal, then authenticate usi
 
 Adding an additional Compute host is pretty simple, however, there are a couple gotchas.
 
-First, you may remember seeing the following from the deployment of the first Compute host.
+First, you may remember seeing the following if not using an external DNS host but `/etc/hosts` from the deployment of the first Compute host.
 
 > Add lines for the appliance itself and for this host to /etc/hosts on the engine VM?
 >
 > Note: ensuring that this host could resolve the engine VM hostname is still up to you
 
-What is not clearly stated is that you must, also, add to the appliance's `/etc/hosts` any additional Compute hosts. If you do not, you will be presented with this error when executing ``hosted-engine --deploy`.
+What is not clearly stated is that you must, also, add to the appliance's `/etc/hosts` any additional Compute hosts you add. If you do not, you will be presented with this error when executing `hosted-engine --deploy`.
 
 > [ ERROR ] Cannot automatically add the host to cluster Default: Cannot add Host. Connecting to host via SSH has failed, verify that the host is reachable (IP address, routable address etc.) You may refer to the engine.log file for further details.
 
-Before you begin the deployment, use SSH to connect to the appliance and update `/etc/hosts`.
+Pretty damn ambiguous, but connecting via SSH to the appliance and updating `/etc/hosts` resolves the error in our scenario.
 
 ```
 [root@eng ~]# cat /etc/hosts
