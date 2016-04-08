@@ -1,4 +1,4 @@
-#oVirt Storage and Network
+e#oVirt Storage and Network
 
 Revised: April 7, 2016
 
@@ -66,6 +66,10 @@ A summary of storage domains can be viewed anywhere you see a Storage tab or by 
 
 Repeat for sec121, intra131, dmz201, and dmz211.
 
+Result with
+
+![ovirtnetworks](https://cloud.githubusercontent.com/assets/7966126/14372597/eb87d7f2-fcf6-11e5-932a-be93091a4533.jpg)
+
 ###Create Network Bonds
 
 ***
@@ -88,7 +92,7 @@ When working with the bond used by oVirt Appliance on the Compute host it is run
 1. Select "Bond enp6s0f0 with" and "enp6s0f1" which creates "bond0"
 1. Accept the defaults and select "OK"
 1. Right-mouse click "eno1"
-1. Select "Bond eno1 with" and "eno2" which creats "bond1"
+1. Select "Bond eno1 with" and "eno2" which creates "bond1"
 1. Accept the defaults and select "OK"
 1. Select "OK" to save changes or continue to the next section.
 
@@ -106,6 +110,10 @@ When working with the bond used by oVirt Appliance on the Compute host it is run
 1. Select "Setup Host Networks" button
 1. Drag infra101, sec121, intra131, dmz201, and dmz211 to bond1
 1. Select "OK" to save changes
+
+Result with
+
+![ovirtnetworksinf](https://cloud.githubusercontent.com/assets/7966126/14372601/f244d3c4-fcf6-11e5-8c1f-4acd55fa4203.jpg)
 
 ##Next
 Next article in the series is [x](x).
