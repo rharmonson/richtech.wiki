@@ -1,6 +1,6 @@
 #OSVDC Series: How to Build an Open Source Virtual Data Center
 
-Revised: April 3, 2016
+Revised: April 7, 2016
 
 Build your own Open Source Virtual Data Center!
 
@@ -22,6 +22,7 @@ Return for updates!
 1. [Virtualization Services with oVirt 3.6 and oVirt Engine Appliance](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Virtualization-Services-with-oVirt-3.6-and-oVirt-Engine-Appliance)
 1. [Cluster Shutdown and Startup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Shutdown-and-Startup)
 1. [oVirt Storage and Network](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-Storage-and-Network)
+1. Build your first virtual machine (in-progress)
 
 ## Purpose
 
