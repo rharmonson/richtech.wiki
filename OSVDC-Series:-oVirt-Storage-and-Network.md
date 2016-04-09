@@ -75,7 +75,7 @@ Result with
 ***
 **Warning!**
 
-When working with the bond used by oVirt Appliance on the Compute host it is running, be careful. As a precaution, configure the bond on the other Computer host. When complete, enter maintenance mode for the Compute Host in use by the appliance to live migrate it then configure bonde.
+When working with the bond used by oVirt Appliance on the Compute host it is running, be careful. As a precaution, configure the bond on the other Computer host. When complete, enter maintenance mode for the Compute Host in use by the appliance to live migrate it then configure bond.
 ***
 
 1. Connect and authenticate to oVirt
