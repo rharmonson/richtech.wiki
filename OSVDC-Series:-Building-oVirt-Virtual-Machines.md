@@ -110,7 +110,7 @@ Reviewing the changes in oVirt, select "Storage," the ISO domain "isodom," then 
 
 You could mount the NFS export for the ISO Storage domain using an administrator workstation and copy ISO images. However, you will need to `chown vdsm:kvm` and `chmod 640` the files. The directory path will look something like the example given below. Right now, my thought is I will be using the ovirt-iso-uploader for new ISO images, but for my existing repository of ISO images, it is simpler to copy the entire contents, chown, then chmod.
 
-Path example to oVirt's ISO Storage domain.
+Example to oVirt's ISO Storage Domain Path
 ```
 /mnt/r10vol/iso/14f43d67-883d-424d-b194-dbbf3abbaaaa/images/11111111-1111-1111-1111-111111111111/<file.iso>
 ```
