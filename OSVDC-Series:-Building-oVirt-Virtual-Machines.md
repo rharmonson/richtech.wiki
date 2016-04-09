@@ -103,9 +103,7 @@ INFO: Fedora-Live-Workstation-x86_64-23-10.iso uploaded successfully
 
 Reviewing the changes in oVirt, select "Storage," the ISO domain "isodom," then in the details pane select "Images." The Fedora ISO image should be displayed.
 
-[isodom images](https://cloud.githubusercontent.com/assets/7966126/14402346/c7539352-fde7-11e5-8242-4d16d9b52b6f.jpg)
-
-![isodom-images](https://cloud.githubusercontent.com/assets/7966126/14402346/c7539352-fde7-11e5-8242-4d16d9b52b6f.jpg)
+![isodom images](https://cloud.githubusercontent.com/assets/7966126/14402346/c7539352-fde7-11e5-8242-4d16d9b52b6f.jpg)
 
 ***
 **Questions?**
