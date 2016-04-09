@@ -1,6 +1,6 @@
 #Virtualization Services with oVirt 3.6 and oVirt Engine Appliance
 
-Revised: April 6, 2016
+Revised: April 8, 2016
 
 Article 8 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
@@ -486,7 +486,7 @@ After responding to a number of questions, a summary will be displayed before in
 ***
 **ERROR**
 
-If you receive an error that NetworkManager is running. You failed to remove NetworkManager as referenced in previously referenced CentOS 7 1511 build guide. Alternatively, you can stop and mask the NetworkManager service to meet the installation requirements.
+If you receive an error that NetworkManager is running. You failed to remove NetworkManager as referenced in article 7. Alternatively, you can stop and mask the NetworkManager service to meet the installation requirements.
 
 ```
 # systemctl stop NetworkManager
