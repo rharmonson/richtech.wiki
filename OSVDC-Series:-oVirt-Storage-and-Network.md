@@ -115,5 +115,7 @@ Result with
 
 ![ovirtnetworksinf](https://cloud.githubusercontent.com/assets/7966126/14372601/f244d3c4-fcf6-11e5-8c1f-4acd55fa4203.jpg)
 
+Repeat the above steps for "hosted_engine_2."
+
 ##Next
 Next article in the series is [x](x).
