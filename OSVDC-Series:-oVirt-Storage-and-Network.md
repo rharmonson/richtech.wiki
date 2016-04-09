@@ -5,7 +5,7 @@ Revised: April 7, 2016
 Article 10 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ##Storage
-When creating storage domains, you must create a Data domain, first. You will need at least one Data domain and ISO domain.
+When creating storage domains, you must create a Data domain, first. You will need at least one Data domain and one ISO domain.
 
 ###Data Storage Domain
 The Data Storage domain is used to store virtual machines files.
