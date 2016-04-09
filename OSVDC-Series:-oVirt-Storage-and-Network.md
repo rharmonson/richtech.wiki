@@ -1,4 +1,4 @@
-e#oVirt Storage and Network
+#oVirt Storage and Network
 
 Revised: April 8, 2016
 
