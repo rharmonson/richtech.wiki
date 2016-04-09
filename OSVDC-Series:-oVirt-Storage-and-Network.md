@@ -1,6 +1,6 @@
 e#oVirt Storage and Network
 
-Revised: April 7, 2016
+Revised: April 8, 2016
 
 Article 10 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
@@ -19,7 +19,7 @@ The Data Storage domain is used to store virtual machines files.
 1. Use Host: hosted_engine_1 (or _2)
 1. Name: datadom
 1. Description: Data Storage Domain
-1. Export Path: nasv.intranet.harmonson.net:/mnt/r10vol/data
+1. Export Path: nasv.mydomain.net:/mnt/r10vol/data
 1. Select "Custom Connection Parameters"
 1. NFS Version: V4
 1. Select "OK" button
@@ -36,7 +36,7 @@ The ISO Storage domain is used to store installation ISO files.
 1. Use Host: hosted_engine_1 (or _2)
 1. Name: isodom
 1. Description: Data Storage Domain
-1. Export Path: nasv.intranet.harmonson.net:/mnt/r10vol/iso
+1. Export Path: nasv.mydomain.net:/mnt/r10vol/iso
 1. Select "Custom Connection Parameters"
 1. NFS Version: V4
 1. Select "OK" button
