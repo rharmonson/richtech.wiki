@@ -322,7 +322,7 @@ At this point you may proceed to build either the second Compute host prior to o
 
 ##Multipathing Errors
 
-After the installation of oVirt, spurious `kernel: device-mapper: table: 253:3: multipath: error getting device` errors are generated. The fix is to black list the device using its wwid in `/etc/multipath.conf`. Note the blacklist section I created with the wwid for my boot device, Sandisk USB flash drive.
+After the installation of oVirt, spurious `kernel: device-mapper: table: 253:3: multipath: error getting device` errors are generated. The fix is to blacklist the device using its wwid in `/etc/multipath.conf`. Determine the wwid of the device by executing `multipath -v2`. Mine is given as an example below, but each device will have a unique wwid. To effect the change, you will need to either reboot or execute `multipath -F`.
 
 ```
 [root@node1 yum.repos.d]# cat /etc/multipath.conf
