@@ -174,7 +174,7 @@ I need a break, but I will return to this in the next week or so.
 
 ##Anything Else?
 
-At this point, I would advise in building one or two DNS hosts that can resolve the Compute and Storage hosts and oVirt Manager. It will simplify management of the cluster and service provided by your future virtual machines. Once build, I would continue to use /etc/hosts for resolving cluster hosts and the appliance, but update our use of 8.8.8.8 to the new DNS virtual machines.
+At this point, I would advise building one or two DNS hosts that can resolve Compute and Storage hosts and the oVirt Manager. It will simplify management of the cluster and services provided by your future virtual machines. Once built, I would continue to use /etc/hosts for resolving cluster hosts and the appliance, but update our use of 8.8.8.8 to the new DNS virtual machine's IP address.
 
 ##Next
 Next?! The eleven articles in the series was not enough? I will quite possibly create future articles titled something like "OSVDC: Read About Something New, Cool, or Infuriating Here."
