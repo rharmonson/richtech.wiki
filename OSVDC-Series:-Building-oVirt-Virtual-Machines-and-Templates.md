@@ -1,5 +1,9 @@
-#Building oVirt Virtual Machines and Templates
+#[DRAFT]Building oVirt Virtual Machines and Templates
 Revised: April 9, 2016
+
+***
+Authoring is in progress.
+***
 
 Article 11 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
@@ -116,7 +120,63 @@ Example to oVirt's ISO Storage Domain Path
 ```
 ***
 
-##more to come..
+##Virtual Machine
+
+###Create
+
+Creating a Fedora 23 Workstation, I used the following settings:
+
+1. Connect to oVirt and authenticate to the Administration Portal
+1. Select "Virtual Machines" tab
+1. Select "New VM" button
+1. Cluster "Default" or you data center (default)
+1. Template: Blank (default)
+1. Operating System: Red Hat Enterprise Linux 7.x x64
+1. Instance Type: Custom (default)
+1. Optimize for: Desktop (default)
+1. Name: wsadmin
+1. VM Id: 
+1. Description: Fedora 23
+1. Comment: Administrator workstation
+1. Select "Create" for Instance Images
+1. Size(GB): 30
+1. Select "OK" to accept the defaults for remaining items
+1. nic1: vm101/infra101
+1. Note "Console" on the side-bar but accept the default of 1 monitor
+1. Select "Show Advanced Options"
+1. Select "System" on the side-bar
+1. Memory: 2048
+1. Total Virtual CPUs: 2
+1. Time Zone: <your time zone>
+1. Select "Boot Options" from the side-bar
+1. Second Device: CD-ROM
+1. Check-mark "Attach CD"
+1. Select Fedora-Live-Workstation-x86_64-23-10.iso
+1. Select "OK"
+
+##Install OS
+
+1. Select and right-mouse click "wsadmin" virtual machine then select "Run"
+1. Right-mouse click and select "Console"
+1. Once connected to wsadmin, complete the Fedora installation.
+
+***
+**Note**
+
+Due to the absence of DNS on the cluster, the "console.vv" file that is used to provide the console connection parameters will not work without editing. Simply replace the Compute host's host name with its IP address then launch.
+
+If using Windows as a client, I would advise download the "VirtView" installer from https://www.virt-manager.org/download/.
+***
+
+##Templates
+
+I need a break, but I will return to this in the next week or so.
+
+##Anything Else?
+
+At this point, I would advise in building one or two DNS hosts that can resolve the Compute and Storage hosts and oVirt Manager. It will simplify management of the cluster and service provided by your future virtual machines. Once build, I would continue to use /etc/hosts for resolving cluster hosts and the appliance, but update our use of 8.8.8.8 to the new DNS virtual machines.
 
 ##Next
-Next article in the series is [x](x).
+Next?! The eleven articles in the series was not enough? I will quite possibly create future articles titled something like "OSVDC: Read About Something New, Cool, or Infuriating Here."
+
+Until then, have fun with oVirt!
