@@ -106,15 +106,14 @@ Reviewing the changes in oVirt, select "Storage," the ISO domain "isodom," then 
 ![isodom images](https://cloud.githubusercontent.com/assets/7966126/14402346/c7539352-fde7-11e5-8242-4d16d9b52b6f.jpg)
 
 ***
-**Questions?**
+**Note**
 
-Would it not be easier to simply download the file directly to the ISO Storage domain for new ISO media or mount the NFS export and copy the file is available on premise? Yes, the path is ridiculous, but..
+You could mount the NFS export for the ISO Storage domain using an administrator workstation and copy ISO images. However, you will need to `chown vdsm:kvm` and `chmod 640` the files. The directory path will look something like the example given below. Right now, my thought is I will be using the ovirt-iso-uploader for new ISO images, but for my existing repository of ISO images, it is simpler to copy the entire contents, chown, then chmod.
 
+Path example to oVirt's ISO Storage domain.
 ```
-/mnt/r10vol/iso/14f43d67-883d-424d-b194-dbbf3abbaaaa/images/11111111-1111-1111-1111-111111111111/Fedora-Live-Workstation-x86_64-23-10.iso
+/mnt/r10vol/iso/14f43d67-883d-424d-b194-dbbf3abbaaaa/images/11111111-1111-1111-1111-111111111111/<file.iso>
 ```
-
-I will investigate further.
 ***
 
 ##more to come..
