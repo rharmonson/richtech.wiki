@@ -5,7 +5,7 @@ Article 11 of the [Open Source Virtual Data Center Series](https://github.com/rh
 
 ##ISO Images
 
-oVirt's <i>Quick Start Guide</i> provides guidance on `engine-iso-uploader.` I would advise using the `ovirt-iso-uploader` from a Compute host.
+oVirt's <i>Quick Start Guide</i> provides guidance on `engine-iso-uploader.` If using the oVirt Manager appliance, I would advise using the `ovirt-iso-uploader` from a Compute host.
 
 Reference: `http://www.ovirt.org/documentation/quickstart/quickstart-guide/`
 
