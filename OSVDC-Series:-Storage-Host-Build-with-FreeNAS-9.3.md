@@ -221,7 +221,7 @@ If using DHCP, the interface should be connected and ready. The IP address the w
 
 **Using a LAGG Management Interface**
 
-To use two or more interfaces, use link aggregation (LAGG). The LAGG can be configured to use a number of protocols but I would advise using failover or LACP. My preference is LACP when using a switch but prior to connecting both ethernet cables, you will need to configure LACP for both the Storage host and the network switch. When in doubt, begin with only one ethernet cable to the network switch.
+To use two or more interfaces, use link aggregation (LAGG). The LAGG can be configured to use a number of protocols but I would advise using failover or LACP. My preference is LACP when using a switch but prior to connecting both Ethernet cables, you will need to configure LACP for both the Storage host and the network switch--Ubiquiti enables LACP by default for all ports. When in doubt, begin with only one Ethernet cable to the network switch.
 
 Create LAGG
 
