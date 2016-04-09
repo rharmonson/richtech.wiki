@@ -525,8 +525,8 @@ Adding an additional Compute host is pretty simple, however, there are a couple 
 First, you may remember seeing the following if not using an external DNS host but `/etc/hosts` from the deployment of the first Compute host.
 
 > Add lines for the appliance itself and for this host to /etc/hosts on the engine VM?
->
-> Note: ensuring that this host could resolve the engine VM hostname is still up to you
+
+> Note: ensuring that this host could resolve the engine VM hostname is still up to you.
 
 What is not clearly stated is that you must, also, add to the appliance's `/etc/hosts` any additional Compute hosts you add. If you do not, you will be presented with this error when executing `hosted-engine --deploy`.
 
