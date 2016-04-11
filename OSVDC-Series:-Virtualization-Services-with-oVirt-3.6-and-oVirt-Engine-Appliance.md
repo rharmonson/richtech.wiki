@@ -442,7 +442,7 @@ I have been experiencing a number of warnings due to key retrieval failures. For
 
 ###oVirt Deploy
 
-Time to deploy oVirt and oVirt Engine Appliance on the first Compute host. The minimum requirements are 2 CPU cores and 4 GB RAM and recommended requirements are 4 CPU cores and 16 GB RAM as described at http://wiki.ovirt.org/documentation/quickstart/quickstart-guide/. I will be using 4 CPU cores and 8 GB RAM.
+Time to deploy oVirt and oVirt Engine Appliance on the first Compute host. The minimum requirements for the appliance are 2 CPU cores and 4 GB RAM and recommended requirements are 4 CPU cores and 16 GB RAM as described at http://wiki.ovirt.org/documentation/quickstart/quickstart-guide/. I will be using 4 CPU cores and 8 GB RAM.
 
 If using SSH and not using `screen` or `tmux` the deployment will complain and advise to use screen. I prefer tmux and it can be installed using `yum install tmux`.
 
