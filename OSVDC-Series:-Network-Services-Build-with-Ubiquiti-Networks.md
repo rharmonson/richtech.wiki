@@ -3,7 +3,7 @@
 Revised: April, 2016
 
 ***
-**Warning!
+**Warning!**
 
 There are a number of corrections coming to this document. Specifically, I need to add LAGs and correct port settings participating in a LAG. I expect to have this document corrected April 20th or 22nd.
 ***
