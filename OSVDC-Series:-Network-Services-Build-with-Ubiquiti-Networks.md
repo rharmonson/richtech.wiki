@@ -1,6 +1,12 @@
 #OSVDC Series: Network Services Build with Ubiquiti Networks
 
-Revised: March 24, 2016
+Revised: April, 2016
+
+***
+**Warning!
+
+There are a number of corrections coming to this document. Specifically, I need to add LAGs and correct port settings participating in a LAG. I expect to have this document corrected April 20th or 22nd.
+***
 
 Article 5 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
