@@ -1,6 +1,6 @@
 #OSVDC Series: Network Services Build with Ubiquiti Networks
 
-Revised: April, 2016
+Revised: April 18, 2016
 
 ***
 **Warning!**
