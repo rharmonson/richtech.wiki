@@ -452,6 +452,12 @@ Results with
 
 ![routes](https://cloud.githubusercontent.com/assets/7966126/13675915/8b94af1a-e698-11e5-8f55-cc115f8cf4d7.jpg)
 
+###Port Channeling (LAG)
+
+```
+insert text here.. soon.
+```
+
 ###Backup Configuration
 
 1. Select the "System" tab or button found in the lower-left corner
