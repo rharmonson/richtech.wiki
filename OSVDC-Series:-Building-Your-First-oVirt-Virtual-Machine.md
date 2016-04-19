@@ -1,4 +1,4 @@
-#[DRAFT]Building oVirt Virtual Machines and Templates
+#Building oVirt Virtual Machines and Templates
 Revised: April 19, 2016
 
 Article 11 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
