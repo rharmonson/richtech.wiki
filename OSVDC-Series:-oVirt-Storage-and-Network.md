@@ -118,4 +118,4 @@ Result with
 Repeat the above steps for "hosted_engine_2."
 
 ##Next
-Next article in the series is [Building oVirt Virtual Machines and Templates](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Building-oVirt-Virtual-Machines-and-Templates).
+Next article in the series is [Building Your First oVirt Virtual Machine](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Building-Your-First-oVirt-Virtual-Machine).
