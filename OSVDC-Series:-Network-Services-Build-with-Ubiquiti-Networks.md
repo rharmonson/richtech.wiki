@@ -464,6 +464,10 @@ The process to create a LAG for use with the Storage host and Compute hosts is a
 1. Verify the port is enabled for "Admin Mode" and "LACP Mode"
 1. Update and select "Submit" button or "Cancel if no changes are required
 
+![netsvcs-ports-5_10](https://cloud.githubusercontent.com/assets/7966126/14629059/5adfba6a-05b8-11e6-9c7a-71609cfd7210.jpg)
+
+![netsvcs-ports-13_16](https://cloud.githubusercontent.com/assets/7966126/14629063/5cfe4bf4-05b8-11e6-96b5-a64cb10b2768.jpg)
+
 **Step 2**
 1. Under the "Basic" tab, select "Port Channel (LAG)" tab
 1. Select an unused interface; 3/1
@@ -483,6 +487,8 @@ Repeat the steps above to create:
 * 3/4, vm-node1, 0/13 & 0/14
 * 3/5, vm-node2, 0/15 & 0/16
 
+![netsvcs-portchannel_lag](https://cloud.githubusercontent.com/assets/7966126/14629038/2ad4225c-05b8-11e6-97a9-9cab207d0c7d.jpg)
+
 **Step 3**
 1. Under the "Basic" tab, select "VLAN" tab
 1. For VLAN 1, "E"clude for port channels 3/1 through and including 3/5 on the far right
@@ -491,7 +497,9 @@ Repeat the steps above to create:
 1. Select "Submit" button
 1. Select "Save Configuration"
 
-Testing the LAG interfaces will wait until creation of our first virtual machine.
+![netsvs-vlans_lags](https://cloud.githubusercontent.com/assets/7966126/14629078/79b868e2-05b8-11e6-9c05-bb026e3e46c1.jpg)
+
+Testing the LAG interfaces will wait until creation of the first virtual machine.
 
 ###Backup Configuration
 
