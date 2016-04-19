@@ -8,6 +8,7 @@ Build your own Open Source Virtual Data Center!
 **Series authoring in-progress**
 
 April 18, 2016
+
 I believe all the article are fully baked, however, article "Building oVit Virtual Machines and Templates" is woefully incomplete. I will return to it in two to three weeks. Richard
 ***
 
