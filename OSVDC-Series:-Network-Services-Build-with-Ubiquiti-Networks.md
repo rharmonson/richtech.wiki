@@ -350,6 +350,7 @@ In preparation for configuring the EdgeRouter, create a default route for the Ed
 The process to create a LAG for use with the Storage host and Compute hosts is a three step process.
 
 **Step 1**
+
 1. Select "Basic" tab
 1. Select "Port Summary"
 1. Check-mark the ports to participate in LAGs; ports 0/5-0/10 & 0/13-0/16
@@ -362,6 +363,7 @@ The process to create a LAG for use with the Storage host and Compute hosts is a
 ![netsvcs-ports-13_16](https://cloud.githubusercontent.com/assets/7966126/14629063/5cfe4bf4-05b8-11e6-96b5-a64cb10b2768.jpg)
 
 **Step 2**
+
 1. Under the "Basic" tab, select "Port Channel (LAG)" tab
 1. Select an unused interface; 3/1
 1. Select "Edit" button
@@ -383,6 +385,7 @@ Repeat the steps above to create:
 ![netsvcs-portchannel_lag](https://cloud.githubusercontent.com/assets/7966126/14629038/2ad4225c-05b8-11e6-97a9-9cab207d0c7d.jpg)
 
 **Step 3**
+
 1. Under the "Basic" tab, select "VLAN" tab
 1. For VLAN 1, "E"clude for port channels 3/1 through and including 3/5 on the far right
 1. For VLAN 101, select "U"ntagged for port channels 3/1, 3/2, and 3/3
