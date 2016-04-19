@@ -2,12 +2,6 @@
 
 Revised: April 18, 2016
 
-***
-**Warning!**
-
-There are a number of corrections coming to this document. Specifically, I need to add LAGs and correct port settings participating in a LAG. I expect to have this document corrected April 20th or 22nd.
-***
-
 Article 5 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ![Network Service with Ubiquiti Networks](https://cloud.githubusercontent.com/assets/7966126/13675962/b670b81e-e698-11e5-9e79-879b55500136.jpg)
@@ -460,9 +454,44 @@ Results with
 
 ###Port Channeling (LAG)
 
-```
-insert text here.. soon.
-```
+The process to create a LAG for use with the Storage host and Compute hosts is a three step process.
+
+**Step 1**
+1. Select "Basic" tab
+1. Select "Port Summary"
+1. Check-mark the ports to participate in LAGs; ports 0/5-0/10 & 0/13-0/16
+1. Select "Edit" button
+1. Verify the port is enabled for "Admin Mode" and "LACP Mode"
+1. Update and select "Submit" button or "Cancel if no changes are required
+
+**Step 2**
+1. Under the "Basic" tab, select "Port Channel (LAG)" tab
+1. Select an unused interface; 3/1
+1. Select "Edit" button
+1. Port Channel Name: mgmt-storage
+1. Admin Mode: Enable
+1. STP Mode: Enable
+1. Static Mode: Disable
+1. Link Trap: Disable
+1. Load Balance: Source/Destination MAC, VLAN, Ethertype, Incoming Port
+1. Members: 0/5 & 0/6
+1. Select "Submit" button
+
+Repeat the steps above to create:
+* 3/2, mgmt-node1, 0/7 & 0/8
+* 3/3, mgmt-node2, 0/9 & 0/10
+* 3/4, vm-node1, 0/13 & 0/14
+* 3/5, vm-node2, 0/15 & 0/16
+
+**Step 3**
+1. Under the "Basic" tab, select "VLAN" tab
+1. For VLAN 1, "E"clude for port channels 3/1 through and including 3/5 on the far right
+1. For VLAN 101, select "U"ntagged for port channels 3/1, 3/2, and 3/3
+1. For VLANs 121, 131, 201, and 211, select "T"agged for port channels 3/4 and 3/5
+1. Select "Submit" button
+1. Select "Save Configuration"
+
+Testing the LAG interfaces will wait until creation of our first virtual machine.
 
 ###Backup Configuration
 
