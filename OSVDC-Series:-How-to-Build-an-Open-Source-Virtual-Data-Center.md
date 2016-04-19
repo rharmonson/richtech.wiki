@@ -4,14 +4,6 @@ Revised: April 18, 2016
 
 Build your own Open Source Virtual Data Center!
 
-***
-**Series authoring in-progress**
-
-April 18, 2016
-
-I believe all the articles are fully baked, however, article "Building oVit Virtual Machines and Templates" is woefully incomplete. I will return to it in two to three weeks. Richard
-***
-
 ## Series Index
 
 1. How to Build an Open Source Virtual Data Center
@@ -24,7 +16,7 @@ I believe all the articles are fully baked, however, article "Building oVit Virt
 1. [Virtualization Services with oVirt 3.6 and oVirt Engine Appliance](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Virtualization-Services-with-oVirt-3.6-and-oVirt-Engine-Appliance)
 1. [Cluster Shutdown and Startup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Shutdown-and-Startup)
 1. [oVirt Storage and Network](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-Storage-and-Network)
-1. [Building oVit Virtual Machines and Templates](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Building-oVirt-Virtual-Machines-and-Templates)
+1. [Building an oVit Virtual Machine](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Building-an-oVirt-Virtual-Machine)
 
 ## Purpose
 
