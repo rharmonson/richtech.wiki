@@ -1,7 +1,7 @@
 Group Information
 
 ```
-#dnf group info "Virtualization"
+# dnf group info "Virtualization"
 
 Group: Virtualization
  Description: These packages provide a virtualization environment.
@@ -23,7 +23,7 @@ Group: Virtualization
 Group Installation
 
 ```
-# dnf group install with optional Virtualization
+# dnf group install with-optional "Virtualization"
 ```
 
 Results with
