@@ -1,4 +1,6 @@
-Group Information
+# Fedora 23 & Virt Manager Installation
+
+##Group Information
 
 ```
 # dnf group info "Virtualization"
@@ -20,7 +22,7 @@ Group: Virtualization
    virt-top
 ```
 
-Group Installation
+##Group Installation
 
 ```
 # dnf group install with-optional "Virtualization"
