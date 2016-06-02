@@ -1,8 +1,14 @@
 #CentOS & Package Groups
 
-##List Package Groups
+##List Package Groups (default)
 ```
 # yum grouplist | less
+```
+
+
+##List Package Groups (all)
+```
+# yum grouplist hidden | less
 ```
 
 ##Package Group Install Examples
