@@ -55,13 +55,11 @@ The purpose of this article is to describe the process to create a CentOS 7 1511
 1. yum install ovirt-guest-agent-common
 1. yum install iptables-services
 
-```
 # yum install iptables-services
 # systemctl enable iptables
 # systemctl start iptables
 # iptables-restored < [file]
 
-```
 # Set default chain policies
 iptables -P INPUT DROP
 iptables -P FORWARD DROP
@@ -76,19 +74,16 @@ iptables -A OUTPUT -o lo -j ACCEPT
 
 # Allow established sessions to receive traffic
 iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
-```
 
 # Save Changes
-`# iptables-save`
+# iptables-save
 
 # Service
 
-```
 # systemctl restart iptables
 # systemctl status iptables
 #iptables -L -v
 # iptables-save > <filename>
-```
 ```
 
 ***
