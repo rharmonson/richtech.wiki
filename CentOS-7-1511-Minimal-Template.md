@@ -9,6 +9,10 @@ The purpose of this article is to describe the process to create a CentOS 7 1511
 4. Remove systemid if present
 5. Edit ifcfg-eth0 to remove references to UUID and any distinguishing information
 6. Shutdown the virtual machine and convert to a template
+7. Deploy virtual machine using template
+8. Power-on
+9. Update hostname and ifcfg-eth0
+10. Reboot
 
 ##Execute
 1. # rm -rf /etc/ssh/ssh_host_*
