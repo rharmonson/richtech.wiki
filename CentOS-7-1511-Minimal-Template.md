@@ -44,3 +44,4 @@ The purpose of this article is to describe the process to create a CentOS 7 1511
 1. Install agent `yum install ovirt-guest-agent-common`
 1. Enable service `systemctl enable ovirt-guest-agent`
 1. Start service `systemctl start ovirt-guest-agent`
+***
