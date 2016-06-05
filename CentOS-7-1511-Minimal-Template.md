@@ -11,8 +11,9 @@ The purpose of this article is to describe the process to create a CentOS 7 1511
 6. Shutdown the virtual machine and convert to a template
 7. Deploy virtual machine using template
 8. Power-on
-9. Update hostname and ifcfg-eth0
-10. Reboot
+9. Update root password if necessary
+10. Update hostname and ifcfg-eth0
+11. Reboot
 
 ##Execute
 1. # rm -rf /etc/ssh/ssh_host_*
@@ -30,6 +31,7 @@ The purpose of this article is to describe the process to create a CentOS 7 1511
 4. # cat /etc/sysconfig/network-scripts/ifcfg-eth0
 
 ##Finish
-1. # echo "server.mydomain.dom" > /etc/hostname
-2. Edit ifcfg-eth0 as desired
-3. Reboot
+1. # passwd
+2. # echo "server.mydomain.dom" > /etc/hostname
+3. Edit ifcfg-eth0 as desired
+4. Reboot
