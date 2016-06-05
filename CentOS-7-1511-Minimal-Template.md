@@ -36,3 +36,11 @@ The purpose of this article is to describe the process to create a CentOS 7 1511
 1. # echo "server.mydomain.dom" > /etc/hostname
 1. Edit ifcfg-eth0 as desired
 1. Reboot
+
+***
+*oVirt Guest Agent*
+
+1. Install oVirt Repository `yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm`
+1. Install agent `yum install ovirt-guest-agent-common`
+1. Enable service `systemctl enable ovirt-guest-agent`
+1. Start service `systemctl start ovirt-guest-agent`
