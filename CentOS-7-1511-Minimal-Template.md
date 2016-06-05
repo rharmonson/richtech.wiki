@@ -57,4 +57,5 @@ Complete you base installation and configuration before moving completing the ta
 
 1. ovirt repository
 1. yum install ovirt-guest-agent-common
+
 ***
