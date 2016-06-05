@@ -2,6 +2,12 @@
 
 The purpose of this article is to describe the process to create a CentOS 7 1511 Minimal template for cloning. There are a great many documents describing the process incorrectly.
 
+Complete you base installation and configuration before moving completing the tasks described in this article. My base installation guide for CentOS 7 1511 can be found here:
+
+```
+[https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide](https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide)
+```
+
 ##Process
 1. Install or remove applications including ovirt-guest-agent-common or open-vm-tools or vmware-tools
 1. Remove SSH host keys
