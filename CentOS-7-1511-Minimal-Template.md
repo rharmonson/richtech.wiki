@@ -3,35 +3,36 @@
 The purpose of this article is to describe the process to create a CentOS 7 1511 Minimal template for cloning. There are a great many documents describing the process incorrectly.
 
 ##Process
+1. Install or remove applications including ovirt-guest-agent-common or open-vm-tools or vmware-tools
 1. Remove SSH host keys
-2. Remove hostname
-3. Clear machine-id; deletion is problematic next boot
-4. Remove systemid if present
-5. Edit ifcfg-eth0 to remove references to UUID and any distinguishing information
-6. Shutdown the virtual machine and convert to a template
-7. Deploy virtual machine using template
-8. Power-on
-9. Update root password if necessary
-10. Update hostname and ifcfg-eth0
-11. Reboot
+1. Remove hostname
+1. Clear machine-id; deletion is problematic next boot
+1. Remove systemid if present
+1. Edit ifcfg-eth0 to remove references to UUID and any distinguishing information
+1. Shutdown the virtual machine and convert to a template
+1. Deploy virtual machine using template
+1. Power-on
+1. Update root password if necessary
+1. Update hostname and ifcfg-eth0
+1. Reboot
 
 ##Execute
 1. # rm -rf /etc/ssh/ssh_host_*
-2. # rm /etc/hostname
-3. # > /etc/machine-id
-4. # rm /etc/rhn/systemid
-5. # vi /etc/sysconfig/network-scripts/ifcfg-eth0
-6. # poweroff
-7. Convert to template and ready for cloning
+1. # rm /etc/hostname
+1. # > /etc/machine-id
+1. # rm /etc/rhn/systemid
+1. # vi /etc/sysconfig/network-scripts/ifcfg-eth0
+1. # poweroff
+1. Convert to template and ready for cloning
 
 ##Results
 1. # ll /etc/ssh/ssh_host_*
-2. # cat /etc/hostname
-3. # cat /etc/machine-id
-4. # cat /etc/sysconfig/network-scripts/ifcfg-eth0
+1. # cat /etc/hostname
+1. # cat /etc/machine-id
+1. # cat /etc/sysconfig/network-scripts/ifcfg-eth0
 
 ##Finish
 1. # passwd
-2. # echo "server.mydomain.dom" > /etc/hostname
-3. Edit ifcfg-eth0 as desired
-4. Reboot
+1. # echo "server.mydomain.dom" > /etc/hostname
+1. Edit ifcfg-eth0 as desired
+1. Reboot
