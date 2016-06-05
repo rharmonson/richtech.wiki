@@ -51,7 +51,9 @@ The purpose of this article is to describe the process to create a CentOS 7 1511
 ***
 *Next Revision*
 
+1. ovirt repository
 1. ovirt-guest-agent-common
+1. system-config-firewall-tui and deps iptables-services and system-config-firewall-base
 1. firewall management & examples
 
 ***
