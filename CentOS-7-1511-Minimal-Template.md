@@ -18,3 +18,14 @@ The purpose of this article is to describe the process to create a CentOS 7 1511
 5. # vi /etc/sysconfig/network-scripts/ifcfg-eth0
 6. # poweroff
 7. Convert to template and ready for cloning
+
+##Results
+1. # ll /etc/ssh/ssh_host_*
+2. # cat /etc/hostname
+3. # cat /etc/machine-id
+4. # cat /etc/sysconfig/network-scripts/ifcfg-eth0
+
+##Finish
+1. # echo "server.mydomain.dom" > /etc/hostname
+2. Edit ifcfg-eth0 as desired
+3. Reboot
