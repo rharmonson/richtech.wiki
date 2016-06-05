@@ -563,3 +563,47 @@ Total download size: 91 M
 ```
 
 ## Done!
+
+***
+*Next Revision*
+
+1. yum install iptables-services
+
+```
+# yum install iptables-services
+# systemctl enable iptables
+# systemctl start iptables
+# iptables-restored < [file]
+
+Create [file]
+---
+# Set default chain policies
+iptables -P INPUT DROP
+iptables -P FORWARD DROP
+iptables -P OUTPUT ACCEPT
+
+# Accept incoming SSH
+iptables -I INPUT -p tcp --dport 22 -j ACCEPT
+
+# Accept on localhost
+iptables -A INPUT -i lo -j ACCEPT
+iptables -A OUTPUT -o lo -j ACCEPT
+
+# Allow established sessions to receive traffic
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+---end
+
+# Save Changes
+# iptables-save
+
+# Service
+
+# systemctl restart iptables
+# systemctl status iptables
+# iptables -L -v
+# iptables-save > <filename>
+```
+
+To clear policies or flush `iptables -F`
+
+***
