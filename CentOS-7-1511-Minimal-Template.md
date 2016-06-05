@@ -86,8 +86,10 @@ iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 
 # systemctl restart iptables
 # systemctl status iptables
-#iptables -L -v
+# iptables -L -v
 # iptables-save > <filename>
 ```
+
+To clear policies or flush `iptables -F`
 
 ***
