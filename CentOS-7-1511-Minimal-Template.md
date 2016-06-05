@@ -61,6 +61,8 @@ The purpose of this article is to describe the process to create a CentOS 7 1511
 # systemctl start iptables
 # iptables-restored < [file]
 
+Create [file]
+---
 # Set default chain policies
 iptables -P INPUT DROP
 iptables -P FORWARD DROP
@@ -75,6 +77,7 @@ iptables -A OUTPUT -o lo -j ACCEPT
 
 # Allow established sessions to receive traffic
 iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+---end
 
 # Save Changes
 # iptables-save
