@@ -55,6 +55,7 @@ The purpose of this article is to describe the process to create a CentOS 7 1511
 1. yum install ovirt-guest-agent-common
 1. yum install iptables-services
 
+```
 # yum install iptables-services
 # systemctl enable iptables
 # systemctl start iptables
