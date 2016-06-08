@@ -756,5 +756,3 @@ files is the Directory Manager password
 
 Verify your system time using `# ntpdc -c sysinfo` before proceeding.
 ***
-
-***
