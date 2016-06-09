@@ -40,6 +40,13 @@ Using iptables, execute the following:
 # iptables -I INPUT -p tcp --dport 636 -j ACCEPT
 ```
 
+Alternativley, you could use the multiport feature. Not my preference but it is certainly easier.
+
+```
+iptables -I INPUT -p udp -m multiport --dports 88,464,53,123 -j ACCEPT
+iptables -I INPUT -p tcp -m multiport --dports 80,443,389,636,88,464,53 -j ACCEPT
+```
+
 Check your work using `iptables -L -v`
 
 If satsified, execute the following:
