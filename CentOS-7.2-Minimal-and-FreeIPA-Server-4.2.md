@@ -481,7 +481,7 @@ Before proceeding and if using a virtualization solution, shutdown the host and 
 
 ##Configure IPA Master Server
 
-To begin the configuration of FreeIPA, use `# ipa-server-install`.
+To begin the configuration of the IPA Master, use `ipa-server-install`.
 
 ```
 login as: root
