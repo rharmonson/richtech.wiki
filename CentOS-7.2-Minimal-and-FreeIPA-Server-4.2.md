@@ -766,4 +766,264 @@ Using `vi` update `/etc/resolv.conf` or if resolv.conf is configured using netwo
 Verify your system time use `# ntpdc -c sysinfo` before proceeding.
 ***
 
-##FreeIPA Replica
+##Replica Server Build
+
+Complete the above build up to "Configure IPA Master Server." Do not execute `ipa-server-install`. After the package installs, update `/etc/resolv.conf` resolve against the Master, 192.168.101.101, and remove 8.8.8.8.
+
+###Replica Preparation
+
+On the FreeIPA Master, host ds, execute:
+
+```
+# ipa-replica-prepare ds2.intranet.harmonson.net --ip-address 192.168.101.102
+```
+
+When prompted, provide the 'Directory Manager' password.
+
+Results
+
+```
+[root@ds ~]# ipa-replica-prepare ds2.intranet.harmonson.net --ip-address 192.168.101.102
+Directory Manager (existing master) password:
+
+Preparing replica for ds2.intranet.harmonson.net from ds.intranet.harmonson.net
+Creating SSL certificate for the Directory Server
+Creating SSL certificate for the dogtag Directory Server
+Saving dogtag Directory Server port
+Creating SSL certificate for the Web Server
+Exporting RA certificate
+Copying additional files
+Finalizing configuration
+Packaging replica information into /var/lib/ipa/replica-info-ds2.intranet.harmonson.net.gpg
+WAdding DNS records for ds2.intranet.harmonson.net
+Waiting for ds2.intranet.harmonson.net. A or AAAA record to be resolvable
+This can be safely interrupted (Ctrl+C)
+The ipa-replica-prepare command was successful
+```
+
+Copy the resulting file to the IPA Replica and place it in `/var/lib/ipa`. In addition, copy the cacert.p12 from the IPA Master /root/cacert.p12 to the IPA Replica /root/cacert.p12. 
+
+###Configure IPA Replica Server
+
+To begin the configuration of the IPA Replica, use `ipa-replica-install` using the syntax below:
+
+```
+# ipa-replica-install /var/lib/ipa/replica-info-ds2.intranet.harmonson.net.gpg --ip-address 192.168.101.102 --mkhomedir --setup-ca --setup-dns --forwarder 192.168.69.1
+```
+
+Results
+
+```
+# ipa-replica-install /var/lib/ipa/replica-info-ds2.intranet.harmonson.net.gpg --ip-address 192.168.101.102 --mkhomedir --setup-ca --setup-dns --forwarder 192.168.69.1
+WARNING: conflicting time&date synchronization service 'chronyd' will
+be disabled in favor of ntpd
+
+Directory Manager (existing master) password:
+
+Existing BIND configuration detected, overwrite? [no]: yes
+Checking DNS forwarders, please wait ...
+Using reverse zone(s) 101.168.192.in-addr.arpa.
+Run connection check to master
+Check connection from replica to remote master 'ds.intranet.harmonson.net':
+   Directory Service: Unsecure port (389): OK
+   Directory Service: Secure port (636): OK
+   Kerberos KDC: TCP (88): OK
+   Kerberos Kpasswd: TCP (464): OK
+   HTTP Server: Unsecure port (80): OK
+   HTTP Server: Secure port (443): OK
+
+The following list of ports use UDP protocol and would need to be
+checked manually:
+   Kerberos KDC: UDP (88): SKIPPED
+   Kerberos Kpasswd: UDP (464): SKIPPED
+
+Connection from replica to master is OK.
+Start listening on required ports for remote master check
+Get credentials to log in to remote master
+admin@INTRANET.HARMONSON.NET password:
+
+Check SSH connection to remote master
+Execute check on remote master
+Check connection from master to remote replica 'ds2.intranet.harmonson.net':
+   Directory Service: Unsecure port (389): OK
+   Directory Service: Secure port (636): OK
+   Kerberos KDC: TCP (88): OK
+   Kerberos KDC: UDP (88): OK
+   Kerberos Kpasswd: TCP (464): OK
+   Kerberos Kpasswd: UDP (464): OK
+   HTTP Server: Unsecure port (80): OK
+   HTTP Server: Secure port (443): OK
+
+Connection from master to replica is OK.
+
+Connection check OK
+Adding [192.168.101.102 ds2.intranet.harmonson.net] to your /etc/hosts file
+Configuring NTP daemon (ntpd)
+  [1/4]: stopping ntpd
+  [2/4]: writing configuration
+  [3/4]: configuring ntpd to start on boot
+  [4/4]: starting ntpd
+Done configuring NTP daemon (ntpd).
+Configuring directory server (dirsrv). Estimated time: 1 minute
+  [1/38]: creating directory server user
+  [2/38]: creating directory server instance
+  [3/38]: adding default schema
+  [4/38]: enabling memberof plugin
+  [5/38]: enabling winsync plugin
+  [6/38]: configuring replication version plugin
+  [7/38]: enabling IPA enrollment plugin
+  [8/38]: enabling ldapi
+  [9/38]: configuring uniqueness plugin
+  [10/38]: configuring uuid plugin
+  [11/38]: configuring modrdn plugin
+  [12/38]: configuring DNS plugin
+  [13/38]: enabling entryUSN plugin
+  [14/38]: configuring lockout plugin
+  [15/38]: creating indices
+  [16/38]: enabling referential integrity plugin
+  [17/38]: configuring ssl for ds instance
+  [18/38]: configuring certmap.conf
+  [19/38]: configure autobind for root
+  [20/38]: configure new location for managed entries
+  [21/38]: configure dirsrv ccache
+  [22/38]: enable SASL mapping fallback
+  [23/38]: restarting directory server
+  [24/38]: setting up initial replication
+Starting replication, please wait until this has completed.
+Update in progress, 3 seconds elapsed
+Update succeeded
+
+  [25/38]: updating schema
+  [26/38]: setting Auto Member configuration
+  [27/38]: enabling S4U2Proxy delegation
+  [28/38]: importing CA certificates from LDAP
+  [29/38]: initializing group membership
+  [30/38]: adding master entry
+  [31/38]: initializing domain level
+  [32/38]: configuring Posix uid/gid generation
+  [33/38]: adding replication acis
+  [34/38]: enabling compatibility plugin
+  [35/38]: activating sidgen plugin
+  [36/38]: activating extdom plugin
+  [37/38]: tuning directory server
+  [38/38]: configuring directory to start on boot
+Done configuring directory server (dirsrv).
+Configuring certificate server (pki-tomcatd). Estimated time: 3 minutes 30 seconds
+  [1/23]: creating certificate server user
+  [2/23]: configuring certificate server instance
+  [3/23]: stopping certificate server instance to update CS.cfg
+  [4/23]: backing up CS.cfg
+  [5/23]: disabling nonces
+  [6/23]: set up CRL publishing
+  [7/23]: enable PKIX certificate path discovery and validation
+  [8/23]: starting certificate server instance
+  [9/23]: creating RA agent certificate database
+  [10/23]: importing CA chain to RA certificate database
+  [11/23]: fixing RA database permissions
+  [12/23]: setting up signing cert profile
+  [13/23]: setting audit signing renewal to 2 years
+  [14/23]: importing RA certificate from PKCS #12 file
+  [15/23]: authorizing RA to modify profiles
+  [16/23]: configure certmonger for renewals
+  [17/23]: configure certificate renewals
+  [18/23]: configure Server-Cert certificate renewal
+  [19/23]: Configure HTTP to proxy connections
+  [20/23]: restarting certificate server
+  [21/23]: migrating certificate profiles to LDAP
+  [22/23]: importing IPA certificate profiles
+  [23/23]: adding default CA ACL
+Done configuring certificate server (pki-tomcatd).
+Restarting the directory and certificate servers
+Configuring Kerberos KDC (krb5kdc). Estimated time: 30 seconds
+  [1/8]: adding sasl mappings to the directory
+  [2/8]: configuring KDC
+  [3/8]: creating a keytab for the directory
+  [4/8]: creating a keytab for the machine
+  [5/8]: adding the password extension to the directory
+  [6/8]: enable GSSAPI for replication
+  [7/8]: starting the KDC
+  [8/8]: configuring KDC to start on boot
+Done configuring Kerberos KDC (krb5kdc).
+Configuring kadmin
+  [1/2]: starting kadmin
+  [2/2]: configuring kadmin to start on boot
+Done configuring kadmin.
+Configuring ipa_memcached
+  [1/2]: starting ipa_memcached
+  [2/2]: configuring ipa_memcached to start on boot
+Done configuring ipa_memcached.
+Configuring the web interface (httpd). Estimated time: 1 minute
+  [1/18]: setting mod_nss port to 443
+  [2/18]: setting mod_nss protocol list to TLSv1.0 - TLSv1.2
+  [3/18]: setting mod_nss password file
+  [4/18]: enabling mod_nss renegotiate
+  [5/18]: adding URL rewriting rules
+  [6/18]: configuring httpd
+  [7/18]: configure certmonger for renewals
+  [8/18]: setting up ssl
+  [9/18]: importing CA certificates from LDAP
+  [10/18]: publish CA cert
+  [11/18]: creating a keytab for httpd
+  [12/18]: clean up any existing httpd ccache
+  [13/18]: configuring SELinux for httpd
+  [14/18]: create KDC proxy user
+  [15/18]: create KDC proxy config
+  [16/18]: enable KDC proxy
+  [17/18]: restarting httpd
+  [18/18]: configuring httpd to start on boot
+Done configuring the web interface (httpd).
+Configuring ipa-otpd
+  [1/2]: starting ipa-otpd
+  [2/2]: configuring ipa-otpd to start on boot
+Done configuring ipa-otpd.
+Applying LDAP updates
+Upgrading IPA:
+  [1/9]: stopping directory server
+  [2/9]: saving configuration
+  [3/9]: disabling listeners
+  [4/9]: enabling DS global lock
+  [5/9]: starting directory server
+  [6/9]: upgrading server
+  [7/9]: stopping directory server
+  [8/9]: restoring configuration
+  [9/9]: starting directory server
+Done.
+Restarting the directory server
+Restarting the KDC
+Configuring DNS (named)
+  [1/9]: generating rndc key file
+  [2/9]: setting up reverse zone
+  [3/9]: setting up our own record
+  [4/9]: adding NS record to the zones
+  [5/9]: setting up CA record
+  [6/9]: setting up kerberos principal
+  [7/9]: setting up named.conf
+  [8/9]: configuring named to start on boot
+  [9/9]: changing resolv.conf to point to ourselves
+Done configuring DNS (named).
+Configuring DNS key synchronization service (ipa-dnskeysyncd)
+  [1/7]: checking status
+  [2/7]: setting up bind-dyndb-ldap working directory
+  [3/7]: setting up kerberos principal
+  [4/7]: setting up SoftHSM
+  [5/7]: adding DNSSEC containers
+  [6/7]: creating replica keys
+  [7/7]: configuring ipa-dnskeysyncd to start on boot
+Done configuring DNS key synchronization service (ipa-dnskeysyncd).
+Restarting ipa-dnskeysyncd
+Restarting named
+
+Global DNS configuration in LDAP server is empty
+You can use 'dnsconfig-mod' command to set global DNS options that
+would override settings in local named.conf files
+
+Restarting the web server
+```
+
+##References
+
+Master & Requirements
+https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Linux_Domain_Identity_Authentication_and_Policy_Guide/pt01.html
+
+Replica
+https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Linux_Domain_Identity_Authentication_and_Policy_Guide/Setting_up_IPA_Replicas.html
