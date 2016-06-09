@@ -18,6 +18,8 @@ The FreeIPA host needs to be able to resolve itself either using the DNS resolve
 192.168.1.10 ds.mydomain.net ds
 ```
 
+If installing bind, you can remove this entry after verifying resolution is working as expected. Also, if setting up replicas this step is unnecessary.
+
 ###Firewall Requirements
 Assumption is that package `iptables-services` is installed if you followed my CentOS 7 1511 Minimal Base Guide.
 
