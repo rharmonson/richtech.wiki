@@ -19,6 +19,8 @@ The FreeIPA host needs to be able to resolve itself either using the DNS resolve
 ```
 
 ###Firewall Requirements
+Assumption is that package `iptables-services` is installed if you followed my CentOS 7 1511 Minimal Base Guide.
+
 FreeIPA has the following firewall requirements for incoming connections:
 ```
 	TCP Ports:
