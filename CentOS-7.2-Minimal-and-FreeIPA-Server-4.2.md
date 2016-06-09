@@ -6,9 +6,6 @@ Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 inst
 
 ##FreeIPA Master
 
-###/etc/hosts
-The FreeIPA host needs to be able to resolve itself. During the installation, the install script will update /etc/hosts with [ip address] [FQDN] [host] or can update the file prior to the install.
-
 ###Firewall Requirements
 Assumption is that package `iptables-services` is installed if you followed my CentOS 7 1511 Minimal Base Guide.
 
@@ -59,15 +56,18 @@ iptables: Saving firewall rules to /etc/sysconfig/iptables:[  OK  ]
 # systemctl restart iptables
 ```
 
-###Authconfig
-During the creation of an IPA Replica, the user "admin" home needs to be created. Why is a home directory required to create a replica? No idea. Need to research!
+###/etc/hosts (optional)
+The FreeIPA host needs to be able to resolve itself. During the installation, the install script will update /etc/hosts with [ip address] [FQDN] [host] or you can update the file prior to the install.
+
+###Authconfig (optional)
+During the creation of an IPA Replica, `ipa-replica-install` is used with --mkhomedir` argument, however, an alternative is to enable the auto-creation of home directories using `authconfig`. I have seen several cries for help with the resolution ` use authconfig` to remedy the installation errors. I felt it needed to called out. I use `--mkhomedir` not `authconfig`.
 
 Execute the following:
 ```
 # authconfig --update --enablemkhomedir
 ```
 
-###Entropy
+###Entropy (optional)
 
 I experienced errors with "entropy" until installing the EPEL repository the haveged package. This is optional and may have little to no benefit. Further research is needed.
 
