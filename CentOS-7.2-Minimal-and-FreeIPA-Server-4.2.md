@@ -32,17 +32,17 @@ FreeIPA has the following firewall requirements for incoming connections:
 Using iptables, execute the following:
 
 ```
-	# iptables -I INPUT -p udp --dport 53 -j ACCEPT
-	# iptables -I INPUT -p tcp --dport 53 -j ACCEPT
-	# iptables -I INPUT -p tcp --dport 80 -j ACCEPT
-	# iptables -I INPUT -p udp --dport 88 -j ACCEPT
-	# iptables -I INPUT -p tcp --dport 88 -j ACCEPT
-	# iptables -I INPUT -p udp --dport 123 -j ACCEPT
-	# iptables -I INPUT -p tcp --dport 389 -j ACCEPT
-	# iptables -I INPUT -p tcp --dport 443 -j ACCEPT
-	# iptables -I INPUT -p udp --dport 464 -j ACCEPT
-	# iptables -I INPUT -p tcp --dport 464 -j ACCEPT
-	# iptables -I INPUT -p tcp --dport 636 -j ACCEPT
+# iptables -I INPUT -p udp --dport 53 -j ACCEPT
+# iptables -I INPUT -p tcp --dport 53 -j ACCEPT
+# iptables -I INPUT -p tcp --dport 80 -j ACCEPT
+# iptables -I INPUT -p udp --dport 88 -j ACCEPT
+# iptables -I INPUT -p tcp --dport 88 -j ACCEPT
+# iptables -I INPUT -p udp --dport 123 -j ACCEPT
+# iptables -I INPUT -p tcp --dport 389 -j ACCEPT
+# iptables -I INPUT -p tcp --dport 443 -j ACCEPT
+# iptables -I INPUT -p udp --dport 464 -j ACCEPT
+# iptables -I INPUT -p tcp --dport 464 -j ACCEPT
+# iptables -I INPUT -p tcp --dport 636 -j ACCEPT
 ```
 
 Check your work using `iptables -L -v`
