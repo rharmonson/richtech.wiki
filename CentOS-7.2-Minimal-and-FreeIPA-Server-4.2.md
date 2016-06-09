@@ -7,7 +7,7 @@ Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 inst
 ##FreeIPA Master
 
 ###/etc/hosts
-The FreeIPA host needs to be able to resolve itself either using the DNS resolver found in /etc/resolv.conf or by using /etc/hosts. Assuming you do not manage the DNS host in /etc/resolv.conf, update /etc/hosts with the IP address and hostname to be used. For example, IP address 192.168.1.10 and ds.mydomain.net.
+The FreeIPA host needs to be able to resolve itself either using the DNS resolver found in /etc/resolv.conf which may be configured using /etc/sysconfig/network-scripts/ifcfg-eth0 or by using /etc/hosts. Assuming you do not manage the DNS host in /etc/resolv.conf, update /etc/hosts with the IP address and hostname to be used. For example, IP address 192.168.1.10 and ds.mydomain.net.
 
 ```
 # echo "192.168.1.10 ds.mydomain.net ds" >> /etc/hosts
@@ -766,8 +766,8 @@ files is the Directory Manager password
 [root@ds ~]#
 ```
 
-###/etc/resolv.conf
-Using `vi` update `/etc/resolv.conf` to using 127.0.0.1 and remove the prior entry for 8.8.8.8. The purpose is to use itself then its forwarder. When adding replicas, update to reflect the changes in the environment and provide redundancy.
+###Name Resolution
+Using `vi` update `/etc/resolv.conf` or if resolv.conf is configured using network interface scripts, the appropriate `/etc/sysconfig/network-scripts/ifcfg-???` to use 127.0.0.1 and remove the prior entry for 8.8.8.8. The purpose is to use itself then its forwarder. When adding replicas, update to reflect the changes in the environment and provide redundancy.
 
 ***
 *Time*
