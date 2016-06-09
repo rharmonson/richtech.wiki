@@ -445,7 +445,7 @@ Is this ok [y/d/N]:
 You may use an existing DNS host, but my preference is to have clients use the FreeIPA host. Prior to executng FreeIPA's setup, install ipa-server-dns, bind, and bind-dyndb-ldap.
 
 ```
-yum install ipa-server-dns bind bind-dyndb-ldap
+# yum install ipa-server-dns bind bind-dyndb-ldap
 ```
 
 Results
