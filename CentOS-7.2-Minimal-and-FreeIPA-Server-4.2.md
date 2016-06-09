@@ -18,6 +18,7 @@ The FreeIPA host needs to be able to resolve itself either using the DNS resolve
 
 ##Firewall Requirements
 FreeIPA has the following firewall requirements for incoming connections:
+```
 	TCP Ports:
 	  * 80, 443: HTTP/HTTPS
 	  * 389, 636: LDAP/LDAPS
@@ -27,7 +28,7 @@ FreeIPA has the following firewall requirements for incoming connections:
 	  * 88, 464: kerberos
 	  * 53: bind
 	  * 123: ntp
-
+```
 Using iptables, execute the following:
 
 ```
