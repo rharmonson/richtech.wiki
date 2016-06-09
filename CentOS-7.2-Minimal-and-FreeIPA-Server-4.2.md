@@ -56,6 +56,10 @@ iptables: Saving firewall rules to /etc/sysconfig/iptables:[  OK  ]
 # systemctl restart iptables
 ```
 
+###Time
+
+Verify your system date and time use `# ntpdc -c sysinfo` before proceeding.
+
 ###/etc/hosts (optional)
 The FreeIPA host needs to be able to resolve itself. During the installation, the install script will update /etc/hosts with [ip address] [FQDN] [host] or you can update the file prior to the install.
 
@@ -767,19 +771,13 @@ files is the Directory Manager password
 ```
 
 ###Name Resolution
-Using `vi` update `/etc/resolv.conf` or if resolv.conf is configured using network interface scripts, the appropriate `/etc/sysconfig/network-scripts/ifcfg-???` to use 127.0.0.1 and remove the prior entry for 8.8.8.8. The purpose is to use itself then its forwarder. When adding replicas, update to reflect the changes in the environment and provide redundancy.
-
-***
-*Time*
-
-Verify your system time use `# ntpdc -c sysinfo` before proceeding.
-***
+Using `vi` update `/etc/resolv.conf` or if resolv.conf is configured using a network interface script, the appropriate script to use 127.0.0.1 and remove the prior entry. Mine is `/etc/sysconfig/network-scripts/ifcfg-eth0`  and 8.8.8.8.  Restart the host to effect changes. The end state will be to resolve against itself, one or two replicas, and configured forwarders.
 
 ##FreeIPA Replica
 
 ###Replica Server Build
 
-Complete the above build up to "Configure IPA Master Server." Do not execute `ipa-server-install`. After the package installs, update `/etc/resolv.conf` resolve against the Master, 192.168.1.11, and remove 8.8.8.8.
+Complete the above build up to "Configure IPA Master Server." Do not execute `ipa-server-install`. After the package installs, update `/etc/resolv.conf` resolve against the Master, 192.168.1.11. Restart the host to effect changes.
 
 ###Replica Preparation
 
