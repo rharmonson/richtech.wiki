@@ -1,10 +1,12 @@
 #[DRAFT]CentOS 7.2 Minimal and FreeIPA Server 4.2
 
-Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 installation. You may use my guide found at the URL below:
+Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 installation. You may use my guide found at:
 
 [CentOS 7 1511 Minimal Installation Guide](https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide)
 
-##/etc/hosts
+##FreeIPA Master
+
+###/etc/hosts
 The FreeIPA host needs to be able to resolve itself either using the DNS resolver found in /etc/resolv.conf or by using /etc/hosts. Assuming you do not manage the DNS host in /etc/resolv.conf, update /etc/hosts with the IP address and hostname to be used. For example, IP address 192.168.1.10 and ds.mydomain.net.
 
 ```
@@ -16,7 +18,7 @@ The FreeIPA host needs to be able to resolve itself either using the DNS resolve
 192.168.1.10 ds.mydomain.net ds
 ```
 
-##Firewall Requirements
+###Firewall Requirements
 FreeIPA has the following firewall requirements for incoming connections:
 ```
 	TCP Ports:
@@ -54,7 +56,7 @@ If satsified, execute the following:
 	# systemctl restart iptables
 ```
 
-##Entropy
+###Entropy
 
 I experienced errors with "entropy" until installing the EPEL repository the haveged package. This is optional and may have little to no benefit. Further research is needed.
 
@@ -84,7 +86,7 @@ Next, enable and start haveged
 # systemctl start haveged
 ```
 
-##Install IDM Group
+###Install IDM Group
 
 To install FreeIPA and related idenity packages
 
@@ -434,7 +436,7 @@ Installed size: 513 M
 Is this ok [y/d/N]:
 ```
 
-##Install Additional Packages
+###Install Additional Packages
 
 You may use an existing DNS host, but my preference is to have clients use the FreeIPA host. Prior to executng FreeIPA's setup, install ipa-server-dns, bind, and bind-dyndb-ldap.
 
@@ -752,7 +754,7 @@ files is the Directory Manager password
 [root@ds ~]#
 ```
 
-##/etc/resolv.conf
+###/etc/resolv.conf
 Using `vi` update `/etc/resolv.conf` to using 127.0.0.1 and remove the prior entry for 8.8.8.8. The purpose is to use itself then its forwarder. When adding replicas, update to reflect the changes in the environment and provide redundancy.
 
 ***
@@ -760,3 +762,5 @@ Using `vi` update `/etc/resolv.conf` to using 127.0.0.1 and remove the prior ent
 
 Verify your system time use `# ntpdc -c sysinfo` before proceeding.
 ***
+
+##FreeIPA Replica
