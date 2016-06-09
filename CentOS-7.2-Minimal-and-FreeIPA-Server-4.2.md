@@ -7,18 +7,7 @@ Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 inst
 ##FreeIPA Master
 
 ###/etc/hosts
-The FreeIPA host needs to be able to resolve itself either using the DNS resolver found in /etc/resolv.conf which may be configured using /etc/sysconfig/network-scripts/ifcfg-eth0 or by using /etc/hosts. Assuming you do not manage the DNS host in /etc/resolv.conf, update /etc/hosts with the IP address and hostname to be used. For example, IP address 192.168.1.10 and ds.mydomain.net.
-
-```
-# echo "192.168.1.10 ds.mydomain.net ds" >> /etc/hosts
-# cat /etc/hosts
-]# cat /etc/hosts
-127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
-::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
-192.168.1.10 ds.mydomain.net ds
-```
-
-If installing bind, you can remove this entry after verifying resolution is working as expected. Also, if setting up replicas this step is unnecessary.
+The FreeIPA host needs to be able to resolve itself. During the installation, the install script will update /etc/hosts with [ip address] [FQDN] [host].
 
 ###Firewall Requirements
 Assumption is that package `iptables-services` is installed if you followed my CentOS 7 1511 Minimal Base Guide.
