@@ -758,5 +758,5 @@ Using `vi` update `/etc/resolv.conf` to using 127.0.0.1 and remove the prior ent
 ***
 *Time*
 
-Verify your system time using `# ntpdc -c sysinfo` before proceeding.
+Verify your system time use `# ntpdc -c sysinfo` before proceeding.
 ***
