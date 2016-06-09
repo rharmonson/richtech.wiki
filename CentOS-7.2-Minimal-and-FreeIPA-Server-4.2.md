@@ -7,7 +7,7 @@ Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 inst
 ##FreeIPA Master
 
 ###Firewall Requirements
-Assumption is that package `iptables-services` is installed if you followed my CentOS 7 1511 Minimal Base Guide.
+Assumption is that NetworkManager has been removed and package `iptables-services` is installed if you followed my CentOS 7 1511 Minimal Base Guide.
 
 FreeIPA has the following firewall requirements for incoming connections:
 ```
@@ -61,7 +61,7 @@ iptables: Saving firewall rules to /etc/sysconfig/iptables:[  OK  ]
 Verify your system date and time use `# ntpdc -c sysinfo` before proceeding.
 
 ###Name Resolution
-Caution! If you are configuring `/etc/resolv.conf` using `/etc/sysconfig/network-scripts/ifcfg-*` file(s), remove the `DNS1` and `DNS2` entries, otherwise, on reboot the `resolv.conf` will be overwritten and quite possibly break DNS resolution for the host. During installation, FreeIPA update `resolv.conf` to resolv against itself.
+Caution! If you are configuring `/etc/resolv.conf` using `/etc/sysconfig/network-scripts/ifcfg-*` file(s), remove the `DNS1` and `DNS2` entries, otherwise, on reboot the `resolv.conf` may be overwritten (NetworkManager?) and quite possibly break DNS resolution for the host. During installation, FreeIPA update `resolv.conf` to resolv against itself.
 
 ###Authconfig (optional)
 During the creation of an IPA Replica, `ipa-replica-install` is used with --mkhomedir` argument, however, an alternative is to enable the auto-creation of home directories using `authconfig`. I have seen several cries for help with the resolution ` use authconfig` to remedy the installation errors. I felt it needed to called out. I use `--mkhomedir` not `authconfig`.
