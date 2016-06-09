@@ -484,7 +484,7 @@ To begin the configuration of the IPA Master, use `ipa-server-install`.
 
 ```
 login as: root
-root@192.168.1.10's password:
+root@192.168.1.11's password:
 Last login: Tue Jun  7 20:57:53 2016 from 192.168.22.207
 [root@ds ~]# ipa-server-install
 
@@ -545,18 +545,18 @@ DNS forwarder 192.168.69.1 added. You may add another.
 Enter an IP address for a DNS forwarder, or press Enter to skip:
 Checking DNS forwarders, please wait ...
 Do you want to configure the reverse zone? [yes]:
-Please specify the reverse zone name [101.168.192.in-addr.arpa.]:
-Using reverse zone(s) 101.168.192.in-addr.arpa.
+Please specify the reverse zone name [1.168.192.in-addr.arpa.]:
+Using reverse zone(s) 1.168.192.in-addr.arpa.
 
 The IPA Master Server will be configured with:
 Hostname:       ds.mydomain.net
-IP address(es): 192.168.1.10
+IP address(es): 192.168.1.11
 Domain name:    mydomain.net
 Realm name:     MYDOMAIN.NET
 
 BIND DNS server will be configured to serve IPA domain with:
 Forwarders:    192.168.69.1
-Reverse zone(s):  101.168.192.in-addr.arpa.
+Reverse zone(s):  1.168.192.in-addr.arpa.
 
 Continue to configure the system with these values? [no]: yes
 
@@ -770,7 +770,7 @@ Verify your system time use `# ntpdc -c sysinfo` before proceeding.
 
 ###Replica Server Build
 
-Complete the above build up to "Configure IPA Master Server." Do not execute `ipa-server-install`. After the package installs, update `/etc/resolv.conf` resolve against the Master, 192.168.101.101, and remove 8.8.8.8.
+Complete the above build up to "Configure IPA Master Server." Do not execute `ipa-server-install`. After the package installs, update `/etc/resolv.conf` resolve against the Master, 192.168.1.11, and remove 8.8.8.8.
 
 ###Replica Preparation
 
@@ -824,7 +824,7 @@ Directory Manager (existing master) password:
 
 Existing BIND configuration detected, overwrite? [no]: yes
 Checking DNS forwarders, please wait ...
-Using reverse zone(s) 101.168.192.in-addr.arpa.
+Using reverse zone(s) 1.168.192.in-addr.arpa.
 Run connection check to master
 Check connection from replica to remote master 'ds.mydomain.net':
    Directory Service: Unsecure port (389): OK
