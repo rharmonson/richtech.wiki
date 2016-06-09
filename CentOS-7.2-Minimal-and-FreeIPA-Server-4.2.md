@@ -24,32 +24,34 @@ FreeIPA has the following firewall requirements for incoming connections:
 	  * 53: bind
 	  * 123: ntp
 ```
-Using iptables, execute the following:
+Create shell script `freeipa.fw` as shown below and `# /bin/bash < freeipa.fw` or execute each of the iptables lines at the bash prompt.
 
 ```
-# iptables -I INPUT -p udp --dport 53 -j ACCEPT
-# iptables -I INPUT -p tcp --dport 53 -j ACCEPT
-# iptables -I INPUT -p tcp --dport 80 -j ACCEPT
-# iptables -I INPUT -p udp --dport 88 -j ACCEPT
-# iptables -I INPUT -p tcp --dport 88 -j ACCEPT
-# iptables -I INPUT -p udp --dport 123 -j ACCEPT
-# iptables -I INPUT -p tcp --dport 389 -j ACCEPT
-# iptables -I INPUT -p tcp --dport 443 -j ACCEPT
-# iptables -I INPUT -p udp --dport 464 -j ACCEPT
-# iptables -I INPUT -p tcp --dport 464 -j ACCEPT
-# iptables -I INPUT -p tcp --dport 636 -j ACCEPT
+#!/bin/bash
+iptables -I INPUT -p udp --dport 53 -j ACCEPT
+iptables -I INPUT -p tcp --dport 53 -j ACCEPT
+iptables -I INPUT -p tcp --dport 80 -j ACCEPT
+iptables -I INPUT -p udp --dport 88 -j ACCEPT
+iptables -I INPUT -p tcp --dport 88 -j ACCEPT
+iptables -I INPUT -p udp --dport 123 -j ACCEPT
+iptables -I INPUT -p tcp --dport 389 -j ACCEPT
+iptables -I INPUT -p tcp --dport 443 -j ACCEPT
+iptables -I INPUT -p udp --dport 464 -j ACCEPT
+iptables -I INPUT -p tcp --dport 464 -j ACCEPT
+iptables -I INPUT -p tcp --dport 636 -j ACCEPT
 ```
 
 Alternativley, you could use the multiport feature. Not my preference but it is certainly easier.
 
 ```
+#!/bin/bash
 iptables -I INPUT -p udp -m multiport --dports 88,464,53,123 -j ACCEPT
 iptables -I INPUT -p tcp -m multiport --dports 80,443,389,636,88,464,53 -j ACCEPT
 ```
 
 Check your work using `iptables -L -v`
 
-If satsified, execute the following:
+If satisfied, execute the following:
 
 ```
 # service iptables save
