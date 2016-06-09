@@ -7,7 +7,7 @@ Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 inst
 ##FreeIPA Master
 
 ###/etc/hosts
-The FreeIPA host needs to be able to resolve itself. During the installation, the install script will update /etc/hosts with [ip address] [FQDN] [host].
+The FreeIPA host needs to be able to resolve itself. During the installation, the install script will update /etc/hosts with [ip address] [FQDN] [host] or can update the file prior to the install.
 
 ###Firewall Requirements
 Assumption is that package `iptables-services` is installed if you followed my CentOS 7 1511 Minimal Base Guide.
@@ -552,7 +552,7 @@ The IPA Master Server will be configured with:
 Hostname:       ds.mydomain.net
 IP address(es): 192.168.1.10
 Domain name:    mydomain.net
-Realm name:     mydomain.NET
+Realm name:     MYDOMAIN.NET
 
 BIND DNS server will be configured to serve IPA domain with:
 Forwarders:    192.168.69.1
@@ -766,7 +766,9 @@ Using `vi` update `/etc/resolv.conf` or if resolv.conf is configured using netwo
 Verify your system time use `# ntpdc -c sysinfo` before proceeding.
 ***
 
-##Replica Server Build
+##FreeIPA Replica
+
+###Replica Server Build
 
 Complete the above build up to "Configure IPA Master Server." Do not execute `ipa-server-install`. After the package installs, update `/etc/resolv.conf` resolve against the Master, 192.168.101.101, and remove 8.8.8.8.
 
@@ -775,7 +777,7 @@ Complete the above build up to "Configure IPA Master Server." Do not execute `ip
 On the FreeIPA Master, host ds, execute:
 
 ```
-# ipa-replica-prepare ds2.intranet.harmonson.net --ip-address 192.168.101.102
+# ipa-replica-prepare ds2.mydomain.net --ip-address 192.168.1.12
 ```
 
 When prompted, provide the 'Directory Manager' password.
@@ -783,10 +785,10 @@ When prompted, provide the 'Directory Manager' password.
 Results
 
 ```
-[root@ds ~]# ipa-replica-prepare ds2.intranet.harmonson.net --ip-address 192.168.101.102
+[root@ds ~]# ipa-replica-prepare ds2.mydomain.net --ip-address 192.168.1.12
 Directory Manager (existing master) password:
 
-Preparing replica for ds2.intranet.harmonson.net from ds.intranet.harmonson.net
+Preparing replica for ds2.mydomain.net from ds.mydomain.net
 Creating SSL certificate for the Directory Server
 Creating SSL certificate for the dogtag Directory Server
 Saving dogtag Directory Server port
@@ -794,27 +796,27 @@ Creating SSL certificate for the Web Server
 Exporting RA certificate
 Copying additional files
 Finalizing configuration
-Packaging replica information into /var/lib/ipa/replica-info-ds2.intranet.harmonson.net.gpg
-WAdding DNS records for ds2.intranet.harmonson.net
-Waiting for ds2.intranet.harmonson.net. A or AAAA record to be resolvable
+Packaging replica information into /var/lib/ipa/replica-info-ds2.mydomain.net.gpg
+WAdding DNS records for ds2.mydomain.net
+Waiting for ds2.mydomain.net. A or AAAA record to be resolvable
 This can be safely interrupted (Ctrl+C)
 The ipa-replica-prepare command was successful
 ```
 
 Copy the resulting file to the IPA Replica and place it in `/var/lib/ipa`. In addition, copy the cacert.p12 from the IPA Master /root/cacert.p12 to the IPA Replica /root/cacert.p12. 
 
-###Configure IPA Replica Server
+##Configure IPA Replica Server
 
 To begin the configuration of the IPA Replica, use `ipa-replica-install` using the syntax below:
 
 ```
-# ipa-replica-install /var/lib/ipa/replica-info-ds2.intranet.harmonson.net.gpg --ip-address 192.168.101.102 --mkhomedir --setup-ca --setup-dns --forwarder 192.168.69.1
+# ipa-replica-install /var/lib/ipa/replica-info-ds2.mydomain.net.gpg --ip-address 192.168.1.12 --mkhomedir --setup-ca --setup-dns --forwarder 192.168.69.1
 ```
 
 Results
 
 ```
-# ipa-replica-install /var/lib/ipa/replica-info-ds2.intranet.harmonson.net.gpg --ip-address 192.168.101.102 --mkhomedir --setup-ca --setup-dns --forwarder 192.168.69.1
+# ipa-replica-install /var/lib/ipa/replica-info-ds2.mydomain.net.gpg --ip-address 192.168.1.12 --mkhomedir --setup-ca --setup-dns --forwarder 192.168.69.1
 WARNING: conflicting time&date synchronization service 'chronyd' will
 be disabled in favor of ntpd
 
@@ -824,7 +826,7 @@ Existing BIND configuration detected, overwrite? [no]: yes
 Checking DNS forwarders, please wait ...
 Using reverse zone(s) 101.168.192.in-addr.arpa.
 Run connection check to master
-Check connection from replica to remote master 'ds.intranet.harmonson.net':
+Check connection from replica to remote master 'ds.mydomain.net':
    Directory Service: Unsecure port (389): OK
    Directory Service: Secure port (636): OK
    Kerberos KDC: TCP (88): OK
@@ -840,11 +842,11 @@ checked manually:
 Connection from replica to master is OK.
 Start listening on required ports for remote master check
 Get credentials to log in to remote master
-admin@INTRANET.HARMONSON.NET password:
+admin@mydomain.NET password:
 
 Check SSH connection to remote master
 Execute check on remote master
-Check connection from master to remote replica 'ds2.intranet.harmonson.net':
+Check connection from master to remote replica 'ds2.mydomain.net':
    Directory Service: Unsecure port (389): OK
    Directory Service: Secure port (636): OK
    Kerberos KDC: TCP (88): OK
@@ -857,7 +859,7 @@ Check connection from master to remote replica 'ds2.intranet.harmonson.net':
 Connection from master to replica is OK.
 
 Connection check OK
-Adding [192.168.101.102 ds2.intranet.harmonson.net] to your /etc/hosts file
+Adding [192.168.1.12 ds2.mydomain.net] to your /etc/hosts file
 Configuring NTP daemon (ntpd)
   [1/4]: stopping ntpd
   [2/4]: writing configuration
