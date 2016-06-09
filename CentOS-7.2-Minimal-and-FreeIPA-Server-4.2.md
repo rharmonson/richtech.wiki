@@ -475,7 +475,7 @@ Is this ok [y/d/N]:
 
 Before proceeding and if using a virtualization solution, shutdown the host and create a snap before proceeding.
 
-##Configure IPA Server
+##Configure IPA Master Server
 
 To begin the configuration of FreeIPA, use `# ipa-server-install`.
 
