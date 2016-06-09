@@ -60,9 +60,6 @@ iptables: Saving firewall rules to /etc/sysconfig/iptables:[  OK  ]
 
 Verify your system date and time use `# ntpdc -c sysinfo` before proceeding.
 
-###/etc/hosts (optional)
-The FreeIPA host needs to be able to resolve itself. During the installation, the install script will update /etc/hosts with [ip address] [FQDN] [host] or you can update the file prior to the install.
-
 ###Authconfig (optional)
 During the creation of an IPA Replica, `ipa-replica-install` is used with --mkhomedir` argument, however, an alternative is to enable the auto-creation of home directories using `authconfig`. I have seen several cries for help with the resolution ` use authconfig` to remedy the installation errors. I felt it needed to called out. I use `--mkhomedir` not `authconfig`.
 
