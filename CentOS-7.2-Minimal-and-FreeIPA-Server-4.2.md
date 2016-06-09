@@ -59,6 +59,14 @@ iptables: Saving firewall rules to /etc/sysconfig/iptables:[  OK  ]
 # systemctl restart iptables
 ```
 
+###Authconfig
+During the creation of an IPA Replica, the user "admin" home needs to be created. Why is a home directory required to create a replica? No idea. Need to research!
+
+Execute the following:
+```
+# authconfig --update --enablemkhomedir
+```
+
 ###Entropy
 
 I experienced errors with "entropy" until installing the EPEL repository the haveged package. This is optional and may have little to no benefit. Further research is needed.
