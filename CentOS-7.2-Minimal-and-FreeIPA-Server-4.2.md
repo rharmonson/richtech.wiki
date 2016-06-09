@@ -535,7 +535,7 @@ Please confirm the domain name [mydomain.net]:
 The kerberos protocol requires a Realm name to be defined.
 This is typically the domain name converted to uppercase.
 
-Please provide a realm name [mydomain.NET]:
+Please provide a realm name [MYDOMAIN.NET]:
 Certain directory server operations require an administrative user.
 This user is referred to as the Directory Manager and has full access
 to the Directory for system management tasks and will be added to the
@@ -846,7 +846,7 @@ checked manually:
 Connection from replica to master is OK.
 Start listening on required ports for remote master check
 Get credentials to log in to remote master
-admin@mydomain.NET password:
+admin@MYDOMAIN.NET password:
 
 Check SSH connection to remote master
 Execute check on remote master
