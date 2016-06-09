@@ -771,7 +771,7 @@ files is the Directory Manager password
 ```
 
 ###Name Resolution
-Using `vi` update `/etc/resolv.conf` or if resolv.conf is configured using a network interface script, the appropriate script to use 127.0.0.1 and remove the prior entry. Mine is `/etc/sysconfig/network-scripts/ifcfg-eth0`  and 8.8.8.8.  Restart the host to effect changes. The end state will be to resolve against itself, one or two replicas, and configured forwarders.
+Using `vi` update `/etc/resolv.conf` or if resolv.conf is configured using a network interface script, the appropriate script to use 127.0.0.1 and remove the prior entry. Mine is `/etc/sysconfig/network-scripts/ifcfg-eth0`  and 8.8.8.8.  Restart the host to effect changes. The end state will be to resolve against itself and one or two replicas which in turn will use the bind forwarders configured during the FreeIPA installation.
 
 ##FreeIPA Replica
 
