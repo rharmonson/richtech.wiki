@@ -752,6 +752,9 @@ files is the Directory Manager password
 [root@ds ~]#
 ```
 
+##/etc/resolv.conf
+Using `vi` update `/etc/resolv.conf` to using 127.0.0.1 and remove the prior entry for 8.8.8.8. The purpose is to use itself then its forwarder. When adding replicas, update to reflect the changes in the environment and provide redundancy.
+
 ***
 *Time*
 
