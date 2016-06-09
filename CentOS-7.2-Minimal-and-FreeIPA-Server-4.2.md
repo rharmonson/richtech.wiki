@@ -54,8 +54,9 @@ Check your work using `iptables -L -v`
 If satsified, execute the following:
 
 ```
-	# service iptables save
-	# systemctl restart iptables
+# service iptables save
+iptables: Saving firewall rules to /etc/sysconfig/iptables:[  OK  ]
+# systemctl restart iptables
 ```
 
 ###Entropy
@@ -85,6 +86,7 @@ Next, enable and start haveged
 
 ```
 # systemctl enable haveged
+Created symlink from /etc/systemd/system/multi-user.target.wants/haveged.service to /usr/lib/systemd/system/haveged.service.
 # systemctl start haveged
 ```
 
