@@ -61,7 +61,7 @@ iptables: Saving firewall rules to /etc/sysconfig/iptables:[  OK  ]
 Verify your system date and time use `# ntpdc -c sysinfo` before proceeding.
 
 ###Name Resolution
-Caution! If you are configuring `/etc/resolv.conf` using `/etc/sysconfig/network-scripts/ifcfg-*` file(s), remove the `DNS1` and `DNS2` entries, otherwise, on reboot the `resolv.conf` may be overwritten (NetworkManager?) and quite possibly break DNS resolution for the host. During installation, FreeIPA update `resolv.conf` to resolv against itself.
+Caution! If you are configuring `/etc/resolv.conf` using `/etc/sysconfig/network-scripts/ifcfg-*` file(s), remove the `DNS1` and `DNS2` entries, otherwise, on reboot the `resolv.conf` may be overwritten (NetworkManager?) and quite possibly break DNS resolution for the host. During installation, FreeIPA update `resolv.conf` to resolve against itself.
 
 ###Authconfig (optional)
 During the creation of an IPA Replica, `ipa-replica-install` is used with --mkhomedir` argument, however, an alternative is to enable the auto-creation of home directories using `authconfig`. I have seen several cries for help with the resolution ` use authconfig` to remedy the installation errors. I felt it needed to called out. I use `--mkhomedir` not `authconfig`.
