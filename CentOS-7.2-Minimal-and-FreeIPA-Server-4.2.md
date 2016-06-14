@@ -719,6 +719,22 @@ files is the Directory Manager password
 [root@ds ~]#
 ```
 
+Review FreeIPA services and their states using:
+
+```
+# ipactl status
+Directory Service: RUNNING
+krb5kdc Service: RUNNING
+kadmin Service: RUNNING
+named Service: RUNNING
+ipa_memcached Service: RUNNING
+httpd Service: RUNNING
+pki-tomcatd Service: RUNNING
+ipa-otpd Service: RUNNING
+ipa-dnskeysyncd Service: RUNNING
+ipa: INFO: The ipactl command was successful
+```
+
 ##FreeIPA Replica
 
 ###Replica Server Build
