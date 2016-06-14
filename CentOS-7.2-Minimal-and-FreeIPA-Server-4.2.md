@@ -4,13 +4,10 @@ Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 inst
 
 [CentOS 7 1511 Minimal Installation Guide](https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide)
 
-##FreeIPA Master
-Before beginning, review the state of firewalld or iptables and SELinux. If challenges occur during the initial installation, remove ACLs and disable SELinux on the second install to rule them out as culprits. They can be reinstated once FreeIPA is up and running.
-
 ###Name Resolution
 *Caution!*
 
-Your `/etc/sysconfig/network-scripts/ifcfg-*` file(s) may have `DNS1` and `DNS2` entries which NetworkManager may inject into the `resolv.conf`. This will break DNS resolution for FreeIPA. During installation of FreeIPA, it, appropriately, updates `resolv.conf` to resolve against itself. Remove any `DNS1` and `DNS2` entries in `ifcfg` files, update `resolv.conf` if necessary before installing FreeIPA.
+Your `/etc/sysconfig/network-scripts/ifcfg-*` file(s) may have `DNS1` and `DNS2` entries which NetworkManager may inject into the `resolv.conf`. This will break DNS resolution for FreeIPA. During installation of FreeIPA, it, appropriately, updates `resolv.conf` to resolve against itself. Remove `DNS1` and `DNS2` entries in `ifcfg` files, update `resolv.conf` if necessary before installing FreeIPA.
 
 ###Authconfig (optional)
 During the creation of an IPA Replica, `ipa-replica-install` is used with `--mkhomedir` argument, however, an alternative is to enable the auto-creation of home directories using `authconfig`. I have seen several cries for help with the resolution ` use authconfig` to remedy the installation errors. I felt it needed to called out. I use `--mkhomedir` not `authconfig`.
