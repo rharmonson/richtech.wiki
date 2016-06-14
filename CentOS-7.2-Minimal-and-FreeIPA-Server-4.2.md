@@ -716,7 +716,7 @@ files is the Directory Manager password
 [root@ds ~]#
 ```
 
-Review FreeIPA services and their states using:
+Review FreeIPA services by first obtaining a kerberos ticket using `kinit admin` then the password you provided during the installation. Then execute `ipactl status`.
 
 ```
 # ipactl status
@@ -733,6 +733,8 @@ ipa: INFO: The ipactl command was successful
 ```
 
 At this date, I have had consistent issues with CentOS 7.2, FreeIPA, and name resolution failures after the installation and a reboot. I suspect the culprit is DNSSEC validation and delegation. Before rebooting, use `dig www.google.com` to verify name resolution is working then reboot. After logon, execute `dig` again and does it fail? If so, `vi /etc/named.conf/` and update the ..
+
+I was unable to reproduce the forwarding name resolution failure with Fedora 23 and DNSSEC validation enabled, so there may be an update to resolve the problem for CentOS at a later date. 
 
 ##FreeIPA Replica
 
