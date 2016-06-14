@@ -5,7 +5,7 @@ Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 inst
 [CentOS 7 1511 Minimal Installation Guide](https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide)
 
 ##FreeIPA Master
-Before beginning, review the state of firewalld or iptables and SELinux. If challenges occur during the initial installation, remove ACLs and disable SELinux on the second install to rule them out as culprits. They both can be reinstated once FreeIPA is up and running.
+Before beginning, review the state of firewalld or iptables and SELinux. If challenges occur during the initial installation, remove ACLs and disable SELinux on the second install to rule them out as culprits. They can be reinstated once FreeIPA is up and running.
 
 ###Name Resolution
 *Caution!*
