@@ -25,6 +25,22 @@ Create shell script `freeipa.fw` as shown below and `# /bin/bash < freeipa.fw` o
 
 ```
 #!/bin/bash
+#Clear or flush existing rules
+iptables -F
+
+#Reinstate Default Policies
+iptables -P INPUT DROP
+iptables -P FORWARD DROP
+iptables -P OUTPUT ACCEPT
+iptables -A INPUT -i lo -j ACCEPT
+
+#Permit Stateful Connections
+iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+#Permit SSH
+iptables -I INPUT -p tcp --dport 22 -j ACCEPT
+
+#FreeIPA Server & DNS Requirements
 iptables -I INPUT -p udp --dport 53 -j ACCEPT
 iptables -I INPUT -p tcp --dport 53 -j ACCEPT
 iptables -I INPUT -p tcp --dport 80 -j ACCEPT
@@ -38,7 +54,7 @@ iptables -I INPUT -p tcp --dport 464 -j ACCEPT
 iptables -I INPUT -p tcp --dport 636 -j ACCEPT
 ```
 
-Alternativley, you could use the multiport feature. Not my preference but it is certainly easier.
+Alternativley, you could use the multiport feature for FreeIPA Server requirements. Not my preference but it is certainly easier.
 
 ```
 #!/bin/bash
