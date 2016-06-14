@@ -22,7 +22,7 @@ Execute the following:
 
 ###Entropy (optional)
 
-I experienced errors with "entropy" until installing the EPEL repository the haveged package. This is optional and may have little to no benefit. Further research is needed.
+I experienced errors with "entropy" until installing the EPEL repository and its haveged package. This is optional and may have little to no benefit. Further research is needed.
 
 ```
 # yum install epel-release
