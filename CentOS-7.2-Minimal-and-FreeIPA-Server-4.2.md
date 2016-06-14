@@ -5,81 +5,7 @@ Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 inst
 [CentOS 7 1511 Minimal Installation Guide](https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide)
 
 ##FreeIPA Master
-
-###Firewall Requirements
-Assumption is that NetworkManager has been removed and package `iptables-services` is installed if you followed my CentOS 7 1511 Minimal Base Guide.
-
-FreeIPA has the following firewall requirements for incoming connections:
-```
-	TCP Ports:
-	  * 80, 443: HTTP/HTTPS
-	  * 389, 636: LDAP/LDAPS
-	  * 88, 464: kerberos
-	  * 53: bind
-	UDP Ports:
-	  * 88, 464: kerberos
-	  * 53: bind
-	  * 123: ntp
-```
-Create shell script `freeipa.fw` as shown below and `# /bin/bash < freeipa.fw` or execute each of the iptables lines at the bash prompt.
-
-```
-#!/bin/bash
-#Clear or flush existing rules
-iptables -F
-
-#Reinstate Default Policies
-iptables -P INPUT DROP
-iptables -P FORWARD DROP
-iptables -P OUTPUT ACCEPT
-iptables -A INPUT -i lo -j ACCEPT
-
-#Permit Stateful Connections
-iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
-
-#Permit SSH
-iptables -I INPUT -p tcp --dport 22 -j ACCEPT
-
-#FreeIPA Server & DNS Requirements
-iptables -I INPUT -p udp --dport 53 -j ACCEPT
-iptables -I INPUT -p tcp --dport 53 -j ACCEPT
-iptables -I INPUT -p tcp --dport 80 -j ACCEPT
-iptables -I INPUT -p udp --dport 88 -j ACCEPT
-iptables -I INPUT -p tcp --dport 88 -j ACCEPT
-iptables -I INPUT -p udp --dport 123 -j ACCEPT
-iptables -I INPUT -p tcp --dport 389 -j ACCEPT
-iptables -I INPUT -p tcp --dport 443 -j ACCEPT
-iptables -I INPUT -p udp --dport 464 -j ACCEPT
-iptables -I INPUT -p tcp --dport 464 -j ACCEPT
-iptables -I INPUT -p tcp --dport 636 -j ACCEPT
-
-#Save & Restart iptables
-#You may want to comment these out and inspect the changes using iptables -L -v
-service iptables save
-systemctl restart iptables
-```
-
-Alternativley, you could use the multiport feature for FreeIPA Server requirements. Not my preference but it is certainly easier.
-
-```
-#!/bin/bash
-iptables -I INPUT -p udp -m multiport --dports 88,464,53,123 -j ACCEPT
-iptables -I INPUT -p tcp -m multiport --dports 80,443,389,636,88,464,53 -j ACCEPT
-```
-
-Check your work using `iptables -L -v`
-
-If satisfied, execute the following:
-
-```
-# service iptables save
-iptables: Saving firewall rules to /etc/sysconfig/iptables:[  OK  ]
-# systemctl restart iptables
-```
-
-###Time
-
-Verify your system date and time use `# ntpdc -c sysinfo` before proceeding.
+Before beginning, review both the current state of firewalld or iptables and SELinux. If challes occur during the initial installation, remove ACLs and disable SELinux on the second install to rule them out as culprits. They both can be reinstated once FreeIPA is up and running.
 
 ###Name Resolution
 Caution! If you are configuring `/etc/resolv.conf` using `/etc/sysconfig/network-scripts/ifcfg-*` file(s), remove the `DNS1` and `DNS2` entries, otherwise, on reboot the `resolv.conf` may be overwritten (NetworkManager?) and quite possibly break DNS resolution for the host. During installation, FreeIPA update `resolv.conf` to resolve against itself.
@@ -1045,6 +971,80 @@ You can use 'dnsconfig-mod' command to set global DNS options that
 would override settings in local named.conf files
 
 Restarting the web server
+```
+
+###Time
+Verify your system date and time use `# ntpdc -c sysinfo`. Kerberos authentication will fail if time drift is off (+ or -) by 5 minutes.
+
+###Firewall Requirements
+Assumption is that NetworkManager has been removed and package `iptables-services` is installed if you followed my CentOS 7 1511 Minimal Base Guide.
+
+FreeIPA has the following firewall requirements for incoming connections:
+```
+	TCP Ports:
+	  * 80, 443: HTTP/HTTPS
+	  * 389, 636: LDAP/LDAPS
+	  * 88, 464: kerberos
+	  * 53: bind
+	UDP Ports:
+	  * 88, 464: kerberos
+	  * 53: bind
+	  * 123: ntp
+```
+Create shell script `freeipa.fw` as shown below and `# /bin/bash < freeipa.fw` or execute each of the iptables lines or `chmod +x` the script file at the bash prompt.
+
+```
+#!/bin/bash
+#Clear or flush existing rules
+iptables -F
+
+#Reinstate Default Policies
+iptables -P INPUT DROP
+iptables -P FORWARD DROP
+iptables -P OUTPUT ACCEPT
+iptables -A INPUT -i lo -j ACCEPT
+
+#Permit returning connections (stateful)
+iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+#Permit SSH
+iptables -I INPUT -p tcp --dport 22 -j ACCEPT
+
+#FreeIPA Server & DNS Requirements
+iptables -I INPUT -p udp --dport 53 -j ACCEPT
+iptables -I INPUT -p tcp --dport 53 -j ACCEPT
+iptables -I INPUT -p tcp --dport 80 -j ACCEPT
+iptables -I INPUT -p udp --dport 88 -j ACCEPT
+iptables -I INPUT -p tcp --dport 88 -j ACCEPT
+iptables -I INPUT -p udp --dport 123 -j ACCEPT
+iptables -I INPUT -p tcp --dport 389 -j ACCEPT
+iptables -I INPUT -p tcp --dport 443 -j ACCEPT
+iptables -I INPUT -p udp --dport 464 -j ACCEPT
+iptables -I INPUT -p tcp --dport 464 -j ACCEPT
+iptables -I INPUT -p tcp --dport 636 -j ACCEPT
+
+#Save & Restart iptables
+#You may want to comment these out and inspect the changes using iptables -L -v
+service iptables save
+systemctl restart iptables
+```
+
+Alternativley, you could use the multiport feature for FreeIPA Server requirements. Not my preference but it is certainly easier.
+
+```
+#!/bin/bash
+iptables -I INPUT -p udp -m multiport --dports 88,464,53,123 -j ACCEPT
+iptables -I INPUT -p tcp -m multiport --dports 80,443,389,636,88,464,53 -j ACCEPT
+```
+
+Check your work using `iptables -L -v`
+
+If satisfied, execute the following:
+
+```
+# service iptables save
+iptables: Saving firewall rules to /etc/sysconfig/iptables:[  OK  ]
+# systemctl restart iptables
 ```
 
 ##References
