@@ -13,7 +13,7 @@ Before beginning, review the state of firewalld or iptables and SELinux. If chal
 Your `/etc/sysconfig/network-scripts/ifcfg-*` file(s) may have `DNS1` and `DNS2` entries which NetworkManager may inject into the `resolv.conf`. This will break DNS resolution for FreeIPA. During installation of FreeIPA, it, appropriately, updates `resolv.conf` to resolve against itself. Remove any `DNS1` and `DNS2` entries in `ifcfg` files, update `resolv.conf` if necessary before installing FreeIPA.
 
 ###Authconfig (optional)
-During the creation of an IPA Replica, `ipa-replica-install` is used with --mkhomedir` argument, however, an alternative is to enable the auto-creation of home directories using `authconfig`. I have seen several cries for help with the resolution ` use authconfig` to remedy the installation errors. I felt it needed to called out. I use `--mkhomedir` not `authconfig`.
+During the creation of an IPA Replica, `ipa-replica-install` is used with `--mkhomedir` argument, however, an alternative is to enable the auto-creation of home directories using `authconfig`. I have seen several cries for help with the resolution ` use authconfig` to remedy the installation errors. I felt it needed to called out. I use `--mkhomedir` not `authconfig`.
 
 Execute the following:
 ```
