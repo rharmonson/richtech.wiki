@@ -435,7 +435,7 @@ Installed size: 13 M
 Is this ok [y/d/N]:
 ```
 
-Before proceeding and if using a virtualization solution, shutdown the host and create a snap before proceeding.
+If using a virtualization solution, shutdown the host and create a snap before proceeding.
 
 ##Configure IPA Master Server
 
@@ -731,6 +731,8 @@ ipa-otpd Service: RUNNING
 ipa-dnskeysyncd Service: RUNNING
 ipa: INFO: The ipactl command was successful
 ```
+
+At this date, I have had consistent issues with CentOS 7.2, FreeIPA, and name resolution failures after the installation and a reboot. I suspect the culprit is DNSSEC validation and delegation. Before rebooting, use `dig www.google.com` to verify name resolution is working then reboot. After logon, execute `dig` again and does it fail? If so, `vi /etc/named.conf/` and update the ..
 
 ##FreeIPA Replica
 
