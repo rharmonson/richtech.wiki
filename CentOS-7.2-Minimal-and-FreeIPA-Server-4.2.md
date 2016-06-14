@@ -52,6 +52,11 @@ iptables -I INPUT -p tcp --dport 443 -j ACCEPT
 iptables -I INPUT -p udp --dport 464 -j ACCEPT
 iptables -I INPUT -p tcp --dport 464 -j ACCEPT
 iptables -I INPUT -p tcp --dport 636 -j ACCEPT
+
+#Save & Restart iptables
+#You may want to comment these out and inspect the changes using iptables -L -v
+service iptables save
+systemctl restart iptables
 ```
 
 Alternativley, you could use the multiport feature for FreeIPA Server requirements. Not my preference but it is certainly easier.
