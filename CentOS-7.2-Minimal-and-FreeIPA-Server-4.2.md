@@ -8,7 +8,7 @@ Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 inst
 Before beginning, review both the current state of firewalld or iptables and SELinux. If challeges occur during the initial installation, remove ACLs and disable SELinux on the second install to rule them out as culprits. They both can be reinstated once FreeIPA is up and running.
 
 ###Name Resolution
-Caution! If you are configuring `/etc/resolv.conf` using `/etc/sysconfig/network-scripts/ifcfg-*` file(s), remove the `DNS1` and `DNS2` entries, otherwise, on reboot the `resolv.conf` may be overwritten (NetworkManager?) and quite possibly break DNS resolution for the host. During installation, FreeIPA update `resolv.conf` to resolve against itself.
+Caution! If you are configuring `/etc/resolv.conf` using `/etc/sysconfig/network-scripts/ifcfg-*` file(s), remove the `DNS1` and `DNS2` entries, otherwise, on reboot the `resolv.conf` may be overwritten NetworkManager if it is installed and quite possibly break DNS resolution for the host. During installation, FreeIPA updates `resolv.conf` to resolve against itself.
 
 ###Authconfig (optional)
 During the creation of an IPA Replica, `ipa-replica-install` is used with --mkhomedir` argument, however, an alternative is to enable the auto-creation of home directories using `authconfig`. I have seen several cries for help with the resolution ` use authconfig` to remedy the installation errors. I felt it needed to called out. I use `--mkhomedir` not `authconfig`.
