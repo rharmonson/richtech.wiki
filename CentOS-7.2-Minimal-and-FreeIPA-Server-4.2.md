@@ -505,7 +505,13 @@ Is this ok [y/d/N]:
 
 If using a virtualization solution, shutdown the host and create a snap before proceeding.
 
-##Configure IPA Master Server
+###DNSSEC Validation
+
+Please review `http://www.freeipa.org/page/V4/DNSSEC_Support#Records_validation`. Per the article, there is a check at installation to verify if forwards support DNSSEC and if not, it will be disabled. That is not what happened in my experience which resulted in intermittent broken name resolution when forwarding queries.
+
+The article describes how to disable DNSSEC validation by editing `/etc/named.conf` and changing the value `options {dnssec-validation yes;}` to `options {dnssec-validation *no;}`.
+
+###Configure IPA Master Server
 
 To begin the configuration of the IPA Master, use `ipa-server-install`.
 
