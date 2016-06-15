@@ -19,7 +19,7 @@ FreeIPA has the following firewall requirements for incoming connections:
 	  * 389, 636: LDAP/LDAPS
 	  * 88, 464: kerberos
 	  * 53: bind
-	  * 8443: PKI
+	  * 8080, 8443: PKI
 	UDP Ports:
 	  * 88, 464: kerberos
 	  * 53: bind
@@ -59,6 +59,7 @@ iptables -I INPUT -p tcp --dport 443 -j ACCEPT
 iptables -I INPUT -p udp --dport 464 -j ACCEPT
 iptables -I INPUT -p tcp --dport 464 -j ACCEPT
 iptables -I INPUT -p tcp --dport 636 -j ACCEPT
+iptables -I INPUT -p tcp --dport 8080 -j ACCEPT
 iptables -I INPUT -p tcp --dport 8443 -j ACCEPT
 
 #Save & Restart iptables
