@@ -1029,6 +1029,9 @@ iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
 #Permit SSH
 iptables -I INPUT -p tcp --dport 22 -j ACCEPT
 
+#Permit ICMP Echo
+iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
+
 #FreeIPA Server & DNS Requirements
 iptables -I INPUT -p udp --dport 53 -j ACCEPT
 iptables -I INPUT -p tcp --dport 53 -j ACCEPT
@@ -1041,6 +1044,7 @@ iptables -I INPUT -p tcp --dport 443 -j ACCEPT
 iptables -I INPUT -p udp --dport 464 -j ACCEPT
 iptables -I INPUT -p tcp --dport 464 -j ACCEPT
 iptables -I INPUT -p tcp --dport 636 -j ACCEPT
+iptables -I INPUT -p tcp --dport 8443 -j ACCEPT
 
 #Save & Restart iptables
 #You may want to comment these out and inspect the changes using iptables -L -v
