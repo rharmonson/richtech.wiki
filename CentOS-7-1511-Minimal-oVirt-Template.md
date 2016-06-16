@@ -1,4 +1,4 @@
-#CentOS 7 1511 Minimal Template
+#[DRAFT]CentOS 7 1511 Minimal oVirt Template
 
 The purpose of this article is to describe the process to create a CentOS 7 1511 Minimal template for cloning. There are a great many documents describing the process incorrectly.
 
