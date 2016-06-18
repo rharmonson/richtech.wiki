@@ -1078,6 +1078,9 @@ Restarting the web server
 ###Time
 Verify your system date and time use `# ntpdc -c sysinfo`. Kerberos authentication will fail if time drift is off (+ or -) by 5 minutes.
 
+###`/etc/resolv.conf`
+Update resolv.conf to use a secondary and if available tertiary FreeIPA DNS host within the same realm. Use 127.0.0.1 as primary then add the FreeIPA replica as the secondary to the FreeIPA Master and vice versus as the secondar on they replica. 
+
 ##References
 
 Master & Requirements
