@@ -7,7 +7,7 @@ Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 inst
 ###Name Resolution
 *Caution!*
 
-Your `/etc/sysconfig/network-scripts/ifcfg-*` file(s) may have `DNS1` and `DNS2` entries which NetworkManager may inject into the `resolv.conf`. This will break DNS resolution for FreeIPA. During installation of FreeIPA, it, appropriately, updates `resolv.conf` to resolve against itself. Remove `DNS1` and `DNS2` entries in `ifcfg` files, update `resolv.conf` if necessary before installing FreeIPA.
+Your `/etc/sysconfig/network-scripts/ifcfg-*` file(s) may have `DNS1` and `DNS2` entries which NetworkManager may inject into the `resolv.conf`. This will break DNS resolution for FreeIPA. During installation of FreeIPA, appropriately, updates `resolv.conf` to resolve against itself. Remove `DNS1` and `DNS2` entries in `ifcfg` files, update `resolv.conf` if necessary before installing FreeIPA.
 
 ###Firewall Requirements
 Assumption is that NetworkManager has been removed and package `iptables-services` is installed if you followed my CentOS 7 1511 Minimal Base Guide.
@@ -25,7 +25,7 @@ FreeIPA has the following firewall requirements for incoming connections:
 	  * 53: bind
 	  * 123: ntp
 ```
-Create shell script `freeipa.fw` as shown below and `# /bin/bash < freeipa.fw` or execute each of the iptables lines or `chmod +x` the script file at the bash prompt.
+Create shell script `freeipa.fw` as shown below and `# /bin/bash < freeipa.fw` or execute each of the iptables lines or `chmod +x` the script file to execute `./freeipa.fw`.
 
 ```
 #!/bin/bash
