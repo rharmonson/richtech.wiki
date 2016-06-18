@@ -2,7 +2,11 @@
 
 Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 installation. You may use my guide found at:
 
+Release: June 18, 2016
+
 [CentOS 7 1511 Minimal Installation Guide](https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide)
+
+##FreeIPA Master
 
 ###Name Resolution
 *Caution!*
@@ -854,9 +858,9 @@ The ipa-replica-prepare command was successful
 
 Copy the resulting file to the IPA Replica and place it in `/var/lib/ipa`. In addition, copy the cacert.p12 from the IPA Master /root/cacert.p12 to the IPA Replica /root/cacert.p12. 
 
-##Configure IPA Replica Server
+##Configure FreeIPA Replica Server
 
-To begin the configuration of the IPA Replica, use `ipa-replica-install` using the syntax below:
+To begin the configuration of the FreeIPA Replica, use `ipa-replica-install` using the syntax below:
 
 ```
 # ipa-replica-install /var/lib/ipa/replica-info-ds2.mydomain.net.gpg --ip-address 192.168.1.12 --mkhomedir --setup-ca --setup-dns --forwarder 192.168.69.1
