@@ -1086,9 +1086,16 @@ https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Li
 Replica
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Linux_Domain_Identity_Authentication_and_Policy_Guide/Setting_up_IPA_Replicas.html
 
-***Need2Add***
-change admin password
-ovirt-aaa-jdbc-tool user password-reset admin --password-valid-to='yyyy-MM-dd hh:mm:ssZ'
+## FreeIPA 'admin' Account
 
-unlock admin account
+###Password Reset
+
+```
+ovirt-aaa-jdbc-tool user password-reset admin --password-valid-to='yyyy-MM-dd hh:mm:ssZ'
+```
+
+###Unlock Account
+
+```
 ovirt-aaa-jdbc-tool user unlock admin
+```
