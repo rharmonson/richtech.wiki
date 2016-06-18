@@ -63,7 +63,8 @@ iptables -I INPUT -p tcp --dport 8080 -j ACCEPT
 iptables -I INPUT -p tcp --dport 8443 -j ACCEPT
 
 #Save & Restart iptables
-#You may want to comment these out and inspect the changes using iptables -L -v
+#You may want to comment the lines below and inspect the changes
+#using iptables -L -v prior to save
 service iptables save
 systemctl restart iptables
 ```
