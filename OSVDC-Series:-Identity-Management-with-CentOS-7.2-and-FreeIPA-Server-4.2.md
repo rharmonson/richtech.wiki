@@ -1,4 +1,4 @@
-#[DRAFT]Identity Management with CentOS 7.2 and FreeIPA Server 4.2
+#Identity Management with CentOS 7.2 and FreeIPA Server 4.2
 
 Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 installation. You may use my guide found at:
 
