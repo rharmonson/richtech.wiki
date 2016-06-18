@@ -808,9 +808,12 @@ ipa-dnskeysyncd Service: RUNNING
 ipa: INFO: The ipactl command was successful
 ```
 
-At this date, I have had consistent issues with CentOS 7.2, FreeIPA, and name resolution failures after the installation and a reboot. I suspect the culprit is DNSSEC validation and delegation. Before rebooting, use `dig www.google.com` to verify name resolution is working then reboot. After logon, execute `dig` again and does it fail? If so, `vi /etc/named.conf/` and update the ..
+***
 
-I was unable to reproduce the forwarding name resolution failure with Fedora 23 and DNSSEC validation enabled, so there may be an update to resolve the problem for CentOS at a later date. 
+*Warning!*
+
+If you reboot after the installation experience DNS resolution failures using forwarders, verify ports 8443/tcp and 8080/tcp are open using `iptables -L`. DNSSEC validation will fail if PKI services are unavailable.
+*** 
 
 ##FreeIPA Replica
 
