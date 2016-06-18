@@ -513,9 +513,9 @@ If using a virtualization solution, shutdown the host and create a snap before p
 
 ###DNSSEC Validation
 
-Please review `http://www.freeipa.org/page/V4/DNSSEC_Support#Records_validation`. Per the article, there is a check at installation to verify if forwards support DNSSEC and if not, it will be disabled. That is not what happened in my experience which resulted in intermittent broken name resolution when forwarding queries.
+Please review `http://www.freeipa.org/page/V4/DNSSEC_Support#Records_validation`. Per the article, there is a check at installation to verify if forwards support DNSSEC and if not, it will be disabled. That is not what happened in my experience. Also, DNSSEC validation for a domain without delegation results in broken name resolution when forwarding queries. Using the fix described below restored forwarded name resolution. In a production environment, delegate.
 
-The article describes how to disable DNSSEC validation by editing `/etc/named.conf` and changing the value `options {dnssec-validation yes;}` to `options {dnssec-validation *no;}`.
+The article describes how to disable DNSSEC validation by editing `/etc/named.conf` and changing the value `options {dnssec-validation yes;}` to `options {dnssec-validation no;}`.
 
 ###Configure IPA Master Server
 
@@ -816,7 +816,7 @@ ipa: INFO: The ipactl command was successful
 
 *Warning!*
 
-If you reboot after the IPA server installation and experience DNS resolution failures using forwarders, verify ports 8443/tcp and 8080/tcp are open using `iptables -L`. DNSSEC validation will fail if PKI services are unavailable.
+If you reboot after the IPA server installation and experience DNS resolution failures using forwarders, see the section above titled "DNSSEC Validation."
 *** 
 
 ##FreeIPA Replica
