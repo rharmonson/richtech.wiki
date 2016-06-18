@@ -812,7 +812,7 @@ ipa: INFO: The ipactl command was successful
 
 *Warning!*
 
-If you reboot after the installation experience DNS resolution failures using forwarders, verify ports 8443/tcp and 8080/tcp are open using `iptables -L`. DNSSEC validation will fail if PKI services are unavailable.
+If you reboot after the IPA server installation and experience DNS resolution failures using forwarders, verify ports 8443/tcp and 8080/tcp are open using `iptables -L`. DNSSEC validation will fail if PKI services are unavailable.
 *** 
 
 ##FreeIPA Replica
