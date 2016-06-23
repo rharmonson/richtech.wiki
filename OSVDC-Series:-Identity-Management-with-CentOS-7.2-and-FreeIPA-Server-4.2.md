@@ -1,6 +1,8 @@
 #Identity Management with CentOS 7.2 and FreeIPA Server 4.2
 Initial release: June 18, 2016
 
+Heads up! I will be revising for use with an external CA and creating subordinate CA certificates for FreeIPA.
+
 Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 installation. You may use my guide found at:
 
 [CentOS 7 1511 Minimal Installation Guide](https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide)
@@ -862,7 +864,7 @@ Copy the resulting file to the IPA Replica and place it in `/var/lib/ipa`. In ad
 To begin the configuration of the FreeIPA Replica, use `ipa-replica-install` using the syntax below:
 
 ```
-# ipa-replica-install /var/lib/ipa/replica-info-ds2.mydomain.net.gpg --ip-address 192.168.1.12 --mkhomedir --setup-ca --setup-dns --forwarder 192.168.69.1
+# ipa-replica-install /var/lib/ipa/replica-info-ds2.mydomain.net.gpg --ip-address 192.168.1.12 --mkhomedir --setup-dns --forwarder 192.168.69.1
 ```
 
 Results
