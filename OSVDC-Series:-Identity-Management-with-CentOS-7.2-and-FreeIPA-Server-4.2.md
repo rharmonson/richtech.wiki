@@ -864,7 +864,7 @@ Copy the resulting file to the IPA Replica and place it in `/var/lib/ipa`. In ad
 To begin the configuration of the FreeIPA Replica, use `ipa-replica-install` using the syntax below:
 
 ```
-# ipa-replica-install /var/lib/ipa/replica-info-ds2.mydomain.net.gpg --ip-address 192.168.1.12 --mkhomedir --setup-dns --forwarder 192.168.69.1
+# ipa-replica-install /var/lib/ipa/replica-info-ds2.mydomain.net.gpg --ip-address 192.168.1.12 --mkhomedir --setup-ca --setup-dns --forwarder 192.168.69.1
 ```
 
 Results
