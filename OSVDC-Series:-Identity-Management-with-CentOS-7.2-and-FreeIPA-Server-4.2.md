@@ -1,7 +1,10 @@
 #Identity Management with CentOS 7.2 and FreeIPA Server 4.2
 Initial release: June 18, 2016
+---
 
 Heads up! I will be revising for use with an external CA and creating subordinate CA certificates for FreeIPA.
+
+---
 
 Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 installation. You may use my guide found at:
 
