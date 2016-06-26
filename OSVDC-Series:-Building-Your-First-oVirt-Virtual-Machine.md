@@ -1,6 +1,4 @@
 #Building oVirt Virtual Machines and Templates
-Revised: April 19, 2016
-
 Revised: June 25, 2016; added `scp` example
 
 Article 11 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
