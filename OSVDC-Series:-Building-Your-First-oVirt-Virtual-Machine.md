@@ -80,7 +80,13 @@ ISO Storage Domain Name   | Datacenter                | ISO Domain Status
 isodom                    | Default                   | active
 ```
 
-If you have ISO media available via NFS, mount the export. Otherwise, obtain the media using `curl`. Many web sites use redirects, so use the `-L` option to permit redirects. The `-O` uses the remote file name or you can use `-o` to specify a different file name as the output.
+If you have ISO media available via NFS, mount the export or use `scp`. Generally, I `cd` to `/tmp` and copy using the syntax below.
+
+```
+scp root@[IP Address or Host Name]:/path/to/file.iso .
+```
+
+Otherwise, obtain the media using `curl`. Many web sites use redirects, so use the `-L` option to permit redirects. The `-O` uses the remote file name or you can use `-o` to specify a different file name as the output.
 ```
 [root@node1 ~]# cd /tmp
 [root@node1 tmp]# curl -L -O https://download.fedoraproject.org/pub/fedora/linux/releases/23/Workstation/x86_64/iso/Fedora-Live-Workstation-x86_64-23-10.iso
