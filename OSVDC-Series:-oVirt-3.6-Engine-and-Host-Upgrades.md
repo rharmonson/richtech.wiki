@@ -1,0 +1,50 @@
+#OSVDC: oVirt 3.6 Engine and Host Upgrades
+
+Please review the release notes for the upgrade release. I found their directions to be well written, but felt they could be improved upon. The results are below.
+
+##Engine
+
+SSH to either oVirt Host. Assumption is oVirt Engine Appliance is up and running with all VMs powered off. The last is not a requirement per se.
+
+```
+# hosted-engine --set-maintenance --mode=global
+
+SSH to oVirt Engine Appliance.
+
+```
+# yum update "ovirt-engine-setup"
+# engine-setup
+```
+
+##Hosts
+
+Connect to oVirt Engine Web Administration web portal. Note the Hosted Engine current Host, e.g. hosted_engine_1. Update that host last.
+
+Place hosted_engine_2 in maintenance mode using the portal.
+
+SSH to hosted_engine_2.
+
+```
+# yum -y update
+# restart
+```
+
+After reboot, verify hosted_engine_2's operation using `hosted-engine --vm-status` to verify its score is 3400. Using the portal, it will continue to show a upgrade is available for the host. Selecting upgrade after "yum -y update" will (*now*) complete successfully. If so, move to the next Host and repeat the same steps.
+
+For the last host, hosted-engine_1, place it in maintenance mode and use `hosted-engine --vm-status` to monitor the oVirt Engine Appliance migration to another Host. Alternatively, use the portal to both migrate the appliance then set the Host in maintenance mode.
+
+***
+
+*Note*
+
+In my installation, hosted_engine_1 was the initial Host and where I installed the appliance package. As such, `yum upgrade` tasks significantly longer with the download of the appliance package. You may want to exclude if you bandwidth is limited. Untested but updating the RPM should be unnecessary unless redeploying a fresh installation of the Engine.
+
+***
+
+As with the hosted_engine_2, execute yum, restart, and monitor until a score of 3400 is report. Execute the following to complete the upgrade.
+
+```
+# hosted-engine --set-maintenance --mode=none
+```
+
+Done!
