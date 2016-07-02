@@ -55,4 +55,4 @@ As with the hosted_engine_2, execute yum, restart, and monitor until a score of 
 
 Done!?
 
-Yes. This assumes you are upgrading within the same minor version, otherwise, select the Cluster with the oVirt Manager portal, edit, and update "Capability Version" to the new release to benefit from its new features.
+Yes. This assumes you are upgrading within the same minor version, e.g. 3.6.1 to 3.6.2 versus 3.5 to 3.6. Otherwise, select the Cluster within the oVirt Manager portal, edit, and update "Capability Version" to the new release to benefit from its new features.
