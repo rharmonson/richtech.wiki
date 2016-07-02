@@ -40,7 +40,7 @@ For the last host, hosted-engine_1, place it in maintenance mode and use `hosted
 
 *Note*
 
-In my installation, hosted_engine_1 was the initial Host and where I installed the appliance package. As such, `yum upgrade` tasks significantly longer with the download of the appliance package. You may want to exclude if you bandwidth is limited. Untested but updating the RPM should be unnecessary unless redeploying a fresh installation of the Engine.
+In my installation, hosted_engine_1 was the initial Host and where I installed the appliance package. As such, the `yum upgrade` task takes significantly longer with the download of the appliance package. You may want to exclude if you bandwidth is limited. Untested but updating the RPM should only be necessary to redeploying a fresh installation of the Engine.
 
 ***
 
