@@ -1,5 +1,8 @@
 #OSVDC: oVirt 3.6 Cluster Upgrade
 
+July 1, 2016
+Status: Published
+
 Please review the release notes for the upgrade release. I found their directions to be well written, but felt they could be improved upon. The results are below.
 
 Purpose of the document is to describe the process to upgrade oVirt 3.6.x to 3.6.x+n Engine and Hosts.
