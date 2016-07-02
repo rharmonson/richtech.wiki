@@ -44,7 +44,7 @@ In my installation, hosted_engine_1 was the initial Host and where I installed t
 
 ***
 
-As with the hosted_engine_2, execute yum, restart, and monitor until a score of 3400 is report. Execute the following to complete the upgrade.
+As with the hosted_engine_2, execute yum, restart, and monitor until a score of 3400 is reported. Execute the following to complete the upgrade.
 
 ```
 # hosted-engine --set-maintenance --mode=none
