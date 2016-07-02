@@ -10,6 +10,7 @@ SSH to either oVirt Host. Assumption is oVirt Engine Appliance is up and running
 
 ```
 # hosted-engine --set-maintenance --mode=global
+```
 
 SSH to oVirt Engine Appliance.
 
