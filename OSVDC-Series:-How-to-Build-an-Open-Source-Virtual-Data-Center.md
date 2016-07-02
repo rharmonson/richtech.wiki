@@ -20,6 +20,7 @@ Build your own Open Source Virtual Data Center!
 1. [Cluster Shutdown and Startup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Shutdown-and-Startup)
 1. [oVirt Storage and Network](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-Storage-and-Network)
 1. [Building Your First oVirt Virtual Machine](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Building-Your-First-oVirt-Virtual-Machine)
+1. [oVirt 3.6 Cluster Upgrade](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-3.6-Cluster-Upgrade)
 
 ## Purpose
 
