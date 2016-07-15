@@ -101,7 +101,7 @@ Ubiquiti Network's switch models have 5, 8, 16, 24, and 48 ports and range in pr
 
 * Ubiquiti Networks' EdgeRouter
 
-With 3, 4, 5, and 8 port router models, ranging from $95 to $325 USD, and its network OS is also based Vyatta.
+With 3, 4, 5, and 8 port router models, ranging from $95 to $325 USD, and its network OS is also based on Vyatta.
 
 ##Next
 Next article in the series is [Cluster Specifications](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Specifications). 
