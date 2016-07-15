@@ -31,7 +31,7 @@ Article 9 of the [Open Source Virtual Data Center Series](https://github.com/rha
 
 **Note:**
 
-If you forget to execute `hosted-engine --set-maintenance --mode=none`, you will not be able to new create virtual machines until you exit Global Maintenance mode.
+If you forget to execute `hosted-engine --set-maintenance --mode=none`, you will not be able to create new virtual machines until you exit Global Maintenance mode.
 ***
 
 ##Cluster Storage Host
