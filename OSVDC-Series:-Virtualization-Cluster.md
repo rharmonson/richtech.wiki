@@ -65,7 +65,7 @@ For a single cluster containing two Compute hosts, you could make a case that ce
 There are many options for managing the KVM hypervisor, but using oVirt is really the most logical choice with oVirt Compute hosts.
 
 Define:
-The name oVirt is derived from Open Virtualization. Open Virtualization Manager is synonymous with oVirt Engine. This guide will use the oVirt Engine Appliance which may be referenced as oVirt Appliance or, simply, appliance. Next major release, I will endeavor to pick on and stick to it.
+The name oVirt is derived from Open Virtualization. Open Virtualization Manager is synonymous with oVirt Engine. This guide will use the oVirt Engine Appliance which may be referenced as oVirt Appliance or, simply, appliance. Next major release, I will endeavor to pick one and stick to it.
 
 ##Networking Services
 
