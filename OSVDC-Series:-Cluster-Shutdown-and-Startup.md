@@ -34,6 +34,10 @@ Article 9 of the [Open Source Virtual Data Center Series](https://github.com/rha
 If you forget to execute `hosted-engine --set-maintenance --mode=none`, you will not be able to new create virtual machines until you exit Global Maintenance mode.
 ***
 
+##Cluster Storage Host
+
+The Storage host cannot be shutdown without a real risk of data corruption as long as a virtual machine including the oVirt Engine Appliance is operational. As a precaution, I would advise shutting down the Compute hosts then the Storage host. Not strictly required but if you make it a practice, you will reduce the possibility of abruptly powering off storage and, potentially, corrupting virtual machines.
+
 ##Single Compute Host Shutdown & Startup
 
 Shutdown
@@ -53,10 +57,6 @@ Startup
 1. Select "Default"
 1. Select "Hosts"
 1. Right mouse-click the Compute host to "Activate"
-
-##Storage Host
-
-The Storage host cannot be shutdown without a real risk of data corruption as long as a virtual machine including the oVirt Engine Appliance is operational. As a precaution, I would advise shutting down the Compute hosts then the Storage host. Not strictly required but if you make it a practice, you will reduce the possibility of abruptly powering off storage and, potentially, corrupting virtual machines.
 
 ##Next
 Next article in the series is [oVirt Storage and Networking](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-Storage-and-Network).
