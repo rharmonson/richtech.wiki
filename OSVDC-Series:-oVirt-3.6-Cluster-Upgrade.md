@@ -3,6 +3,8 @@
 July 1, 2016
 Status: Published
 
+Article 12 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
+
 Please review the release notes for the upgrade release. I found their directions to be well written, but felt they could be improved upon. The results are below.
 
 Purpose of the document is to describe the process to upgrade oVirt 3.6.x to 3.6.x+n Engine and Hosts.
