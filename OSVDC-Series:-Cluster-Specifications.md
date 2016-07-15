@@ -100,7 +100,7 @@ Initial testing will be to use a self-hosted (virtual machine) oVirt Engine.
 * Ease of use
 * Dual core processor
 * 3 GB RAM
-* 3 GB disk space
+* 30 GB disk space
 * 1 Gb NIC
 
 ###References
