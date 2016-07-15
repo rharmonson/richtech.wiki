@@ -34,7 +34,7 @@ Article 9 of the [Open Source Virtual Data Center Series](https://github.com/rha
 If you forget to execute `hosted-engine --set-maintenance --mode=none`, you will not be able to create new virtual machines until you exit Global Maintenance mode.
 ***
 
-##Cluster Storage Host
+##Cluster Storage
 
 The Storage host cannot be shutdown without the risk of data corruption as long as a virtual machine including the oVirt Engine Appliance is operational. As a practice, shut down all Compute hosts then the Storage host.
 
