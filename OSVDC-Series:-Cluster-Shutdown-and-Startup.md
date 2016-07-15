@@ -36,11 +36,13 @@ If you forget to execute `hosted-engine --set-maintenance --mode=none`, you will
 
 ##Cluster Storage Host
 
-The Storage host cannot be shutdown without a real risk of data corruption as long as a virtual machine including the oVirt Engine Appliance is operational. As a precaution, I would advise shutting down the Compute hosts then the Storage host. Not strictly required but if you make it a practice, you will reduce the possibility of abruptly powering off storage and, potentially, corrupting virtual machines.
+The Storage host cannot be shutdown without the risk of data corruption as long as a virtual machine including the oVirt Engine Appliance is operational. As a practice, shut down all Compute hosts then the Storage host.
 
 ##Single Compute Host Shutdown & Startup
 
-Shutdown
+To do maintenance of only one Compute host use the following procedure:
+
+###Shutdown
 
 1. Connect to the oVirt Engine Admin portal
 1. Navigate to "Clusters"
@@ -49,7 +51,7 @@ Shutdown
 1. Right mouse-click the Compute host to enter "Maintenance"
 1. Connect via SSH to the Compute host and execute `poweroff`
 
-Startup
+###Startup
 
 1. Power on then wait until services are all running
 1. Connect to the oVirt Engine Admin portal
