@@ -4,7 +4,7 @@
 The primary objective of this article is to provide a *free* two-factor authentication solution for use with VPN solutions.
 
 ##Prerequisites
-Before beginning, you will need to complete a minimal installation of CentOS 7 build 1503 or RHEL 7.1 and `dnf update`. You can use my [GUIDE](https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-x86_64-Base-Installation-Guide) found at the URL below. Note the instructions to configure Extra Packages for Enterprise Linux (EPEL) repository is not a requirement and can be ignored.
+Before beginning, you will need to complete a minimal installation of CentOS 7 build 1503 or RHEL 7.1 and `yum update`. You can use my [GUIDE](https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-x86_64-Base-Installation-Guide) found at the URL below. Note the instructions to configure Extra Packages for Enterprise Linux (EPEL) repository is not a requirement and can be ignored.
 
 `https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-x86_64-Base-Installation-Guide`
 
