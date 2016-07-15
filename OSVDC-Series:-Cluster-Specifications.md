@@ -1,6 +1,5 @@
 #OSVDC: Cluster Specifications
 
-
 Revised: April 7, 2016
 
 Article 3 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
@@ -93,14 +92,14 @@ I am estimating 3 vCPU to each CPU thread and 1.5 GB RAM to each 1 GB of physica
 
 ###Requirements
 
-Initial testing will be to use a self-hosted (virtual machine) oVirt Engine.
+Initial testing will be to use a self-hosted (virtual machine) oVirt Engine Appliance.
 
 * Low cost
 * Open source
 * Ease of use
 * Dual core processor
 * 3 GB RAM
-* 30 GB disk space
+* 10 GB disk space
 * 1 Gb NIC
 
 ###References
