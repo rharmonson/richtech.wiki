@@ -2,7 +2,9 @@
 
 ---
 Revised: July 1, 2016; Added "oVirt 3.6 Cluster Upgrade"
+
 Revised: April 19, 2016; Added "Cluster Shutdown and Startup"
+
 Status: Published
 ---
 
