@@ -36,7 +36,7 @@ If you forget to execute `hosted-engine --set-maintenance --mode=none`, you will
 
 ##Cluster Storage
 
-The Storage host cannot be shutdown without the risk of data corruption as long as a virtual machine including the oVirt Engine Appliance is operational. As a practice, shut down all Compute hosts then the Storage host.
+The Storage host cannot be shutdown without the risk of data corruption as long as a virtual machine including the oVirt Engine Appliance is operational. As a practice, shut down Compute hosts as described above then the Storage host.
 
 ##Single Compute Host Shutdown & Startup
 
