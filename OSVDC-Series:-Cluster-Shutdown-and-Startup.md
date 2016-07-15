@@ -1,6 +1,6 @@
 #Cluster Shutdown and Startup
 
-Revised: April 4, 2016
+Revised: July 15, 2016: add `--mode=local` prior to `poweroff`
 
 Article 9 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
