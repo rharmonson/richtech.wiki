@@ -1,23 +1,25 @@
 #Cluster Shutdown and Startup
 
-Revised: July 15, 2016: Corrections!
+Revised: July 17, 2016: Corrections!
 
 Article 9 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ##Cluster Shutdown
 
-1. Using the oVirt Engine Admin portal, shutdown all virtual machines but the oVirt Engine Appliance
-1. Execute from a Compute host, `hosted-engine --set-maintenance --mode=global`
-1. Execute from a Compute host, `hosted-engine --vm-shutdown`
+1. Connect to the oVirt Engine Admin portal, shutdown all virtual machines but the oVirt Engine Appliance
+1. Using the portal, set all Compute hosts except the one hosting the Engine Appliance to "Maintenance"
+1. Connect using SSH to the host with the appliance and execute `hosted-engine --set-maintenance --mode=global`
+1. Execute `hosted-engine --vm-shutdown`
 1. Execute `hosted-engine --vm-status` until Engine status reads "down"
-1. For each Compute host, execute `hosted-engine --set-maintenance --mode=local` then `poweroff`
+1. Execute `hosted-engine --set-maintenance --mode=local` then `poweroff`
+1. Connect using SSH to all remaining Compute hosts and `poweroff`
 1. Using either SSH or Web Portal, shutdown Storage host
 	 
 ##Cluster Startup
 
 1. Power on Storage host and wait until options menu is displayed
 1. Power on the Compute hosts and wait until startup is complete
-1. Connect via SSH to one of the Compute hosts
+1. Connect using SSH to one of the Compute hosts
 1. Execute `hosted-engine --set-maintenance --mode=global` to exit local maintenance for that Compute host
 1. Execute `hosted-engine --vm-status` and wait until the Compute host score reads `score: 3400` before proceeding
 1. Execute `hosted-engine --vm-start`
