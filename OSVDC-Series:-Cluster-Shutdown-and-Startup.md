@@ -11,8 +11,9 @@ Article 9 of the [Open Source Virtual Data Center Series](https://github.com/rha
 1. Connect using SSH to the host with the appliance and execute `hosted-engine --set-maintenance --mode=global`
 1. Execute `hosted-engine --vm-shutdown`
 1. Execute `hosted-engine --vm-status` until Engine status reads "down"
-1. Execute `hosted-engine --set-maintenance --mode=local` then `poweroff`
-1. Connect using SSH to all remaining Compute hosts and `poweroff`
+1. Execute `hosted-engine --set-maintenance --mode=local`
+1. Execute `hosted-engine --vm-status` until "local maintenance" status changes to "true" then `poweroff`
+1. Connect using SSH to the remaining cluster Compute hosts and `poweroff`
 1. Using either SSH or Web Portal, shutdown Storage host
 	 
 ##Cluster Startup
