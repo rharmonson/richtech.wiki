@@ -1,4 +1,4 @@
-#[DRAFT]Root Certificate Authority (PKI) with Dogtag 10.2 and CentOS 7.2 Minimal
+#[DRAFT]Root Certificate Authority (PKI) with CentOS 7.2 Minimal and Dogtag 10.2
 
 Published: DRAFT
 
