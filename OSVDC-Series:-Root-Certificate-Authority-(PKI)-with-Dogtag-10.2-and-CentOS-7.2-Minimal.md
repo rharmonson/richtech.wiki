@@ -63,13 +63,13 @@ iptables -A OUTPUT -o lo -j ACCEPT
 # Allow established sessions to receive traffic
 iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 
-#Save the changes
-service iptables save
-
 #Restart & Status
 systemctl restart iptables
 systemctl status iptables
 iptables -L -v
+
+#Save the changes
+service iptables save
 ```
 
 Results
