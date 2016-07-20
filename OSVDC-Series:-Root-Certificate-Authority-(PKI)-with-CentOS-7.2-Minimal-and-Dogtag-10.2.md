@@ -23,7 +23,7 @@ If following my [<i>Open Source Virtual Data Center Series</i>](https://github.c
 1. Start service `systemctl start ovirt-guest-agent` (or reboot)
 
 ##Firewall
-Unless you will be permitting access to Dogtag web services other management services, block all access except SSH.
+Unless you will be permitting access to Dogtag web services or other management services, block all access except SSH.
 
 Below outlines one strategy, but it is my personal preference.
 
