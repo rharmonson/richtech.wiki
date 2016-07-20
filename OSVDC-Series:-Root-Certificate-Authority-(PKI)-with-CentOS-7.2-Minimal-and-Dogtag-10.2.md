@@ -598,7 +598,7 @@ Log file is '/tmp/setupGePFCt.log'
 
 
 ##Setup Dogtag CA
-Dogtag uses `pkispawn` for component setup where `-s` to specify the component to configure.
+Dogtag uses `pkispawn` for component setup where `-s` specifies the component to configure.
 
 ```
 [root@c72ca ~]# pkispawn -s CA
