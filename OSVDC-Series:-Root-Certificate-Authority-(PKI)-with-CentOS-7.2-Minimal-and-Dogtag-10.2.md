@@ -12,13 +12,10 @@ Why off-line? A Root CA should not be accessible and should be a carefully guard
 
 Before beginning, complete a base installation of CentOS 7 (1511) aka 7.2 Minimal. It may be helpful to review my base build found at the URL below. Note the EPEL repository installation in the guide is optional.
 
-
-```
-https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide***LINK***
-```
+[https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide](https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide)
 
 ##oVirt Guest?
-If following my "Open Source Virtual Data Center***LINK***" series and using oVirt, install the oVirt Guest Agent.
+If following my [<i>Open Source Virtual Data Center Series</i>](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center) series and using oVirt, install the oVirt Guest Agent.
 
 1. Install oVirt Repository `yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm`
 1. Install agent `yum install ovirt-guest-agent-common`
