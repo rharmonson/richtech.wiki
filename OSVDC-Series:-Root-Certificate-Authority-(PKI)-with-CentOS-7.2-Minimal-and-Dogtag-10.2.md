@@ -684,7 +684,7 @@ Created symlink from /etc/systemd/system/multi-user.target.wants/pki-tomcatd.tar
 ```
 
 ***
-*Note:*
+*Note*
 
 The insecure request warning "Unverified HTTPS request is being made. Adding certificate verification is strongly advised. See https://urllib3.readthedocs.org/en/latest/security.html
 
