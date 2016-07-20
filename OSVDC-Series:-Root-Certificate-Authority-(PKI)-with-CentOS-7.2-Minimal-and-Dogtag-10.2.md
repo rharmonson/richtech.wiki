@@ -429,7 +429,7 @@ Is this ok [y/d/N]:
 ***
 *Dogtag Server Theme (optional)*
 
-As a Root CA, I would not advise using the Dogtag web CA / KRA portals, but if you want to use them, install the missing themes package. Unfortunately, they do not reside in the CentOS repository. An oversight or some well intentioned person resulted with them being absent, so you the closest Fedora package or roll your own from source.
+As a Root CA, I would not advise using the Dogtag web CA / KRA portals due increasing the number of accessible ports, but if you want to use them, install the missing themes package. Unfortunately, they do not reside in the CentOS repository. An oversight or some well intentioned person resulted with them being absent, so use the closest Fedora package or roll your own from source.
 
 ```
 yum install https://archives.fedoraproject.org/pub/fedora/linux/releases/23/Everything/x86_64/os/Packages/d/dogtag-pki-server-theme-10.2.6-1.fc23.noarch.rpm
@@ -459,7 +459,7 @@ Is this ok [y/d/N]:
 
 ##Setup 389 Directory Service
 
-Begin setup by executing the `setup-ds.pl` to setup 389. See "Results" for details and note the account names and passwords.
+Begin setup by executing `setup-ds.pl` to setup 389. See "Results" for details and note account names and passwords.
 
 ```
 [root@c72ca ~]# /usr/sbin/setup-ds.pl
