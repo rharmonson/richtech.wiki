@@ -660,6 +660,9 @@ The next step is to get /root/ipa.csr signed by your CA and re-run /usr/sbin/ipa
 /usr/sbin/ipa-server-install --external-cert-file=/path/to/signed_certificate --external-cert-file=/path/to/external_ca_certificate
 ```
 
+???
+
+
 Review FreeIPA services by first obtaining a kerberos ticket using `kinit admin` then the password you provided during the installation. Then execute `ipactl status`.
 
 ```
