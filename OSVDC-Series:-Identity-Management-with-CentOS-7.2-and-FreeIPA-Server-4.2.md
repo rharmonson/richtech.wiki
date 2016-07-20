@@ -521,13 +521,10 @@ The article describes how to disable DNSSEC validation by editing `/etc/named.co
 
 ###Configure IPA Master Server
 
-To begin the configuration of the IPA Master, use `ipa-server-install`.
+To begin the configuration of the IPA Master, use `ipa-server-install --external-ca`.
 
 ```
-login as: root
-root@192.168.1.11's password:
-Last login: Tue Jun  7 20:57:53 2016 from 192.168.22.207
-[root@ds ~]# ipa-server-install
+[root@ipa ~]# ipa-server-install --external-ca
 
 The log file for this installation can be found in /var/log/ipaserver-install.log
 ==============================================================================
@@ -553,51 +550,53 @@ on which you're setting up server software. Using the form
 Example: master.example.com.
 
 
-Server host name [ds.mydomain.net]:
+Server host name [ipa.rhlab.net]: 
 
-Warning: skipping DNS resolution of host ds.mydomain.net
+Warning: skipping DNS resolution of host ipa.rhlab.net
 The domain name has been determined based on the host name.
 
-Please confirm the domain name [mydomain.net]:
+Please confirm the domain name [rhlab.net]: 
 
 The kerberos protocol requires a Realm name to be defined.
 This is typically the domain name converted to uppercase.
 
-Please provide a realm name [MYDOMAIN.NET]:
+Please provide a realm name [RHLAB.NET]: 
 Certain directory server operations require an administrative user.
 This user is referred to as the Directory Manager and has full access
 to the Directory for system management tasks and will be added to the
 instance of directory server created for IPA.
 The password must be at least 8 characters long.
 
-Directory Manager password:
-Password (confirm):
+Directory Manager password: 
+Password (confirm): 
 
 The IPA server requires an administrative user, named 'admin'.
 This user is a regular system account used for IPA server administration.
 
-IPA admin password:
-Password (confirm):
+IPA admin password: 
+Password (confirm): 
 
 Existing BIND configuration detected, overwrite? [no]: yes
-Do you want to configure DNS forwarders? [yes]:
-Enter an IP address for a DNS forwarder, or press Enter to skip: 192.168.69.1
-DNS forwarder 192.168.69.1 added. You may add another.
-Enter an IP address for a DNS forwarder, or press Enter to skip:
+Do you want to configure DNS forwarders? [yes]: 
+Enter an IP address for a DNS forwarder, or press Enter to skip: 8.8.8.8
+DNS forwarder 8.8.8.8 added. You may add another.
+Enter an IP address for a DNS forwarder, or press Enter to skip: 8.8.4.4
+DNS forwarder 8.8.4.4 added. You may add another.
+Enter an IP address for a DNS forwarder, or press Enter to skip: 
 Checking DNS forwarders, please wait ...
-Do you want to configure the reverse zone? [yes]:
-Please specify the reverse zone name [1.168.192.in-addr.arpa.]:
-Using reverse zone(s) 1.168.192.in-addr.arpa.
+Do you want to configure the reverse zone? [yes]: 
+Please specify the reverse zone name [122.168.192.in-addr.arpa.]: 
+Using reverse zone(s) 122.168.192.in-addr.arpa.
 
 The IPA Master Server will be configured with:
-Hostname:       ds.mydomain.net
-IP address(es): 192.168.1.11
-Domain name:    mydomain.net
-Realm name:     MYDOMAIN.NET
+Hostname:       ipa.rhlab.net
+IP address(es): 192.168.122.31
+Domain name:    rhlab.net
+Realm name:     RHLAB.NET
 
 BIND DNS server will be configured to serve IPA domain with:
-Forwarders:    192.168.69.1
-Reverse zone(s):  1.168.192.in-addr.arpa.
+Forwarders:    8.8.8.8, 8.8.4.4
+Reverse zone(s):  122.168.192.in-addr.arpa.
 
 Continue to configure the system with these values? [no]: yes
 
@@ -655,147 +654,10 @@ Configuring directory server (dirsrv). Estimated time: 1 minute
   [42/42]: configuring directory to start on boot
 Done configuring directory server (dirsrv).
 Configuring certificate server (pki-tomcatd). Estimated time: 3 minutes 30 seconds
-  [1/27]: creating certificate server user
-  [2/27]: configuring certificate server instance
-  [3/27]: stopping certificate server instance to update CS.cfg
-  [4/27]: backing up CS.cfg
-  [5/27]: disabling nonces
-  [6/27]: set up CRL publishing
-  [7/27]: enable PKIX certificate path discovery and validation
-  [8/27]: starting certificate server instance
-  [9/27]: creating RA agent certificate database
-  [10/27]: importing CA chain to RA certificate database
-  [11/27]: fixing RA database permissions
-  [12/27]: setting up signing cert profile
-  [13/27]: setting audit signing renewal to 2 years
-  [14/27]: restarting certificate server
-  [15/27]: requesting RA certificate from CA
-  [16/27]: issuing RA agent certificate
-  [17/27]: adding RA agent as a trusted user
-  [18/27]: authorizing RA to modify profiles
-  [19/27]: configure certmonger for renewals
-  [20/27]: configure certificate renewals
-  [21/27]: configure RA certificate renewal
-  [22/27]: configure Server-Cert certificate renewal
-  [23/27]: Configure HTTP to proxy connections
-  [24/27]: restarting certificate server
-  [25/27]: migrating certificate profiles to LDAP
-  [26/27]: importing IPA certificate profiles
-  [27/27]: adding default CA ACL
-Done configuring certificate server (pki-tomcatd).
-Configuring directory server (dirsrv). Estimated time: 10 seconds
-  [1/3]: configuring ssl for ds instance
-  [2/3]: restarting directory server
-  [3/3]: adding CA certificate entry
-Done configuring directory server (dirsrv).
-Configuring Kerberos KDC (krb5kdc). Estimated time: 30 seconds
-  [1/10]: adding sasl mappings to the directory
-  [2/10]: adding kerberos container to the directory
-  [3/10]: configuring KDC
-  [4/10]: initialize kerberos container
-  [5/10]: adding default ACIs
-  [6/10]: creating a keytab for the directory
-  [7/10]: creating a keytab for the machine
-  [8/10]: adding the password extension to the directory
-  [9/10]: starting the KDC
-  [10/10]: configuring KDC to start on boot
-Done configuring Kerberos KDC (krb5kdc).
-Configuring kadmin
-  [1/2]: starting kadmin
-  [2/2]: configuring kadmin to start on boot
-Done configuring kadmin.
-Configuring ipa_memcached
-  [1/2]: starting ipa_memcached
-  [2/2]: configuring ipa_memcached to start on boot
-Done configuring ipa_memcached.
-Configuring ipa-otpd
-  [1/2]: starting ipa-otpd
-  [2/2]: configuring ipa-otpd to start on boot
-Done configuring ipa-otpd.
-Configuring the web interface (httpd). Estimated time: 1 minute
-  [1/19]: setting mod_nss port to 443
-  [2/19]: setting mod_nss protocol list to TLSv1.0 - TLSv1.2
-  [3/19]: setting mod_nss password file
-  [4/19]: enabling mod_nss renegotiate
-  [5/19]: adding URL rewriting rules
-  [6/19]: configuring httpd
-  [7/19]: configure certmonger for renewals
-  [8/19]: setting up ssl
-  [9/19]: importing CA certificates from LDAP
-  [10/19]: setting up browser autoconfig
-  [11/19]: publish CA cert
-  [12/19]: creating a keytab for httpd
-  [13/19]: clean up any existing httpd ccache
-  [14/19]: configuring SELinux for httpd
-  [15/19]: create KDC proxy user
-  [16/19]: create KDC proxy config
-  [17/19]: enable KDC proxy
-  [18/19]: restarting httpd
-  [19/19]: configuring httpd to start on boot
-Done configuring the web interface (httpd).
-Applying LDAP updates
-Upgrading IPA:
-  [1/9]: stopping directory server
-  [2/9]: saving configuration
-  [3/9]: disabling listeners
-  [4/9]: enabling DS global lock
-  [5/9]: starting directory server
-  [6/9]: upgrading server
-  [7/9]: stopping directory server
-  [8/9]: restoring configuration
-  [9/9]: starting directory server
-Done.
-Restarting the directory server
-Restarting the KDC
-Configuring DNS (named)
-  [1/12]: generating rndc key file
-  [2/12]: adding DNS container
-  [3/12]: setting up our zone
-  [4/12]: setting up reverse zone
-  [5/12]: setting up our own record
-  [6/12]: setting up records for other masters
-  [7/12]: adding NS record to the zones
-  [8/12]: setting up CA record
-  [9/12]: setting up kerberos principal
-  [10/12]: setting up named.conf
-  [11/12]: configuring named to start on boot
-  [12/12]: changing resolv.conf to point to ourselves
-Done configuring DNS (named).
-Configuring DNS key synchronization service (ipa-dnskeysyncd)
-  [1/7]: checking status
-  [2/7]: setting up bind-dyndb-ldap working directory
-  [3/7]: setting up kerberos principal
-  [4/7]: setting up SoftHSM
-  [5/7]: adding DNSSEC containers
-  [6/7]: creating replica keys
-  [7/7]: configuring ipa-dnskeysyncd to start on boot
-Done configuring DNS key synchronization service (ipa-dnskeysyncd).
-Restarting ipa-dnskeysyncd
-Restarting named
-Restarting the web server
-==============================================================================
-Setup complete
-
-Next steps:
-        1. You must make sure these network ports are open:
-                TCP Ports:
-                  * 80, 443: HTTP/HTTPS
-                  * 389, 636: LDAP/LDAPS
-                  * 88, 464: kerberos
-                  * 53: bind
-                UDP Ports:
-                  * 88, 464: kerberos
-                  * 53: bind
-                  * 123: ntp
-
-        2. You can now obtain a kerberos ticket using the command: 'kinit admin'
-           This ticket will allow you to use the IPA tools (e.g., ipa user-add)
-           and the web user interface.
-
-Be sure to back up the CA certificates stored in /root/cacert.p12
-These files are required to create replicas. The password for these
-files is the Directory Manager password
-[root@ds ~]#
+  [1/8]: creating certificate server user
+  [2/8]: configuring certificate server instance
+The next step is to get /root/ipa.csr signed by your CA and re-run /usr/sbin/ipa-server-install as:
+/usr/sbin/ipa-server-install --external-cert-file=/path/to/signed_certificate --external-cert-file=/path/to/external_ca_certificate
 ```
 
 Review FreeIPA services by first obtaining a kerberos ticket using `kinit admin` then the password you provided during the installation. Then execute `ipactl status`.
