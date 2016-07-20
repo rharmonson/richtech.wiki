@@ -43,32 +43,29 @@ Create a file "default.fw" to execute and document our firewall policies. Once c
 
 ```
 #!/bin/bash
-
-#Clear existing policies
+#Clear or flush existing rules
 iptables -F
 
-# Accept incoming SSH
-iptables -I INPUT -p tcp --dport 22 -j ACCEPT
-
-# Allow established sessions to receive traffic
-iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
-
-# Set default chain policies
+#Reinstate Default Policies
 iptables -P INPUT DROP
 iptables -P FORWARD DROP
 iptables -P OUTPUT ACCEPT
-
-# Accept on localhost
 iptables -A INPUT -i lo -j ACCEPT
-iptables -A OUTPUT -o lo -j ACCEPT
 
-#Save the changes
+#Permit returning connections (stateful)
+iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+#Permit SSH
+iptables -I INPUT -p tcp --dport 22 -j ACCEPT
+
+#Permit ICMP Echo
+iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
+
+#Save & Restart iptables
+#You may want to comment the lines below and inspect the changes
+#using iptables -L -v prior to save
 service iptables save
-
-#Restart & Status
 systemctl restart iptables
-systemctl status iptables
-iptables -L -v
 ```
 
 Results
