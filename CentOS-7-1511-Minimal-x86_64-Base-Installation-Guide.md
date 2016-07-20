@@ -567,13 +567,15 @@ Total download size: 91 M
 ***
 *Next Revision*
 
-1. yum install iptables-services
+##Using iptables without firewalld
 
 ```
+# systemctl disable firewalld
+# systemctl stop firewalld
+# yum remove firewalld
 # yum install iptables-services
 # systemctl enable iptables
 # systemctl start iptables
-# iptables-restored < [file]
 
 Create [file]
 ---
