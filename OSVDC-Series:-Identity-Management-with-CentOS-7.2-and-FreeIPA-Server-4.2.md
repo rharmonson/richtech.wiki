@@ -1,24 +1,22 @@
 #[DRAFT]Identity Management with CentOS 7.2 and FreeIPA Server 4.2
-Initial release: June 18, 2016
----
+Published: DRAFT
 
-Heads up! I will be revising for use with an external CA and creating subordinate CA certificates for FreeIPA.
-
----
+Article X of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 Prior to beginning the installation of FreeIPA, complete a minimal CentOS 7 installation. You may use my guide found at:
 
-[CentOS 7 1511 Minimal Installation Guide](https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide)
+[https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide](https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide)
 
 ##FreeIPA Master
 
 ###Name Resolution
+
 *Caution!*
 
-Your `/etc/sysconfig/network-scripts/ifcfg-*` file(s) may have `DNS1` and `DNS2` entries which NetworkManager may inject into the `resolv.conf`. This will break DNS resolution for FreeIPA. During installation of FreeIPA, appropriately, updates `resolv.conf` to resolve against itself. Remove `DNS1` and `DNS2` entries in `ifcfg` files, update `resolv.conf` if necessary before installing FreeIPA.
+Your `/etc/sysconfig/network-scripts/ifcfg-*` file(s) may have `DNS1` and `DNS2` entries which NetworkManager may inject into the `resolv.conf` which breaks DNS resolutoin for FreeIPA. Remove `DNS1` and `DNS2` entries in `ifcfg` files, update `resolv.conf` if necessary before installing FreeIPA. During installation of FreeIPA, FreeIPA will appropriately update `resolv.conf` to resolve against itself. 
 
 ###Firewall Requirements
-Assumption is that NetworkManager has been removed and package `iptables-services` is installed if you followed my CentOS 7 1511 Minimal Base Guide.
+Assumption is that NetworkManager has been removed and package `iptables-services` is installed if you followed my CentOS 7 1511 Minimal Base Guide. Otherwise
 
 FreeIPA has the following firewall requirements for incoming connections:
 ```
@@ -1085,6 +1083,12 @@ Verify your system date and time use `# ntpdc -c sysinfo`. Kerberos authenticati
 ###`/etc/resolv.conf`
 Update resolv.conf to use a secondary and if available tertiary FreeIPA DNS host within the same realm. Use 127.0.0.1 as primary then add the FreeIPA replica as the secondary to the FreeIPA Master and vice versus as the secondar on they replica. 
 
+
+##Next
+Next article in the series is X. 
+
+
+---SCRATCH---
 ##References
 
 Master & Requirements
