@@ -31,12 +31,12 @@ Below outlines one strategy, but it is my personal preference.
 Begin by disabling and removing firewalld, then install iptables-services to save your work.
 
 ```
-[root@c72ca ~]# systemctl stop firewalld
-[root@c72ca ~]# systemctl disable firewalld
-[root@c72ca ~]# yum remove firewalld
-[root@c72ca ~]# yum install iptables-services
-[root@c72ca ~]# yum enable iptables
-[root@c72ca ~]# yum start iptables
+# systemctl stop firewalld
+# systemctl disable firewalld
+# yum remove firewalld
+# yum install iptables-services
+# yum enable iptables
+# yum start iptables
 ```
 
 Create a file "default.fw" to execute and document our firewall policies. Once created either pipe into bash or chmod +x to execute `./default.fw`.
@@ -50,6 +50,9 @@ iptables -F
 # Accept incoming SSH
 iptables -I INPUT -p tcp --dport 22 -j ACCEPT
 
+# Allow established sessions to receive traffic
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
 # Set default chain policies
 iptables -P INPUT DROP
 iptables -P FORWARD DROP
@@ -58,9 +61,6 @@ iptables -P OUTPUT ACCEPT
 # Accept on localhost
 iptables -A INPUT -i lo -j ACCEPT
 iptables -A OUTPUT -o lo -j ACCEPT
-
-# Allow established sessions to receive traffic
-iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 
 #Save the changes
 iptables-save
