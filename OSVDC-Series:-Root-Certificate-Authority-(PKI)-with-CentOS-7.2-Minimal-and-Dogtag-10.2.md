@@ -35,8 +35,8 @@ Begin by disabling and removing firewalld, then install iptables-services to sav
 # systemctl disable firewalld
 # yum remove firewalld
 # yum install iptables-services
-# yum enable iptables
-# yum start iptables
+# systemctl enable iptables
+# sytemctl start iptables
 ```
 
 Create a file "default.fw" to execute and document our firewall policies. Once created either pipe into bash or chmod +x to execute `./default.fw`.
