@@ -40,9 +40,11 @@ Boot from media and, generally, accept the defaults. You have an opportunity to 
 * User Settings: set root password
 
 ***
-**Note:**
+
+*Note*
 
 During installation and under "Installation Source" you have an option or button "Verify" to run a "Media Verification." If this is your first use of the media, I advise using this feature. Nothing worse then losing hours due to corrupted installation media. If you have previously verified the media at its current storage location, skip verification.
+
 ***
 
 ##Host Name
@@ -199,7 +201,7 @@ After saving the ifcfg file, restart network services.
 [root@myhost ~]# systemctl restart network
 ```
 
-Results with
+Results
 
 ```
 [root@myhost ~]# ip addr
@@ -240,7 +242,8 @@ nameserver 8.8.4.4
 ```
 
 ***
-**Notes**
+
+*Notes*
 
 1. `NM_MANAGED=no` disables Network Manager for an interface, if using Network Manager
 1. `IPV6INIT=no` disables IPv6 for an interface
@@ -279,6 +282,7 @@ https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/De
 ###Network Testing
 
 Use ping to verify basic interface, routing, and name resolution operation.
+
 ```
 [root@myhost ~]# ping www.google.com -c 5
 PING www.google.com (74.125.239.48) 56(84) bytes of data.
@@ -351,7 +355,7 @@ net.ipv6.conf.lo.disable_ipv6 = 1
 
 As with NetworkManager, I have found no compelling reason to use firewalld. It sits on top of iptables and adds unnecessary complexity.
 
-My perference is to remove firewalld and use iptables.
+My preference is to remove firewalld and use iptables.
 
 ###Remove firewalld
 
@@ -401,6 +405,8 @@ Hint: Some lines were ellipsized, use -l to show in full.
 *Note*
 
 If you receive error "Failed to execute operation: Access denied" when using systemctl to disable firewalld, you disabled "Security Policy" during the graphical install. Install iptables-services
+
+***
 
 Create file, `vi default.fw`
 ---
