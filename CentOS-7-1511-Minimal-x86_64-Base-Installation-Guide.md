@@ -71,7 +71,7 @@ Set the hostname
 
 ```
 
-Results with
+Results
 
 ```
 [root@localhost ~]# hostnamectl
@@ -113,7 +113,7 @@ Now remove NetworkManager
 [root@myhost ~]# yum remove NetworkManager
 ```
 
-Results with
+Results
 
 ```
 ================================================================================
@@ -320,7 +320,7 @@ Note the value of "0" means the feature is not enabled. Enable "all" and "defaul
 
 Edit `vi /etc/sysctl.conf` which will have no entries. We will add and enable all.disable and default.disable for IPv6.
 
-Results with
+Results
 
 ```
 [root@myhost ~]# vi /etc/sysctl.conf
@@ -409,7 +409,8 @@ If you receive error "Failed to execute operation: Access denied" when using sys
 ***
 
 Create file, `vi default.fw`
----
+
+```
 # Set default chain policies
 iptables -P INPUT DROP
 iptables -P FORWARD DROP
@@ -606,7 +607,8 @@ Update CentOS base installation prior to building services.
 [root@myhost ~]# yum update
 ```
 
-Results with:
+Results
+
 ```
 ================================================================================
  Package                        Arch    Version                  Repository
