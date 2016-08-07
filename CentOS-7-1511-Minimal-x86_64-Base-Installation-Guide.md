@@ -14,11 +14,11 @@ CentOS FAQ can be found at `http://wiki.centos.org/FAQ/CentOS7`.
 * Hostname
 * Network
 * Name Resolution
+* ipv6
+* iptables & firewalld
 * Time zone
 * Time & Date
 * Network Time
-* ipv6
-* iptables & firewalld
 * EPEL
 * oVirt Guest
 * Update
