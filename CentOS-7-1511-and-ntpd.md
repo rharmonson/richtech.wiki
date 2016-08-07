@@ -1,4 +1,4 @@
-NTPD & CentOS 7 1511
+#CentOS 7 1511 and ntpd
 
 CentOS has moved from using ntpd to chrony for network time. Below are instruction for removal of chrony an installing ntpd.
 
