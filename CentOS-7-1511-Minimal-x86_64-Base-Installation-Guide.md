@@ -17,7 +17,10 @@ CentOS FAQ can be found at `http://wiki.centos.org/FAQ/CentOS7`.
 * Time zone
 * Time & Date
 * Network Time
+* ipv6
+* iptables & firewalld
 * EPEL
+* oVirt Guest
 * Update
 
 ##Obtain Media
