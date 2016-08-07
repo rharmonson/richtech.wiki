@@ -13,6 +13,7 @@ CentOS FAQ can be found at `http://wiki.centos.org/FAQ/CentOS7`.
 * Installation
 * Hostname
 * Network
+* Name Resolution
 * Time zone
 * Time & Date
 * Network Time
