@@ -305,7 +305,7 @@ rtt min/avg/max/mdev = 8.256/9.808/13.490/1.924 ms
 
 I don't use IPv6, so until such time as I need it, I disable it. Besides, it is just as easy to re-enable as it is to disable.
 
-View IPv6 Settings using `systtl -a`
+View IPv6 Settings using `sysctl -a`
 
 ```
 [root@myhost ~]# sysctl -a | grep -i ipv6.conf.*.disable_ipv6
@@ -320,7 +320,7 @@ net.ipv6.conf.enp6s0f1.disable_ipv6 = 0
 net.ipv6.conf.lo.disable_ipv6 = 0
 ```
 
-Note the value of "0" means the feature is not enabled. Enable "all" and "default" to ensure no interfacees uses IPv6.
+Note the value of "0" means the feature is not enabled. Enable "all" and "default" to ensure no interfaces uses IPv6.
 
 Edit `vi /etc/sysctl.conf` which will have no entries. We will add and enable all.disable and default.disable for IPv6.
 
