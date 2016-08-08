@@ -11,10 +11,10 @@ CentOS FAQ can be found at `http://wiki.centos.org/FAQ/CentOS7`.
 
 * Obtain media
 * Installation
-* Hostname
+* Host Name
 * Network
 * Name Resolution
-* ipv6
+* Disable ipv6
 * iptables & firewalld
 * Time zone
 * Time & Date
