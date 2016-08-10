@@ -1,5 +1,5 @@
 #CentOS 7 1511 Minimal x86_64 Base Installation Guide
-Revised: August 7, 2016
+Revised: August 10, 2016
 
 The purpose of this guide is provide the steps to install and configure a standardized CentOS 7.2.1511 aka Red Hat Enterprise Linux (RHEL) 7.2 Minimal x86_64 base operating system.
 
