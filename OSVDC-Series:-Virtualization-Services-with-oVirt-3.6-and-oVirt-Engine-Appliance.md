@@ -708,4 +708,4 @@ ovirt-aaa-jdbc-tool user password-reset admin --password-valid-to="2025-08-15 10
 * http://community.redhat.com/blog/2014/11/up-and-running-with-ovirt-3-5-part-two/
 
 ##Next
-Next article in the series is [Cluster Shutdown and Startup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Shutdown-and-Startup). 
+Next article in the series is [oVirt 3.6 Cluster Shutdown and Startup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-3.6-Cluster-Shutdown-and-Startup). 
