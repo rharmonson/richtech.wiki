@@ -431,7 +431,7 @@ iptables -A OUTPUT -o lo -j ACCEPT
 iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 
 # Save Changes
-# services iptables save
+services iptables save
 
 # Service
 
