@@ -20,7 +20,7 @@ Revised: April 19, 2016; Added "Cluster Shutdown and Startup"
 1. [Storage Host Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Host-Build-with-FreeNAS-9.3)
 1. [Compute Host Build with CentOS 7 1511](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Compute-Host-Build-with-CentOS-7-1511)
 1. [Virtualization Services with oVirt 3.6 and oVirt Engine Appliance](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Virtualization-Services-with-oVirt-3.6-and-oVirt-Engine-Appliance)
-1. [Cluster Shutdown and Startup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Shutdown-and-Startup)
+1. [oVirt 3.6 Cluster Shutdown and Startup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-3.6-Cluster-Shutdown-and-Startup)
 1. [oVirt Storage and Network](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-Storage-and-Network)
 1. [Building Your First oVirt Virtual Machine](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Building-Your-First-oVirt-Virtual-Machine)
 1. [oVirt 3.6 Cluster Upgrade](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-3.6-Cluster-Upgrade)
