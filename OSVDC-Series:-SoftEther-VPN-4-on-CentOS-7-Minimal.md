@@ -1,3 +1,5 @@
+[DRAFT]OSVDC: SoftEther VPN 4 on CentOS 7 Minimal
+
 https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide
 
 ```
