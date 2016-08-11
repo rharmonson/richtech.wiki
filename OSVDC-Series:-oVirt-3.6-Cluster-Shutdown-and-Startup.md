@@ -21,10 +21,9 @@ Article 9 of the [Open Source Virtual Data Center Series](https://github.com/rha
 1. Power on Storage host and wait until options menu is displayed
 1. Power on the Compute hosts and wait until startup is complete
 1. Connect using SSH to one of the Compute hosts
-1. Execute `hosted-engine --vm-status` and wait until the Compute host score reads `score: 3400` before proceeding
+1. Verify "stopped" is "false" (vdsm is running) then execute `hosted-engine --set-maintenance --mode=none`
 1. Execute `hosted-engine --vm-start`
 1. Execute `hosted-engine --vm-status` until `Engine status : {"health": "good", "vm": "up", "detail": "up"}`
-1. Execute `hosted-engine --set-maintenance --mode=none` to exit Global Maintenance mode for the cluster
 1. Connect to the oVirt Engine Admin portal (may take five minutes to load the first time)
 1. Select the other Compute hosts for the cluster and select "Activate" to exit Local Maintenance mode
 
