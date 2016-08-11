@@ -6,14 +6,14 @@ Article 9 of the [Open Source Virtual Data Center Series](https://github.com/rha
 
 ##Cluster Shutdown
 
+1. Connect using SSH to the host with the appliance and execute `hosted-engine --set-maintenance --mode=global`
 1. Connect to the oVirt Engine Admin portal, shutdown all virtual machines but the oVirt Engine Appliance
 1. Using the portal, set all Compute hosts except the one hosting the Engine Appliance to "Maintenance"
-1. Connect using SSH to the host with the appliance and execute `hosted-engine --set-maintenance --mode=global`
-1. Execute `hosted-engine --vm-shutdown`
+1. Connect using SSH to above Compute hosts and execute `hosted-engine --set-maintenance --mode=local` then `poweroff`
+1. Connect using SSH to the host with the appliance and execute `hosted-engine --vm-shutdown`
 1. Execute `hosted-engine --vm-status` until Engine status reads "down"
 1. Execute `hosted-engine --set-maintenance --mode=local`
 1. Execute `hosted-engine --vm-status` until "local maintenance" status changes to "true" then `poweroff`
-1. Connect using SSH to the remaining cluster Compute hosts and `poweroff`
 1. Using either SSH or Web Portal, shutdown Storage host
 	 
 ##Cluster Startup
