@@ -415,6 +415,7 @@ If you receive error "Failed to execute operation: Access denied" when using sys
 Create file, `vi default.fw`
 
 ```
+#!/bin/bash
 # Set default chain policies
 iptables -P INPUT DROP
 iptables -P FORWARD DROP
@@ -430,11 +431,13 @@ iptables -A OUTPUT -o lo -j ACCEPT
 # Allow established sessions to receive traffic
 iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 
+#Permit ICMP Echo
+iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
+
 # Save Changes
 service iptables save
 
 # Service
-
 systemctl restart iptables
 systemctl status iptables
 ```
