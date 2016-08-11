@@ -24,7 +24,7 @@ Article 9 of the [Open Source Virtual Data Center Series](https://github.com/rha
 1. Verify "stopped" is "false" (vdsm is running) then execute `hosted-engine --set-maintenance --mode=none`
 1. Execute `hosted-engine --vm-start`
 1. Execute `hosted-engine --vm-status` until `Engine status : {"health": "good", "vm": "up", "detail": "up"}`
-1. Connect to the oVirt Engine Admin portal (may take five minutes to load the first time)
+1. Connect to the oVirt Engine Admin portal; takes five to ten minutes for initial load after shutdown but connection take 1 second until next shutdown
 1. Select the other Compute hosts for the cluster and select "Activate" to exit Local Maintenance mode
 
 
