@@ -63,7 +63,15 @@ Remove the `HWADDR=` line from `/etc/sysconfig/network-scripts/ifcfg-eth0`. In a
 Clear logs
 
 ```
-[root@centos7 etc]# rm -fr /var/log/*
+[root@centos7 etc]# rm -fr /var/log/boot.log
+[root@centos7 etc]# rm -fr /var/log/dmsg
+[root@centos7 etc]# rm -fr /var/log/grubby
+[root@centos7 etc]# rm -fr /var/log/messages
+[root@centos7 etc]# rm -fr /var/log/messages
+[root@centos7 etc]# rm -fr /var/log/messages
+[root@centos7 etc]# rm -fr /var/log/secure
+[root@centos7 etc]# rm -fr /var/log/yum.log
+
 ```
 
 Install cloud-init package
