@@ -48,20 +48,13 @@ Clear the machine-id.
 
 
 
-Clear SSH keys.
+Clear host SSH keys and /root/.
 
 ```
 [root@centos7 ~]# rm -f /etc/ssh/ssh_host_*
-[root@centos7 ~]# rm -f /root/.ssh
-```
-
-```
-[root@centos7 ~]# rm -rf ~root/.ssh/
-[root@centos7 ~]# rm -f ~root/anaconda-ks.cfg
-```
-
-```
-[root@centos7 ~]# rm -f ~root/.bash_history
+[root@centos7 ~]# rm -rf /root/.ssh/
+[root@centos7 ~]# rm -f /root/anaconda-ks.cfg
+[root@centos7 ~]# rm -f /root/.bash_history
 [root@centos7 ~]# unset HISTFILE
 ```
 
