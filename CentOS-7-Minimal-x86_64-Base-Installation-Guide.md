@@ -1,5 +1,7 @@
 # CentOS 7 Minimal x86_64 Base Installation Guide
+
 Revised: March 31, 2016. Added the "Note" below. No other changes.
+
 Revised June 9, 2016. Provide link to newer document for CentOS 7.2.1511.
 
 <b>Updated 7.2.1511 Guide</b>
