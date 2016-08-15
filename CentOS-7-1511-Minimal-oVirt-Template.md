@@ -1,45 +1,78 @@
-#[DRAFT]CentOS 7 1511 Minimal oVirt Template
+#CentOS 7 1511 Minimal oVirt Template
 
-The purpose of this article is to describe the process to create a CentOS 7 1511 Minimal template for cloning. There are a great many documents describing the process incorrectly.
+Revised: August 15, 2016
+
+The purpose of this article is to describe the process to create a CentOS 7 1511 Minimal template for cloning in preparation for use with cloud-init.
 
 Complete you base installation and configuration before moving completing the tasks described in this article. My base installation guide for CentOS 7 1511 can be found here:
 
 [https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide](https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide)
 
 ##Process
-1. Install or remove applications including ovirt-guest-agent-common or open-vm-tools or vmware-tools
-1. Remove SSH host keys
-1. Remove hostname
+1. Install ovirt-guest-agent-common
+1. Install cloud-init
+1. Update hostname
 1. Clear machine-id; deletion is problematic next boot
-1. Remove systemid if present
-1. Edit ifcfg-eth0 to remove references to UUID and any distinguishing information
-1. Shutdown the virtual machine and convert to a template
+1. Delete SSH host keys
+1. Replace ifcfg-eth0 PREFIX with NETMASK
+1. Edit ifcfg-eth0 to remove unnecessary value including HWADD
+1. Delete logs
+1. Power off (sys-unconfig)
+1. Convert virtual machine to template
 1. Deploy virtual machine using template
-1. Power-on
-1. Update root password if necessary
-1. Update hostname and ifcfg-eth0
-1. Reboot
 
 ##Execute
-1. # rm -rf /etc/ssh/ssh_host_*
-1. # rm /etc/hostname
-1. # > /etc/machine-id
-1. # rm /etc/rhn/systemid
-1. # vi /etc/sysconfig/network-scripts/ifcfg-eth0
-1. # poweroff
-1. Convert to template and ready for cloning
 
-##Results
-1. # ll /etc/ssh/ssh_host_*
-1. # cat /etc/hostname
-1. # cat /etc/machine-id
-1. # cat /etc/sysconfig/network-scripts/ifcfg-eth0
+Update the hostname to something generic (optional)
 
-##Finish
-1. # passwd
-1. # echo "server.mydomain.dom" > /etc/hostname
-1. Edit ifcfg-eth0 as desired
-1. Reboot
+```
+[root@centos7 ~]# hostnamectl set-hostname localhost.localdomain
+[root@centos7 ~]# hostnamectl
+   Static hostname: localhost.localdomain
+         Icon name: computer-vm
+           Chassis: vm
+        Machine ID: 7c84b8bda6e941f1ba4f6eb552ec8659
+           Boot ID: f17bc3fb1b524cf18d4cfd22686281a2
+    Virtualization: kvm
+  Operating System: CentOS Linux 7 (Core)
+       CPE OS Name: cpe:/o:centos:centos:7
+            Kernel: Linux 3.10.0-327.28.2.el7.x86_64
+      Architecture: x86-64
+```
+
+Clear the machine-id.
+
+```
+[root@centos7 ~]# > /etc/machine-id
+```
+
+Clear SSH keys.
+
+```
+[root@centos7 ~]# rm -f /etc/ssh/ssh_host_*
+[root@centos7 ~]# rm -f /root/.ssh
+```
+
+Network Interface
+
+Remove the `HWADDR=` line from `/etc/sysconfig/network-scripts/ifcfg-eth0`. In addition, I remove all items except, TYPE, BOOTPROTO, DEFROUTE, DEVICE, ONBOOT, IPADDR, NETMASK, and GATEWAY. Note that oVirt using cloud-init does not support PREFIX so update the ifcfg to use the equivalent NETMASK.
+
+Clear logs
+
+```
+[root@centos7 etc]# rm -fr /var/log/*
+```
+
+Install cloud-init package
+```
+[root@centos7 ~]# yum install cloud-init
+```
+
+Flag as unconfigured and poweroff.
+```
+[root@centos7 ~]# sys-unconfig
+```
+
 
 ***
 *oVirt Guest Agent*
@@ -51,11 +84,7 @@ Complete you base installation and configuration before moving completing the ta
 
 ***
 
+##References
 
-***
-*Next Revision*
-
-1. ovirt repository
-1. yum install ovirt-guest-agent-common
-
-***
+* http://www.ovirt.org/documentation/how-to/virtual-machines/sealing-linux-vm/
+* https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Virtualization/3.5/html/User_Guide/sect-Templates.html#sect-Sealing_Templates_in_Preparation_for_Deployment
