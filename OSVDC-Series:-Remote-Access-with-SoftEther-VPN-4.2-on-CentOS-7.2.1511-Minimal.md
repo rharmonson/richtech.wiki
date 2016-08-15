@@ -263,7 +263,7 @@ Update file permissions to something a bit more sane.
 Create a systemd script to auto-start/stop SoftEther.
 
 ```
-# vi /etc/systemd/softether.service
+# vi /etc/systemd/system/softether.service
 ```
 
 ```
@@ -291,6 +291,14 @@ CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_NET_BROADCAST CAP_N
 [Install]
 WantedBy=multi-user.target
 ```
+
+Also, enable and start the service.
+
+```
+# systemctl enable vpnserver
+# systemctl start vpnserver
+```
+
 
 ##Configure SoftEther
 Next step is to use vpncmd command-line or the SoftEther VPN Server Manager for Windows to configure SoftEther. There are some very good documents at softether.org web site. Using the URL below, determine your topography and configure.
