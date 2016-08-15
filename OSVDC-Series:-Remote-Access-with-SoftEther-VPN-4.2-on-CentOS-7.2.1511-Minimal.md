@@ -71,10 +71,10 @@ Is this ok [y/d/N]:
 
 ##SELinux
 
-Prior installation and testing, I updated `/etc/selinux/config` from `enforcing` to `permissive`. After testing, I set back to `enforcing`. No problem so far. *knock-on-wood*
+Prior to installation and testing, I updated `/etc/selinux/config` from `enforcing` to `permissive`. After testing, I set back to `enforcing`. No problem so far. *knock-on-wood*. It may have been an unnecessary step.
 
 ##Firewall
-If you followed my Centos 7 1511 Minimal guide, firewalld was ripped out and the iptables-services package was installed. If not, revise the script below as necessary. The primary change to my default iptables filter is the addition of `iptables -I INPUT -p tcp --dport 443 -j ACCEPT`. This assumes you will be using the SoftEther VPN client. Otherwise, you will need to open the ports as required by the client you select, e.g. OpenVPN.
+If you followed my Centos 7 1511 Minimal guide, firewalld was ripped out and the iptables-services package was installed. If not, revise the script below as necessary. The primary change to my default iptables filter is the addition of `iptables -I INPUT -p tcp --dport 443 -j ACCEPT`. This assumes you will be using the SoftEther VPN client and port 443. Otherwise, you will need to open the ports as required by the client you select, e.g. OpenVPN.
 
 Create file, `vi softether.fw`
 
