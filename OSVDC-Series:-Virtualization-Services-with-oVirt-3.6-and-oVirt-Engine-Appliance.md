@@ -1,6 +1,6 @@
 #Virtualization Services with oVirt 3.6 and oVirt Engine Appliance
 
-Revised: April 8, 2016
+Revised: August 15, 2016
 
 Article 8 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
@@ -698,7 +698,20 @@ ovirt-aaa-jdbc-tool user password-reset admin --password-valid-to="2025-08-15 10
 ```
 ***
 
-###References
+##oVirt Hosted Engine Backup
+
+1. SSH to Compute node and execute `hosted-engine -–set-maintenance -–mode=global`
+1. SSH to oVirt Hosted Engine
+1. Execute `service ovirt-engine stop`
+1. Execute `engine-backup –mode=backup -–file=backup2016Aug14 -–log=backup2016Aug14.log`
+1. Execute `service ovirt-engine start`
+1. Return to the Compute node and execute `hosted-engine –set-maintenance –mode=none`
+1. SCP resulting files to a safe location
+
+Reference: 
+http://www.ovirt.org/documentation/admin-guide/hosted-engine-backup-and-restore/
+
+##References
 
 * http://www.ovirt.org/Architecture
 * http://www.ovirt.org/Quick_Start_Guide
