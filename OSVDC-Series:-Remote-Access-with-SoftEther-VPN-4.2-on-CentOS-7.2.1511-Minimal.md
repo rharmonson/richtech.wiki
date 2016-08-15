@@ -32,7 +32,7 @@ To meet the make requirements, install the following packages:
 # yum install gcc zlib-devel openssl-devel readline-devel ncurses-devel
 ```
 
-Results with:
+Results
 ```
 Dependencies Resolved
 
