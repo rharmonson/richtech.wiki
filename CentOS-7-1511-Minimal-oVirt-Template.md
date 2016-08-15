@@ -1,8 +1,8 @@
-#CentOS 7 1511 Minimal oVirt Template
+#[DRAFT]CentOS 7 1511 Minimal oVirt Template
 
 Revised: August 15, 2016
 
-The purpose of this article is to describe the process to create a CentOS 7 1511 Minimal template for cloning in preparation for use with cloud-init.
+The purpose of this article is to describe the process to create a CentOS 7 1511 Minimal oVirt template for cloning for use with cloud-init.
 
 Complete you base installation and configuration before moving completing the tasks described in this article. My base installation guide for CentOS 7 1511 can be found here:
 
@@ -46,8 +46,6 @@ Clear the machine-id.
 [root@centos7 ~]# > /etc/machine-id
 ```
 
-
-
 Clear host SSH keys and /root/.
 
 ```
@@ -77,7 +75,6 @@ Flag as unconfigured and poweroff.
 ```
 [root@centos7 ~]# sys-unconfig
 ```
-
 
 ***
 *oVirt Guest Agent*
