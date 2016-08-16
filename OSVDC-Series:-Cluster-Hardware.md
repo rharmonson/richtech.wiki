@@ -43,7 +43,7 @@ My preference is Supermicro system boards for they are designed for the intended
 
 ###Storage
 
-I sought a balance between cost, capacity, and performance, but I advise using "NAS" disks versus green or energy saving models. Also, yy preference is WD Red to WD Red Pro drives.
+I sought a balance between cost, capacity, and performance, but I advise using "NAS" disks versus green or energy saving models. Also, my preference is WD Red and WD Red Pro drives.
 
 * 4 or 8 units for RAID10, $135.00 USD, WD Red Pro 2TB NAS Hard Drive: 1 to 16-Bay Enterprise RAID: 3.5-inch, SATA 6 Gb/s, IntelliPower, 64MB Cache, WD2001FFSX
 * 1 unit for FreeNAS SLOG, $175 USD (used), Intel DC S3700 400 GB SSD, SSDSC2BA400G301
