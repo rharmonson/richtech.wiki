@@ -9,14 +9,15 @@ Complete you base installation and configuration before moving completing the ta
 [https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide](https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide)
 
 ##Process
-1. Install ovirt-guest-agent-common
-1. Install cloud-init
+
 1. Update hostname
 1. Clear machine-id; deletion is problematic next boot
 1. Delete SSH host keys
 1. Replace ifcfg-eth0 PREFIX with NETMASK
 1. Edit ifcfg-eth0 to remove unnecessary value including HWADD
 1. Delete logs
+1. Install ovirt-guest-agent-common
+1. Install cloud-init
 1. Power off (sys-unconfig)
 1. Convert virtual machine to template
 1. Deploy virtual machine using template
@@ -81,6 +82,13 @@ rm -f /var/log/ovirt-guest-agent/ovirt-guest-agent.log
 rm -f /var/log/tuned/tuned.log
 ```
 
+Install oVirt repository, install ovirt agent, and enable it.
+```
+[root@centos7 ~]# yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm
+[root@centos7 ~]# yum install ovirt-guest-agent-common
+[root@centos7 ~]# systemctl enable ovirt-guest-agent
+```
+
 Install cloud-init package
 ```
 [root@centos7 ~]# yum install cloud-init
@@ -90,16 +98,6 @@ Flag as unconfigured and poweroff.
 ```
 [root@centos7 ~]# sys-unconfig
 ```
-
-***
-*oVirt Guest Agent*
-
-1. Install oVirt Repository `yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm`
-1. Install agent `yum install ovirt-guest-agent-common`
-1. Enable service `systemctl enable ovirt-guest-agent` (service is enabled on installation of the rpm)
-1. Start service `systemctl start ovirt-guest-agent` (or reboot)
-
-***
 
 ##References
 
