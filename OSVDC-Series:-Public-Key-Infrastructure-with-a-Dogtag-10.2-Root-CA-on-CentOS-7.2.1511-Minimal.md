@@ -1,10 +1,10 @@
-#[DRAFT]OSVDC: Root Certificate Authority (PKI) with Dogtag 10.2 on CentOS 7.2.1511 Minimal
+#[DRAFT]OSVDC: Public Key Infrastructure with a Dogtag 10.2 Root CA on CentOS 7.2.1511 Minimal
 
 Published: DRAFT
 
 Article X of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
-The purpose of this guide is to provide instructions on building an off-line Root Certificate Authority (CA) to issue Subordinate CA certificates. My specific use case is for use with FreeIPA, but it is applicable, generally, for any internal PKI implementation.
+The purpose of this guide is to provide instructions on building a Public Key Infrastructure (PKI) using a Dogtag off-line Root Certificate Authority (CA) to issue Subordinate CA certificates. My specific use case is for use with FreeIPA, but it is applicable, generally, for any internal PKI implementation.
 
 Why off-line? A Root CA should not be accessible and should be a carefully guarded asset. If an unauthorized individual obtained the Root CA private key, the PKI is compromised. Best case, the PKI will need to be demolished, a new one built, and all certificates replaced. Depending on the size of your organization and the prevalence of certificates, could be a lengthy and costly endeavor.
 
