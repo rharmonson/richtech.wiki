@@ -10,7 +10,7 @@ The purpose of this guide is to provide instructions on building a Public Key In
 
 *Note*
 
-A Root CA should not be accessible and should be a carefully guarded asset. If an unauthorized individual obtained the Root CA private key, the PKI is compromised. Best case, the PKI will need to be demolished, a new one built, and all certificates replaced. Depending on the size of your organization and the prevalence of certificates, could be a lengthy and costly endeavor.
+A Root CA should not be accessible and should be a carefully guarded asset, it is "off-line" until needed to sign subordinate CA certificates. If an unauthorized individual obtained the Root CA private key, the PKI in its entirety is compromised. Best case, the PKI will need to be demolished, a new one built, and all issued certificates replaced. Depending on the size of your organization and the prevalence of certificates, it could be a lengthy and costly endeavor.
 
 ***
 
@@ -30,7 +30,8 @@ The solution components are:
 389 is a dependency for Dogtag CA. 
 
 ##Name Resolution
-DNS in my environment will be FreeIPA, but the Dogtag CA is a dependency to build FreeIPA. As such, configure the host with a static IP address and update `/etc/hosts` to meet the requirement for name resolution of the 389-ds-base directory service. Using host name ca.rhlab.net and IP address 192.168.122.61/24 results with:
+
+DNS in my environment will be FreeIPA, but the external Root CA is needed to sign the FreeIPA signing certificate (subordinate CA). As such, configure the Root CA host with a static IP address and update `/etc/hosts` to meet the requirement for name resolution of the 389-ds-base directory service. Using host name ca.rhlab.net and IP address 192.168.122.61/24 results with:
 
 ```
 [root@ca ~]# cat /etc/hosts
@@ -362,7 +363,7 @@ Is this ok [y/d/N]:
 
 *Dogtag Server Theme (optional)*
 
-As a Root CA, I would not advise using the Dogtag web portal due increasing the number of accessible ports, but if you want to use them, install the missing themes package. Unfortunately, they do not reside in the CentOS repository. An oversight or some well intentioned person resulted with them being absent, so use the closest Fedora package or roll your own from source. Remember to permit 8443/tcp using iptables and install the cadmin certificate in the browser certificate store/keyring to authenticate for privileged tasks.
+As a Root CA, I would not advise using the Dogtag web portal due it increasing the number of accessible ports. If you want to use them, install the Dogtag server theme package. Unfortunately, they do not reside in the CentOS repository. An oversight or some well intentioned person resulted with them being absent, so use the closest Fedora package or roll your own from source. Remember to permit 8443/tcp using iptables and install the cadmin certificate in the browser certificate store/keyring to authenticate for privileged tasks.
 
 ```
 yum install https://archives.fedoraproject.org/pub/fedora/linux/releases/23/Everything/x86_64/os/Packages/d/dogtag-pki-server-theme-10.2.6-1.fc23.noarch.rpm
@@ -392,7 +393,7 @@ Is this ok [y/d/N]:
 
 ##Setup 389 Directory Service
 
-Begin setup by executing `setup-ds.pl` to setup 389. See "Results" for details and note account names and passwords.
+Begin setup by executing `setup-ds.pl` to setup 389. See "Results" for details and note account names and passwords. You will note that I did not use the default system and group account, but executed `useradd -r -s /usr/sbin/nologin dirsrv` prior to `setup-ds.pl`. This is optional.
 
 ```
 [root@ca ~]# /usr/sbin/setup-ds.pl
@@ -626,9 +627,9 @@ Note the cadmin password then `reboot`.
 ***
 *Note*
 
-The insecure request warning "Unverified HTTPS request is being made. Adding certificate verification is strongly advised. See https://urllib3.readthedocs.org/en/latest/security.html
+The insecure request warning "Unverified HTTPS request is being made. Adding certificate verification is strongly advised. See https://urllib3.readthedocs.org/en/latest/security.html"
 
-Appears to be generated from python and be safely ignored for it does not prevent or break the installation.
+Appears to be generated from python and can be safely ignored for it does not prevent or break the installation (to my knowledge).
 
 ***
 
