@@ -13,7 +13,7 @@ Why off-line? A Root CA should not be accessible and should be a carefully guard
 The assumption moving forward is you have used my guide found at the URL below to complete a base build. If you run into challenges and did not follow it, please review and check your installation. 
 
 ##Firewall
-I will be using command-line only for operations, thus permitting SSH is the only requirement.
+I will be using command-line only for Dogtag operations, thus permitting SSH is the only requirement.
 
 ##Components
 The solution components are:
@@ -553,226 +553,11 @@ Begin installation (Yes/No/Quit)? yes
 Log file: /var/log/pki/pki-ca-spawn.20160816153408.log
 Installing CA into /var/lib/pki/pki-tomcat.
 Storing deployment configuration into /etc/sysconfig/pki/tomcat/pki-tomcat/ca/deployment.cfg.
+
 /usr/lib/python2.7/site-packages/urllib3/connectionpool.py:769: InsecureRequestWarning: Unverified HTTPS request is being made. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.org/en/latest/security.html
   InsecureRequestWarning)
-Notice: Trust flag u is set automatically if the private key is present.
-Created symlink from /etc/systemd/system/multi-user.target.wants/pki-tomcatd.target to /usr/lib/systemd/system/pki-tomcatd.target.
 
-    ==========================================================================
-                                INSTALLATION SUMMARY
-    ==========================================================================
-
-      Administrator's username:             caadmin
-      Administrator's PKCS #12 file:
-            /root/.dogtag/pki-tomcat/ca_admin_cert.p12
-
-      To check the status of the subsystem:
-            systemctl status pki-tomcatd@pki-tomcat.service
-
-      To restart the subsystem:
-            systemctl restart pki-tomcatd@pki-tomcat.service
-
-      The URL for the subsystem is:
-            https://ca.rhlab.net:8443/ca
-
-      PKI instances will be enabled upon system boot
-
-    ==========================================================================
-```
-
-Note the cadmin password then `reboot`; password 21dt.
-
-##CAAdmin
-Using a Fedora 24 desktop, copy the caadmin certificate and add to Firefox user certificates. If you receive an authentication error or "You did not provide a valid certificate for this operation," then have not used an authentication certificate for privileged access.
-
-The caadmin certificate can be found in `~/.dogtag/pki-tomcat/ca_admin_cert.p12`. Copy to an admin workstation using `scp root@<ip address or hostname:/root/.dogtag/pki-tomcat/ca_admin_cert.p12 .`
-
-Import the certificate into Firefox by selecting menu, Preferences, Advanced, View Certificates, Your Certificates, then Import. Once complete, you will find "PKI Administrator" under "Your Certificates."
-
-##Next
-Next article in the series is X. 
-
-***
-*Note*
-
-The insecure request warning "Unverified HTTPS request is being made. Adding certificate verification is strongly advised. See https://urllib3.readthedocs.org/en/latest/security.html
-
-Need to research.
-
-***
-
-##Setup 389 Directory Service
-
-Begin setup by executing `setup-ds.pl` to setup 389. See "Results" for details and note account names and passwords.
-
-```
-[root@ca ~]# /usr/sbin/setup-ds.pl
-
-==============================================================================
-This program will set up the 389 Directory Server.
-
-It is recommended that you have "root" privilege to set up the software.
-Tips for using this  program:
-  - Press "Enter" to choose the default and go to the next screen
-  - Type "Control-B" or the word "back" then "Enter" to go back to the previous screen
-  - Type "Control-C" to cancel the setup program
-
-Would you like to continue with set up? [yes]: yes
-
-==============================================================================
-Your system has been scanned for potential problems, missing patches,
-etc.  The following output is a report of the items found that need to
-be addressed before running this software in a production
-environment.
-
-389 Directory Server system tuning analysis version 23-FEBRUARY-2012.
-
-NOTICE : System is x86_64-unknown-linux3.10.0-327.28.2.el7.x86_64 (2 processors).
-
-NOTICE : The net.ipv4.tcp_keepalive_time is set to 7200000 milliseconds
-(120 minutes).  This may cause temporary server congestion from lost
-client connections.
-
-WARNING: There are only 1024 file descriptors (soft limit) available, which
-limit the number of simultaneous connections.
-
-WARNING  : The warning messages above should be reviewed before proceeding.
-
-Would you like to continue? [no]: yes
-
-==============================================================================
-Choose a setup type:
-
-   1. Express
-       Allows you to quickly set up the servers using the most
-       common options and pre-defined defaults. Useful for quick
-       evaluation of the products.
-
-   2. Typical
-       Allows you to specify common defaults and options.
-
-   3. Custom
-       Allows you to specify more advanced options. This is
-       recommended for experienced server administrators only.
-
-To accept the default shown in brackets, press the Enter key.
-
-Choose a setup type [2]:
-
-==============================================================================
-Enter the fully qualified domain name of the computer
-on which you're setting up server software. Using the form
-<hostname>.<domainname>
-Example: eros.example.com.
-
-To accept the default shown in brackets, press the Enter key.
-
-Warning: This step may take a few minutes if your DNS servers
-can not be reached or if DNS is not configured correctly.  If
-you would rather not wait, hit Ctrl-C and run this program again
-with the following command line option to specify the hostname:
-
-    General.FullMachineName=your.hostname.domain.name
-
-Computer name [ca.rhlab.net]:
-
-==============================================================================
-The server must run as a specific user in a specific group.
-It is strongly recommended that this user should have no privileges
-on the computer (i.e. a non-root user).  The setup procedure
-will give this user/group some permissions in specific paths/files
-to perform server-specific operations.
-
-If you have not yet created a user and group for the server,
-create this user and group using your native operating
-system utilities.
-
-System User [nobody]: dirsrv
-System Group [nobody]: dirsrv
-
-==============================================================================
-The standard directory server network port number is 389.  However, if
-you are not logged as the superuser, or port 389 is in use, the
-default value will be a random unused port number greater than 1024.
-If you want to use port 389, make sure that you are logged in as the
-superuser, that port 389 is not in use.
-
-Directory server network port [389]:
-
-==============================================================================
-Each instance of a directory server requires a unique identifier.
-This identifier is used to name the various
-instance specific files and directories in the file system,
-as well as for other uses as a server instance identifier.
-
-Directory server identifier [ca]:
-
-==============================================================================
-The suffix is the root of your directory tree.  The suffix must be a valid DN.
-It is recommended that you use the dc=domaincomponent suffix convention.
-For example, if your domain is example.com,
-you should use dc=example,dc=com for your suffix.
-Setup will create this initial suffix for you,
-but you may have more than one suffix.
-Use the directory server utilities to create additional suffixes.
-
-Suffix [dc=rhlab, dc=net]:
-
-==============================================================================
-Certain directory server operations require an administrative user.
-This user is referred to as the Directory Manager and typically has a
-bind Distinguished Name (DN) of cn=Directory Manager.
-You will also be prompted for the password for this user.  The password must
-be at least 8 characters long, and contain no spaces.
-Press Control-B or type the word "back", then Enter to back up and start over.
-
-Directory Manager DN [cn=Directory Manager]:
-Password:
-Password (confirm):
-Your new DS instance 'ca' was successfully created.
-Exiting . . .
-Log file is '/tmp/setupSbXTh5.log'
-```
-
-Note cn=Directory Manager password for alter; password 21ds.
-
-###Enable & Start 389
-
-```
-[root@ca ~]# systemctl enable dirsrv.target
-Created symlink from /etc/systemd/system/multi-user.target.wants/dirsrv.target to /usr/lib/systemd/system/dirsrv.target.
-[root@ca ~]# systemctl start dirsrv.target
-[root@ca ~]# systemctl status dirsrv.target
-● dirsrv.target - 389 Directory Server
-   Loaded: loaded (/usr/lib/systemd/system/dirsrv.target; enabled; vendor preset: disabled)
-   Active: active since Tue 2016-08-16 15:19:09 PDT; 5s ago
-..
-```
-
-##Setup Dogtag CA
-Dogtag uses `pkispawn` for component setup where `-s` specifies the component to configure.
-
-```
-[root@ca ~]# tmux new-session -s dogtag
-Directory Server:
-  Hostname [ca.rhlab.net]:
-  Use a secure LDAPS connection (Yes/No/Quit) [N]?
-  LDAP Port [389]:
-  Bind DN [cn=Directory Manager]:
-  Password:
-  Base DN [o=pki-tomcat-CA]:
-
-Security Domain:
-  Name [rhlab.net Security Domain]:
-
-Begin installation (Yes/No/Quit)? yes
-
-Log file: /var/log/pki/pki-ca-spawn.20160816153408.log
-Installing CA into /var/lib/pki/pki-tomcat.
-Storing deployment configuration into /etc/sysconfig/pki/tomcat/pki-tomcat/ca/deployment.cfg.
-/usr/lib/python2.7/site-packages/urllib3/connectionpool.py:769: InsecureRequestWarning: Unverified HTTPS request is being made. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.org/en/latest/security.html
-  InsecureRequestWarning)
-Notice: Trust flag u is set automatically if the private key is present.
+  Notice: Trust flag u is set automatically if the private key is present.
 Created symlink from /etc/systemd/system/multi-user.target.wants/pki-tomcatd.target to /usr/lib/systemd/system/pki-tomcatd.target.
 
     ==========================================================================
@@ -799,6 +584,14 @@ Created symlink from /etc/systemd/system/multi-user.target.wants/pki-tomcatd.tar
 
 Note the cadmin password then `reboot`.
 
+***
+*Note*
+
+The insecure request warning "Unverified HTTPS request is being made. Adding certificate verification is strongly advised. See https://urllib3.readthedocs.org/en/latest/security.html
+
+Appears to be generated from python and be safely ignored for it does not prevent or break the installation.
+
+***
 
 ##Next
 Next article in the series is X.
