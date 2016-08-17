@@ -1,4 +1,4 @@
-#[DRAFT]Root Certificate Authority (PKI) with CentOS 7.2 Minimal and Dogtag 10.2
+#[DRAFT]OSVDC: Root Certificate Authority (PKI) with Dogtag 10.2 on CentOS 7.2.1511 Minimal
 
 Published: DRAFT
 
