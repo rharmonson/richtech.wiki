@@ -94,10 +94,12 @@ Install cloud-init package
 [root@centos7 ~]# yum install cloud-init
 ```
 
-Flag as unconfigured and poweroff.
+Flag as unconfigured (and poweroff).
 ```
 [root@centos7 ~]# sys-unconfig
 ```
+
+Ready to create template!
 
 ##References
 
