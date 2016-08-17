@@ -536,7 +536,40 @@ Created symlink from /etc/systemd/system/multi-user.target.wants/dirsrv.target t
 Dogtag uses `pkispawn` for component setup where `-s` specifies the component to configure.
 
 ```
-[root@ca ~]# tmux new-session -s dogtag
+[root@ca ~]pkispawn -s CA
+
+IMPORTANT:
+
+    Interactive installation currently only exists for very basic deployments!
+
+    For example, deployments intent upon using advanced features such as:
+
+        * Cloning,
+        * Elliptic Curve Cryptography (ECC),
+        * External CA,
+        * Hardware Security Module (HSM),
+        * Subordinate CA,
+        * etc.,
+
+    must provide the necessary override parameters in a separate
+    configuration file.
+
+    Run 'man pkispawn' for details.
+
+Tomcat:
+  Instance [pki-tomcat]: 
+  HTTP port [8080]: 
+  Secure HTTP port [8443]: 
+  AJP port [8009]: 
+  Management port [8005]: 
+
+Administrator:
+  Username [caadmin]: 
+  Password: 
+  Verify password: 
+  Import certificate (Yes/No) [N]? 
+  Export certificate to [/root/.dogtag/pki-tomcat/ca_admin.cert]: 
+
 Directory Server:
   Hostname [ca.rhlab.net]:
   Use a secure LDAPS connection (Yes/No/Quit) [N]?
