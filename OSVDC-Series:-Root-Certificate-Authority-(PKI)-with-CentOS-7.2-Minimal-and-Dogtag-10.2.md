@@ -24,13 +24,13 @@ The solution components are:
 389 is a dependency for Dogtag CA. 
 
 ##Name Resolution
-DNS in my environment will be FreeIPA, but the Dogtag CA is a dependency to build FreeIPA. As such, configure the host with a static IP address and update `/etc/hosts` to meet the requirement for name resolution of the 389-ds-base directory service. Using host name frca.rhlab.net and IP address 192.168.122.61/24 results with:
+DNS in my environment will be FreeIPA, but the Dogtag CA is a dependency to build FreeIPA. As such, configure the host with a static IP address and update `/etc/hosts` to meet the requirement for name resolution of the 389-ds-base directory service. Using host name ca.rhlab.net and IP address 192.168.122.61/24 results with:
 
 ```
-[root@frca ~]# cat /etc/hosts
+[root@ca ~]# cat /etc/hosts
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
 ::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
-192.168.122.61 ca.rhlab.net frca
+192.168.122.61 ca.rhlab.net ca
 ```
 
 ##Entropy (optional)
