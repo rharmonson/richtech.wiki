@@ -356,7 +356,7 @@ Is this ok [y/d/N]:
 
 *Dogtag Server Theme (optional)*
 
-As a Root CA, I would not advise using the Dogtag web CA / KRA portals due increasing the number of accessible ports, but if you want to use them, install the missing themes package. Unfortunately, they do not reside in the CentOS repository. An oversight or some well intentioned person resulted with them being absent, so use the closest Fedora package or roll your own from source. Remember to permit 8443/tcp using iptables and install the cadmin certificate in the browser certificate store/keyring to authenticate for privileged tasks.
+As a Root CA, I would not advise using the Dogtag web portal due increasing the number of accessible ports, but if you want to use them, install the missing themes package. Unfortunately, they do not reside in the CentOS repository. An oversight or some well intentioned person resulted with them being absent, so use the closest Fedora package or roll your own from source. Remember to permit 8443/tcp using iptables and install the cadmin certificate in the browser certificate store/keyring to authenticate for privileged tasks.
 
 ```
 yum install https://archives.fedoraproject.org/pub/fedora/linux/releases/23/Everything/x86_64/os/Packages/d/dogtag-pki-server-theme-10.2.6-1.fc23.noarch.rpm
