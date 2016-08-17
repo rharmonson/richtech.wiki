@@ -1,4 +1,4 @@
-#[DRAFT]OSVDC: Public Key Infrastructure with a Dogtag 10.2 Root CA on CentOS 7.2.1511 Minimal
+#[DRAFT]OSVDC: PKI with Dogtag 10.2 on CentOS 7.2.1511 Minimal
 
 Published: DRAFT
 
