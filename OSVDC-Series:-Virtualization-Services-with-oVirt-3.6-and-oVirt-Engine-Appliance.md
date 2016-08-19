@@ -702,9 +702,9 @@ ovirt-aaa-jdbc-tool user password-reset admin --password-valid-to="2025-08-15 10
 
 1. SSH to Compute node and execute `hosted-engine -–set-maintenance -–mode=global`
 1. SSH to oVirt Hosted Engine
-1. Execute `service ovirt-engine stop`
+1. Execute `systemctl stop ovirt-engine`
 1. Execute `engine-backup –mode=backup -–file=backup2016Aug14 -–log=backup2016Aug14.log`
-1. Execute `service ovirt-engine start`
+1. Execute `systemctl start ovirt-engine`
 1. Return to the Compute node and execute `hosted-engine –set-maintenance –mode=none`
 1. SCP resulting files to a safe location
 
