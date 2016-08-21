@@ -2,7 +2,7 @@
 
 Revised: August 15, 2016
 
-The purpose of this article is to describe the process to create a CentOS 7 1511 Minimal oVirt template for cloning for use with cloud-init.
+The purpose of this article is to describe the process to create a CentOS 7 1511 Minimal oVirt virtual machine for cloning to a template.
 
 Complete you base installation and configuration before moving completing the tasks described in this article. My base installation guide for CentOS 7 1511 can be found here:
 
@@ -17,7 +17,8 @@ Complete you base installation and configuration before moving completing the ta
 1. Edit ifcfg-eth0 to remove unnecessary value including HWADD
 1. Delete logs
 1. Install ovirt-guest-agent-common
-1. Install cloud-init
+1. Complete any additional desired configurations or installations.
+1. (Install cloud-init; optional)
 1. Power off (sys-unconfig)
 1. Convert virtual machine to template
 1. Deploy virtual machine using template
@@ -89,7 +90,11 @@ Install oVirt repository, install ovirt agent, and enable it.
 [root@centos7 ~]# systemctl enable ovirt-guest-agent
 ```
 
-Install cloud-init package
+
+
+Cloud Init (OPTIONAL)
+Install cloud-init package if desired. I experimented with cloud-init and was dissatisfied with the result, especially with Fedora 24, and ripped it from my builds. I will revisit at a later date.
+
 ```
 [root@centos7 ~]# yum install cloud-init
 ```
