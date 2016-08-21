@@ -14,7 +14,7 @@ Complete you base installation and configuration before moving completing the ta
 1. Clear machine-id; deletion is problematic next boot
 1. Delete SSH host keys
 1. Replace ifcfg-eth0 PREFIX with NETMASK
-1. Edit ifcfg-eth0 to remove unnecessary value including HWADD
+1. Edit ifcfg-eth0 to remove unnecessary values including HWADD
 1. Delete logs
 1. Install ovirt-guest-agent-common
 1. Complete any additional desired configurations or installations.
@@ -60,7 +60,14 @@ Complete you base installation and configuration before moving completing the ta
 
 ###Network Interface
 
-Remove the `HWADDR=` line from `/etc/sysconfig/network-scripts/ifcfg-eth0`. In addition, I remove all items except, TYPE, BOOTPROTO, DEFROUTE, DEVICE, ONBOOT, IPADDR, NETMASK, and GATEWAY. Note that oVirt using cloud-init does not support PREFIX so update the ifcfg to use the equivalent NETMASK.
+Remove the `HWADDR=` line from `/etc/sysconfig/network-scripts/ifcfg-eth0`. Note that oVirt using cloud-init does not support PREFIX so update the ifcfg to use the equivalent NETMASK. If using static, I remove all items except, TYPE, BOOTPROTO, DEVICE, ONBOOT, IPADDR, NETMASK, and GATEWAY. Altenatively, use DHCP which result with:
+
+```
+TYPE=Ethernet
+DEVICE=eth0
+ONBOOT=yes
+BOOTPROTO=dhcp
+```
 
 ###Clear logs
 
