@@ -25,7 +25,7 @@ Complete you base installation and configuration before moving completing the ta
 
 ##Execute
 
-Update the hostname to something generic (optional)
+###Update the hostname to something generic (optional)
 
 ```
 [root@centos7 ~]# hostnamectl set-hostname localhost.localdomain
@@ -42,13 +42,13 @@ Update the hostname to something generic (optional)
       Architecture: x86-64
 ```
 
-Clear the machine-id.
+###Clear the machine-id.
 
 ```
 [root@centos7 ~]# > /etc/machine-id
 ```
 
-Clear host SSH keys and /root/.
+###Clear host SSH keys and /root/.
 
 ```
 [root@centos7 ~]# rm -f /etc/ssh/ssh_host_*
@@ -58,11 +58,11 @@ Clear host SSH keys and /root/.
 [root@centos7 ~]# unset HISTFILE
 ```
 
-Network Interface
+###Network Interface
 
 Remove the `HWADDR=` line from `/etc/sysconfig/network-scripts/ifcfg-eth0`. In addition, I remove all items except, TYPE, BOOTPROTO, DEFROUTE, DEVICE, ONBOOT, IPADDR, NETMASK, and GATEWAY. Note that oVirt using cloud-init does not support PREFIX so update the ifcfg to use the equivalent NETMASK.
 
-Clear logs
+###Clear logs
 
 ```
 rm -f /var/log/boot.log
@@ -83,7 +83,7 @@ rm -f /var/log/ovirt-guest-agent/ovirt-guest-agent.log
 rm -f /var/log/tuned/tuned.log
 ```
 
-Install oVirt repository, install ovirt agent, and enable it.
+###Install oVirt repository, install ovirt agent, and enable it.
 ```
 [root@centos7 ~]# yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm
 [root@centos7 ~]# yum install ovirt-guest-agent-common
@@ -92,14 +92,14 @@ Install oVirt repository, install ovirt agent, and enable it.
 
 
 
-Cloud Init (OPTIONAL)
+###Cloud Init (OPTIONAL)
 Install cloud-init package if desired. I experimented with cloud-init and was dissatisfied with the result, especially with Fedora 24, and ripped it from my builds. I will revisit at a later date.
 
 ```
 [root@centos7 ~]# yum install cloud-init
 ```
 
-Flag as unconfigured (and poweroff).
+###Flag as unconfigured (and poweroff).
 ```
 [root@centos7 ~]# sys-unconfig
 ```
