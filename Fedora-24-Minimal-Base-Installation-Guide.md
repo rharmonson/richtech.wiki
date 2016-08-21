@@ -6,7 +6,8 @@ I use the same process for Fedora 24 as CentOS 7.2.1511 with a few exceptions.
 * Do not setup the EPEL nor oVirt repositories
 * After the removal of firewalld, enable network service using `systemctl enable network`
 
-*Fedora & Predictable Network Names*
+**Fedora & Predictable Network Names**
+
 During installation, select <tab> and append kernel parameters net.ifnames and biosdevname.
 
 ```
