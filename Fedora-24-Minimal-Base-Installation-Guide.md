@@ -9,7 +9,7 @@ https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-In
 **Modifications**
 
 * Disable 'predictable network names' *feature* following the instructions below.
-* Do not setup the EPEL nor oVirt repositories, for packages exist in Fedora repository
+* Do not setup the EPEL nor oVirt repositories for the packages exist in Fedora repository
 * After the removal of firewalld, enable network service using `systemctl enable network`
 
 **Fedora & Predictable Network Names**
