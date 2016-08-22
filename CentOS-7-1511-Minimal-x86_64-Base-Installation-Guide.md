@@ -271,6 +271,13 @@ Reference
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/ch-Network_Interfaces.html#s1-networkscripts-files
 ```
 
+###NOZEROCONF
+
+Add the following line to /etc/sysconfig/network to prevent zero configuration networking, i.e. 169.254.0.0/16. Ick!
+```
+NOZEROCONF=yes
+```
+
 ###Name Resolution
 
 Network Manager may have updated resolv.conf to reflect ifcfg's DNS1, DNS2, and DOMAIN settings. If not, `vi /etc/resolv.conf` and update appropriately. Mine is given below.
