@@ -2,8 +2,8 @@
 
 I use the same process for Fedora 24 as CentOS 7.2.1511 with a few exceptions.
 
-* Disable 'predictable network names' *feature*. See instruction below.
-* Do not setup the EPEL nor oVirt repositories
+* Disable 'predictable network names' *feature* following the instructions below.
+* Do not setup the EPEL nor oVirt repositories, for packages exist in Fedora repository
 * After the removal of firewalld, enable network service using `systemctl enable network`
 
 **Fedora & Predictable Network Names**
