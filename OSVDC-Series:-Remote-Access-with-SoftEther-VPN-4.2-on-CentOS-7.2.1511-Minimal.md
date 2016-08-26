@@ -236,14 +236,13 @@ make[1]: Leaving directory `/usr/local/vpnserver'
 ```
 
 ##Start SoftEther
-Verify operations before continuing by starting SoftEther from command-line. Did it work? If not review and research.
+Verify vpnserver operations before continuing by starting SoftEther from command-line.
 ```
 # cd /usr/local/vpnserver
 # ./vpnserver start
 ```
 
-Use ctrl-c to close vpnserver.
-
+To close the vpnserver, execute `./vpnserver close`.
 
 ##Permissions
 
