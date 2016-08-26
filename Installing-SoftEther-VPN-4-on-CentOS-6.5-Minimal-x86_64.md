@@ -1,5 +1,15 @@
 # Installing SoftEther VPN 4 on CentOS 6.5 Minimal x86_64
 
+***
+
+**Updated Guide**
+
+A updated guide can be found at the URL below for CentOS 7.2.1511 and SoftEther 4.
+
+https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Remote-Access-with-SoftEther-VPN-4.2-on-CentOS-7.2.1511-Minimal
+
+***
+
 >The purpose of SoftEther Project is to distribute SoftEther VPN, to conduct development of SoftEther VPN continuously, to promote academic researches around SoftEther VPN, and to support users of SoftEther VPN on the forum. The project is at University of Tsukuba, Japan, and constituted by student-members of the University.
 
 >The current version of SoftEther VPN was Daiyuu Nobori's personal research work for obtaining Master Degree at University of Tsukuba. After the initial development has been completed he decided to release the work as freeware at this softether.org web site on March 8, 2013.
