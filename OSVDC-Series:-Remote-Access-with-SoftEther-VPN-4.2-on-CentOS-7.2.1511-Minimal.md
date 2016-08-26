@@ -313,7 +313,7 @@ https://www.softether.org/4-docs/2-howto/1.VPN_for_On-premise/2.Remote_Access_VP
 
 ***
 
-*Note: oVirt & Promiscuous Mode*
+*oVirt & Promiscuous Mode*
 
 The SoftEther project page calls out that running the SoftEther host's network interface in promiscuous mode will improve performance. I have not validated the statement. If using oVirt, you have a bit of work to permit a oVirt guest to use promiscuous mode.
 
