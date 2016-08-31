@@ -14,9 +14,9 @@ vmlinuz .. net.ifnames=0 biosdevname=0
 
 **SSH & Keys**
 
-Use `ssh-keygen` to generate rsa (default) key pair in ~/.ssh for userX.
+1. Use `ssh-keygen` to generate rsa (default) key pair in ~/.ssh for userX.
 
-Use `ssh-copy-id userX@hostname` to copy userX public (default) key to the host's ~/.ssh/authorized_keys for userX.
+1. Use `ssh-copy-id userX@hostname` to copy userX public (default) key to the host's ~/.ssh/authorized_keys for userX. Note: completing this step prior to disabling SSH password simplifies the process.
 
-Use `ssh-keyscan hostname` to retrieve pubic keys of a host to ~/.ssh/known_hosts
+1. Use `ssh-keyscan hostname` to retrieve pubic keys of a host to ~/.ssh/known_hosts
 
