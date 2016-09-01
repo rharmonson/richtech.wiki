@@ -322,14 +322,16 @@ The Windows client works very well and requires little configuration outside of 
 1. `make` from source
 1. Set permissions as appropriate
 1. Move directory vpnclient to /usr/local/vpnclient
+1. Execute /usr/local/vpnclient/vpnclient start
 1. Execute /usr/local/vpnclient/vpncmd
 1. Connect to local host, 127.0.0.1
 1. Agree to the license agreement
 1. `NicCreate` to create SoftEther VPN interface
 1. `AccountCreate` to define the connection settings
 1. `AccountStartupSet` set the default account to connect on start of vpnclient
+1. `exit`
 
-###Connection Process
+###Connect
 
 1. Start SoftEther client using `/usr/local/vpnclient/vpnclient start`
 1. Create static route to SoftEther VPN server via the default gateway interface
@@ -359,7 +361,7 @@ sleep .5
 ip route add default via 192.168.200.254 dev vpn_sev0
 ```
 
-##Disconnection Process
+###Disconnect
 
 To disconnect, stop vpnclient which breaks and removed the configured gateway then re-establish the original default route. It a bit untidy, but it works. A system reboot will restore the route as well.
 
@@ -369,6 +371,12 @@ To disconnect, stop vpnclient which breaks and removed the configured gateway th
 sleep .5
 ip route add default via 192.168.50.254 dev enp1s0
 ```
+
+###DNS
+
+The simplest method is to update /etc/resolv.conf to use the desired DNS and restore the original settings when done. Another option is to use `dnsmasq` but on Fedora 24, you first need to tell *evil* NetworkManager in /etc/NetworkManager/NetworkManger.conf in its "main" stanza dns=none (from memory so .. check). Using dnsmasq permits creating forwarders to google and conditional forwarders for your lab at home. Heck, you cold even configure a static DHCP IP address for your vpn_sev0 interface. dnsmasq is darn nifty.
+
+If using dnsmasq, tell NetworkManger to leave it alone as described above, update resolv.conf to use 127.0.0.1, `systemctl enable dnsmasq`.
 
 ##oVirt & Promiscuous Mode
 
