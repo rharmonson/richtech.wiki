@@ -313,9 +313,9 @@ https://www.softether.org/4-docs/2-howto/1.VPN_for_On-premise/2.Remote_Access_VP
 
 ##SoftEther Client
 
-The Windows client works very well and requires little configuration outside of providing the correct host name or IP address, port, and credentials. It's interface, route, and DNS setup is painless. **However**, the Linux client is not seamless and SoftEther VPN Project provides not instruction or guidance whatsoever.
+The Windows client works very well and requires little configuration outside of providing the correct host name or IP address, port, and credentials. It's interface, route, and DNS setup is painless. **However**, the Linux client is not seamless and SoftEther VPN Project provides no instruction or guidance whatsoever.
 
-What follows are my notes. The intent is to revise them on my next Linux client installation.
+What follows are my notes. They are useful to understand the basic process, but my intent is to create a script to automate the process and provide a cleaner result. If your intent is to use SoftEther VPN as a point-point solution, a systemd script like https://github.com/SoftEtherVPN/SoftEtherVPN/pull/180/commits/525348b6d168ced42d8e723033bd2084f6a1eea6 would be ideal. Check back for updates.
 
 ###Build & Setup
 
