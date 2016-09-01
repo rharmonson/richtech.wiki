@@ -311,6 +311,65 @@ I would advise looking at Remote Access to LAN for most folks.
 https://www.softether.org/4-docs/2-howto/1.VPN_for_On-premise/2.Remote_Access_VPN_to_LAN
 ```
 
+##SoftEther Client
+
+The Windows client works very well and requires little configuration outside of providing the correct host name or IP address, port, and credentials. However, the Linux client is quite a bit more challenging. What follows are my notes. The intent is to revise on my next Linux client installation.
+
+###Build & Setup
+
+1. Download
+1. Unarchive using `tar xzvf`s
+1. `make` from source
+1. Set permissions as appropriate
+1. Move directory vpnclient to /usr/local/vpnclient
+1. Execute /usr/local/vpnclient/vpncmd
+1. Connect to local host, 127.0.0.1
+1. Agree to the license agreement
+1. `NicCreate` to create SoftEther VPN interface
+1. `AccountCreate` to define the connection settings
+1. `AccountStartupSet` set the default account to connect on start of vpnclient
+
+###Connection Process
+
+1. Start SoftEther client using `/usr/local/vpnclient/vpnclient start`
+1. Create static route to SoftEther VPN server via the default gateway interface
+1. Delete the default route
+1. Assign an IP address to the vpnclient NIC within the same subnet of the 
+1. Create a new default route to SoftEther VPN Server interface's gateway
+
+In the example below, the IP addresses represent:
+
+"enp1s0" = workstation physical interface
+"vpn_sev0" = vpnclient interface
+"x.x.x.x" = vpnserver Internet IP address to DNAT (firewall)
+"192.168.10.254" = workstation normal default gateway interface
+"192.168.200.3" = vpnclient interface IP address
+"192.168.200.254" = vpnserver interface IP address and (local/bridge) gateway
+
+```
+#!/bin/bash
+/usr/local/vpnclient/vpnclient start
+sleep .5
+ip route add x.x.x.x via 192.168.10.254 dev enp1s0 proto static
+sleep .5
+ip route del default
+sleep .5
+ifconfig vpn_sev0 192.168.200.3 netmask 255.255.255.0
+sleep .5
+ip route add default via 192.168.200.254 dev vpn_sev0
+```
+
+##Disconnection Process
+
+To disconnect, stop vpnclient which breaks and removed the configured gateway then re-establish the original default route. It a bit untidy, but it works. A system reboot will restore the route as well.
+
+```
+#!/bin/bash
+/usr/local/vpnclient/vpnclient stop
+sleep .5
+ip route add default via 192.168.50.254 dev enp1s0
+```
+
 ##oVirt & Promiscuous Mode
 
 The SoftEther project page calls out that running the SoftEther host's network interface in promiscuous mode will improve performance. I have not validated the statement. If using oVirt, you have a bit of work to permit a oVirt guest to use promiscuous mode.
