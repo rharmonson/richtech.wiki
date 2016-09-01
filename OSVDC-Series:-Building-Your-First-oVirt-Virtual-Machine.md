@@ -181,4 +181,4 @@ I need a break, but I will return to this in the next week or so.
 At this point, I would advise building one or two DNS hosts that can resolve Compute and Storage hosts and the oVirt Manager. It will simplify management of the cluster and services provided by your future virtual machines. Once built, I would continue to use /etc/hosts for resolving cluster hosts and the appliance, but update our use of 8.8.8.8 to the new DNS virtual machine's IP address.
 
 ##Next
-Next article in the series is [oVirt Hosted Engine Backup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-Hosted-Engine-Backup). 
+Next article in the series is [oVirt 3.6 Cluster Upgrade](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-3.6-Cluster-Upgrade). 
