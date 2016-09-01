@@ -376,7 +376,7 @@ ip route add default via 192.168.50.254 dev enp1s0
 
 ###DNS
 
-The simplest method is to update /etc/resolv.conf to use the desired DNS and restore the original settings when done. Another option is to use `dnsmasq` but on Fedora 24, you first need to tell *evil* NetworkManager in /etc/NetworkManager/NetworkManger.conf in its "main" stanza dns=none (from memory so .. check). Using dnsmasq permits creating forwarders to google and conditional forwarders for your lab at home. Heck, you cold even configure a static DHCP IP address for your vpn_sev0 interface. dnsmasq is darn nifty.
+The simplest method is to update /etc/resolv.conf to use the desired DNS and restore the original settings when done. Another option is to use `dnsmasq` but on Fedora 24, you first need to tell *evil* NetworkManager in /etc/NetworkManager/NetworkManger.conf in its "main" stanza dns=none (from memory so .. check). Using dnsmasq permits creating forwarders to google and conditional forwarders for your lab at home. Heck, you could even configure a static DHCP IP address for your vpn_sev0 interface. dnsmasq is darn nifty.
 
 If using dnsmasq, tell NetworkManger to leave it alone as described above, update resolv.conf to use 127.0.0.1, `systemctl enable dnsmasq`.
 
