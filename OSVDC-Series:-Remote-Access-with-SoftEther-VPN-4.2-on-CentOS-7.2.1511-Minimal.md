@@ -333,45 +333,65 @@ What follows are my notes. They are useful to understand the basic process, but 
 1. `AccountStartupSet` set the default account to connect on start of vpnclient
 1. `exit`
 
-###Connect
+###Client Connection
+
+To connect, the process is as follows:
 
 1. Start SoftEther client using `/usr/local/vpnclient/vpnclient start`
 1. Create static route to SoftEther VPN server via the default gateway interface
 1. Delete the default route
 1. Assign an IP address to the vpnclient NIC within the same subnet of the 
 1. Create a new default route to SoftEther VPN Server interface's gateway
+1. (Update resolv.conf for name resolution (optiona))
 
-In the example below:
+To disconnect, stop vpnclient which breaks and removes the configured SoftEther VPN client interface and VPN server gateway then re-establish the original routing tables (and reslolv.conf).
 
-* "enp1s0" = workstation physical interface
-* "vpn_sev0" = vpnclient interface
-* "x.x.x.x" = vpnserver Internet IP address to DNAT (firewall)
-* "192.168.10.254" = workstation normal default gateway interface
-* "192.168.200.3" = vpnclient interface IP address
-* "192.168.200.254" = vpnserver interface IP address and (local/bridge) gateway
-
-```
-#!/bin/bash
-/usr/local/vpnclient/vpnclient start
-sleep .5
-ip route add x.x.x.x via 192.168.10.254 dev enp1s0 proto static
-sleep .5
-ip route del default
-sleep .5
-ifconfig vpn_sev0 192.168.200.3 netmask 255.255.255.0
-sleep .5
-ip route add default via 192.168.200.254 dev vpn_sev0
-```
-
-###Disconnect
-
-To disconnect, stop vpnclient which breaks and removed the configured gateway then re-establish the original default route. It a bit untidy, but it works. A system reboot will restore the route as well.
+In the script below:
+* ip = vpnserver Internet IP address to DNAT (firewall)
+* nicdev = workstation physical interface
+* nicgw = workstation normal default gateway interface
+* sedev = vpnclient interface
+* seip = vpnclient interface IP address
+* semask = vpnclient interface subnet mask
+* segw = vpnserver interface IP address and (local/bridge) gateway
 
 ```
 #!/bin/bash
-/usr/local/vpnclient/vpnclient stop
-sleep .5
-ip route add default via 192.168.50.254 dev enp1s0
+
+host=rgh.softether.net
+ip=`dig +short $host`
+nicdev=enp1s0
+nicgw=192.168.50.254
+sedev=vpn_sev0
+seip=192.168.30.240
+semask=255.255.255.0
+segw=192.168.30.254
+
+
+if [[ $1 == "start" ]]; then
+    /usr/local/vpnclient/vpnclient start
+    sleep .5
+    ip route add $ip via $nicgw dev $nicdev proto static
+    sleep .5
+    ip route del default
+    sleep .5
+    ifconfig vpn_sev0 $seip netmask $semask
+    sleep .5
+    ip route add default via $segw dev $sedev
+    ifconfig vpn_sev0
+    route -n
+elif [[ $1 == "stop" ]]; then
+    /usr/local/vpnclient/vpnclient stop
+    sleep .5
+    ip route add default via $nicgw dev $nicdev
+    sleep .5
+    ip route del $ip
+    sleep .5
+    ifconfig vpn_sev0
+    route -n
+else
+    echo "Use arguments start and stop!"
+fi
 ```
 
 ###DNS
