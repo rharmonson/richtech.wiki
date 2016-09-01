@@ -23,6 +23,7 @@ Revised: April 19, 2016; Added "Cluster Shutdown and Startup"
 1. [oVirt 3.6 Cluster Shutdown and Startup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-3.6-Cluster-Shutdown-and-Startup)
 1. [oVirt Storage and Network](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-Storage-and-Network)
 1. [Building Your First oVirt Virtual Machine](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Building-Your-First-oVirt-Virtual-Machine)
+1. [oVirt Hosted Engine Backup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-Hosted-Engine-Backup)
 1. [oVirt 3.6 Cluster Upgrade](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-3.6-Cluster-Upgrade)
 
 ## Purpose
