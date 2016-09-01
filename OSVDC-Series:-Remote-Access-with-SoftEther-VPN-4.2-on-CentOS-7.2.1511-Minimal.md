@@ -313,7 +313,9 @@ https://www.softether.org/4-docs/2-howto/1.VPN_for_On-premise/2.Remote_Access_VP
 
 ##SoftEther Client
 
-The Windows client works very well and requires little configuration outside of providing the correct host name or IP address, port, and credentials. However, the Linux client is quite a bit more challenging. What follows are my notes. The intent is to revise on my next Linux client installation.
+The Windows client works very well and requires little configuration outside of providing the correct host name or IP address, port, and credentials. It's interface, route, and DNS setup is painless. **However**, the Linux client is not seamless and SoftEther VPN Project provides not instruction or guidance whatsoever.
+
+What follows are my notes. The intent is to revise them on my next Linux client installation.
 
 ###Build & Setup
 
@@ -341,12 +343,12 @@ The Windows client works very well and requires little configuration outside of 
 
 In the example below, the IP addresses represent:
 
-"enp1s0" = workstation physical interface
-"vpn_sev0" = vpnclient interface
-"x.x.x.x" = vpnserver Internet IP address to DNAT (firewall)
-"192.168.10.254" = workstation normal default gateway interface
-"192.168.200.3" = vpnclient interface IP address
-"192.168.200.254" = vpnserver interface IP address and (local/bridge) gateway
+* "enp1s0" = workstation physical interface
+* "vpn_sev0" = vpnclient interface
+* "x.x.x.x" = vpnserver Internet IP address to DNAT (firewall)
+* "192.168.10.254" = workstation normal default gateway interface
+* "192.168.200.3" = vpnclient interface IP address
+* "192.168.200.254" = vpnserver interface IP address and (local/bridge) gateway
 
 ```
 #!/bin/bash
