@@ -341,7 +341,7 @@ What follows are my notes. The intent is to revise them on my next Linux client 
 1. Assign an IP address to the vpnclient NIC within the same subnet of the 
 1. Create a new default route to SoftEther VPN Server interface's gateway
 
-In the example below, the IP addresses represent:
+In the example below:
 
 * "enp1s0" = workstation physical interface
 * "vpn_sev0" = vpnclient interface
