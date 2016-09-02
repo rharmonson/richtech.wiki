@@ -366,7 +366,7 @@ net.ipv6.conf.lo.disable_ipv6 = 1
 
 As with NetworkManager, I have found no compelling reason to use firewalld. It sits on top of iptables and adds unnecessary complexity.
 
-My preference is to remove firewalld and use iptables.
+My preference is to remove firewalld and use iptables directly.
 
 ###Remove firewalld
 
