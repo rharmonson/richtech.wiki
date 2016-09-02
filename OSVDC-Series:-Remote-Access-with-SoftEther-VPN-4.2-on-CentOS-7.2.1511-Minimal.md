@@ -342,7 +342,7 @@ To connect, the process is as follows:
 1. Delete the default route
 1. Assign an IP address to the vpnclient NIC within the same subnet of the 
 1. Create a new default route to SoftEther VPN Server interface's gateway
-1. (Update resolv.conf for name resolution (optiona))
+1. Update resolv.conf for name resolution (optional)
 
 To disconnect, stop vpnclient which breaks and removes the configured SoftEther VPN client interface and VPN server gateway then re-establish the original routing tables (and reslolv.conf).
 
@@ -354,6 +354,8 @@ In the script below:
 * seip = vpnclient interface IP address
 * semask = vpnclient interface subnet mask
 * segw = vpnserver interface IP address and (local/bridge) gateway
+* sesuf = vpnclient suffix search order
+* sedns = vpnclient DNS
 
 ```
 #!/bin/bash
@@ -366,7 +368,8 @@ sedev=vpn_sev0
 seip=192.168.1.240
 semask=255.255.255.0
 segw=192.168.1.254
-
+sesuf=suffix.dom
+sedns=192.168.2.11
 
 if [[ $1 == "start" ]]; then
     /usr/local/vpnclient/vpnclient start
@@ -378,8 +381,20 @@ if [[ $1 == "start" ]]; then
     ifconfig vpn_sev0 $seip netmask $semask
     sleep .5
     ip route add default via $segw dev $sedev
+    sleep .5
+    rm -f /etc/resolv.conf
+    sleep .5
+    echo "# Generated for SoftEther VPN Client" > /etc/resolv.conf
+    echo "search $dom" >> /etc/resolv.conf
+    echo "nameserver $dns" >> /etc/resolv.conf
+    echo "***** SoftEther VPN Client Interface *****"
     ifconfig vpn_sev0
+    echo " "
+    echo "***** Routes *****"
     route -n
+    echo " "
+    echo "***** resolv.conf *****"
+    cat /etc/resolv.conf
 elif [[ $1 == "stop" ]]; then
     /usr/local/vpnclient/vpnclient stop
     sleep .5
@@ -387,8 +402,15 @@ elif [[ $1 == "stop" ]]; then
     sleep .5
     ip route del $ip
     sleep .5
-    ifconfig vpn_sev0
+    rm -f /etc/resolv.conf
+    sleep .5
+    ln -s /var/run/NetworkManager/resolv.conf
+    echo "***** Routes *****"
     route -n
+    echo " "
+    echo "***** resolv.conf ****"
+    cat /etc/resolv.conf
+    echo " "
 else
     echo "Use arguments start and stop!"
 fi
