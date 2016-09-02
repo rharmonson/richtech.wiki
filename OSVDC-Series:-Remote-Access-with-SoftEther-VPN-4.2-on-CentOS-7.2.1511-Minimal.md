@@ -358,14 +358,14 @@ In the script below:
 ```
 #!/bin/bash
 
-host=rgh.softether.net
+host=myhost.mydomain.com
 ip=`dig +short $host`
 nicdev=enp1s0
-nicgw=192.168.50.254
+nicgw=192.168.2.254
 sedev=vpn_sev0
-seip=192.168.30.240
+seip=192.168.1.240
 semask=255.255.255.0
-segw=192.168.30.254
+segw=192.168.1.254
 
 
 if [[ $1 == "start" ]]; then
