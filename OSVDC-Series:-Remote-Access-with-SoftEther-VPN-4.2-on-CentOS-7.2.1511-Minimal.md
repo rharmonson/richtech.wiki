@@ -368,7 +368,7 @@ sedev=vpn_sev0
 seip=192.168.1.240
 semask=255.255.255.0
 segw=192.168.1.254
-sesuf=suffix.dom
+sedom=suffix.net
 sedns=192.168.2.11
 
 if [[ $1 == "start" ]]; then
@@ -385,8 +385,8 @@ if [[ $1 == "start" ]]; then
     rm -f /etc/resolv.conf
     sleep .5
     echo "# Generated for SoftEther VPN Client" > /etc/resolv.conf
-    echo "search $dom" >> /etc/resolv.conf
-    echo "nameserver $dns" >> /etc/resolv.conf
+    echo "search $sedom" >> /etc/resolv.conf
+    echo "nameserver $sedns" >> /etc/resolv.conf
     echo "***** SoftEther VPN Client Interface *****"
     ifconfig vpn_sev0
     echo " "
