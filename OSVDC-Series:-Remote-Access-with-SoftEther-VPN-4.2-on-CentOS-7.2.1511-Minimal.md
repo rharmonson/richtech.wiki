@@ -412,11 +412,13 @@ elif [[ $1 == "stop" ]]; then
     cat /etc/resolv.conf
     echo " "
 else
-    echo "Use arguments start and stop!"
+    echo "Please use ./vpn start or ./vpn stop!"
 fi
 ```
 
-###DNS
+In theory, DHCP could accomplish much of the configuration above. Right? That is the case using the Windows SoftEther VPN Client and dnsmasq on the Linux SoftEther VPN Server. My experience with DHCP, Fedora 24 Workstation, and the SoftEther VPN Client differed. I will experiment further with special attention to NetworkManager (PITA!).
+
+###DNS  <-- need to review
 
 The simplest method is to update /etc/resolv.conf to use the desired DNS and restore the original settings when done. Another option is to use `dnsmasq` but on Fedora 24, you first need to tell *evil* NetworkManager in /etc/NetworkManager/NetworkManger.conf in its "main" stanza dns=none (from memory so .. check). Using dnsmasq permits creating forwarders to google and conditional forwarders for your lab at home. Heck, you could even configure a static DHCP IP address for your vpn_sev0 interface. dnsmasq is darn nifty.
 
