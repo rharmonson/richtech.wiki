@@ -327,7 +327,7 @@ If using a local bridge, update your systemd script to include an address assign
 #/etc/systemd/system/vpnserver.service
 # chown root / chmod 644
 [Unit]
-Description=SoftEther VPN Server  
+Description=SoftEther VPN Server with TAP 
 After=network.target auditd.service  
 ConditionPathExists=!/usr/local/vpnserver/do_not_run
 
