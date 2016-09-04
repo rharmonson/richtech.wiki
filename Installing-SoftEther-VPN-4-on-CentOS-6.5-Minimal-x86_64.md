@@ -4,9 +4,9 @@
 
 **Updated Guide**
 
-A updated guide can be found at the URL below for CentOS 7.2.1511 and SoftEther 4.
+Please use the updated article / guide found at the URL below for CentOS 7.2.1511 and SoftEther 4.
 
-https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Remote-Access-with-SoftEther-VPN-4.2-on-CentOS-7.2.1511-Minimal
+https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Secure-Remote-Access-with-SoftEther-VPN-Server-and-Client-4.2
 
 ***
 
