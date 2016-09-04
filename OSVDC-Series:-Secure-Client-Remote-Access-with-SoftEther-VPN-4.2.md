@@ -1,0 +1,795 @@
+#OSVDC: Secure Client Remote Access with SoftEther VPN 4.2
+
+This article will provide instructions to implement SoftEther VPN Server and Client on CentOS 7.2.1511 and Fedora 24, respectively. SoftEther VPN is an open source VPN solution that can be used for client remote access VPN or branch offices site to site VPN. It supports most portable devices and operating systems as well as emulating several other VPN standards such as Cisco IPSEC and OpenVPN.
+
+This article's focus will be client remote access using SoftEther VPN's native protocol.
+
+##SoftEther VPN Server
+
+###CentOS 7.2.1511 Minimal x86_64
+Begin by completing a base operating system build to your preference or you can follow my guide found here:
+```
+https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide
+```
+
+###Install Requirements
+After the base OS install and configuration, install SoftEther VPN Server's build dependencies.
+
+**Requirements**
+
+* gcc software
+* binutils software
+* tar, gzip or other software for extracting package files
+* chkconfig system utility
+* cat, cp or other basic file operation utility
+* EUC-JP, UTF-8 or other code page table for use in a Japanese language environment
+* libc (glibc) library
+* zlib library
+* openssl library
+* readline library
+* ncurses library
+* pthread library
+
+Install the following packages:
+
+```
+# yum install gcc zlib-devel openssl-devel readline-devel ncurses-devel
+```
+
+Results
+```
+Dependencies Resolved
+
+================================================================================
+ Package                 Arch       Version                   Repository   Size
+================================================================================
+Installing:
+ gcc                     x86_64     4.8.5-4.el7               base         16 M
+ ncurses-devel           x86_64     5.9-13.20130511.el7       base        713 k
+ openssl-devel           x86_64     1:1.0.1e-51.el7_2.5       updates     1.2 M
+ readline-devel          x86_64     6.2-9.el7                 base        138 k
+ zlib-devel              x86_64     1.2.7-15.el7              base         50 k
+Installing for dependencies:
+ cpp                     x86_64     4.8.5-4.el7               base        5.9 M
+ glibc-devel             x86_64     2.17-106.el7_2.8          updates     1.0 M
+ glibc-headers           x86_64     2.17-106.el7_2.8          updates     663 k
+ kernel-headers          x86_64     3.10.0-327.28.2.el7       updates     3.2 M
+ keyutils-libs-devel     x86_64     1.5.8-3.el7               base         37 k
+ krb5-devel              x86_64     1.13.2-12.el7_2           updates     649 k
+ libcom_err-devel        x86_64     1.42.9-7.el7              base         30 k
+ libmpc                  x86_64     1.0.1-3.el7               base         51 k
+ libselinux-devel        x86_64     2.2.2-6.el7               base        174 k
+ libsepol-devel          x86_64     2.1.9-3.el7               base         71 k
+ libverto-devel          x86_64     0.2.5-4.el7               base         12 k
+ mpfr                    x86_64     3.1.1-4.el7               base        203 k
+ pcre-devel              x86_64     8.32-15.el7_2.1           updates     479 k
+
+Transaction Summary
+================================================================================
+Install  5 Packages (+13 Dependent packages)
+
+Total download size: 31 M
+Installed size: 67 M
+Is this ok [y/d/N]:
+```
+
+###SELinux
+
+Prior to installation and testing, I updated `/etc/selinux/config` from `enforcing` to `permissive`. After testing, I set back to `enforcing`. No problem so far. *knock-on-wood*. It may have been an unnecessary step.
+
+###Firewall
+
+If you followed my CentOS 7 1511 Minimal guide, firewalld was ripped out and the iptables-services package was installed. If not, revise the script below as necessary. The primary change to my default iptables filter is the addition of `iptables -I INPUT -p tcp --dport 443 -j ACCEPT`. This assumes you will be using the SoftEther VPN client on port 443. After installation and testing, creating an alternative port is painless but I have added an optional policy for 9443 in preparation of the final solution.
+
+Create file, `vi softether.fw`
+
+```
+#!/bin/bash
+# Set default chain policies
+iptables -P INPUT DROP
+iptables -P FORWARD DROP
+iptables -P OUTPUT ACCEPT
+
+# Accept on localhost
+iptables -A INPUT -i lo -j ACCEPT
+iptables -A OUTPUT -o lo -j ACCEPT
+
+# Allow established sessions to receive traffic
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+#Permit ICMP Echo (OPTIONAL)
+iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
+
+# Accept incoming SSH
+iptables -I INPUT -p tcp --dport 22 -j ACCEPT
+
+# Accept incoming HTTPS for SoftEther (default)
+iptables -I INPUT -p tcp --dport 443 -j ACCEPT
+
+# Accept incoming HTTPS for SoftEther (optional)
+iptables -I INPUT -p tcp --dport 9443 -j ACCEPT
+
+# Save Changes
+service iptables save
+
+# Service
+systemctl restart iptables
+systemctl status iptables
+```
+
+Set the file to executable using `chmod +x softether.fw` then execute `./softether.fw`. Review the change using `iptables -L -n -v`.
+
+###Install SoftEther VPN Servr
+
+**Download**
+
+Using a browser, go to `http://www.softether-download.com/files/softether/` and locate the version of the product to install. Copy or type the link location as follows to download using curl.
+
+```
+# curl -O http://www.softether-download.com/files/softether/v4.20-9608-rtm-2016.04.17-tree/Linux/SoftEther_VPN_Server/64bit_-_Intel_x64_or_AMD64/softether-vpnserver-v4.20-9608-rtm-2016.04.17-linux-x64-64bit.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 6117k  100 6117k    0     0   451k      0  0:00:13  0:00:13 --:--:--  726k
+```
+
+**Unpack**
+
+Unpack the archive using tar.
+
+```
+[root@sevpn ~]# tar xzvf softether-vpnserver-v4.20-9608-rtm-2016.04.17-linux-x64-64bit.tar.gz -C /usr/local/
+vpnserver/
+vpnserver/Makefile
+vpnserver/.install.sh
+vpnserver/ReadMeFirst_License.txt
+vpnserver/Authors.txt
+vpnserver/ReadMeFirst_Important_Notices_ja.txt
+vpnserver/ReadMeFirst_Important_Notices_en.txt
+vpnserver/ReadMeFirst_Important_Notices_cn.txt
+vpnserver/code/
+vpnserver/code/vpnserver.a
+vpnserver/code/vpncmd.a
+vpnserver/lib/
+vpnserver/lib/libcharset.a
+vpnserver/lib/libcrypto.a
+vpnserver/lib/libedit.a
+vpnserver/lib/libiconv.a
+vpnserver/lib/libintelaes.a
+vpnserver/lib/libncurses.a
+vpnserver/lib/libssl.a
+vpnserver/lib/libz.a
+vpnserver/lib/License.txt
+vpnserver/hamcore.se2
+```
+
+**Compile**
+
+Time to compile or make SoftEther. 
+```
+# cd /usr/local/vpnserver
+# make
+```
+
+Results
+
+```
+make[1]: Entering directory `/usr/local/vpnserver'
+Preparing SoftEther VPN Server...
+ranlib lib/libcharset.a
+ranlib lib/libcrypto.a
+ranlib lib/libedit.a
+ranlib lib/libiconv.a
+ranlib lib/libintelaes.a
+ranlib lib/libncurses.a
+ranlib lib/libssl.a
+ranlib lib/libz.a
+ranlib code/vpnserver.a
+gcc code/vpnserver.a -O2 -fsigned-char -pthread -m64 -lm -ldl -lrt -lpthread -L./ lib/libssl.a lib/libcrypto.a lib/libiconv.a lib/libcharset.a lib/libedit.a lib/libncurses.a lib/libz.a lib/libintelaes.a -o vpnserver
+ranlib code/vpncmd.a
+gcc code/vpncmd.a -O2 -fsigned-char -pthread -m64 -lm -ldl -lrt -lpthread -L./ lib/libssl.a lib/libcrypto.a lib/libiconv.a lib/libcharset.a lib/libedit.a lib/libncurses.a lib/libz.a lib/libintelaes.a -o vpncmd
+./vpncmd /tool /cmd:Check
+vpncmd command - SoftEther VPN Command Line Management Utility
+SoftEther VPN Command Line Management Utility (vpncmd command)
+Version 4.20 Build 9608   (English)
+Compiled 2016/04/17 21:59:35 by yagi at pc30
+Copyright (c) SoftEther VPN Project. All Rights Reserved.
+
+VPN Tools has been launched. By inputting HELP, you can view a list of the commands that can be used.
+
+VPN Tools>Check
+Check command - Check whether SoftEther VPN Operation is Possible
+---------------------------------------------------
+SoftEther VPN Operation Environment Check Tool
+
+Copyright (c) SoftEther VPN Project.
+All Rights Reserved.
+
+If this operation environment check tool is run on a system and that system passes, it is most likely that SoftEther VPN software can operate on that system. This check may take a while. Please wait...
+
+Checking 'Kernel System'...
+              Pass
+Checking 'Memory Operation System'...
+              Pass
+Checking 'ANSI / Unicode string processing system'...
+              Pass
+Checking 'File system'...
+              Pass
+Checking 'Thread processing system'...
+              Pass
+Checking 'Network system'...
+              Pass
+
+All checks passed. It is most likely that SoftEther VPN Server / Bridge can operate normally on this system.
+
+The command completed successfully.
+
+
+--------------------------------------------------------------------
+The preparation of SoftEther VPN Server is completed !
+
+
+*** How to switch the display language of the SoftEther VPN Server Service ***
+SoftEther VPN Server supports the following languages:
+  - Japanese
+  - English
+  - Simplified Chinese
+
+You can choose your prefered language of SoftEther VPN Server at any time.
+To switch the current language, open and edit the 'lang.config' file.
+
+
+*** How to start the SoftEther VPN Server Service ***
+
+Please execute './vpnserver start' to run the SoftEther VPN Server Background Service.
+And please execute './vpncmd' to run the SoftEther VPN Command-Line Utility to configure SoftEther VPN Server.
+Of course, you can use the VPN Server Manager GUI Application for Windows on the other Windows PC in order to configure the SoftEther VPN Server remotely.
+--------------------------------------------------------------------
+
+make[1]: Leaving directory `/usr/local/vpnserver'
+```
+
+###Start SoftEther
+Verify vpnserver operations before continuing by starting SoftEther from command-line.
+```
+# cd /usr/local/vpnserver
+# ./vpnserver start
+```
+
+To close the vpnserver, execute `./vpnserver close`.
+
+###Permissions
+
+Update file permissions to something a bit more sane.
+
+```
+[root@sevpn ~]
+# chown -R root:root /usr/local/vpnserver  
+# cd /usr/local/vpnserver/  
+# chmod -R 600 *  
+# chmod 700 vpncmd  
+# chmod 700 vpnserver 
+```
+
+###Create systemd Script
+
+Create a systemd script to auto-start/stop SoftEther. Kudos to hsaito!
+
+Reference: https://github.com/hsaito/SoftEtherVPN/blob/a9b9afc806a5df8598fd9acda2424d9c48ac8462/systemd/softether-vpnserver.service
+
+```
+# vi /etc/systemd/system/softether.service
+```
+
+```
+[Unit]
+Description=SoftEther VPN Server  
+After=network.target auditd.service  
+ConditionPathExists=!/usr/local/vpnserver/do_not_run
+
+[Service]
+Type=forking  
+EnvironmentFile=-/usr/local/vpnserver  
+ExecStart=/usr/local/vpnserver/vpnserver start  
+ExecStop=/usr/local/vpnserver/vpnserver stop  
+KillMode=process  
+Restart=on-failure
+
+# Hardening
+PrivateTmp=yes  
+ProtectHome=yes  
+ProtectSystem=full  
+ReadOnlyDirectories=/  
+ReadWriteDirectories=-/usr/local/vpnserver  
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_NET_BROADCAST CAP_NET_RAW CAP_SYS_NICE CAP_SYS_ADMIN CAP_SETUID
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Also, enable and start the service.
+
+```
+# systemctl enable vpnserver
+# systemctl start vpnserver
+```
+
+***THE SECTION BELOW NEEDS WORK***
+
+###Configure SoftEther
+Next step is to use vpncmd command-line or the SoftEther VPN Server Manager for Windows to configure SoftEther. There are some very good documents at softether.org web site. Using the URL below, determine your topography and configure.
+
+```
+https://www.softether.org/4-docs/2-howto
+```
+
+I would advise looking at Remote Access to LAN for most folks.
+```
+https://www.softether.org/4-docs/2-howto/1.VPN_for_On-premise/2.Remote_Access_VPN_to_LAN
+```
+
+##SoftEther VPN Client
+
+The Windows client works very well and requires little configuration outside of providing the correct host name or IP address, port, and credentials. It's interface, route, and DNS configuration is painless. **However**, the Linux client is not seamless and the SoftEther VPN Project provides no instruction or guidance whatsoever.
+
+###Use Case
+
+The use case is as follows:
+
+* Fedora 24 Workstation
+* Mobile user
+* User has SUDO privileges
+* VPN on demand versus always-on
+* No split-tunnel access
+* (DHCP - in progress)
+
+***
+
+**BUG**
+
+DHCP assignment from the SoftEther VPN Server to Linux clients is not working as expected. Windows clients work! This is not acceptable for an enterprise solution. I hope to have a fix, shortly. Please check back.
+
+***
+
+Prior to proceeding, complete a Fedora 24 Workstation installation. I successfully tested Gnome, KDE, and several other Spins.
+
+###Download Client
+
+Obtain the SoftEther VPN Client from http://www.softether-download.com/files/softether/
+using curl.
+
+```
+[john@wss ~]$ pwd
+/home/john
+[john@wss ~]$ mkdir temp
+[john@wss ~]$ cd temp
+[john@wss temp]$ curl -O http://www.softether-download.com/files/softether/v4.20-9608-rtm-2016.04.17-tree/Linux/SoftEther_VPN_Client/64bit_-_Intel_x64_or_AMD64/softether-vpnclient-v4.20-9608-rtm-2016.04.17-linux-x64-64bit.tar.gz
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 6116k  100 6116k    0     0   855k      0  0:00:07  0:00:07 --:--:-- 1248k
+[john@wss temp]$
+
+```
+
+###Unpack & Compile
+
+The compile requirements appear to be the same as the SoftEther VPN Server. With a default Fedora 24 Workstation installation, no additional packages were required to compile.
+
+Using `tar` unpack the file.
+
+```
+[john@wss temp]$ tar xzvf softether-vpnclient-v4.20-9608-rtm-2016.04.17-linux-x64-64bit.tar.gz
+vpnclient/
+vpnclient/Makefile
+vpnclient/.install.sh
+vpnclient/ReadMeFirst_License.txt
+vpnclient/Authors.txt
+vpnclient/ReadMeFirst_Important_Notices_ja.txt
+vpnclient/ReadMeFirst_Important_Notices_en.txt
+vpnclient/ReadMeFirst_Important_Notices_cn.txt
+vpnclient/code/
+vpnclient/code/vpnclient.a
+vpnclient/code/vpncmd.a
+vpnclient/lib/
+vpnclient/lib/libcharset.a
+vpnclient/lib/libcrypto.a
+vpnclient/lib/libedit.a
+vpnclient/lib/libiconv.a
+vpnclient/lib/libintelaes.a
+vpnclient/lib/libncurses.a
+vpnclient/lib/libssl.a
+vpnclient/lib/libz.a
+vpnclient/lib/License.txt
+vpnclient/hamcore.se2
+```
+
+`cd` into the vpnclient directory from the unpacked archive then compile using make.
+
+```
+[john@wss temp]$ cd vpnclient/
+[john@wss vpnclient]$ make
+--------------------------------------------------------------------
+
+SoftEther VPN Client (Ver 4.20, Build 9608, Intel x64 / AMD64) for Linux Install Utility
+Copyright (c) SoftEther Project at University of Tsukuba, Japan. All Rights Reserved.
+
+--------------------------------------------------------------------
+
+
+Do you want to read the License Agreement for this software ?
+
+ 1. Yes
+ 2. No
+
+Please choose one of above number: 1
+
+..skip
+
+Did you read and understand the License Agreement ?
+(If you couldn't read above text, Please read 'ReadMeFirst_License.txt'
+ file with any text editor.)
+
+ 1. Yes
+ 2. No
+
+Please choose one of above number:
+1
+
+
+Did you agree the License Agreement ?
+
+1. Agree
+2. Do Not Agree
+
+Please choose one of above number:
+1
+
+make[1]: Entering directory '/home/john/temp/vpnclient'
+Preparing SoftEther VPN Client...
+ranlib lib/libcharset.a
+ranlib lib/libcrypto.a
+ranlib lib/libedit.a
+ranlib lib/libiconv.a
+ranlib lib/libintelaes.a
+ranlib lib/libncurses.a
+ranlib lib/libssl.a
+ranlib lib/libz.a
+ranlib code/vpnclient.a
+gcc code/vpnclient.a -O2 -fsigned-char -pthread -m64 -lm -ldl -lrt -lpthread -L./ lib/libssl.a lib/libcrypto.a lib/libiconv.a lib/libcharset.a lib/libedit.a lib/libncurses.a lib/libz.a lib/libintelaes.a -o vpnclient
+ranlib code/vpncmd.a
+gcc code/vpncmd.a -O2 -fsigned-char -pthread -m64 -lm -ldl -lrt -lpthread -L./ lib/libssl.a lib/libcrypto.a lib/libiconv.a lib/libcharset.a lib/libedit.a lib/libncurses.a lib/libz.a lib/libintelaes.a -o vpncmd
+
+--------------------------------------------------------------------
+The preparation of SoftEther VPN Client is completed !
+
+
+*** How to switch the display language of the SoftEther VPN Client Service ***
+SoftEther VPN Client supports the following languages:
+  - Japanese
+  - English
+  - Simplified Chinese
+
+You can choose your preferred language of SoftEther VPN Client at any time.
+To switch the current language, open and edit the 'lang.config' file.
+
+
+*** How to start the SoftEther VPN Client Service ***
+
+Please execute './vpnclient start' to run the SoftEther VPN Client Background Service.
+And please execute './vpncmd' to run the SoftEther VPN Command-Line Utility to configure SoftEther VPN Client.
+Of course, you can use the VPN Server Manager GUI Application for Windows on the other Windows PC in order to configure the SoftEther VPN Client remotely.
+--------------------------------------------------------------------
+
+make[1]: Leaving directory '/home/john/temp/vpnclient'
+```
+
+Change ownership to root, set permissions, then move /usr/local.
+
+```
+[john@wss vpnclient]$ chmod -R 600 *  
+[john@wss vpnclient]$ chmod 700 vpncmd  
+[john@wss vpnclient]$ chmod 700 vpnclient
+[john@wss vpnclient]$ cd ..
+[john@wss temp]$ sudo chown -R root.root vpnclient/
+[john@wss temp]$ sudo mv vpnclient/ /usr/local/
+```
+
+###Start & Configure Client
+
+The SoftEther VPN Client is started and stopped using `/usr/local/vpnclient/vpnclient start` or `/vpnclient stop`. To configure the client, use `vpncmd` as shown below. Substitute the values below as desired. Use `help` to show all available commands.
+
+```
+[john@wss temp]$ sudo /usr/local/vpnclient/vpnclient start
+The SoftEther VPN Client service has been started.
+[john@wss temp]$ sudo /usr/local/vpnclient/vpncmd
+vpncmd command - SoftEther VPN Command Line Management Utility
+SoftEther VPN Command Line Management Utility (vpncmd command)
+Version 4.20 Build 9608   (English)
+Compiled 2016/04/17 21:59:35 by yagi at pc30
+Copyright (c) SoftEther VPN Project. All Rights Reserved.
+
+By using vpncmd program, the following can be achieved.
+
+1. Management of VPN Server or VPN Bridge
+2. Management of VPN Client
+3. Use of VPN Tools (certificate creation and Network Traffic Speed Test Tool)
+
+Select 1, 2 or 3: 2
+
+Specify the host name or IP address of the computer that the destination VPN Client is operating on.
+If nothing is input and Enter is pressed, connection will be made to localhost (this computer).
+Hostname of IP Address of Destination:
+
+Connected to VPN Client "localhost".
+
+VPN Client>niccreate
+NicCreate command - Create New Virtual Network Adapter
+Virtual Network Adapter Name: sev0
+
+The command completed successfully.
+
+VPN Client>accountcreate
+AccountCreate command - Create New VPN Connection Setting
+Name of VPN Connection Setting: myLab
+
+Destination VPN Server Host Name and Port Number: ddns.domain.net:9443 
+
+
+Destination Virtual Hub Name: vpn
+
+Connecting User Name: john
+
+Used Virtual Network Adapter Name: sev0
+
+The command completed successfully.
+
+VPN Client>accountpasswordset
+AccountPasswordSet command - Set User Authentication Type of VPN Connection Setting to Password Authentication
+Name of VPN Connection Setting: myLab
+
+Please enter the password. To cancel press the Ctrl+D key.
+
+Password: ********
+Confirm input: ********
+
+
+Specify standard or radius: standard
+
+The command completed successfully.
+
+VPN Client>accountstartupset
+AccountStartupSet command - Set VPN Connection Setting as Startup Connection
+Name of VPN Connection Setting: myLab
+
+The command completed successfully.
+
+VPN Client>exit
+```
+
+Stop SoftEther VPN Client.
+
+```
+[john@wss temp]$ sudo /usr/local/vpnclient/vpnclient stop
+Stopping the SoftEther VPN Client service ...
+SoftEther VPN Client service has been stopped.
+[john@wss temp]$
+```
+
+Now we have a connection profile, user account and password, and the profile set to connect on start. Note that the vpncmd option `AccountStartupSet` sets the default profile, but you can use `AccountConnect` and `AccountDisconnect` to utilize different profiles.
+
+***
+
+**Note**
+
+You have two additional options for configuring the SoftEther VPN Client. The first option is to export a profile from a previously configured client then import using AccountExport and AccountImport. The second one is to connect using the Windows SoftEther VPN Client Manager GUI using either a Windows host or wine. The wine option installs a bunch of dependencies and is not 100% functional but it does work.
+
+***
+
+###Connection Script
+
+This script is a work in progress. It is my hope to use DHCP to replace the use of `ifconfig` to statically assign the VPN interface, but there still remains a need to set routes. Feel free to open a bug via github to provide corrections or suggestions.
+
+***
+
+**point-to-point**
+
+If your intent is to use SoftEther VPN as a point-point solution, a systemd script like https://github.com/SoftEtherVPN/SoftEtherVPN/pull/180/commits/525348b6d168ced42d8e723033bd2084f6a1eea6 is an ideal alternative. 
+
+***
+
+The connection process is as follows:
+
+1. Start SoftEther client using `/usr/local/vpnclient/vpnclient start`
+1. Create static route to SoftEther VPN server via the default gateway interface
+1. Delete the default route
+1. Assign an IP address to the vpnclient NIC within the SoftEther VPN Server subnet (SecureNAT/DHCP or dnsmasq) 
+1. Create a new default route to SoftEther VPN Server interface's gateway
+1. Update resolv.conf for name resolution (optional)
+
+To disconnect, stop vpnclient which breaks and removes the configured SoftEther VPN client interface and VPN server gateway then re-establish the original routing tables and resolv.conf.
+
+In the script below:
+* ip = vpnserver Internet IP address to DNAT (firewall)
+* nicdev = workstation physical interface
+* nicgw = workstation normal default gateway interface
+* sedev = vpnclient interface
+* seip = vpnclient interface IP address
+* semask = vpnclient interface subnet mask
+* segw = vpnserver interface IP address and (local/bridge) gateway
+* sesuf = vpnclient suffix search order
+* sedns = vpnclient DNS
+
+I would advise walking through the script manually via bash, then tailor the script below to meet your use case. When using bash, you can still use the variables by execute `# ip=216.50.190.90`[enter]. You can see the results using `# echo $ip`[enter].
+
+Create and edit the file "vpn."
+
+```
+[john@wss temp]$ sudo touch /usr/local/vpnclient/vpn
+[john@wss temp]$ sudo chmod +x /usr/local/vpnclient/vpn
+[john@wss temp]$ sudo vi /usr/local/vpnclient/vpn
+```
+
+Copy and paste then update the bash script below for environment.
+
+```
+#!/bin/bash
+
+# Use DNS or DDNS for the SoftEther VPN Server
+host=ddns.domain.net
+
+# Workstation interface device name from ifconfig or ip addr
+nicdev=mlan0
+
+# Use SoftEther VPN Client interface; vpn_[NicCreate]
+sedev=vpn_sev0
+
+# Static assigned IP address for sedev
+seip=192.168.30.240
+
+# Subnet Mask for sedev
+semask=255.255.255.0
+
+# Gateway for sedev
+segw=192.168.30.254
+
+# Domain Search Suffix(es)
+sedom=intranet.harmonson.net 
+
+# DNS Server for VPN connection
+sedns=192.168.69.1
+
+# START VPN CLIENT
+if [[ $1 == "start" ]]; then
+	# Determine IP address for SoftEther VPN Server
+    ip=`dig +short $host`
+
+	# Write IP address to file for /vpn stop
+    echo "$ip" > /tmp/sevpnip
+	
+	# Determine default route for workstation prior to establishing VPN
+    nicgw=`ip -4 route list 0/0 | cut -d ' ' -f 3`
+
+	# Write default route to file for /vpn stop
+    echo "$nicgw" > /tmp/sevpngw
+	
+	# Start SoftEther VPN
+    /usr/local/vpnclient/vpnclient start
+    sleep .5
+
+	# Create static host route to SoftEther VPN Server
+    ip route add $ip via $nicgw dev $nicdev proto static
+    sleep .5
+
+	# Delete the existing default route
+    ip route del default
+    sleep .5
+
+	# Assign static IP address and netmask
+    ifconfig vpn_sev0 $seip netmask $semask
+    sleep .5
+
+	# Create new default route to SoftEther VPN Server
+    ip route add default via $segw dev $sedev
+    sleep .5
+
+	# Delete NetworkManagers symbolic link to /etc/resolv.conf
+    rm -f /etc/resolv.conf
+    sleep .5
+	
+	# Create a new /etc/resolv.conf
+    echo "# Generated for SoftEther VPN Client" > /etc/resolv.conf
+    echo "search $sedom" >> /etc/resolv.conf
+    echo "nameserver $sedns" >> /etc/resolv.conf
+
+# STOP VPN CLIENT
+elif [[ $1 == "stop" ]]; then
+
+	# Read in SoftEther VPN Server IP
+    ip=$(cat /tmp/sevpnip)
+	
+	# Read in the original default route
+    nicgw=$(cat /tmp/sevpngw)
+	
+	# Stop SoftEther VPN Client which remove interface and default route
+    /usr/local/vpnclient/vpnclient stop
+    sleep .5
+	
+	# Re-establish the original default route
+    ip route add default via $nicgw dev $nicdev
+    sleep .5
+	
+	# Delete the host route to SoftEther VPN Server
+    ip route del $ip
+    sleep .5
+	
+	# Delete the VPN resolv.conf
+    rm -f /etc/resolv.conf
+    sleep .5
+	
+	# Re-establish the symbolic link to the original resolv.conf
+    ln -s /var/run/NetworkManager/resolv.conf /etc/resolv.conf
+	
+# User forgot to provide start or stop arguments
+else
+    echo "Please use args start or stop!"
+fi
+```
+
+In theory, DHCP could accomplish much of the configuration above. Right? That is the case using the Windows SoftEther VPN Client and dnsmasq on the Linux SoftEther VPN Server. My experience with DHCP, Fedora 24 Workstation, and the SoftEther VPN Client differed. I will experiment further with special attention to NetworkManager (PITA!).
+
+##Done!?
+
+At this point, you should have a Secure Remote Access solution using SoftEther VPN Server & Client 4.2.
+
+##oVirt & Promiscuous Mode
+
+The SoftEther project page calls out that running the SoftEther host's network interface in promiscuous mode will improve performance. I have not validated the statement. If using oVirt, you have a bit of work to permit a oVirt guest to use promiscuous mode.
+
+First, install "vdsm-hook-macspoof" package on each Compute host.
+
+```
+[root@node1 ~]# yum install vdsm-hook-macspoof
+```
+
+Results
+
+```
+Dependencies Resolved
+
+================================================================================
+ Package                Arch       Version             Repository          Size
+================================================================================
+Installing:
+ vdsm-hook-macspoof     noarch     4.17.32-1.el7       centos-ovirt36      21 k
+
+Transaction Summary
+================================================================================
+Install  1 Package
+
+Total download size: 21 k
+Installed size: 5.1 k
+Is this ok [y/d/N]: y
+```
+
+Second, update the hosted engine to have a user defined property for oVirt guests.
+
+```
+Using username "root".
+root@eng's password:
+Last login: Thu Aug 11 05:20:58 2016
+[root@eng ~]# sudo engine-config -s "UserDefinedVMProperties=macspoof=^(true|false)$"
+Please select a version:
+1. 3.0
+2. 3.1
+3. 3.2
+4. 3.3
+5. 3.4
+6. 3.5
+7. 3.6
+7
+[root@eng ~]#
+```
+
+Lastly, restart the hosted engine.
+
+***
