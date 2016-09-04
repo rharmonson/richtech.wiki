@@ -602,7 +602,7 @@ The connection process is as follows:
 1. Start SoftEther client using `/usr/local/vpnclient/vpnclient start`
 1. Create static route to SoftEther VPN server via the default gateway interface
 1. Delete the default route
-1. Assign an IP address to the vpnclient NIC within the SoftEther VPN Server subnet (SecureNAT/DHCP or dnsmasq) 
+1. Assign an IP address to the vpnclient NIC within the SoftEther VPN Server subnet (static or DHCP) 
 1. Create a new default route to SoftEther VPN Server interface's gateway
 1. Update resolv.conf for name resolution (optional)
 
