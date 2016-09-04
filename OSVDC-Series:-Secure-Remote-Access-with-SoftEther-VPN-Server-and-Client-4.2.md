@@ -79,7 +79,7 @@ Prior to installation and testing, I updated `/etc/selinux/config` from `enforci
 
 ###Firewall
 
-If you followed my CentOS 7 1511 Minimal guide, firewalld was ripped out and the iptables-services package was installed. If not, revise the script below as necessary. The primary change to my default iptables filter is the addition of `iptables -I INPUT -p tcp --dport 443 -j ACCEPT`. This assumes you will be using the SoftEther VPN client on port 443. After installation and testing, creating an alternative port is painless but I have added an optional policy for 9443 in preparation of the final solution.
+If you followed my CentOS 7 1511 Minimal guide, firewalld was ripped out and the iptables-services package was installed. If not, revise the script below as necessary. The primary change to my default iptables filter is the addition of `iptables -I INPUT -p tcp --dport 443 -j ACCEPT`. This assumes you will be using the SoftEther VPN client on port 443. After installation and testing, creating an alternative port is painless.
 
 Create file, `vi softether.fw`
 
@@ -105,9 +105,6 @@ iptables -I INPUT -p tcp --dport 22 -j ACCEPT
 
 # Accept incoming HTTPS for SoftEther (default)
 iptables -I INPUT -p tcp --dport 443 -j ACCEPT
-
-# Accept incoming HTTPS for SoftEther (optional)
-iptables -I INPUT -p tcp --dport 9443 -j ACCEPT
 
 # Save Changes
 service iptables save
@@ -558,7 +555,7 @@ VPN Client>accountcreate
 AccountCreate command - Create New VPN Connection Setting
 Name of VPN Connection Setting: myLab
 
-Destination VPN Server Host Name and Port Number: ddns.domain.net:9443 
+Destination VPN Server Host Name and Port Number: ddns.domain.net:443 
 
 
 Destination Virtual Hub Name: vpn
