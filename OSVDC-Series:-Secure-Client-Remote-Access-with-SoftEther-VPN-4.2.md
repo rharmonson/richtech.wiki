@@ -644,19 +644,19 @@ nicdev=mlan0
 sedev=vpn_sev0
 
 # Static assigned IP address for sedev
-seip=192.168.30.240
+seip=192.168.10.240
 
 # Subnet Mask for sedev
 semask=255.255.255.0
 
 # Gateway for sedev
-segw=192.168.30.254
+segw=192.168.10.254
 
 # Domain Search Suffix(es)
 sedom=intranet.harmonson.net 
 
 # DNS Server for VPN connection
-sedns=192.168.69.1
+sedns=192.168.1.1
 
 # START VPN CLIENT
 if [[ $1 == "start" ]]; then
