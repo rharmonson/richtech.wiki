@@ -25,7 +25,9 @@ Revised: April 19, 2016; Added "Cluster Shutdown and Startup"
 1. [Building Your First oVirt Virtual Machine](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Building-Your-First-oVirt-Virtual-Machine)
 1. [Excerpt: oVirt Hosted Engine Backup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-Hosted-Engine-Backup)
 1. [oVirt 3.6 Cluster Upgrade](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-3.6-Cluster-Upgrade)
-
+1. Root Certificate Authority with Dogtag 10.3 (in-progress)
+1. Identity Management with FreeIPA 4.3 (in-progress)
+1. [Secure Remote Access with SoftEther VPN Server and Client 4.2](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Secure-Remote-Access-with-SoftEther-VPN-Server-and-Client-4.2)
 ## Purpose
 
 The purpose of the series "Open Source Virtual Data Center" (OSVDC) is to provide an introduction to the use of Open Source software for the purpose of building your own Virtual Data Center.
