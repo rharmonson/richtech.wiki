@@ -313,18 +313,44 @@ Also, enable and start the service.
 # systemctl start vpnserver
 ```
 
-***THE SECTION BELOW NEEDS WORK***
+###Configure SoftEther VPN Server
 
-###Configure SoftEther
-Next step is to use vpncmd command-line or the SoftEther VPN Server Manager for Windows to configure SoftEther. There are some very good documents at softether.org web site. Using the URL below, determine your topography and configure.
+Next step is to use the vpncmd command or the SoftEther VPN Server Manager for Windows to configure SoftEther. The URL https://www.softether.org/4-docs/2-howto shows the various network scenarios or topographies for use with SoftEther. Our use case is "remote access," so an excellent starting point is ["Remote Access VPN to LAN"](https://www.softether.org/4-docs/2-howto/1.VPN_for_On-premise/2.Remote_Access_VPN_to_LAN) and ["Build a PC to LAN Remote Access VPN"](https://www.softether.org/4-docs/1-manual/A._Examples_of_Building_VPN_Networks/10.4_Build_a_PC-to-LAN_Remote_Access_VPN).
+
+Next, I would advise following the instructions on configuring ["SecureNAT"](https://www.softether.org/index.php?title=4-docs/1-manual/3._SoftEther_VPN_Server_Manual/3.7_Virtual_NAT_%26_Virtual_DHCP_Servers). In my experience, it is the easiest to setup. Once the setup is complete, move to the section titled ["SoftEther VPN Client"](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Secure-Remote-Access-with-SoftEther-VPN-Server-and-Client-4.2#softether-vpn-client).
+
+After the completion of your secure remote access service, use it. If the performance is acceptable, then move on to another project. However, if you feel that SecureNAT is a bit sluggish, you may benefit using a local bridge. Begin by reading ["Measuring Effective Throughput"](https://www.softether.org/4-docs/1-manual/4._SoftEther_VPN_Client_Manual/4.8_Measuring_Effective_Throughput) and obtain metrics of your SecureNAT implementation. Then read ["Local Bridges"](https://www.softether.org/4-docs/1-manual/3._SoftEther_VPN_Server_Manual/3.6_Local_Bridges). Make sure you have disabled SecureNAT before implementing the local bridge. Obtain metrics using the local bridge and choose the solution that best meets your requirements.
+
+If using a local bridge, update your systemd script to include an address assignment for the tap device.
 
 ```
-https://www.softether.org/4-docs/2-howto
-```
+#/etc/systemd/system/vpnserver.service
+# chown root / chmod 644
+[Unit]
+Description=SoftEther VPN Server  
+After=network.target auditd.service  
+ConditionPathExists=!/usr/local/vpnserver/do_not_run
 
-I would advise looking at Remote Access to LAN for most folks.
-```
-https://www.softether.org/4-docs/2-howto/1.VPN_for_On-premise/2.Remote_Access_VPN_to_LAN
+[Service]
+Type=forking  
+EnvironmentFile=-/usr/local/vpnserver  
+ExecStart=/usr/local/vpnserver/vpnserver start  
+ExecStartPost=/bin/sleep 1  
+ExecStartPost=/sbin/ip address add 192.168.10.254/24 dev tap_vpn  
+ExecStop=/usr/local/vpnserver/vpnserver stop
+KillMode=process  
+Restart=on-failure
+
+# Hardening
+PrivateTmp=yes  
+ProtectHome=yes  
+ProtectSystem=full  
+ReadOnlyDirectories=/  
+ReadWriteDirectories=-/usr/local/vpnserver  
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE #CAP_NET_BROADCAST CAP_NET_RAW CAP_SYS_NICE CAP_SYS_ADMIN CAP_SETUID
+
+[Install]
+WantedBy=multi-user.target
 ```
 
 ##SoftEther VPN Client
