@@ -363,15 +363,7 @@ The use case is as follows:
 * User has SUDO privileges
 * VPN on demand versus always-on
 * No split-tunnel access
-* (DHCP - in progress)
-
-***
-
-**BUG**
-
-DHCP assignment from the SoftEther VPN Server to Linux clients is not working as expected. Windows clients work! This is not acceptable for an enterprise solution. I hope to have a fix, shortly. Please check back.
-
-***
+* VPN Server with DHCP
 
 Prior to proceeding, complete a Fedora 24 Workstation installation. I successfully tested Gnome, KDE, and several other Spins.
 
@@ -765,6 +757,8 @@ In theory, DHCP could accomplish much of the configuration above. Right? That is
 **ToDo**
 
 No Enumerate to Anonymous Users
+
+validate SEVPN Server's DHCP without SecureNAT does not resolve DHCP challenges
 
 dnsmasq.cfg, systemctl enable, adn NetworkManager.conf under main dns=none or breaks dnsmasq.
 
