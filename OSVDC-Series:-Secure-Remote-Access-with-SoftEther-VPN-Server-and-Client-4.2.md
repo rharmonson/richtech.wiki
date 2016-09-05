@@ -382,7 +382,7 @@ Lastly, we need to permit DHCP for the bridge interface. Execute `iptables -A IN
 
 ##SoftEther VPN Client
 
-The Windows client works very well and requires little configuration outside of providing the correct host name or IP address, port, and credentials. It's interface, route, and DNS configuration is painless. **However**, the Linux client is not seamless and the SoftEther VPN Project provides no instruction or guidance whatsoever.
+The Windows client works very well and requires little configuration outside of providing the correct host name or IP address, port, and credentials. It's interface, route, and DNS configuration is painless. The Linux client is not as seamless nor does the SoftEther VPN Project provide instruction. This section describes my method to setup the client on Fedora 24.
 
 ###Use Case
 
