@@ -320,6 +320,8 @@ Next, I would advise following the instructions on configuring ["SecureNAT"](htt
 
 After the completion of your secure remote access service, use it. If the performance is acceptable, then move on to another project. However, if you feel that SecureNAT is sluggish, you may benefit using a local bridge. Begin by reading ["Measuring Effective Throughput"](https://www.softether.org/4-docs/1-manual/4._SoftEther_VPN_Client_Manual/4.8_Measuring_Effective_Throughput) and obtain metrics of your SecureNAT implementation. Then read ["Local Bridges"](https://www.softether.org/4-docs/1-manual/3._SoftEther_VPN_Server_Manual/3.6_Local_Bridges). Make sure you have disabled SecureNAT before implementing the local bridge. Obtain metrics using the local bridge and choose the solution that best meets your requirements.
 
+**systemd**
+
 If using a local bridge, update your systemd script to include an address assignment for the tap device.
 
 ```
@@ -352,6 +354,8 @@ CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE #CAP_NET_BROADCAST CAP_
 WantedBy=multi-user.target
 ```
 
+**dnsmasq**
+
 In addition, you may need DHCP. With SecureNAT, DHCP was provided but this is not the case (to my knowledge) using SoftEther VPN Server and a local bridge. Use dnsmasq.
 
 Edit using `vi /etc/dnsmasq.conf` then copy and paste the following to the bottom of the file and revise for your environment.
@@ -378,7 +382,48 @@ dhcp-option=tap_vpn,42,192.168.1.1
 
 Enable and start dnsmasq using `systemctl enable dnsmasq` then `systemctl start dnsmasq`.
 
-Lastly, we need to permit DHCP for the bridge interface. Execute `iptables -A INPUT -i tap_vpn -p udp --dport 67 -j ACCEPT` then `service iptables save` (<--this assumes you followed my CentOS build, otherwise use firewall-cmd). 
+**iptables**
+
+We need to permit DHCP for the bridge interface and configure a NAT. You can execute the changes from the shell or `iptables -f` (flush) the current policies and execute the updated script. The default INPUT policy is DROP, so use the console versus SSH.
+
+```
+#!/bin/bash
+
+# Set default chain policies
+iptables -P INPUT DROP 
+iptables -P FORWARD ACCEPT
+iptables -P OUTPUT ACCEPT
+
+# Accept on localhost
+iptables -A INPUT -i lo -j ACCEPT
+iptables -A OUTPUT -o lo -j ACCEPT
+
+# Allow established sessions to receive traffic
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+#Permit ICMP Echo (OPTIONAL)
+iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
+
+# Accept incoming SSH
+iptables -I INPUT -p tcp --dport 22 -j ACCEPT
+
+# SoftEther
+iptables -I INPUT -p udp --dport 9443 -j ACCEPT
+iptables -I INPUT -p tcp --dport 9443 -j ACCEPT
+
+# DHCP (dnsmasq)
+iptables -A INPUT -i tap_vpn -p udp --dport 67 -j ACCEPT
+
+# NAT using Local Bridge
+iptables -t nat -A POSTROUTING -s 192.168.30.0/24 -j SNAT --to-source 192.168.211.11
+
+# Save Changes
+service iptables save
+
+# Service
+systemctl restart iptables
+systemctl status iptables
+``` 
 
 ##SoftEther VPN Client
 
