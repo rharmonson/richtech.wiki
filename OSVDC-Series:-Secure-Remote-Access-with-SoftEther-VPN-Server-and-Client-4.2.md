@@ -13,7 +13,7 @@ https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-In
 
 
 ###Install Requirements
-After the base OS install and configuration, install SoftEther VPN Server's build dependencies.
+After the base OS installation and configuration, install SoftEther VPN Server's build dependencies.
 
 **Requirements**
 
