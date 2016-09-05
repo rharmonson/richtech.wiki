@@ -8,9 +8,9 @@ This article's focus will be secure client remote access using SoftEther VPN's n
 
 ###CentOS 7.2.1511 Minimal x86_64
 Begin by completing a base operating system build to your preference or you can follow my guide found here:
-```
+
 https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide
-```
+
 
 ###Install Requirements
 After the base OS install and configuration, install SoftEther VPN Server's build dependencies.
