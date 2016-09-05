@@ -30,7 +30,7 @@ After the base OS installation and configuration, install SoftEther VPN Server's
 * ncurses library
 * pthread library
 
-Yo meet the requirements above, execute the command below to the install the packages and their dependencies.
+To meet the requirements above, execute the command below to the install the packages and their dependencies.
 
 ```
 # yum install gcc zlib-devel openssl-devel readline-devel ncurses-devel
