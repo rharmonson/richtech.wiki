@@ -408,14 +408,16 @@ iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
 iptables -I INPUT -p tcp --dport 22 -j ACCEPT
 
 # SoftEther
-iptables -I INPUT -p udp --dport 9443 -j ACCEPT
-iptables -I INPUT -p tcp --dport 9443 -j ACCEPT
+iptables -I INPUT -p udp --dport 443 -j ACCEPT
+iptables -I INPUT -p tcp --dport 443 -j ACCEPT
 
 # DHCP (dnsmasq)
 iptables -A INPUT -i tap_vpn -p udp --dport 67 -j ACCEPT
 
 # NAT using Local Bridge
-iptables -t nat -A POSTROUTING -s 192.168.30.0/24 -j SNAT --to-source 192.168.211.11
+# 192.168.10.0/24 = Local Bridge & SoftEther VPN Clients (dnsmasq)
+# 192.168.2.1 = SoftEther VPN Server's network interface
+iptables -t nat -A POSTROUTING -s 192.168.10.0/24 -j SNAT --to-source 192.168.2.1
 
 # Save Changes
 service iptables save
