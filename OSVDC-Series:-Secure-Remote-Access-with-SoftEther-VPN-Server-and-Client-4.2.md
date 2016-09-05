@@ -736,7 +736,7 @@ if [[ $1 == "start" ]]; then
 	echo "$ip" > /tmp/sevpnip
 
 	# Determine default route for workstation prior to establishing VPN
-    	nicgw=`ip -4 route list 0/0 | cut -d ' ' -f 3`
+	nicgw=`ip -4 route list 0/0 | cut -d ' ' -f 3`
 
 	# Create static host route to SoftEther VPN Server
 	ip route add $ip via $nicgw dev $nicdev proto static
