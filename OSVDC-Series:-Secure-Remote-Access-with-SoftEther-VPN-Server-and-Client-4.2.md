@@ -692,7 +692,7 @@ In the script below:
 * nicdev = workstation's physical interface
 * nicgw = workstation's initial default gateway interface
 
-I would advise walking through the script manually via bash, then tailor the script below to meet your use case. When using bash, you can still use the variables by execute `# ip=216.50.190.90`[enter]. You can see the results using `# echo $ip`[enter]. **Also, I was receiving messages on console from auditd (SELinux) when executing dhclient, so set selinux=permissive in /etc/selinux/config. Need to research further.**
+I would advise walking through the script manually via bash, then tailor the script below to meet your use case. When using bash, you can still use the variables by execute `# ip=216.50.190.90`[enter]. You can see the results using `# echo $ip`[enter]. **Also, I was receiving messages on console from auditd (SELinux) when executing dhclient. I need to research further.**
 
 Create and edit the file "vpn."
 
