@@ -679,16 +679,6 @@ You have two additional options for configuring the SoftEther VPN Client. The fi
 
 ###Connection Script
 
-This script is a work in progress.
-
-***
-
-**point-to-point**
-
-If your intent is to use SoftEther VPN as a point-point solution, a systemd script like https://github.com/SoftEtherVPN/SoftEtherVPN/pull/180/commits/525348b6d168ced42d8e723033bd2084f6a1eea6 is an ideal alternative. 
-
-***
-
 The connection process is as follows:
 
 1. Create static route to SoftEther VPN server via the default gateway interface
@@ -771,9 +761,17 @@ else
 fi
 ```
 
+***
+
+**point-to-point**
+
+If your intent is to use SoftEther VPN as an always-on or point-to-point solution, a systemd script like https://github.com/SoftEtherVPN/SoftEtherVPN/pull/180/commits/525348b6d168ced42d8e723033bd2084f6a1eea6 is an ideal alternative. 
+
+***
+
 ##Done!?
 
-At this point, you should have a Secure Remote Access solution using SoftEther VPN Server & Client 4.2 on Linux. Once you have a working solution and some time with it up and running, I advise updating the virtual hub, default is vpn, to enable the "No Enumerate to Anonymous Users."
+At this point, you should have a Secure Remote Access solution using SoftEther VPN Server & Client 4.2 on Linux. Once you have a working solution and some time with it up and running, I advise updating the virtual hub, default is vpn, to enable the "No Enumerate to Anonymous Users" to obfuscate the service.
 
 ##oVirt & Promiscuous Mode
 
