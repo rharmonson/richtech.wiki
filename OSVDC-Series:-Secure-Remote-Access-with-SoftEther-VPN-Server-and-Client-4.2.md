@@ -758,7 +758,22 @@ else
 fi
 ```
 
-In theory, DHCP could accomplish much of the configuration above. Right? That is the case using the Windows SoftEther VPN Client and dnsmasq on the Linux SoftEther VPN Server. My experience with DHCP, Fedora 24 Workstation, and the SoftEther VPN Client differed. I will experiment further with special attention to NetworkManager (PITA!).
+In theory, DHCP could accomplish much of the configuration above. Right? That is the case using the Windows SoftEther VPN Client and dnsmasq on the Linux SoftEther VPN Server. My experience with DHCP, Fedora 24 Workstation, and the SoftEther VPN Client differed.
+
+***
+
+**ToDo**
+
+No Enumerate to Anonymous Users
+
+dnsmasq.cfg, systemctl enable, adn NetworkManager.conf under main dns=none or breaks dnsmasq.
+
+example config
+
+chg ifconfig ip address add
+chg to dhclient and dhclient -r
+
+***
 
 ##Done!?
 
