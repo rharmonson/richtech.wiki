@@ -657,14 +657,8 @@ In the script below:
 * ip = vpnserver Internet IP address to DNAT (firewall)
 * nicdev = workstation physical interface
 * nicgw = workstation normal default gateway interface
-* sedev = vpnclient interface
-* seip = vpnclient interface IP address
-* semask = vpnclient interface subnet mask
-* segw = vpnserver interface IP address and (local/bridge) gateway
-* sesuf = vpnclient suffix search order
-* sedns = vpnclient DNS
 
-I would advise walking through the script manually via bash, then tailor the script below to meet your use case. When using bash, you can still use the variables by execute `# ip=216.50.190.90`[enter]. You can see the results using `# echo $ip`[enter].
+I would advise walking through the script manually via bash, then tailor the script below to meet your use case. When using bash, you can still use the variables by execute `# ip=216.50.190.90`[enter]. You can see the results using `# echo $ip`[enter]. **Also, I was receiving messages on console from auditd (SELinux) when executing dhclient, so set selinux=permissive in /etc/selinux/config. Need to research further.**
 
 Create and edit the file "vpn."
 
@@ -677,7 +671,7 @@ Create and edit the file "vpn."
 Copy and paste then update the bash script below for environment.
 
 ```
-#!/bin/bash
+##!/bin/bash
 
 # Use DNS or DDNS for the SoftEther VPN Server
 host=ddns.domain.net
@@ -688,106 +682,50 @@ nicdev=mlan0
 # Use SoftEther VPN Client interface; vpn_[NicCreate]
 sedev=vpn_sev0
 
-# Static assigned IP address for sedev
-seip=192.168.10.240
-
-# Subnet Mask for sedev
-semask=255.255.255.0
-
-# Gateway for sedev
-segw=192.168.10.254
-
-# Domain Search Suffix(es)
-sedom=intranet.harmonson.net 
-
-# DNS Server for VPN connection
-sedns=192.168.1.1
-
 # START VPN CLIENT
 if [[ $1 == "start" ]]; then
+
 	# Determine IP address for SoftEther VPN Server
-    ip=`dig +short $host`
+	ip=`dig +short $host`
 
 	# Write IP address to file for /vpn stop
-    echo "$ip" > /tmp/sevpnip
-	
-	# Determine default route for workstation prior to establishing VPN
-    nicgw=`ip -4 route list 0/0 | cut -d ' ' -f 3`
+	echo "$ip" > /tmp/sevpnip
 
-	# Write default route to file for /vpn stop
-    echo "$nicgw" > /tmp/sevpngw
-	
-	# Start SoftEther VPN
-    /usr/local/vpnclient/vpnclient start
-    sleep .5
+	# Determine default route for workstation prior to establishing VPN
+    	nicgw=`ip -4 route list 0/0 | cut -d ' ' -f 3`
 
 	# Create static host route to SoftEther VPN Server
-    ip route add $ip via $nicgw dev $nicdev proto static
-    sleep .5
+	ip route add $ip via $nicgw dev $nicdev proto static
+ 	sleep .5
 
-	# Delete the existing default route
-    ip route del default
-    sleep .5
-
-	# Assign static IP address and netmask
-    ifconfig vpn_sev0 $seip netmask $semask
-    sleep .5
-
-	# Create new default route to SoftEther VPN Server
-    ip route add default via $segw dev $sedev
-    sleep .5
-
-	# Delete NetworkManagers symbolic link to /etc/resolv.conf
-    rm -f /etc/resolv.conf
-    sleep .5
-	
-	# Create a new /etc/resolv.conf
-    echo "# Generated for SoftEther VPN Client" > /etc/resolv.conf
-    echo "search $sedom" >> /etc/resolv.conf
-    echo "nameserver $sedns" >> /etc/resolv.conf
+	# Start SoftEther VPN
+	/usr/local/vpnclient/vpnclient start
+	sleep .5
+ 	
+ 	# Request DHCP
+ 	dhclient $sedev
 
 # STOP VPN CLIENT
 elif [[ $1 == "stop" ]]; then
 
-	# Read in SoftEther VPN Server IP
-    ip=$(cat /tmp/sevpnip)
-	
-	# Read in the original default route
-    nicgw=$(cat /tmp/sevpngw)
-	
+	# Release DHCP
+	dhclient -r $sedev
+
 	# Stop SoftEther VPN Client which remove interface and default route
-    /usr/local/vpnclient/vpnclient stop
-    sleep .5
+	/usr/local/vpnclient/vpnclient stop
+	sleep .5
 	
-	# Re-establish the original default route
-    ip route add default via $nicgw dev $nicdev
-    sleep .5
-	
+	# Read in SoftEther VPN Server IP
+	ip=$(cat /tmp/sevpnip)
+
 	# Delete the host route to SoftEther VPN Server
-    ip route del $ip
-    sleep .5
-	
-	# Delete the VPN resolv.conf
-    rm -f /etc/resolv.conf
-    sleep .5
-	
-	# Re-establish the symbolic link to the original resolv.conf
-    ln -s /var/run/NetworkManager/resolv.conf /etc/resolv.conf
-	
+	ip route del $ip
+
 # User forgot to provide start or stop arguments
 else
-    echo "Please use args start or stop!"
+	echo "Please use args start or stop!"
 fi
 ```
-
-***
-
-**ToDo**
-
-chg ifconfig ip address add
-chg to dhclient and dhclient -r
-
-***
 
 ##Done!?
 
