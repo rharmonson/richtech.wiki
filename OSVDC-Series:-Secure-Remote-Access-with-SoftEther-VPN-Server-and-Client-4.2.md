@@ -780,19 +780,9 @@ else
 fi
 ```
 
-In theory, DHCP could accomplish much of the configuration above. Right? That is the case using the Windows SoftEther VPN Client and dnsmasq on the Linux SoftEther VPN Server. My experience with DHCP, Fedora 24 Workstation, and the SoftEther VPN Client differed.
-
 ***
 
 **ToDo**
-
-No Enumerate to Anonymous Users
-
-validate SEVPN Server's DHCP without SecureNAT does not resolve DHCP challenges
-
-dnsmasq.cfg, systemctl enable, adn NetworkManager.conf under main dns=none or breaks dnsmasq.
-
-example config
 
 chg ifconfig ip address add
 chg to dhclient and dhclient -r
@@ -801,7 +791,7 @@ chg to dhclient and dhclient -r
 
 ##Done!?
 
-At this point, you should have a Secure Remote Access solution using SoftEther VPN Server & Client 4.2.
+At this point, you should have a Secure Remote Access solution using SoftEther VPN Server & Client 4.2. Once you have a working solution and some time with it up and running, I advise updating the virtual hub, default is vpn, to enable the "No Enumerate to Anonymous Users."  
 
 ##oVirt & Promiscuous Mode
 
