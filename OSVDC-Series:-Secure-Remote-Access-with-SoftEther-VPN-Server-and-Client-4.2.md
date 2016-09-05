@@ -632,7 +632,7 @@ You have two additional options for configuring the SoftEther VPN Client. The fi
 
 ###Connection Script
 
-This script is a work in progress. It is my hope to use DHCP to replace the use of `ifconfig` to statically assign the VPN interface, but there still remains a need to set routes. Feel free to open a bug via github to provide corrections or suggestions.
+This script is a work in progress.
 
 ***
 
