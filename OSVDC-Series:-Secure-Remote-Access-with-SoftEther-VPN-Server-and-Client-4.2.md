@@ -87,7 +87,7 @@ Create file, `vi softether.fw`
 #!/bin/bash
 # Set default chain policies
 iptables -P INPUT DROP
-iptables -P FORWARD DROP
+iptables -P FORWARD ACCEPT
 iptables -P OUTPUT ACCEPT
 
 # Accept on localhost
