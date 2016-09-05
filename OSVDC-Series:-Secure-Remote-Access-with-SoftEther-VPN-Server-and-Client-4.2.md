@@ -420,7 +420,7 @@ using curl.
 
 The compile requirements appear to be the same as the SoftEther VPN Server. With a default Fedora 24 Workstation installation, no additional packages were required to compile.
 
-Using `tar` unpack the file.
+Using `tar`, unpack the file.
 
 ```
 [john@wss temp]$ tar xzvf softether-vpnclient-v4.20-9608-rtm-2016.04.17-linux-x64-64bit.tar.gz
@@ -644,19 +644,16 @@ If your intent is to use SoftEther VPN as a point-point solution, a systemd scri
 
 The connection process is as follows:
 
-1. Start SoftEther client using `/usr/local/vpnclient/vpnclient start`
 1. Create static route to SoftEther VPN server via the default gateway interface
-1. Delete the default route
-1. Assign an IP address to the vpnclient NIC within the SoftEther VPN Server subnet (static or DHCP) 
-1. Create a new default route to SoftEther VPN Server interface's gateway
-1. Update resolv.conf for name resolution (optional)
+1. Start SoftEther client using `/usr/local/vpnclient/vpnclient start`
+1. Bring up VPN interface and utilize DHCP
 
-To disconnect, stop vpnclient which breaks and removes the configured SoftEther VPN client interface and VPN server gateway then re-establish the original routing tables and resolv.conf.
+To disconnect, the process is reversed to restore prior connection.
 
 In the script below:
 * ip = vpnserver Internet IP address to DNAT (firewall)
-* nicdev = workstation physical interface
-* nicgw = workstation normal default gateway interface
+* nicdev = workstation's physical interface
+* nicgw = workstation's initial default gateway interface
 
 I would advise walking through the script manually via bash, then tailor the script below to meet your use case. When using bash, you can still use the variables by execute `# ip=216.50.190.90`[enter]. You can see the results using `# echo $ip`[enter]. **Also, I was receiving messages on console from auditd (SELinux) when executing dhclient, so set selinux=permissive in /etc/selinux/config. Need to research further.**
 
@@ -729,11 +726,11 @@ fi
 
 ##Done!?
 
-At this point, you should have a Secure Remote Access solution using SoftEther VPN Server & Client 4.2. Once you have a working solution and some time with it up and running, I advise updating the virtual hub, default is vpn, to enable the "No Enumerate to Anonymous Users."  
+At this point, you should have a Secure Remote Access solution using SoftEther VPN Server & Client 4.2 on Linux. Once you have a working solution and some time with it up and running, I advise updating the virtual hub, default is vpn, to enable the "No Enumerate to Anonymous Users."
 
 ##oVirt & Promiscuous Mode
 
-The SoftEther project page calls out that running the SoftEther host's network interface in promiscuous mode will improve performance. I have not validated the statement. If using oVirt, you have a bit of work to permit a oVirt guest to use promiscuous mode.
+The SoftEther project page calls out that running the SoftEther VPN Server's network interface in promiscuous mode will improve performance. I have not validated the statement. If using oVirt, you have a bit of work to permit an oVirt guest to use promiscuous mode.
 
 First, install "vdsm-hook-macspoof" package on each Compute host.
 
