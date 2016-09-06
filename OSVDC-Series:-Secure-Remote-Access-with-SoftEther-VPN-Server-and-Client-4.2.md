@@ -706,6 +706,7 @@ Copy and paste then update the bash script below for environment.
 
 ```
 ##!/bin/bash
+# SoftEther VPN Client start/stop script
 
 # Use DNS or DDNS for the SoftEther VPN Server
 host=ddns.domain.net
