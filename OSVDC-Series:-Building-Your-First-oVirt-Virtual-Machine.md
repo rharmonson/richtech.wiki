@@ -1,8 +1,11 @@
 #Building oVirt Virtual Machines and Templates
 
-Revisions:
-September 7, 2016; added references to CentOS 7.2.1511 build and template articles
-June 25, 2016; added `scp` example
+***
+
+Revised: September 7, 2016; added references to CentOS 7.2.1511 build and template articles
+Revised: June 25, 2016; added `scp` example
+
+***
 
 Article 11 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
