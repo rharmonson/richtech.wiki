@@ -1,7 +1,6 @@
 #OSVDC: oVirt 3.6 Cluster Upgrade
 
 July 1, 2016
-Status: Published
 
 Article 12 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
