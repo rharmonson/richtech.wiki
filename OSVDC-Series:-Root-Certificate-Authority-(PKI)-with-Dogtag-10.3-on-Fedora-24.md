@@ -45,11 +45,11 @@ Below outlines one strategy, but it is my personal preference.
 Begin by disabling and removing firewalld, then install iptables-services to save your work.
 
 ```
-[root@frca ~]# systemctl stop firewalld
-[root@frca ~]# systemctl disable firewalld
+[root@ca ~]# systemctl stop firewalld
+[root@ca ~]# systemctl disable firewalld
 Removed symlink /etc/systemd/system/basic.target.wants/firewalld.service.
 Removed symlink /etc/systemd/system/dbus-org.fedoraproject.FirewallD1.service.
-[root@frca ~]# dnf remove firewalld       
+[root@ca ~]# dnf remove firewalld       
 Dependencies resolved.
 =========================================================================================
  Package                      Arch          Version               Repository        Size
@@ -120,7 +120,7 @@ Removed:
   python3-slip.noarch 0.6.4-3.fc24            python3-slip-dbus.noarch 0.6.4-3.fc24      
 
 Complete!
-[root@frca ~]# dnf install iptables-services
+[root@ca ~]# dnf install iptables-services
 Last metadata expiration check: 1:59:17 ago on Thu Jul 21 11:08:29 2016.
 Dependencies resolved.
 =========================================================================================
@@ -152,9 +152,9 @@ Installed:
   iptables-services.x86_64 1.4.21-16.fc24                                                
 
 Complete!
-[root@frca ~]# systemctl enable iptables
+[root@ca ~]# systemctl enable iptables
 Created symlink from /etc/systemd/system/basic.target.wants/iptables.service to /usr/lib/systemd/system/iptables.service.
-[root@frca ~]# systemctl start iptables
+[root@ca ~]# systemctl start iptables
 ```
 
 Create a file "dogtag.fw" to execute and document our firewall policies. Once created either pipe into bash or chmod +x to execute `./dogtag.fw`.
@@ -219,14 +219,14 @@ Chain OUTPUT (policy ACCEPT 32 packets, 5120 bytes)
 
 ##Name Resolution
 
-DNS in my environment will be FreeIPA, but the Dogtag CA is a dependency to build FreeIPA. As such, configure the host with a static IP address and update `/etc/hosts` to meet the requirement for name resolution of the 389-ds-base directory service. Using host name ca.intranet.harmonson.net and IP address 192.168.121.11/24 results with:
+DNS in my environment will be FreeIPA, but the Dogtag CA is a dependency to build FreeIPA. As such, configure the host with a static IP address and update `/etc/hosts` to meet the requirement for name resolution of the 389-ds-base directory service. Using host name ca.mydomain.net and IP address 192.168.121.11/24 results with:
 
 ```
 
-[root@frca ~]# cat /etc/hosts
+[root@ca ~]# cat /etc/hosts
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
 ::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
-192.168.122.61 frca.rhlab.net frca
+192.168.122.61 ca.mydomain.net ca
 ```
 
 ##Entropy (optional)
@@ -292,11 +292,11 @@ Created symlink from /etc/systemd/system/multi-user.target.wants/haveged.service
    CGroup: /system.slice/haveged.service
            └─29730 /usr/sbin/haveged -w 1024 -v 1 --Foreground
 
-Sep 06 06:15:06 ca.intranet.harmonson.net systemd[1]: Started Entropy Daemon bas
-Sep 06 06:15:06 ca.intranet.harmonson.net haveged[29730]: haveged: ver: 1.9.1; a
-Sep 06 06:15:06 ca.intranet.harmonson.net haveged[29730]: haveged: cpu: (L4 VC);
-Sep 06 06:15:06 ca.intranet.harmonson.net haveged[29730]: haveged: tot tests(BA8
-Sep 06 06:15:06 ca.intranet.harmonson.net haveged[29730]: haveged: fills: 0, gen
+Sep 06 06:15:06 ca.mydomain.net systemd[1]: Started Entropy Daemon bas
+Sep 06 06:15:06 ca.mydomain.net haveged[29730]: haveged: ver: 1.9.1; a
+Sep 06 06:15:06 ca.mydomain.net haveged[29730]: haveged: cpu: (L4 VC);
+Sep 06 06:15:06 ca.mydomain.net haveged[29730]: haveged: tot tests(BA8
+Sep 06 06:15:06 ca.mydomain.net haveged[29730]: haveged: fills: 0, gen
 ```
 
 ##Components
@@ -556,7 +556,7 @@ with the following command line option to specify the hostname:
 
     General.FullMachineName=your.hostname.domain.name
 
-Computer name [ca.intranet.harmonson.net]:
+Computer name [ca.mydomain.net]:
 
 ==============================================================================
 The server must run as a specific user in a specific group.
@@ -627,7 +627,7 @@ Created symlink from /etc/systemd/system/multi-user.target.wants/dirsrv.target t
    Loaded: loaded (/usr/lib/systemd/system/dirsrv.target; enabled; vendor preset: disabled)
    Active: active since Wed 2016-09-07 05:49:00 PDT; 4s ago
 
-Sep 07 05:49:00 ca.intranet.harmonson.net systemd[1]: Reached target 389 Directory Server.
+Sep 07 05:49:00 ca.mydomain.net systemd[1]: Reached target 389 Directory Server.
 ```
 
 ##Setup Dogtag CA
@@ -669,7 +669,7 @@ Administrator:
   Export certificate to [/root/.dogtag/pki-tomcat/ca_admin.cert]:
 
 Directory Server:
-  Hostname [ca.intranet.harmonson.net]:
+  Hostname [ca.mydomain.net]:
   Use a secure LDAPS connection (Yes/No/Quit) [N]?
   LDAP Port [389]:
   Bind DN [cn=Directory Manager]:
@@ -677,7 +677,7 @@ Directory Server:
   Base DN [o=pki-tomcat-CA]:
 
 Security Domain:
-  Name [intranet.harmonson.net Security Domain]:
+  Name [mydomain.net Security Domain]:
 
 Begin installation (Yes/No/Quit)? yes
 
@@ -702,7 +702,7 @@ Created symlink from /etc/systemd/system/multi-user.target.wants/pki-tomcatd.tar
             systemctl restart pki-tomcatd@pki-tomcat.service
 
       The URL for the subsystem is:
-            https://ca.intranet.harmonson.net:8443/ca
+            https://ca.mydomain.net:8443/ca
 
       PKI instances will be enabled upon system boot
 
