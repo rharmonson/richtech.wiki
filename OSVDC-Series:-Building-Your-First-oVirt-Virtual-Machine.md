@@ -180,10 +180,12 @@ If using Windows as a client, I would advise download the "VirtView" installer f
 ###CentOS
 
 Complete a base build as described here:
-https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide
+
+* https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide
 
 Complete the sealing process and convert to template:
-https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-oVirt-Template
+
+* https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-oVirt-Template
 
 ##Anything Else?
 
