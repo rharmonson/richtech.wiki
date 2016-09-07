@@ -1,4 +1,4 @@
-#[DRAFT]CentOS 7 1511 Minimal oVirt Template
+#CentOS 7 1511 Minimal oVirt Template
 
 Revised: August 15, 2016
 
