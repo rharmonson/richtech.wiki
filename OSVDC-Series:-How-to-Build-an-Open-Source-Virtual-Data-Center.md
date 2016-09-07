@@ -5,11 +5,13 @@ Build your own Open Source Virtual Data Center!
 ***
 Status: Published
 
-Revised: September 4, 2106; Added "Secure Remote Access .."
+Revised: September 7, 2016; 'Added Root CA w/Dogtag'
+
+Revised: September 4, 2016; Added 'Secure Remote Access ..'
 
 Revised: July 1, 2016; Added "oVirt 3.6 Cluster Upgrade"
 
-Revised: April 19, 2016; Added "Cluster Shutdown and Startup"
+Revised: April 19, 2016; Added 'Cluster Shutdown and Startup'
 ***
 
 ## Series Index
