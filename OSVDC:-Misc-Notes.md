@@ -20,3 +20,21 @@ vmlinuz .. net.ifnames=0 biosdevname=0
 
 1. Use `ssh-keyscan hostname` to retrieve pubic keys of a host to ~/.ssh/known_hosts
 
+**Time**
+
+If local time is off, so will UTC and RTC. At this time, chrony is problematic, so
+
+```
+# dnf remove chrony
+# dnf install ntpd
+# vi /etc/ntp.conf
+```
+
+Also
+
+```
+# timedatectl set-ntp off
+# timedatectl set-time "2016-09-11 06:20:00"
+# timedatectl set-ntp on
+# reboot
+```
