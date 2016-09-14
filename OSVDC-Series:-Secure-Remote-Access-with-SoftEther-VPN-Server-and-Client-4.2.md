@@ -1,5 +1,11 @@
 #OSVDC: Secure Remote Access with SoftEther VPN Server and Client 4.2
 
+***
+
+Revised: September 14, 2016; updated client start / stop script
+
+***
+
 This article will provide instructions to implement SoftEther VPN Server and Client on CentOS 7.2.1511 and Fedora 24, respectively. SoftEther VPN is an open source VPN solution that can be used for secure client remote access VPN or branch offices site to site VPN. It supports most portable devices and operating systems as well as emulating several other VPN standards such as Cisco IPSEC and OpenVPN.
 
 This article's focus will be secure client remote access using SoftEther VPN's native protocol.
@@ -705,14 +711,14 @@ Create and edit the file "vpn."
 Copy and paste then update the bash script below for environment.
 
 ```
-##!/bin/bash
-# SoftEther VPN Client start/stop script
-
-# Use DNS or DDNS for the SoftEther VPN Server
-host=ddns.domain.net
+##!/bin/bash                                                                                         
+# SoftEther VPN Client start/stop script                                                             
+                                                                                                     
+# Use DNS or DDNS for the SoftEther VPN Server                                                       
+host=sevpn.mydomain.net
 
 # Workstation interface device name from ifconfig or ip addr
-nicdev=mlan0
+nicdev=eth0
 
 # Use SoftEther VPN Client interface; vpn_[NicCreate]
 sedev=vpn_sev0
@@ -720,45 +726,66 @@ sedev=vpn_sev0
 # START VPN CLIENT
 if [[ $1 == "start" ]]; then
 
-	# Determine IP address for SoftEther VPN Server
-	ip=`dig +short $host`
+    # Determine IP address for SoftEther VPN Server
+    ip=$(dig +short $host)
 
-	# Write IP address to file for /vpn stop
-	echo "$ip" > /tmp/sevpnip
+    # Write IP address to file for /vpn stop
+    echo "$ip" > /tmp/sevpnip
 
-	# Determine default route for workstation prior to establishing VPN
-	nicgw=`ip -4 route list 0/0 | cut -d ' ' -f 3`
+    # Determine default route for workstation prior to establishing VPN
+    nicgw=$(ip -4 route list 0/0 | cut -d ' ' -f 3)
 
-	# Create static host route to SoftEther VPN Server
-	ip route add $ip via $nicgw dev $nicdev proto static
- 	sleep .5
+    # Write workstation default gateway to file for /vpn stop
+    echo "$nicgw" > /tmp/sevpngw
 
-	# Start SoftEther VPN
-	/usr/local/vpnclient/vpnclient start
-	sleep .5
- 	
- 	# Request DHCP
- 	dhclient $sedev
+    # Create static host route to SoftEther VPN Server
+    ip route add $ip via $nicgw dev $nicdev
+    sleep .5
+
+    # Start SoftEther VPN
+    /usr/local/vpnclient/vpnclient start
+    sleep .5
+
+    # Request DHCP
+    dhclient $sedev
+
+    # Delete default route. Note on subsequent starts, the routes drop
+    # automatically, thus sending to /dev/null to silence.
+    ip route del default via $nicgw &>/dev/null
+    sleep .5
 
 # STOP VPN CLIENT
 elif [[ $1 == "stop" ]]; then
 
-	# Release DHCP
-	dhclient -r $sedev
+    # Release DHCP
+    dhclient -r $sedev
+    sleep .5
 
-	# Stop SoftEther VPN Client which remove interface and default route
-	/usr/local/vpnclient/vpnclient stop
-	sleep .5
-	
-	# Read in SoftEther VPN Server IP
-	ip=$(cat /tmp/sevpnip)
+    # Stop SoftEther VPN Client which remove interface and default route
+    /usr/local/vpnclient/vpnclient stop
+    sleep .5
 
-	# Delete the host route to SoftEther VPN Server
-	ip route del $ip
+    # Read in workstation physical network interface's default gateway
+    nicgw=$(cat /tmp/sevpngw)
+    sleep .5
+
+    # Re-enstate default route
+    ip route add default via $nicgw
+    sleep .5
+
+    # Read in SoftEther VPN Server IP address
+    ip=$(cat /tmp/sevpnip)
+
+    # Delete the host route to SoftEther VPN Server
+    ip route del $ip
+
+    # Cleanup
+    rm -f /tmp/sevpnip
+    rm -f /tmp/sevpngw
 
 # User forgot to provide start or stop arguments
 else
-	echo "Please use args start or stop!"
+    echo "Please use args start or stop!"
 fi
 ```
 
