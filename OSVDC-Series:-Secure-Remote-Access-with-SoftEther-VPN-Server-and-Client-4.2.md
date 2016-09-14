@@ -749,8 +749,9 @@ if [[ $1 == "start" ]]; then
     # Request DHCP
     dhclient $sedev
 
-    # Delete default route. Note on subsequent starts, the routes drop
-    # automatically, thus sending to /dev/null to silence.
+    # Delete default route. Note on subsequent stops, the routes drop
+    # automatically, thus sending to /dev/null to silence possible
+    # RTNETLINK no such process error.
     ip route del default via $nicgw &>/dev/null
     sleep .5
 
