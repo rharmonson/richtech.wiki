@@ -708,7 +708,7 @@ Create and edit the file "vpn."
 [john@wss temp]$ sudo vi /usr/local/vpnclient/vpn
 ```
 
-Copy and paste then update the bash script below for environment.
+Copy and paste then update the bash script to fit your environment.
 
 ```
 ##!/bin/bash                                                                                         
