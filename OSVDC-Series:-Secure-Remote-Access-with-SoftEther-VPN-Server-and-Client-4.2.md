@@ -679,7 +679,7 @@ Now we have a connection profile, user account and password, and the profile set
 
 **Note**
 
-You have two additional options for configuring the SoftEther VPN Client. The first option is to export a profile from a previously configured client then import using AccountExport and AccountImport. The second one is to connect using the Windows SoftEther VPN Client Manager GUI using either a Windows host or wine. The wine option installs a bunch of dependencies and is not 100% functional but it does work.
+You have two additional options for configuring the SoftEther VPN Client. The first option is to export a profile using `AccountExport` from a previously configured client then import using `AccountImport`. The second one is to connect using the Windows SoftEther VPN Client Manager GUI using either a Windows host or wine. The wine option installs a bunch of dependencies and is not 100% functional but it does work.
 
 ***
 
