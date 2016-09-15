@@ -39,7 +39,7 @@ Also
 # reboot
 ```
 
-**SS: 4 Nutters **
+**SS 4 Nutters**
 
 ```
 ss -4nutas
