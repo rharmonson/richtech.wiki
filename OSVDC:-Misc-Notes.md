@@ -38,3 +38,9 @@ Also
 # timedatectl set-ntp on
 # reboot
 ```
+
+**SS: 4 Nutters **
+
+```
+ss -4nutas
+```
