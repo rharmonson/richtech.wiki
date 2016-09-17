@@ -6,6 +6,8 @@ Revised: September 14, 2016; updated client start / stop script
 
 ***
 
+Article 16 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
+
 This article will provide instructions to implement SoftEther VPN Server and Client on CentOS 7.2.1511 and Fedora 24, respectively. SoftEther VPN is an open source VPN solution that can be used for secure client remote access VPN or branch offices site to site VPN. It supports most portable devices and operating systems as well as emulating several other VPN standards such as Cisco IPSEC and OpenVPN.
 
 This article's focus will be secure client remote access using SoftEther VPN's native protocol.
@@ -854,3 +856,6 @@ Please select a version:
 Lastly, restart the hosted engine.
 
 ***
+
+##Next
+Next article in the series is ???. 
