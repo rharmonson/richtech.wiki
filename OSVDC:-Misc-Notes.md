@@ -44,3 +44,10 @@ Also
 ```
 ss -4nutas
 ```
+
+**iptables -m multiport**
+
+```
+iptables -I INPUT -p udp -m multiport --dports 88,464,53,123 -j ACCEPT
+iptables -I INPUT -p tcp -m multiport --dports 80,443,389,636,88,464,53 -j ACCEPT
+```
