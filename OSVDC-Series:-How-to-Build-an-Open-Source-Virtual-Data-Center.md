@@ -47,6 +47,10 @@ The series will encompass the following:
 * Build a second oVirt Compute host
 * Create your first virtual machine
 
+***
+In addition, I will periodically update the "Series Index" additional open source solutions that may be used in an Open Source Virtual Data Center.
+***
+
 At the completion of the series, we will have built the first virtualization cluster within an Open Source Virtual Data Center.
 
 ## Audience
