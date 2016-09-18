@@ -721,4 +721,4 @@ The caadmin certificate can be found in `~/.dogtag/pki-tomcat/ca_admin_cert.p12`
 Import the certificate into Firefox by selecting menu, Preferences, Advanced, View Certificates, Your Certificates, then Import. Once complete, you will find "PKI Administrator" under "Your Certificates."
 
 ##Next
-Next article in the series is X. 
+Next article in the series is [Identity Management with FreeIPA Server 4.3 on Fedora 24](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Identity-Management-with-FreeIPA-Server-4.3-on-Fedora-24). 
