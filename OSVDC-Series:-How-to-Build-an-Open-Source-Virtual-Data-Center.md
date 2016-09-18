@@ -5,7 +5,9 @@ Build your own Open Source Virtual Data Center!
 ***
 Originally Published April 2016
 
-Revised: September 4, 2016; Added 'Secure Remote Access ..'
+Revised: September 18, 2016; added 'Root Certificate Authority ..'
+
+Revised: September 4, 2016; added 'Secure Remote Access ..'
 
 Revised: July 1, 2016; Added "oVirt 3.6 Cluster Upgrade"
 
