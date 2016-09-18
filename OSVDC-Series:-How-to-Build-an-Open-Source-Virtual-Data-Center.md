@@ -16,8 +16,6 @@ Revised: April 19, 2016; Added 'Cluster Shutdown and Startup'
 
 ## Series Index
 
-*OSVDC Series*
-
 1. How to Build an Open Source Virtual Data Center
 1. [Virtualization Cluster](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Virtualization-Cluster)
 1. [Cluster Specifications](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Specifications)
@@ -31,12 +29,9 @@ Revised: April 19, 2016; Added 'Cluster Shutdown and Startup'
 1. [Building Your First oVirt Virtual Machine](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Building-Your-First-oVirt-Virtual-Machine)
 1. [Excerpt: oVirt Hosted Engine Backup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-Hosted-Engine-Backup)
 1. [oVirt 3.6 Cluster Upgrade](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-3.6-Cluster-Upgrade)
-
-*OSVDC Series continued..*
-
-15. [Root Certificate Authority (PKI) with Dogtag 10.3 on Fedora 24](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Root-Certificate-Authority-%28PKI%29-with-Dogtag-10.3-on-Fedora-24)
-16. Identity Management with FreeIPA 4.3 (in-progress)
-17. [Secure Remote Access with SoftEther VPN Server and Client 4.2](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Secure-Remote-Access-with-SoftEther-VPN-Server-and-Client-4.2)
+1. [Root Certificate Authority (PKI) with Dogtag 10.3 on Fedora 24](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Root-Certificate-Authority-%28PKI%29-with-Dogtag-10.3-on-Fedora-24)
+1. Identity Management with FreeIPA 4.3 (in-progress)
+1. [Secure Remote Access with SoftEther VPN Server and Client 4.2](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Secure-Remote-Access-with-SoftEther-VPN-Server-and-Client-4.2)
 
 ## Purpose
 
