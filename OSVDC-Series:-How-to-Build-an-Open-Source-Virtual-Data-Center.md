@@ -5,7 +5,7 @@ Build your own Open Source Virtual Data Center!
 ***
 Originally Published April 2016
 
-Revised: September 18, 2016; added 'Root Certificate Authority ..'
+Revised: September 18, 2016; added 'Root Certificate Authority ..' & 'Identity Management ..'
 
 Revised: September 4, 2016; added 'Secure Remote Access ..'
 
