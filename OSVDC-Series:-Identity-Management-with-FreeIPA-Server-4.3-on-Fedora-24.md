@@ -137,7 +137,7 @@ Execute the following:
 # authconfig --enablemkhomedir --update
 ```
 
-#/etc/hosts
+###/etc/hosts
 
 The 389 directory installation requires a DNS or hosts entry prior to installation for the FreeIPA Master. (Not required for the Replica but advisable if the Master is not available.)
 
