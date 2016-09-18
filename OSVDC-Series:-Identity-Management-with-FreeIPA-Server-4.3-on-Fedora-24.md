@@ -1479,16 +1479,5 @@ Update resolv.conf to use a secondary and if available tertiary FreeIPA DNS host
 # ipa-server-install --uninstall
 ```
 
-##References
-
-Master & Requirements
-
-* https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Linux_Domain_Identity_Authentication_and_Policy_Guide/pt01.html
-
-Replica
-
-* https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Linux_Domain_Identity_Authentication_and_Policy_Guide/Setting_up_IPA_Replicas.html
-
-
 ##Next
 Next article in the series is 16. 
