@@ -1,4 +1,4 @@
-#[DRAFT]OSVDC: Root Certificate Authority (PKI) with Dogtag 10.3 on Fedora 24
+#OSVDC: Root Certificate Authority (PKI) with Dogtag 10.3 on Fedora 24
 
 ***
 
