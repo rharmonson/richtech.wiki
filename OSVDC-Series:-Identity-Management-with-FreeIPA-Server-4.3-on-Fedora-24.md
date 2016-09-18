@@ -130,7 +130,7 @@ Chain OUTPUT (policy ACCEPT 37 packets, 11032 bytes)
 ```
 
 ###Authconfig (optional)
-During the creation of the IPA Master or Replica, you may provide the `--mkhomedir` argument. This auto-creates a home directory. If you forget to provide the argument, you may execute authconfig which exactly what the installer does when using the argument. This feature is convenient, but optional.
+During the creation of the IPA Master or Replica, you may provide the `--mkhomedir` argument to auto-creates home directories. `--mkhomedir` executes the authconfig command below. If you forgot to provide the argument, execute command given below. This feature is convenient, but optional.
 
 Execute the following:
 ```
