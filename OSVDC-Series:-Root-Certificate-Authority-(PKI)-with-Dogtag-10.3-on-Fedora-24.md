@@ -1,4 +1,4 @@
-#OSVDC: Root Certificate Authority (PKI) with Dogtag 10.3 on Fedora 24
+#[DRAFT]OSVDC: Root Certificate Authority (PKI) with Dogtag 10.3 on Fedora 24
 
 Article 14 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
