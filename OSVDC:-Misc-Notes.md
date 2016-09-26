@@ -100,7 +100,7 @@ https://github.com/oVirt/ovirt-engine-extension-aaa-ldap
 >
 >    /etc/ipa/ca.crt
 >
->Active Directory
+>**Active Directory**
 >
 >    Windows: > certutil -ca.cert myrootca.der
 >    Linux:   $ openssl -in myrootca.der -inform DER -out myrootca.pem
