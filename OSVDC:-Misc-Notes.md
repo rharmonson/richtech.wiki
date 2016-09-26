@@ -90,13 +90,13 @@ https://github.com/oVirt/ovirt-engine-extension-aaa-ldap
 >The root certificate should be obtained from the LDAP server, exact
 >method is vendor specific.
 >
->OpenLDAP
+>**OpenLDAP**
 >
 >    Open /etc/openldap/slapd.conf
 >    Seek TLSCACertificateFile or TLSCACertificatePath.
 >    Locate certificate file.
 >
->FreeIPA
+>**FreeIPA**
 >
 >    /etc/ipa/ca.crt
 >
@@ -105,7 +105,7 @@ https://github.com/oVirt/ovirt-engine-extension-aaa-ldap
 >    Windows: > certutil -ca.cert myrootca.der
 >    Linux:   $ openssl -in myrootca.der -inform DER -out myrootca.pem
 >
->Most LDAP servers will provide root certificate within TLS/SSL negotiation.
+>**Most LDAP servers** will provide root certificate within TLS/SSL negotiation.
 >Use the following sequence to extract:
 >
 >    $ openssl s_client -connect @HOST@:636 -showcerts < /dev/null
