@@ -80,3 +80,39 @@ If assigning DNS via DHCP to use FreeIPA hosts, name resolution is ready. Otherw
 ```
 # ipa-client-install --force-ntpd --enable-dns-updates
 ```
+
+##Certificates
+
+Reference:
+
+https://github.com/oVirt/ovirt-engine-extension-aaa-ldap
+
+>The root certificate should be obtained from the LDAP server, exact
+>method is vendor specific.
+>
+>OpenLDAP
+>
+>    Open /etc/openldap/slapd.conf
+>    Seek TLSCACertificateFile or TLSCACertificatePath.
+>    Locate certificate file.
+>
+>FreeIPA
+>
+>    /etc/ipa/ca.crt
+>
+>Active Directory
+>
+>    Windows: > certutil -ca.cert myrootca.der
+>    Linux:   $ openssl -in myrootca.der -inform DER -out myrootca.pem
+>
+>Most LDAP servers will provide root certificate within TLS/SSL negotiation.
+>Use the following sequence to extract:
+>
+>    $ openssl s_client -connect @HOST@:636 -showcerts < /dev/null
+>
+>    Copy/paste the last certificate into myrootca.pem
+>    Copy/paste the first certificate into end.pem
+>
+>Check if it is a root certificate:
+>
+>$ openssl verify -CAfile myrootca.pem end.pem
