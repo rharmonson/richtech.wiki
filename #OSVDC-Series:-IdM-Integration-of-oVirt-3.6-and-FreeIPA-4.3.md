@@ -2,7 +2,7 @@
 
 Published: DRAFT
 
-Article 15 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
+Article 16 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ***
 
@@ -572,4 +572,4 @@ https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Virtualization/
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Virtualization/3.6/html/Administration_Guide/sect-Configuring_an_External_LDAP_Provider.html#Configuring_an_External_LDAP_Provider
 
 ##Next
-Next article in the series is 16. 
+Next article in the series is [Secure Remote Access with SoftEther VPN Server and Client 4.2](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Secure-Remote-Access-with-SoftEther-VPN-Server-and-Client-4.2). 
