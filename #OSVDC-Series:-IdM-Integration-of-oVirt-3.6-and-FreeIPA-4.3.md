@@ -1,4 +1,4 @@
-#OSVDC Series: IdM Integration of oVirt 3.6 and FreeIPA 4.3
+#[DRAFT]OSVDC: IdM Integration of oVirt 3.6 and FreeIPA 4.3
 
 Published: DRAFT
 
