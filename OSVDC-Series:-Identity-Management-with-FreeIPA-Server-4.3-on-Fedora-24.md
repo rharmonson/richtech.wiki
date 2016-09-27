@@ -1480,4 +1480,4 @@ Update resolv.conf to use a secondary and if available tertiary FreeIPA DNS host
 ```
 
 ##Next
-Next article in the series is 16. 
+Next article in the series is [IdM Integration of oVirt 3.6 and FreeIPA 4.3](https://github.com/rharmonson/richtech/wiki/%23OSVDC-Series:-IdM-Integration-of-oVirt-3.6-and-FreeIPA-4.3). 
