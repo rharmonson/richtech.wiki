@@ -5,6 +5,8 @@ Build your own Open Source Virtual Data Center!
 ***
 Originally Published April 2016
 
+Revised: September 26, 2016: added 'IdM Integration ..'
+
 Revised: September 18, 2016; added 'Root Certificate Authority ..' & 'Identity Management ..'
 
 Revised: September 4, 2016; added 'Secure Remote Access ..'
@@ -31,7 +33,7 @@ Revised: April 19, 2016; Added 'Cluster Shutdown and Startup'
 1. [oVirt 3.6 Cluster Upgrade](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-3.6-Cluster-Upgrade)
 1. [Root Certificate Authority (PKI) with Dogtag 10.3 on Fedora 24](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Root-Certificate-Authority-%28PKI%29-with-Dogtag-10.3-on-Fedora-24)
 1. [Identity Management with FreeIPA Server 4.3 on Fedora 24](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Identity-Management-with-FreeIPA-Server-4.3-on-Fedora-24)
-1. Integration of FreeIPA and oVirt (authoring)
+1. [IdM Integration of oVirt 3.6 and FreeIPA 4.3](https://github.com/rharmonson/richtech/wiki/%23OSVDC-Series:-IdM-Integration-of-oVirt-3.6-and-FreeIPA-4.3)
 1. [Secure Remote Access with SoftEther VPN Server and Client 4.2](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Secure-Remote-Access-with-SoftEther-VPN-Server-and-Client-4.2)
 
 ## Purpose
