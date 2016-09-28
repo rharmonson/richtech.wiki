@@ -1,12 +1,10 @@
-#[DRAFT]OSVDC: Identity Management with FreeIPA Server 4.3 on Fedora 24
-
-Published: DRAFT
+#OSVDC: Identity Management with FreeIPA Server 4.3 on Fedora 24
 
 Article 15 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ***
 
-Published September 18, 2016
+Published September 28, 2016
 
 ***
 
@@ -546,7 +544,9 @@ Is this ok [y/N]:
 
 ###Configure IPA Master Server
 
-It is time to configure FreeIPA. I am using an external Root CA, thus the `--external-ca` option.
+It is time to configure FreeIPA. I am using an external Root CA, thus the `--external-ca` option. More on the Root CA can be found here:
+
+https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Root-Certificate-Authority-%28PKI%29-with-Dogtag-10.3-on-Fedora-24
 
 Execute `ipa-server-install --external-ca` and respond to the prompts. Remember to use --mkhomedir if you did not use the authconfig to create home directories.
 
@@ -1185,7 +1185,7 @@ Note both the forward and reverse zones have "Dynamic Update" enabled by default
 
 ###Replica Server Build
 
-Complete the above build up to "Configure IPA Master Server" and including "PTR Records." My premise for duplicating the Master configuration on the Replica is that at a later date, the Replica may need to be promoted to the Master. Update `/etc/resolv.conf` resolve against the FreeIPA Master, 192.168.10.11. Also, time synch errors may occur during the installation due to ntpd running. You can ignore the error or `systemctl stop ntpd` and `systemctl disable ntpd`. It will be enabled and modified by the installer to use the FreeIPA Master when using `--force-ntp`. If any errors occur, use `--debut` to increase the verbosity.
+Complete the above build up to "Configure IPA Master Server" and including "PTR Records." My premise for duplicating the Master configuration on the Replica is that at a later date, the Replica may need to be promoted to the Master. Update `/etc/resolv.conf` resolve against the FreeIPA Master, 192.168.10.11. Also, time synch errors may occur during the installation due to ntpd running. You can ignore the error or `systemctl stop ntpd` and `systemctl disable ntpd`. It will be enabled and modified by the installer to use the FreeIPA Master when using `--force-ntp`. If any errors occur, use `--debug` to increase the verbosity.
 
 ###Client Installation
 
@@ -1206,7 +1206,7 @@ Client hostname: ipa2.mydomain.net
 Realm: MYDOMAIN.NET
 DNS Domain: mydomain.net
 IPA Server: ipa1.mydomain.net
-BaseDN: dc=intranet,dc=harmonson,dc=net
+BaseDN: dc=mydomain,dc=net
 
 Continue to configure the system with these values? [no]: yes
 Synchronizing time with KDC...
@@ -1480,4 +1480,4 @@ Update resolv.conf to use a secondary and if available tertiary FreeIPA DNS host
 ```
 
 ##Next
-Next article in the series is [IdM Integration of oVirt 3.6 and FreeIPA 4.3](https://github.com/rharmonson/richtech/wiki/%23OSVDC-Series:-IdM-Integration-of-oVirt-3.6-and-FreeIPA-4.3). 
+Next article in the series is [IdM Integration of oVirt 3.6 and FreeIPA 4.3](https://github.com/rharmonson/richtech/wiki/%23OSVDC-Series:-IdM-Integration-of-oVirt-3.6-and-FreeIPA-4.3).
