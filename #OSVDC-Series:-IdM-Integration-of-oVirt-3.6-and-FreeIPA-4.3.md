@@ -269,9 +269,9 @@ Alternatively, you may use
 After obtaining the Root CA certificate, connect to the oVirt engine and and copy the PEM certificate file.
 
 ```
-[john@ca ~]$ scp ca.pem root@192.168.10.21:~/
+[john@ca ~]$ scp rootca.pem root@192.168.10.21:~/
 root@192.168.10.21's password: 
-ca.pem                                                             100% 1404     1.4KB/s   00:00    
+rootca.pem                                                             100% 1404     1.4KB/s   00:00    
 ```
 
 In preparation for setup, move the file to /tmp. Note the contents of /tmp are lost on shutdown.
