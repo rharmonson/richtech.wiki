@@ -6,7 +6,7 @@ Article 16 of the [Open Source Virtual Data Center Series](https://github.com/rh
 
 ***
 
-Published September 26, 2016
+Published September 28, 2016
 
 ***
 
