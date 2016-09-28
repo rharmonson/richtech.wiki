@@ -1,10 +1,10 @@
-#[DRAFT]OSVDC: Root Certificate Authority (PKI) with Dogtag 10.3 on Fedora 24
+#OSVDC: Root Certificate Authority (PKI) with Dogtag 10.3 on Fedora 24
 
 Article 14 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ***
 
-Published September 7, 2016
+Published September 28, 2016
 
 ***
 
@@ -14,15 +14,9 @@ Why off-line? A Root CA should not be accessible and should be a carefully guard
 
 ***
 
-**Note**
-
-My general practice is CentOS first, Fedora second, .. Windows last. The reason I used Fedora 24 versus CentOS 7.2 for Dogtag was due to challenges with Dogtag 10.2 command line certificate management. No idea if the problem with me, probably, or some other factor, but with the help of the FreeIPA user list, I was up and running with Dogtag 10.3 on Fedora 24. Red Hat Enterprise Linux 7.3 will be released before end of 2016. This article should be applicable to 7.3 which will be utilizing Dogtag 10.3.
-
-***
-
 ##Fedora 24 Base Installation
 
-Using the Fedora 24 Server installation media, select custom and do not select any package groups. The will result with an installation similar to CentOS or RHEL Minimal
+Using the Fedora 24 Server installation media, select custom and do not select any package groups. This will result with an installation similar to CentOS or RHEL Minimal
 
 ##Remove NetworkManager
 
@@ -313,7 +307,7 @@ The solution components are:
 
 ##389 & Dogtag Packages
 
-Install 389 and Dogtag PKI-CA. Package dogtag-server-theme is optional, however, if you want to explore the web UI, you need the packages installed prior to configuration of the Dogtag CA instance.
+Install 389 and Dogtag PKI-CA. Package dogtag-server-theme is optional, however, if you want to explore the web UI, you need the theme package installed prior to configuration of the Dogtag CA instance.
 
 ```
 [root@ca ~]# dnf install 389-ds-base pki-ca dogtag-server-theme
@@ -600,7 +594,7 @@ Setup will create this initial suffix for you,
 but you may have more than one suffix.
 Use the directory server utilities to create additional suffixes.
 
-Suffix [dc=intranet, dc=harmonson, dc=net]:
+Suffix [dc=mydomain, dc=net]:
 
 ==============================================================================
 Certain directory server operations require an administrative user.
