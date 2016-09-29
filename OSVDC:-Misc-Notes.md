@@ -56,6 +56,12 @@ iptables -I INPUT -p tcp -m multiport --dports 80,443,389,636,88,464,53 -j ACCEP
 
 ##FreeIPA Client Installation
 
+***
+
+KDM does not appear to support IPA, however, GDM does. Not a fan of Gnome 3, so..
+
+***
+
 ###Disable chronyd
 
 ```
