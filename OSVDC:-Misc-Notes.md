@@ -78,7 +78,7 @@ If assigning DNS via DHCP to use FreeIPA hosts, name resolution is ready. Otherw
 ###Install IPA Client
 
 ```
-# ipa-client-install --force-ntpd --enable-dns-updates
+# ipa-client-install --force-ntpd --enable-dns-updates --mkhomedir
 ```
 
 ##Certificates
