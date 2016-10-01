@@ -55,7 +55,7 @@ The series will encompass the following:
 At the completion of the series, we will have built the first virtualization cluster within an Open Source Virtual Data Center.
 
 ***
-In addition, I will periodically update the "Series Index" additional open source solutions that may be used in an Open Source Virtual Data Center.
+In addition, I will periodically update the "Series Index" with additional open source solutions that may be used in an Open Source Virtual Data Center.
 ***
 
 ## Audience
