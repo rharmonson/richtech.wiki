@@ -6,7 +6,7 @@ Article 2 of the [Open Source Virtual Data Center Series](https://github.com/rha
 
 ##Physical Architecture
 
-A Virtual Data Center smallest building block is a virtualization cluster. A cluster is comprised of computer hosts. A basic virtualization cluster will have one or more shared Storage hosts and two or more Compute hosts, hardware and software based network services (hosts), and one or more management hosts.
+A Virtual Data Center smallest building block is a virtualization cluster. A cluster is comprised of connected hosts. A basic virtualization cluster will have one or more shared Storage hosts and two or more Compute hosts, hardware and software based network services (hosts), and one or more management hosts.
 
 For production workloads, redundancy of most if not all components may be necessary. For example, redundant storage components implies two or more storage hosts, two or more interfaces for each Compute host to Storage hosts, redundant power supplies, redundant storage controllers, etc. All of which increases the final solution's cost. Typically, how much redundancy is needed will be determined by business requirements. As we move forward, I will "note" opportunities for increasing high-availability through redundancy, but the architecture below is sufficient for a lab or non-production work loads.
 
