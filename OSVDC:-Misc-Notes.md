@@ -151,4 +151,4 @@ execute "virt-host-validate" (after ovirt-guest-agent-common?) = pass for all ch
 
 alternative, use vmWares CPUID utility from waaay-back
 
-https://www.vmware.com/support/shared_utilities.html
+http://download3.vmware.com/software/vi/VMware-CPU-Compatibility-e.x.p-160658.zip
