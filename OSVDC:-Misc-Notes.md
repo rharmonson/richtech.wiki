@@ -122,3 +122,29 @@ https://github.com/oVirt/ovirt-engine-extension-aaa-ldap
 >Check if it is a root certificate:
 >
 >$ openssl verify -CAfile myrootca.pem end.pem
+
+##KVM & Nested VT-d Guests
+
+Enabled?
+
+```
+cat /sys/module/kvm_intel/parameters/nested
+N
+```
+
+If not edit `/boot/efi/EFI/fedora/grub.cfg`
+
+and add
+
+`kvm-intel.nested=1`
+
+reboot and check
+
+```
+cat /sys/module/kvm_intel/parameters/nested
+Y
+```
+
+Using virtmanager, edit guest cpu and TYPE "host-passthrough"
+
+execute "virt-host-validate" (after ovirt-guest-agent-common?) = pass for all checks.
