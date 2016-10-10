@@ -148,3 +148,7 @@ Y
 Using virtmanager, edit guest cpu and TYPE "host-passthrough"
 
 execute "virt-host-validate" (after ovirt-guest-agent-common?) = pass for all checks.
+
+alternative, use vmWares CPUID utility from waaay-back
+
+https://www.vmware.com/support/shared_utilities.html
