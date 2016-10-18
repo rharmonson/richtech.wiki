@@ -1,7 +1,10 @@
 #CentOS 7 1511 Minimal oVirt Template
 
+***
 Revised: October 18, 2016; clarified 'sys-unconfig'
+
 Revised: August 15, 2016
+***
 
 The purpose of this article is to describe the process to create a CentOS 7 1511 Minimal oVirt virtual machine for cloning to a template.
 
