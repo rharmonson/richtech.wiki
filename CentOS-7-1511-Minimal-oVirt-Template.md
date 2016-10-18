@@ -1,5 +1,6 @@
 #CentOS 7 1511 Minimal oVirt Template
 
+Revised: October 18, 2016; clarified 'sys-unconfig'
 Revised: August 15, 2016
 
 The purpose of this article is to describe the process to create a CentOS 7 1511 Minimal oVirt virtual machine for cloning to a template.
@@ -19,7 +20,7 @@ Complete you base installation and configuration before moving completing the ta
 1. Install ovirt-guest-agent-common
 1. Complete any additional desired configurations or installations.
 1. (Install cloud-init; optional)
-1. Power off (sys-unconfig)
+1. sys-unconfig (clears host specific information then poweroff)
 1. Convert virtual machine to template
 1. Deploy virtual machine using template
 
