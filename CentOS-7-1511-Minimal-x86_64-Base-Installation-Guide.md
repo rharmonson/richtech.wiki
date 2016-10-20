@@ -1,5 +1,12 @@
 #CentOS 7 1511 Minimal x86_64 Base Installation Guide
+
+***
+
+Revised October 19, 2016; use 'timedatectl' to change time not 'date'
+
 Revised: August 10, 2016
+
+***
 
 The purpose of this guide is provide the steps to install and configure a standardized CentOS 7.2.1511 aka Red Hat Enterprise Linux (RHEL) 7.2 Minimal x86_64 base operating system.
 
@@ -514,7 +521,7 @@ http://www.server-world.info/en/note?os=CentOS_7&p=timezone
 
 View the current date and time using `date`.
 
-Set the current date using `date 0402174816` where 0402174816 is MMDDhhmmYY using the local time zone as set in the above section titled "Time Zone." The result is `Sat Apr  2 17:48:12 PDT 2016`.
+Set the current local time and date using `timedatectl 2016-04-02 17:48:12`. The result is `Sat Apr  2 17:48:12 PDT 2016`.
 
 ##Network Time
 Time synchronization can play a big role in kerberos authentication and other services. By default "chrony" is installed instead of the "ntpd." To update chrony time sources, `# vi /etc/chrony.conf` and update or add "server" values.
