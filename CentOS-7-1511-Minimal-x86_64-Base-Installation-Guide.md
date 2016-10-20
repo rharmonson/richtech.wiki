@@ -2,7 +2,7 @@
 
 ***
 
-Revised October 19, 2016; use 'timedatectl' to change time not 'date'
+Revised October 19, 2016; use 'timedatectl' to change time and versus 'date'
 
 Revised: August 10, 2016
 
