@@ -1,4 +1,4 @@
-#OSVDC Series: Compute Host Build with CentOS 7 1511
+#OSVDC: Compute Host Build with CentOS 7 1511
 
 Revised: April 8, 2016
 
