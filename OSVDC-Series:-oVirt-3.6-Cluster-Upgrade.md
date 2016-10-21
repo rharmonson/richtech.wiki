@@ -1,6 +1,11 @@
 #OSVDC: oVirt 3.6 Cluster Upgrade
 
+***
 Published: July 1, 2016
+
+Revised: October 20, 2016; added "*" for `yum update "ovirt-engine-setup*"`
+
+***
 
 Article 12 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
@@ -19,7 +24,7 @@ SSH to either oVirt Host. Assumption is oVirt Engine Appliance is up and running
 SSH to oVirt Engine Appliance.
 
 ```
-# yum update "ovirt-engine-setup"
+# yum update "ovirt-engine-setup*"
 # engine-setup
 ```
 
