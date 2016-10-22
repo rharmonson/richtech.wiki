@@ -153,7 +153,7 @@ alternative, use vmWares CPUID utility from waaay-back
 
 http://download3.vmware.com/software/vi/VMware-CPU-Compatibility-e.x.p-160658.zip
 
-##Import oVirt OVA Using engine-image-uploader
+##Import OVA Using engine-image-uploader
 
 Reference: http://www.ovirt.org/develop/developer-guide/engine/engine-tools/
 
@@ -166,3 +166,4 @@ Reference: http://www.ovirt.org/develop/developer-guide/engine/engine-tools/
 1. Specify a name then "OK"
 1. Monitor the template import task until complete.
 1. Done
+Note that the OVA import may (will?) fail if not an oVirt OVA. Using virt-v2v is an option.
