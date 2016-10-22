@@ -152,3 +152,14 @@ execute "virt-host-validate" (after ovirt-guest-agent-common?) = pass for all ch
 alternative, use vmWares CPUID utility from waaay-back
 
 http://download3.vmware.com/software/vi/VMware-CPU-Compatibility-e.x.p-160658.zip
+
+##Import oVirt OVA Using engine-image-uploader
+
+Reference: http://www.ovirt.org/develop/developer-guide/engine/engine-tools/
+
+1. Copy oVirt OVA to oVirt Engine host `/tmp/filename.ova`
+1. Execute `engine-image-uploader -e exportdom --name=ManageIQ upload /tmp/manageiq-ovirt-darga-4.1.ova`
+1. Connect to oVirt Administrator portal
+1. From "System" select the Export Domain; exportdom
+1. Select "Template Import" tab
+1. Select "Import"
