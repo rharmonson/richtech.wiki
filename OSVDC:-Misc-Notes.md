@@ -162,4 +162,7 @@ Reference: http://www.ovirt.org/develop/developer-guide/engine/engine-tools/
 1. Connect to oVirt Administrator portal
 1. From "System" select the Export Domain; exportdom
 1. Select "Template Import" tab
-1. Select "Import"
+1. Select "Import" then "OK"
+1. Specify a name then "OK"
+1. Monitor the template import task until complete.
+1. Done
