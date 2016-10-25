@@ -367,3 +367,36 @@ NTP synchronized: yes
                   Sun 2016-11-06 01:59:59 PDT
                   Sun 2016-11-06 01:00:00 PST
 ```
+
+##yum
+
+Check for yum update using `yum update yum`, then install some basic packages `yum install yum-utils deltarpm tmux`.
+
+Results
+
+```
+================================================================================
+ Package               Arch           Version                 Repository   Size
+================================================================================
+Installing:
+ deltarpm              armv7hl        3.6-3.el7               base         81 k
+ tmux                  armv7hl        1.8-4.el7               base        211 k
+ yum-utils             noarch         1.1.31-34.el7           base        113 k
+Installing for dependencies:
+ libevent              armv7hl        2.0.21-4.el7            base        189 k
+ python-chardet        noarch         2.2.1-1.el7_1           base        227 k
+ python-kitchen        noarch         1.1.1-5.el7             base        267 k
+
+Transaction Summary
+================================================================================
+Install  3 Packages (+3 Dependent packages)
+
+Total download size: 1.1 M
+Installed size: 4.1 M
+Is this ok [y/d/N]: y
+```
+
+Update the system using `yum update -y && reboot`.
+
+##Done!?
+
