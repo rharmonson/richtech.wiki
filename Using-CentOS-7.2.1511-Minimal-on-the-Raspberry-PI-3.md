@@ -396,7 +396,11 @@ Installed size: 4.1 M
 Is this ok [y/d/N]: y
 ```
 
-Update the system using `yum update -y && reboot`.
+Update the system. `tmux` is an alternative to `screen`. It allows reconnecting to a tmux session with ease using `tmux attach`.
 
+```
+[root@myhost ~]# tmux new -s update
+[root@myhost ~]# using `yum update -y && reboot`.
+```
 ##Done!?
 
