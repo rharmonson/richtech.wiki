@@ -5,7 +5,7 @@ The purpose of this article is to describe how to install CentOS 7.2.1511 or 160
 
 ##Raspberry PI 3
 
-At the cost of $35 for the PI3 with an additional $20 to $30 in accessories is a steal for a server providing reasonably light-weight services or workloads.
+At the cost of $35 and an additional $20 to $30 in accessories the PI3 is a steal for a server providing reasonably light-weight services or workloads.
 
 PI3 Specifications
 
