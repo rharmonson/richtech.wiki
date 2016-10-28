@@ -198,7 +198,7 @@ Reference: http://raspberrypi.stackexchange.com/questions/43720/disable-wifi-wla
 
 ##NetworkManager & firewalld
 
-I am not a fan of either NetworkManager nor firewalld CentOS Minimal installations, so they have to go!
+I am not a fan of NetworkManager nor firewalld on CentOS Minimal installations, so they have to go!
 
 ```
 [root@centos-rpi3 ~]# systemctl stop NetworkManager firewalld
