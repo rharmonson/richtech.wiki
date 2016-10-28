@@ -192,13 +192,13 @@ blacklist btbcm
 blacklist hci_uart
 ```
 
-Is wpa_suplicant.service enabled? If so, `systemctl disable wpa_supplicant.service`.
+Since I have no intention of using wireless, disable the wpa_suplicant service using `systemctl disable wpa_supplicant.service`.
 
 Reference: http://raspberrypi.stackexchange.com/questions/43720/disable-wifi-wlan0-on-pi-3#43721
 
 ##NetworkManager & firewalld
 
-I am not a fan of either NetworkManager nor firewalld, so they have to go!
+I am not a fan of either NetworkManager nor firewalld CentOS Minimal installations, so they have to go!
 
 ```
 [root@centos-rpi3 ~]# systemctl stop NetworkManager firewalld
@@ -238,10 +238,6 @@ Is this ok [y/N]:
 ```
 
 ```
-[root@centos-rpi3 ~]# yum intall iptables-services
-Loaded plugins: fastestmirror
-No such command: intall. Please use /usr/bin/yum --help
-[root@centos-rpi3 ~]# clear
 [root@centos-rpi3 ~]# yum install iptables-services
 Loaded plugins: fastestmirror
 base                                                     | 3.6 kB     00:00
@@ -340,6 +336,8 @@ nameserver 64.6.65.6 # Verisign: Reston, Virginia
 
 ##Host Name
 
+Use hostnamectl to set host name.
+
 ```
 [root@centos-rpi3 ~]# hostnamectl set-hostname myhost.mydomain.net
 [root@centos-rpi3 ~]# hostnamectl
@@ -371,6 +369,8 @@ rtt min/avg/max/mdev = 26.594/26.682/26.765/0.201 ms
 
 ##Time & Date
 
+Use timedatectl to set time, timezone, and/or date.
+
 ```
 [root@myhost ~]# timedatectl list-timezones | grep -i angeles
 America/Los_Angeles
@@ -394,7 +394,9 @@ NTP synchronized: yes
 
 ##yum
 
-Check for yum update using `yum update yum`, then install some basic packages `yum install yum-utils deltarpm tmux`.
+Check for yum update using `yum update yum`, then install preferred packages. For example, I install yum related packages and tmux.
+
+`yum install yum-utils deltarpm tmux`.
 
 Results
 
@@ -424,7 +426,13 @@ Update the system. `tmux` is an alternative to `screen`. It allows reconnecting 
 
 ```
 [root@myhost ~]# tmux new -s update
-[root@myhost ~]# using `yum update -y && reboot`.
+[root@myhost ~]# yum update -y && reboot
 ```
+
 ##Done!?
 
+At this point, you are ready to add repositories and install packages.
+
+Please star to let me know you found this article useful or open an issue with questions or comments.
+
+Have fun!
