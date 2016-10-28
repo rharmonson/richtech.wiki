@@ -1,6 +1,28 @@
-#[DRAFT]Using CentOS 7.2.1511 Minimal on the Raspberry PI 3
+#Using CentOS 7.2.1511 Minimal on the Raspberry PI 3
 
 ##Purpose
+The purpose of this article is to describe how to install CentOS 7.2.1511 or 1603 Minimal on the Raspberry PI 3 B for use as a starting to install light-weight services such as DNS, NTP, DHCP, Apache, etc.
+
+##Raspberry PI 3
+
+At the cost of $35 for the PI3 with an additional $20 to $30 in accessories is a steal for a server providing reasonably light-weight services or workloads.
+
+PI3 Specifications
+
+*    A 1.2GHz 64-bit quad-core ARMv8 CPU
+*    802.11n Wireless LAN
+*    Bluetooth 4.1
+*    Bluetooth Low Energy (BLE)
+*    1GB RAM
+*    4 USB ports
+*    40 GPIO pins
+*    Full HDMI port
+*    Ethernet port
+*    Combined 3.5mm audio jack and composite video
+*    Camera interface (CSI)
+*    Display interface (DSI)
+*    Micro SD card slot (now push-pull rather than push-push)
+*    VideoCore IV 3D graphics core
 
 ##Install CentOS 7
 
@@ -18,7 +40,7 @@ The default root password is **centos**.
 
 ###Media
 
-Obtain the media from:
+Begin, by obtaining the CentOS media from:
 
 http://mirror.centos.org/altarch/7/isos/armhfp
 
@@ -34,9 +56,9 @@ http://xmodulo.com/write-raspberry-pi-image-sd-card.html
 
 ##README
 
-There is a `/README` file that describes remaining steps to complete the Raspbery PI 3 setup including how to expand the root (/) partition to capacity of the media. I found the "rootfs-repartition" to be inconsistent depending on media(?).
+There is a `/README` file that describes remaining steps to complete the Raspbery PI 3 setup including how to expand the root (/) partition to capacity of the media. I found `touch ./rootfs-repartition` failed on reboot with a kernel panic with SanDisk and Samsung 64 GB media, but it did worked with smaller SanDisk 8 GB media.
 
-Follow the instructions to expand the root filesystem and install the wireless drivers. If you recieve a kernel panic on reboot after resizing the root partition, see the section below titled "Manual Expand RootFS."
+Follow the instructions to expand the root filesystem and install the wireless drivers. If you receive a kernel panic on reboot after resizing the root partition, see the section below titled "Manual Expand RootFS."
 
 ```
 [root@centos-rpi3 ~]# cat /root/README
@@ -59,8 +81,8 @@ systemctl reboot
 
 There is a `/README` file that describes remaining steps to complete the Raspbery PI 3 setup including how to expand the root (/) partition to capacity of the media. I tried it and it resulted in a kernel panic.
 
-Below is the method I used without issue.
- 
+Below is the method I used to expand the root filesystem.
+
 ```
 [root@centos-rpi3 ~]# fdisk -l
 
@@ -124,20 +146,22 @@ Syncing disks.
 [root@centos-rpi3 ~]# reboot
 ```
 
-After reboot, resize the file system
+After reboot, resize the file system using resize2fs.
 
 ```
+[root@centos-rpi3 ~]# resize2fs /dev/mmcblk0p3
 resize2fs 1.42.9 (28-Dec-2013)
 Filesystem at /dev/mmcblk0p3 is mounted on /; on-line resizing required
 old_desc_blocks = 1, new_desc_blocks = 8
-The filesystem on /dev/mmcblk0p3 is now 15383808 blocks long.
+The filesystem on /dev/mmcblk0p3 is now 15422208 blocks long.
 ```
 
 ##Services
 
-Immediately after installation, execute `systemctl` and not we have two failing services. My fixes are:
+Immediately after installation, execute `systemctl` and note the two failing services network and kdump. To fix, I did the following:
 
 **network.service**
+
 Executing `systemctl start network` resulted with an error like "Failed to start LSB: Bring up/down networking." Not terribly helpful. The solution was pretty simple, however. Execute `echo "NETWORKING=yes" > /etc/sysconfig/network` for the "network" file is absent.
 
 **kdump.service**
@@ -150,7 +174,7 @@ Periodically, I saw an error with systemd-tmpfiles-setup.service. It would come 
 
 **Disable Wifi/BT**
 
-I have no use for the wireless adapter nor bluetooth.
+I have no use for the wireless adapter nor bluetooth. Disabling the devices will increase security and reduce electrical / heat.
 
 ```
 [root@centos-rpi3 ~]# vi /etc/modprobe.d/raspi-blklst.conf
