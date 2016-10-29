@@ -14,6 +14,8 @@ The purpose of this article is to provide a guide on building time and DNS servi
 
 ###Remove chrony
 
+For each host.
+
 ```
 [root@ns1 ~]# systemctl stop chronyd
 [root@ns1 ~]# systemctl disable chronyd
@@ -61,6 +63,8 @@ rm: remove regular file '/etc/chrony.keys.rpmsave'? y
 ```
 
 ###Install NTP
+
+For each host.
 
 ```
 [root@ns1 ~]# yum install ntp
@@ -121,7 +125,8 @@ Complete!
 ```
 
 ###Configure NTP
-Update `vi /etc/ntp.conf` with values such as:
+
+Update `vi /etc/ntp.conf` for each host with values such as:
 
 ```
 ..
@@ -146,6 +151,8 @@ server 3.us.pool.ntp.org iburst
 ```
 
 ###Enable NTP
+
+For each host.
 
 ```
 [root@ns1 ~]# systemctl enable ntpd
@@ -179,6 +186,8 @@ Hint: Some lines were ellipsized, use -l to show in full.
 Reference: https://www.unixmen.com/setting-dns-server-centos-7/
 
 ###Install Bind
+
+For each host.
 
 ```
 [root@ns1 ~]# yum install bind bind-utils
