@@ -759,6 +759,20 @@ AddressFamily inet
 
 **ntp**
 
+If using chrony
+
+Update chrony.conf to only use ipv4 by commenting out the ipv6 bindcmdaddress parameter.
+
+```
+# vi /etc/chrony.conf
+
+..
+#bindcmdaddress ::1
+..
+```
+
+If using ntp
+
 Update ntp.conf to only use ipv4 by commenting out the ipv6 restrict parameter.
 
 ```
