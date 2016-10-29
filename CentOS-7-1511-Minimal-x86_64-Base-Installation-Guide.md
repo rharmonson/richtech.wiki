@@ -768,9 +768,7 @@ Create a chronyd file with option -4.
 # systemctl restart chronyd
 ```
 
-If using ntp
-
-Update ntp.conf to only use ipv4 by commenting out the ipv6 restrict parameter.
+If using ntp comment out the ipv6 restrict parameter.
 
 ```
 # vi /etc/ntp.conf
