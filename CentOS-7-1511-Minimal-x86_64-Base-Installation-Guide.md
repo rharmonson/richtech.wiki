@@ -779,6 +779,7 @@ Update Postfix's main.cfg for inet_protocols from any to ipv4.
 ..
 inet_protocols = ipv4
 ..
+```
 
 Alternatively, you can just disable postfix if unneeded.
 
