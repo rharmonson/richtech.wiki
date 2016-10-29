@@ -478,7 +478,6 @@ Installed size: 232 M
 Is this ok [y/N]:
 ```
 
-***START_HERE***
 ##Setup 389 Directory Service
 
 Begin setup by executing `setup-ds.pl` to setup 389. See "Results" for details and note account names and passwords.
