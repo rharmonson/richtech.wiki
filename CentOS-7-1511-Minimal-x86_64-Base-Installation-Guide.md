@@ -806,5 +806,8 @@ Alternatively, you can just disable postfix if unneeded.
 Results
 
 ```
-
+# ss -tulpn
+Netid  State      Recv-Q Send-Q Local Address:Port               Peer Address:Port
+udp    UNCONN     0      0      127.0.0.1:323                   *:*                   users:(("chronyd",pid=749,fd=1))
+tcp    LISTEN     0      128       *:22                    *:*                   users:(("sshd",pid=744,fd=3))
 ```
