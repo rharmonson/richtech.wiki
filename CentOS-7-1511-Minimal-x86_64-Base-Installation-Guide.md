@@ -2,6 +2,8 @@
 
 ***
 
+Revised October 29, 2016; using `ss` and disabling ipv6 listeners
+
 Revised October 19, 2016; use 'timedatectl' to change time and versus 'date'
 
 Revised: August 10, 2016
@@ -723,4 +725,70 @@ Total download size: 96 M
 Is this ok [y/d/N]:
 ```
 
-## Done!
+## Done!?
+
+The basic build is complete. However, you may want to consider the following:
+
+###ss
+
+Using `ss -tulpn` observe what listeners are active. 
+
+```
+[root@node1 network-scripts]# ss -tulpn
+Netid  State      Recv-Q Send-Q Local Address:Port               Peer Address:Port
+udp    UNCONN     0      0      127.0.0.1:323                   *:*                   users:(("chronyd",pid=755,fd=1))
+udp    UNCONN     0      0       ::1:323                  :::*                   users:(("chronyd",pid=755,fd=2))
+tcp    LISTEN     0      128       *:22                    *:*                   users:(("sshd",pid=1027,fd=3))
+tcp    LISTEN     0      100    127.0.0.1:25                    *:*                   users:(("master",pid=1106,fd=13))
+tcp    LISTEN     0      128      :::22                   :::*                   users:(("sshd",pid=1027,fd=4))
+tcp    LISTEN     0      100     ::1:25                   :::*                   users:(("master",pid=1106,fd=14))
+```
+
+Note the ipv6 loopback interface `::1`. I disabled ipv6 and don't permit it through my local area network, so I need to disable those. Also, I have no intention of using SMTP, so need to kill that too.
+
+**ssh**
+
+Update sshd to only use ipv4 by changing the value of AddressFamily from any to inet.
+
+```
+# vi /etc/ssh/sshd_config
+..
+AddressFamily inet
+..
+```
+
+**ntp**
+
+Update ntp.conf to only use ipv4 by commenting out the ipv6 restrict parameter.
+
+```
+# vi /etc/ntp.conf
+
+..
+#restrict ::1
+..
+```
+
+**smtp**
+
+Update Postfix's main.cfg for inet_protocols from any to ipv4.
+
+```
+# vi /etc/postfix/main.cf
+
+..
+inet_protocols = ipv4
+..
+
+Alternatively, you can just disable postfix if unneeded.
+
+```
+# systemctl disable postfix
+# systemctl stop postfix
+```
+
+Results
+
+```
+
+```
