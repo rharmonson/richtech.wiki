@@ -803,7 +803,7 @@ Alternatively, you can just disable postfix if unneeded.
 # systemctl stop postfix
 ```
 
-Results
+**Results**
 
 ```
 # ss -tulpn
