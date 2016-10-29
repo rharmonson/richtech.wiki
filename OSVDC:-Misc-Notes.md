@@ -167,3 +167,7 @@ Reference: http://www.ovirt.org/develop/developer-guide/engine/engine-tools/
 1. Monitor the template import task until complete.
 1. Done
 Note that the OVA import may (will?) fail if not an oVirt OVA. Using virt-v2v is an option.
+
+##Misc Packages
+
+`# yum install yum-utils deltarpm tmux bind-utils iptables-serviceds`
