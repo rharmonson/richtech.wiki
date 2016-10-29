@@ -761,14 +761,11 @@ AddressFamily inet
 
 If using chrony
 
-Update chrony.conf to only use ipv4 by commenting out the ipv6 bindcmdaddress parameter.
+Create a chronyd file with option -4.
 
 ```
-# vi /etc/chrony.conf
-
-..
-#bindcmdaddress ::1
-..
+# echo "OPTIONS= -4" >> /etc/sysconfig/chronyd
+# systemctl restart chronyd
 ```
 
 If using ntp
@@ -781,6 +778,8 @@ Update ntp.conf to only use ipv4 by commenting out the ipv6 restrict parameter.
 ..
 #restrict ::1
 ..
+
+# systemctl restart ntp
 ```
 
 **smtp**
@@ -793,6 +792,8 @@ Update Postfix's main.cfg for inet_protocols from any to ipv4.
 ..
 inet_protocols = ipv4
 ..
+
+# systemctl restart postfix
 ```
 
 Alternatively, you can just disable postfix if unneeded.
