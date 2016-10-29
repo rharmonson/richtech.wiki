@@ -8,7 +8,7 @@ Published October 28, 2016
 
 ##Purpose
 
-The purpose of this article is to provide a guide on building time and DNS services. My specific use-case is in developing virtualization clusters, both DNS and time are perquisites. The use of /etc/hosts and rtc work will work but are not an ideal replacement for a DNS and NTP services.
+The purpose of this article is to provide a guide on building time and DNS services for internal use only. NO PUBLIC QUERIES. My specific use-case is the development of virtualization clusters where both DNS and time are perquisites. The use of /etc/hosts and rtc will work but are not an ideal replacement for a DNS and NTP services.
 
 ##Time
 
@@ -297,8 +297,7 @@ options {
         };
 
         dnssec-enable yes;
-        dnssec-validation yes;
-        dnssec-lookaside auto;
+        dnssec-validation no;
 
         /* Path to ISC DLV key */
         bindkeys-file "/etc/named.iscdlv.key";
@@ -376,8 +375,7 @@ options {
         };
 
         dnssec-enable yes;
-        dnssec-validation yes;
-        dnssec-lookaside auto;
+        dnssec-validation no;
 
         /* Path to ISC DLV key */
         bindkeys-file "/etc/named.iscdlv.key";
