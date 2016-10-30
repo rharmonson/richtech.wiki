@@ -1,6 +1,12 @@
 #Virtualization Services with oVirt 3.6 and oVirt Engine Appliance
 
-Revised: August 19, 2016
+***
+
+Revised October 30, 2016; added link to oVirt & Promiscuous
+
+Revised August 19, 2016
+
+***
 
 Article 8 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
@@ -697,6 +703,12 @@ SSH to the oVirt Engine and execute:
 ovirt-aaa-jdbc-tool user password-reset admin --password-valid-to="2025-08-15 10:30:00Z"
 ```
 ***
+
+##Promiscuous
+
+If a virtual machines requires running interfaces in promiscuous mode, review the link below.
+
+https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Secure-Remote-Access-with-SoftEther-VPN-Server-and-Client-4.2#ovirt--promiscuous-mode
 
 ##oVirt Hosted Engine Backup
 
