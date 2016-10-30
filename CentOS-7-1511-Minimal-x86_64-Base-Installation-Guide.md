@@ -768,13 +768,13 @@ Create a chronyd file with option -4.
 # systemctl restart chronyd
 ```
 
-If using ntp comment out the ipv6 restrict parameter.
+If using ntp update OPTIONS from -g to -4.
 
 ```
-# vi /etc/ntp.conf
+# vi /etc/sysconfig/ntpd
 
 ..
-#restrict ::1
+OPTIONS="-4"
 ..
 
 # systemctl restart ntp
