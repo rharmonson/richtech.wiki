@@ -170,4 +170,4 @@ Note that the OVA import may (will?) fail if not an oVirt OVA. Using virt-v2v is
 
 ##Misc Packages
 
-`# yum install yum-utils deltarpm tmux bind-utils iptables-serviceds`
+`# yum install yum-utils deltarpm tmux bind-utils iptables-services`
