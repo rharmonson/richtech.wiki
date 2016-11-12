@@ -1,7 +1,7 @@
 #CentOS 7 1511 Minimal oVirt Template
 
 ***
-Revised: November 12, 2016; added bash script
+Revised: November 12, 2016; added sealvm.sh & update cloud-init
 
 Revised: October 18, 2016; clarified 'sys-unconfig'
 
@@ -110,6 +110,7 @@ Install cloud-init package if desired. I experimented with cloud-init and was di
 
 ```
 [root@centos7 ~]# yum install cloud-init
+[root@centos7 ~]# systemctl enable cloud-init
 ```
 
 ###Flag as unconfigured (and poweroff).
