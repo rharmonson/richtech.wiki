@@ -2,6 +2,8 @@
 
 ***
 
+Revised November 12, 2016; netinstall
+
 Revised October 29, 2016; using `ss` and disabling ipv6 listeners
 
 Revised October 19, 2016; use 'timedatectl' to change time and versus 'date'
@@ -36,6 +38,20 @@ CentOS FAQ can be found at `http://wiki.centos.org/FAQ/CentOS7`.
 If you are new to Linux or new to CentOS minimal installations, I would advise reviewing all the information at the URL below. For this article, I am using x86_64 version, also, known as 64 bit.
 
 Download: http://wiki.centos.org/Download
+
+***
+
+**netinstall**
+
+The netinstall ISO installer has only the necesary bits to boot a very basic operating system then using http or ftp to download the packages to be installed. This differs from the other installation methods that use the local repository found on the installation media. There is no link to the netinstall ISO. Oversight? However, if you browse the mirrors, you will find it with the other ISO installation media. For example:
+
+`http://mirrors.ocf.berkeley.edu/centos/7/isos/x86_64/CentOS-7-x86_64-NetInstall-1511.iso`
+
+During the install, you will need to provide a repository URL such as:
+
+`http://mirror.centos.org/centos/7/os/x86_64/`
+
+***
 
 ##Installation
 Boot from media and, generally, accept the defaults. You have an opportunity to provide time zone, a host name, configure network interfaces, provide DNS IP addresses, domain search, etc. If configured at this point, the installation script automatically configures the resulting installation using these settings. It is a time saver, however, I am going to assume these settings have not been set or changes will be needed. However, I use the following settings if using the graphical installer:
