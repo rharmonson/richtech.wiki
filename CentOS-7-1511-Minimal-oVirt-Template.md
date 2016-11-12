@@ -106,7 +106,7 @@ rm -f /var/log/tuned/tuned.log
 
 
 ###Cloud Init (OPTIONAL)
-Install cloud-init package if desired. I experimented with cloud-init and was dissatisfied with the result, especially with Fedora 24, and ripped it from my builds. I will revisit at a later date.
+Install cloud-init package if desired. I experimented with cloud-init. I had mixed results for Fedora but for CentOS 7.2.1511, it worked beautifully. Remember to enable the service as shown below. Also, I suspect DHCP is a dependency but not taken the time to test.
 
 ```
 [root@centos7 ~]# yum install cloud-init
