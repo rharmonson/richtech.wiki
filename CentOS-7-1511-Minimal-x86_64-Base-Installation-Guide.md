@@ -2,7 +2,7 @@
 
 ***
 
-Revised November 12, 2016; netinstall
+Revised November 12, 2016; netinstall & default firewall revision
 
 Revised October 29, 2016; using `ss` and disabling ipv6 listeners
 
@@ -448,23 +448,27 @@ Create file, `vi default.fw`
 
 ```
 #!/bin/bash
+
+#Flush current policies
+iptables -F
+
 # Set default chain policies
 iptables -P INPUT DROP
 iptables -P FORWARD DROP
 iptables -P OUTPUT ACCEPT
 
-# Accept on localhost
-iptables -A INPUT -i lo -j ACCEPT
-iptables -A OUTPUT -o lo -j ACCEPT
-
 # Allow established sessions to receive traffic
 iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 
-#Permit ICMP Echo (OPTIONAL)
+# Accept on localhost
+iptables -A INPUT -i lo -j ACCEPT
+
+#ICMP Echo (OPTIONAL)
 iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
+iptables -A INPUT -j REJECT --reject-with icmp-host-prohibited
 
 # Accept incoming SSH
-iptables -I INPUT -p tcp --dport 22 -j ACCEPT
+iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 22 -j ACCEPT
 
 # Save Changes
 service iptables save
