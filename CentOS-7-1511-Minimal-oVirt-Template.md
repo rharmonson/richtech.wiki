@@ -1,6 +1,8 @@
 #CentOS 7 1511 Minimal oVirt Template
 
 ***
+Revised: November 16, 2016; add 'yum clean all' to sealvm.sh
+
 Revised: November 12, 2016; added sealvm.sh & update cloud-init
 
 Revised: October 18, 2016; clarified 'sys-unconfig'
@@ -126,6 +128,7 @@ Ready to create template!
 Peridocially, I update the templates with updates and configuration changes. I use a script to reseal the virtual machine, sealvm.sh.
 
 ```
+yum clean all
 > /etc/machie-id
 rm -f /etc/ssh/ssh_host_rm -rf /root/.ssh/
 rm -f /root/anaconda-ks.cfg
