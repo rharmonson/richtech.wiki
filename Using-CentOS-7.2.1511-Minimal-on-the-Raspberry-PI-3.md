@@ -1,5 +1,11 @@
 #Using CentOS 7.2.1511 Minimal on the Raspberry PI 3
 
+***
+Published: October 2016
+
+***
+
+
 ##Purpose
 The purpose of this article is to describe how to install CentOS 7.2.1511 or 1603 Minimal on the Raspberry PI 3 B for use as a starting point to install light-weight services such as DNS, NTP, DHCP, Apache, etc.
 
