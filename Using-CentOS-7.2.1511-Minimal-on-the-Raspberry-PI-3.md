@@ -1,7 +1,7 @@
 #Using CentOS 7.2.1511 Minimal on the Raspberry PI 3
 
 ***
-Published: October 2016
+Published: October 27, 2016
 
 ***
 
