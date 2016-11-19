@@ -108,4 +108,14 @@ Defaults:ansuser !requiretty
 Defaults:ansuser visiblepw
 ```
 
+***
+
+**Warning!**
+
+Permissions will break the work above. Specifically, if the permissions are not restrictive and permit read to .ssh and authorized_hosts, logon using the key will fail with an authentication error. Not helpful!
+
+.ssh = 700
+authorized_hosts = 600
+***
+
 ##Done!?
