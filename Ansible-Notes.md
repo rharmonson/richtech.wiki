@@ -112,7 +112,7 @@ Defaults:ansuser visiblepw
 
 **Warning!**
 
-Permissions will break the work above. Specifically, if the permissions are not restrictive and permit read to .ssh and authorized_hosts, logon using the key will fail with an authentication error. Not helpful!
+When using ssh-copy-id, it will create .ssh and authorized_hosts. The resulting directory and file will have the *correct* permissions. If you create them yourself using mkdir and touch, the permissions will permit read and, apparently, sshd checks. The result is the ominous and confusing 'authentication failure.' Correct permissions are:
 
 * .ssh = 700
 * authorized_hosts = 600
