@@ -175,3 +175,16 @@ Note that the OVA import may (will?) fail if not an oVirt OVA. Using virt-v2v is
 ##SELinux 1-liner
 
 `sed -i 's/enforcing/disabled/g' /etc/selinux/config`
+
+##UID/GID
+
+Add user with specified UID and auto-create with GID of the same value.
+```
+# useradd -u 2000 userx
+```
+
+Modify existing user with new UID / GID. User home updates with the correct UID but not GID. Research!
+```
+# usermod -u 2000 userx
+# groupmod -g 2000 userx
+```
