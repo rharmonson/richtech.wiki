@@ -267,10 +267,10 @@ Created symlink from /etc/systemd/system/multi-user.target.wants/mariadb.service
 $ sudo systemctl start httpd mariadb
 ```
 
-Secure MariaDB.
+Secure MariaDB using `mysql_secure_installation` command.
 
 ```
-]# mysql_secure_installation
+$ sudo mysql_secure_installation
 /bin/mysql_secure_installation: line 379: find_mysql_client: command not found
 
 NOTE: RUNNING ALL PARTS OF THIS SCRIPT IS RECOMMENDED FOR ALL MariaDB
@@ -347,7 +347,351 @@ Execute the installer.
 Results
 
 ```
-xxx
+$ sudo ./OAE-Linux-x86_64-release_1.12.8.2.1.run
+Verifying archive integrity... All good.
+Uncompressing Open-AudIT_1.12.8.2.1  100%
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Open-AudIT (1.12.8.2) Installation script
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+This installer will install Open-AudIT into /usr/local/omk.
+To select a different installation location please rerun the
+installer with the -t option.
+
+Ok to proceed with installation?
+Type 'y' or hit <Enter> to accept, any other key for 'no':
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+performing pre-installation steps
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Checking SELinux status
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+SELinux is not enabled.
+No Opmantek daemon init scripts present, nothing to stop.
+Looking for old installations...
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Checking the Open-AudIT dependencies
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Enabling Centos optional RPM repo
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Checking if Web is accessible...
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Web access is OK.
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Updating YUM metadata cache...
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Loaded plugins: fastestmirror
+base                                                     | 3.6 kB     00:00
+centos-ovirt40-release                                   | 3.4 kB     00:00
+epel/x86_64/metalink                                     |  13 kB     00:00
+extras                                                   | 3.4 kB     00:00
+ovirt-4.0                                                | 2.9 kB     00:00
+ovirt-4.0-centos-gluster37                               | 2.9 kB     00:00
+ovirt-4.0-epel/x86_64/metalink                           |  13 kB     00:00
+ovirt-4.0-patternfly1-noarch-epel                        | 3.0 kB     00:00
+updates                                                  | 3.4 kB     00:00
+virtio-win-stable                                        | 3.0 kB     00:00
+Loading mirror speeds from cached hostfile
+ * base: mirror.nexcess.net
+ * epel: mirror.compevo.com
+ * extras: mirror.keystealth.org
+ * ovirt-4.0: resources.ovirt.org
+ * ovirt-4.0-epel: mirror.compevo.com
+ * updates: centos.sonn.com
+Metadata Cache Created
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Checking Installed Packages
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Package mariadb-server is installed.
+Package httpd is installed.
+Package php is installed.
+Package php-cli is installed.
+Package php-mysql is installed.
+Package php-ldap is installed.
+Package php-mbstring is installed.
+Package php-mcrypt is installed.
+Package php-process is installed.
+Package php-snmp is installed.
+Package php-xml is installed.
+Package nmap is installed.
+Package zip is installed.
+Package curl is installed.
+Package wget is installed.
+Package sshpass is installed.
+Package screen is installed.
+Package samba-client is installed.
+Package logrotate is installed.
+Package perl-Time-modules is NOT installed.
+Package ipmitool is installed.
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Some required packages are missing!
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Open-AudIT requires the following packages which are not installed:
+
+perl-Time-modules
+
+The installer can use YUM to download and install these packages.
+Do you want to install these packages with YUM now?
+Type 'y' or hit <Enter> to accept, any other key for 'no': y
+Using yum to install perl-Time-modules
+Ensuring MySQL and Apache are enabled and running
+
+Looking for an existing Open-AudIT Community installation...
+No existing Open-AudIT installation found.
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+verifying files and versions
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+...........................................................................................................................................................................................................................................................................................................................................................
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+copying files
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+...........................................................................................................................................................................................................................................................................................................................................................
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+done copying files
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+performing post-installation operations
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+Open-AudIT needs the live configuration files in /usr/local/omk/conf/,
+and ships the defaults in /usr/local/omk/install/. If you agree, the installer
+will copy all missing files to the live configuration directory - it will not
+overwrite any files that are already present.
+
+Ok to copy new or missing config files into the live configuration directory?
+Type 'y' or hit <Enter> to accept, any other key for 'no': y
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Updating list of installed applications for Opmantek daemon
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Updated init script for the Opmantek daemon available
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Ok to install the init script for the Opmantek daemon?
+Type 'y' or hit <Enter> to accept, any other key for 'no': y
+Installing convenience symlinks
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Updated logrotation config file omk-rotate.conf available
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Ok to install the updated logrotation config file omk-rotate.conf?
+Type 'y' or hit <Enter> to accept, any other key for 'no': y
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Updated logrotation config file open-audit-rotate.conf available
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Ok to install the updated logrotation config file open-audit-rotate.conf?
+Type 'y' or hit <Enter> to accept, any other key for 'no': y
+Merging Opmantek Modules definitions
+Merging Opmantek License Files
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Adjusting users, ownerships and permissions
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Priming remaining directories
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+NMIS Integration Settings
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+No NMIS installed, no Open-AudIT integration possible.
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Configuration Updates
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+The new version of Open-AudIT may have introduced new configuration items,
+which can be added automatically (with their default settings).
+
+Do you want to import any new configuration settings now?
+Type 'y' or hit <Enter> to accept, any other key for 'no': y
+Updating common config with new defaults.
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Integration of Open-AudIT with Apache
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Ok to install the updated Apache proxy config file?
+Type 'y' or hit <Enter> to accept, any other key for 'no': y
+Restarting Apache
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Installing Open-AudIT files
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Copying Open-AudIT Web files
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Open-AudIT Database Setup
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+We require the MySQL root user credentials to create the database and user.
+Enter the MySQL root user's password:
+YourPassword
+Creating database and MySQL open-audit user.
+Preparing openaudit database.
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Open-AudIT Authentication Settings
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+OK to add Open-AudIT as an authentication source?
+Type 'y' or hit <Enter> to accept, any other key for 'no': y
+Open-AudIT set as authentication method.
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+performing final update operations
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Adjusting Open-AudIT for standalone operation
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Comparing Open-AudIT and NMIS User Credential files
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+No NMIS installed, nothing to merge
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Detecting Configuration Changes
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Would you like to see an overview of all changed configuration items?
+Type 'y' or hit <Enter> to accept, any other key for 'no': y
+Performing config diff check, please wait...
+
+The configuration comparison tool has detected some differences
+between the shipped defaults (in /usr/local/omk/install) and
+the active settings (in /usr/local/omk/conf).
+
+The affected files are:  opCommon.nmis
+
+A detailed listing of these differences has been
+saved in /tmp/Open-AudIT-config-diffs-2016-11-22.
+
+You should review those differences (using less or an editor like
+nano, vi or emacs) and adjust your configuration settings accordingly.
+
+Hit <Enter> when ready to continue:
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Opmantek Daemon Startup
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+The Opmantek daemon can now be started. It needs to be active
+to provide the Open-AudIT GUI, but you might want to delay
+that operation until you have adjusted the configuration files.
+
+Do you want to start the Opmantek daemon now?
+Type 'y' or hit <Enter> to accept, any other key for 'no':
+Starting OMKD
+opEvents not installed or opEvents daemon init script not installed as /etc/init                                .d/opeventsd.
+/tmp/selfgz130119291/bin/installer_hooks/20-postinstall-startdaemons: line 87: f                                ixme: command not found
+opEvents not installed or opEvents daemon init script not installed as /etc/init                                .d/opeventsd.
+opConfig not installed or opConfig daemon init script not installed as /etc/init                                .d/opconfigd.
+opFlow not installed or opFlow daemon init script not installed as /etc/init.d/o                                pflowd.
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Open-AudIT is Ready for Configuration
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+This initial installation of Open-AudIT is now complete.
+
+However, to configure and fine-tune the application suitably for
+your environment you will need to make certain configuration adjustments.
+
+We highly recommend that you visit the documentation site for Open-AudIT at
+
+https://community.opmantek.com/display/OA/Home
+
+which will help you to determine what configuration changes
+may be required for your environment.
+
+
+
+If you have started the Opmantek daemon,
+then your new Open-AudIT dashboard should now be accessible at
+
+http://<HOSTNAME_OR_IP>/omk/oae/
+
+If your browser is running on the same machine as Open-AudIT was
+installed onto, this would be
+
+http://localhost/omk/oae/
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+installation complete.
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
 ```
 
 ##Done!?
