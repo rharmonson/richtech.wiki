@@ -181,6 +181,13 @@ The Open-AudIT installer will installed packages on your behalf. If you prefer, 
 
 `$ sudo yum -y install install mariadb mariadb-server httpd php php-cli php-mysql php-ldap php-mbstring php-mcrypt php-process php-snmp php-xml nmap zip curl wget sshpass screen samba-client logrotate perl-Time-modules ipmitool`
 
+***
+
+**Note**
+
+perl-Time-modules resolves against perl-Time-ParseDate as such the installer flags it as missing during the check for perl-Time-modules. If you respond with yes to install missing packages then `tail /var/log/yum.log` you will note new packages were installed. It doesn't appear to break anything.
+
+***
 
 Results
 
