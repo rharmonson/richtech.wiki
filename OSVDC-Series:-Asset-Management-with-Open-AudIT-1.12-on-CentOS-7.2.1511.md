@@ -191,7 +191,7 @@ The Open-AudIT installer will installed packages on your behalf. If you prefer, 
 
 **Note**
 
-perl-Time-modules resolves against perl-Time-ParseDate as such the installer flags it as missing during the check for perl-Time-modules. If you respond with yes to install missing packages then `tail /var/log/yum.log` you will note new packages were installed. It doesn't appear to break anything.
+perl-Time-modules resolves against perl-Time-ParseDate as such the installer flags it as missing during the check for perl-Time-modules. If you respond with yes to install missing packages then `tail /var/log/yum.log` you will note there are no new packages installed. It doesn't appear to break anything, but I posted on the Opmantek Forum for more information.
 
 ***
 
