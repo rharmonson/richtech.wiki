@@ -253,7 +253,7 @@ Installed size: 184 M
 
 If using SSH, it is advisable to use screen or tmux before beginning the installer. It is optional, however.
 
-`$ sudo tmux new -s oainstall`
+`$ tmux new -s oainstall`
 
 Execute the installer.
 
