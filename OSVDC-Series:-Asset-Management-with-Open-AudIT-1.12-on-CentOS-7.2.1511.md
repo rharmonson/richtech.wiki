@@ -1,4 +1,10 @@
-#[DRAFT]OSVDC: Asset Management with Open-AudIT on CentOS 7.2.1511
+#OSVDC: Asset Management with Open-AudIT 1.12 on CentOS 7.2.1511
+
+***
+
+Published: November 22, 2016
+
+***
 
 ##CentOS 7.2.1511 Minimal
 Complete a minimal installation of CentOS 7.2.1511. My build can be found here:
@@ -696,7 +702,7 @@ installation complete.
 
 ##Done!?
 
-At this point, you should be able to connect using the URL above and the default user and password, admin and password.
+At this point, you should be able to connect using the URL above and the default user and password, admin and password. I did identify a bug which the developer is patching. Essentially, with Open-AudIT 1.12.8.2.1, you cannot delete items. Also, Microsoft IE is just broken, but both bugs will fixed shortly with a release of a patch in the next week with today's date being November 22, 2016.
 
 ##References
 
