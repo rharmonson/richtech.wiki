@@ -616,7 +616,7 @@ Installing dependencies (including require-dev) from lock file
   - Installing symfony/process (v2.8.3)
     Cloning 7dedd5b60550f33dca16dd7e94ef8aca8b67bbfe
 
-and a all whole bunch more..
+and a all whole bunch more so be patient..
 ``` 
 
 ## Ampache Configuration
