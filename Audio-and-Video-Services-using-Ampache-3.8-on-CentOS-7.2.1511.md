@@ -420,7 +420,7 @@ $ sudo mysql_secure_installation
 
 ##PHP Configuration
 
-Increase your max upload, upload_max_filesize, size in /etc/php.ini to 20MB or more. The max post, post_max_size, must be more than the upload_max_filesize. These values can adjusted to your preference but larger the files, e.g. video, the larger you will need to increase the value. Remember to `sudo systemctl restart httpd` after changing the values. The values 20M and 40M should be sufficient for lossless audio.
+Increase your max upload, upload_max_filesize, size in /etc/php.ini to 20MB or more. The max post, post_max_size, must be more than the upload_max_filesize. These values can be adjusted to your preference but larger the files, e.g. video, the larger you will need to increase the value. Remember to `sudo systemctl restart httpd` after changing the values. The values 20M and 40M should be sufficient for lossless audio.
 
 ```
 $ sudo vi /etc/php.ini
