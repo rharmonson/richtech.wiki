@@ -3,8 +3,7 @@ Building Ampache 3.7 on CentOS 7 using MariaDB, Apache, and PHP5
 
 ***
 
-Please use the updated guide for Ampache 3.8 found here:
-https://github.com/rharmonson/richtech/wiki/Audio-and-Video-Services-using-Ampache-3.8-on-CentOS-7.2.1511
+December 3, 2016; Please use the updated guide https://github.com/rharmonson/richtech/wiki/Audio-and-Video-Services-using-Ampache-3.8-on-CentOS-7.2.1511
 
 Revised: February 4, 2015
 
