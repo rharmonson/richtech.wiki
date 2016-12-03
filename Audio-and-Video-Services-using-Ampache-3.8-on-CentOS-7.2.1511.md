@@ -603,7 +603,8 @@ Enter the ampache installation directory and execute composer.
 
 ```
 $ cd /var/www/html/ampache
-$ sudo composer install --prefer-source --no-interaction
+$ sudo su -
+# composer install --prefer-source --no-interaction
 ```
 
 Results
