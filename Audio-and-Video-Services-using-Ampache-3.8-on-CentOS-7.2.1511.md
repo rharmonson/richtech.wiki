@@ -6,7 +6,7 @@ Published December 3, 2016
 
 ***
 
-The purpose of this article is to provide guidance in building a steaming audio and video service for general PC and mobile devices. For several years, I have been using Ampache, primarily, for streaming my music library using a browser and laptop.
+The purpose of this article is to provide guidance in building a steaming audio and video service for PC and mobile devices. For several years, I have been using Ampache, primarily, for streaming my music library using a browser and laptop.
 
 ##Hardware Requirements
 
