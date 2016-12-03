@@ -6,7 +6,7 @@ Published December 3, 2016
 
 ***
 
-The purpose of this article is to provide guidance in building a steaming audio and video service for general PC and mobile devices. For several years, I have been using Ampache, primarily, for streaming my music library with little to no issues using a browser. My previous article for 3.7 is incomplete due to installation changes by the author. Specifically, the use of "composer" which has increased the complexity of installation.
+The purpose of this article is to provide guidance in building a steaming audio and video service for general PC and mobile devices. For several years, I have been using Ampache, primarily, for streaming my music library using a browser and laptop.
 
 ##Hardware Requirements
 
@@ -15,9 +15,7 @@ Recommended Configuration:
 * 1 or 2 CPUs
 * 1 or 2 GB RAM
 * 20 GB OS Disk
-* additional storage for media data
-
-I have used NAS storage for audio and video data without issue, but NAS design and performance is it out of scope of this guide. 
+* additional storage for media data 
 
 I have successfully used 1 CPU and 1 GB of RAM for streaming media using Ampache, but if you have it, go for 2 CPU and 2 GB of RAM if streaming HD video.
 
