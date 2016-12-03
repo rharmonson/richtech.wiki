@@ -382,8 +382,9 @@ $ sudo chmod +x /usr/local/bin/composer
 ##Database Configuration
 
 Enable MariaDB
+
 ```
-]$ sudo systemctl enable mariadb
+$ sudo systemctl enable mariadb
 Created symlink from /etc/systemd/system/multi-user.target.wants/mariadb.service to /usr/lib/systemd/system/mariadb.service.
 ```
 
