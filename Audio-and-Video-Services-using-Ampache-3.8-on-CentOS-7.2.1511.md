@@ -306,7 +306,7 @@ Installed size: 265 M
 
 ###Composer
 
-A not well documented requirement as of 3.8 is "Composer," a PHP package manager.
+A not well documented requirement as of 3.8 is "Composer." A PHP package manager.
 
 You can either install the packages from EPEL or install a binary from getcomposer.org.
 
