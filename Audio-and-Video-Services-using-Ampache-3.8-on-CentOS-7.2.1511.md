@@ -1,4 +1,4 @@
-#[DRAFT]Audio and Video Services using Ampache 3.8 on CentOS 7.2.1511
+#Audio and Video Services using Ampache 3.8 on CentOS 7.2.1511
  
 ***
 
