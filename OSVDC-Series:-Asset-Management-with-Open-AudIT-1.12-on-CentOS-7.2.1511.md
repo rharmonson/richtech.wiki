@@ -2,7 +2,7 @@
 
 ***
 
-Revision: December 3, 2016; "delete" buga
+Revision: December 3, 2016; "delete" bug
 
 Published: November 22, 2016
 
