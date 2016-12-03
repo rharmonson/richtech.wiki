@@ -376,6 +376,11 @@ $ sudo curl -o /usr/local/bin/composer https://getcomposer.org/composer.phar
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
 100 1760k  100 1760k    0     0   212k      0  0:00:08  0:00:08 --:--:--  369k
+```
+
+Set composer as executable.
+
+```
 $ sudo chmod +x /usr/local/bin/composer
 ```
 
