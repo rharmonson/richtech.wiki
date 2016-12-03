@@ -8,6 +8,7 @@ Currently authoring ["How to Build an Open Source Virtual Data Center"](https://
 
 Most recent articles as of November 2016:
 
+* [Audio and Video Services using Ampache 3.8 on CentOS 7.2.1511](https://github.com/rharmonson/richtech/wiki/Audio-and-Video-Services-using-Ampache-3.8-on-CentOS-7.2.1511)
 * [Asset Management with Open-AudIT 1.12 on CentOS 7.2.1511](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Asset-Management-with-Open-AudIT-1.12-on-CentOS-7.2.1511)
 * [CentOS 7.2.1511 Minimal on the Raspberry PI 3](https://github.com/rharmonson/richtech/wiki/Using-CentOS-7.2.1511-Minimal-on-the-Raspberry-PI-3)
 * [Root Certificate Authority (PKI) with Dogtag 10.3 on Fedora 24](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Root-Certificate-Authority-%28PKI%29-with-Dogtag-10.3-on-Fedora-24)
