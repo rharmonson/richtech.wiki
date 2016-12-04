@@ -637,6 +637,8 @@ $ sudo vi /var/www/html/ampache/config/ampache.cfg.php
 web_path = "/ampache"
 ```
 
-Ampache should be ready to configure and create your initial catalog. If you run into challenges, check your work!
+Ampache should be ready to configure and create your initial catalog. Select the little "Admin" server icon after logon to begin.
+
+If you run into challenges, check your work!
 
 ##Done!?
