@@ -627,6 +627,16 @@ and a all whole bunch more so be patient..
 
 ## Ampache Configuration
 
-Ampache is ready for configuration and testing. Open your browser and use the URL `http://<IP-or-Hostname>/ampache` and walk through the process to configure. If you run into challenges, check your work!
+Ampache is ready for configuration and testing. Open your browser and use the URL `http://<IP-or-Hostname>/ampache` and walk through the process to configure.
+
+**Note** if Ampache is not installed at the Apache root directory, after completing the last configuration web page, the one for setup of the admin user, you may be redirected to "yourhost/login.php" and displayed a 404 error. You must update ampache.cfg.php to reflect Ampache installation location. For example using `/var/www/html/ampache`
+
+```
+$ sudo vi /var/www/html/ampache/config/ampache.cfg.php
+
+web_path = "/ampache"
+```
+
+Ampache should be ready to configure and create your initial catalog. If you run into challenges, check your work!
 
 ##Done!?
