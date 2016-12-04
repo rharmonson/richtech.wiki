@@ -39,5 +39,26 @@ Installed size: 21 M
 `sudo mount.cifs //hostname-or-ip_address:/sharename /mnt/testmnt -o ro,guest`
 
 ##fstab
-
+Does not mount at boot even if using _netdev option. See section below titled *systemd*.
 `\\hostname-or-ip_address\music /mnt/testmnt cifs ro,guest 0 0`
+
+##systemd
+
+Use a mount or automount unit. Must use a naming convention for the unit file that corresponds to the file system, i.e. /mnt/dir/dir2 = mnt-dir-dir2.mount.
+
+```
+$ cat /usr/lib/systemd/system/mnt-nas.mount
+[Unit]
+  Description=NAS Mount Script
+  Requires=network.target
+  After=network.service
+
+[Mount]
+  What=//192.168.2.1/sharename
+  Where=/mnt/mntdir
+  Options=guest,ro
+  Type=cifs
+
+[Install]
+  WantedBy=multi-user.target
+```
