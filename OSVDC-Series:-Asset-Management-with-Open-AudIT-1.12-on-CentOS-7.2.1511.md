@@ -179,7 +179,7 @@ Is this ok [y/d/N]:
 
 ##Package Dependencies
 
-The Open-AudIT installer will installed packages on your behalf. If you prefer, install the EPEL repository then install the packages prior to executing the Open-AudIT installer.
+The Open-AudIT installer will install packages on your behalf. If you prefer, install the EPEL repository then install the packages prior to executing the Open-AudIT installer.
 
 *EPEL Repository*
 
