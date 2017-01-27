@@ -14,7 +14,7 @@ Complete a minimal installation of CentOS 7.2.1511. My build can be found here:
 https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide
 
 ##Disable SELinux.
-During the installation of Open-AudIT, the installer advises that SELinux's "default configuration it is known to interfere with Open-AudIT, and we do therefore recommend that you disable SELinux." Unfortunate and warrants investigation.. later.
+During the installation of Open-AudIT, the installer advises that SELinux's "default configuration is known to interfere with Open-AudIT, and we do therefore recommend that you disable SELinux." Unfortunate and warrants investigation.. later.
 
 `$ sudo sed -i 's/enforcing/disabled/g' /etc/selinux/config`
 
