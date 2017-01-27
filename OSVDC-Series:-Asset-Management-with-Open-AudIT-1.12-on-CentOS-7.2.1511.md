@@ -704,7 +704,7 @@ installation complete.
 
 ##Done!?
 
-At this point, you should be able to connect using the URL above and the default user and password, admin and password. I did identify a bug which the developer is patching. Essentially, with Open-AudIT 1.12.8.2.1, you cannot delete items. Also, Microsoft IE is just broken, but both bugs will fixed shortly with a release of a patch in the next week with today's date being November 22, 2016. UPDATE: As of December 3, 2016, no patched version has been released. I hope to speak with someone from Opmantek regarding licensing and will make an inquiry as to when the "delete" bug will be fixed.
+At this point, you should be able to connect using the URL above and the default user and password, admin and password. I did identify a bug which the developer is patching. Essentially, with Open-AudIT 1.12.8.2.1, you cannot delete items. Also, Microsoft IE is just broken, but both bugs will be fixed shortly with a release of a patch in the next week with today's date being November 22, 2016. UPDATE: As of December 3, 2016, no patched version has been released. I hope to speak with someone from Opmantek regarding licensing and will make an inquiry as to when the "delete" bug will be fixed.
 
 ##References
 
