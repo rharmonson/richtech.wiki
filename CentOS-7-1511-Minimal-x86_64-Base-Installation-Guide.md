@@ -829,3 +829,11 @@ Netid  State      Recv-Q Send-Q Local Address:Port               Peer Address:Po
 udp    UNCONN     0      0      127.0.0.1:323                   *:*                   users:(("chronyd",pid=749,fd=1))
 tcp    LISTEN     0      128       *:22                    *:*                   users:(("sshd",pid=744,fd=3))
 ```
+
+##Additional Packages
+
+I install a number of optional packages for my builds including:
+
+1. deltarpm
+1. yum-utils
+1. tmux
