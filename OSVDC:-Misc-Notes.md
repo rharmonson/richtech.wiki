@@ -188,3 +188,36 @@ Modify existing user with new UID / GID. User home updates with the correct UID 
 # usermod -u 2000 userx
 # groupmod -g 2000 userx
 ```
+
+##oVirt Extend Disk
+
+Use "fdisk -l," "lsblk," "lvdisplay," and "vgs" to understand the starting state of your storage.
+
+###Extend Disk
+1. Authenticate to oVirt (Open Virtualization Manager)
+1. Shutdown VM (optional?)
+1. Select "Virtual Machines" tab
+1. Select the VM to edit in main pane
+1. Select "Disks" tab in bottom pane
+1. Select "Edit" menu
+1. Enter "Extend size by(GB)" value
+1. Select "OK"
+
+###Repartition
+1. Power on VM & Logon
+1. Execute "fdisk /dev/vda"
+1. Enter "p" and note the "Linux LVM" device vda2
+1. Enter "d" and delete vda2
+1. Enter "n" and create 'primary' and accept the default sectors
+1. Enter "t" and specify "8e" to set the new partition as 'Linux VM'
+1. Enter "w" to save changes
+1. "reboot"
+
+###Resize LVM
+1. Execute "vgs" and note "VFree" or available space
+1. Execute "lvextend +100%FREE /dev/centos/root"
+1. reboot
+1. Review the results using "vgs"
+
+###Resize Filesystem
+1. Execute "resize2fs /dev/centos/root"
