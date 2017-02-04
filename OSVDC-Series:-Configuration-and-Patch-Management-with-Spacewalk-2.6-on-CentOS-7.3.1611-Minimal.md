@@ -6,6 +6,8 @@ Published February 4, 2017
 
 ***
 
+Article 18 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
+
 Spacewalk is the upstream project for Red Hat Satellite 5.
 
 The purpose of this article is to provide installation instructions for Spacewalk server on CentOS 7 Minimal. I would advise for a small business to use a minimum of 2 CPU cores, 2 GB RAM, and 6 GB per channel or repository in addition to 20 GB for the operating system. CPU and RAM resources will grow depending upon how many Linux hosts you manage. Storage will increase based on the number of distributions and channels Spacewalk will support.
