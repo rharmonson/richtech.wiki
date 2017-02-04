@@ -1,4 +1,4 @@
-#OSVDC:  Virtual Disk Management on oVirt 4 and CentOS 7
+#OSVDC: Virtual Disk Management on oVirt 4 and CentOS 7
 
 *Scenario*
 
