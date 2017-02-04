@@ -95,7 +95,9 @@ Using the oVirt administrator portal, extend the virtual disk.
 
 ##Repartition Disk
 
-1. Power on VM & Logon
+Using `fdisk` recreate and increase capacity of the desired primary partition.
+
+1. Logon to VM
 1. Execute "fdisk /dev/vda"
 1. Enter "p" and note the "Linux LVM" device vda2
 1. Enter "d" and delete vda2
@@ -175,6 +177,8 @@ Syncing disks.
 
 ##Resize Physical Volume
 
+Use `pvresize` to utilize the additional storage.
+
 1. Logon to the virtual machine
 1. Execute "pvresize /dev/vda2"
 
@@ -202,6 +206,9 @@ Results
   ```
 
 ##Resize Logical Volume
+
+Use `lvextend` extend the logical volume extents and file system.
+
 1. Execute "vgs" and note "VFree" or available space
 1. Execute "lvextend --resizefs --extents +100%FREE /dev/centos/root"
 1. Review the results using "vgs"
