@@ -6,8 +6,9 @@ Enjoy!
 
 Currently authoring ["How to Build an Open Source Virtual Data Center"](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center) aka OSVDC Series.
 
-Most recent articles as of December 2016
+Most recent articles as of February 2017
 
+* [Configuration and Patch Management with Spacewalk 2.6 on Centos 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7-1611-Minimal)
 * [Audio and Video Services using Ampache 3.8 on CentOS 7.2.1511](https://github.com/rharmonson/richtech/wiki/Audio-and-Video-Services-using-Ampache-3.8-on-CentOS-7.2.1511)
 * [Asset Management with Open-AudIT 1.12 on CentOS 7.2.1511](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Asset-Management-with-Open-AudIT-1.12-on-CentOS-7.2.1511)
 * [CentOS 7.2.1511 Minimal on the Raspberry PI 3](https://github.com/rharmonson/richtech/wiki/Using-CentOS-7.2.1511-Minimal-on-the-Raspberry-PI-3)
