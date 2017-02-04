@@ -1,0 +1,732 @@
+#OSVDC: Configuration and Patch Management with Spacewalk 2.6 on CentOS 7 1611 Minimal
+
+***
+
+Published February 4, 2017
+
+***
+
+Spacewalk is the upstream project for Red Hat Satellite 5.
+
+The purpose of this article is to provide installation instructions for Spacewalk server on CentOS 7 Minimal. I would advise for a small business to use a minimum of 2 CPU cores, 2 GB RAM, and 6 GB per channel or repository in addition to 20 GB for the operating system. CPU and RAM resources will grow depending upon how many Linux hosts you manage. Storage will increase based on the number of distributions and channels Spacewalk will support.
+
+This installation is using postgresql which will be configured by the Spacewalk installer. You may install and configured postgressql prior to installation or use an Oracle Database. In large organizations, Spacewalk proxies may utilized to distribute workload. See the reference below for additional details.
+
+Reference:
+https://github.com/spacewalkproject/spacewalk/wiki/HowToInstall.
+
+##CentOS 7 Minimal Install
+
+Complete a 7 Minimal installation using, generally, the defaults and updating before proceeding.
+
+My CentOS 7 1611 Minimal build follows the installation guide found here:
+
+https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide
+
+###Virtual Disk
+
+Building from an oVirt virtual machine template, it was necessary to expand or add additional virtual disk storage for repositories. I extended the Linux LVM root volume using the method described in the link below. A seperate storage location from operating system is advisable in large production environments.
+
+https://github.com/rharmonson/richtech/wiki/OSVDC-Series:--Virtual-Disk-Management-on-oVirt-4-and-CentOS-7
+
+##Name Resolution
+
+The Spacewalk server name must resolve. Update your DNS zone as appropriate or if DNS is not present, edit /etc/hosts to add the IP address and host name.
+
+##Yum Repositories
+
+The following repositories are needed for Spacewalk.
+
+###EPEL
+
+Extra Packages for Enterprise Linux.
+
+`[root@myhost ~]# yum -y install epel-release`
+
+Results
+
+```
+================================================================================
+ Package                Arch             Version         Repository        Size
+================================================================================
+Installing:
+ epel-release           noarch           7-9             extras            14 k
+
+Transaction Summary
+================================================================================
+Install  1 Package
+
+Total download size: 14 k
+Installed size: 24 k
+```
+
+###JPackage
+
+Copy and paste to the shell as root to create the jpackage repository.
+
+```
+cat > /etc/yum.repos.d/jpackage-generic.repo << EOF
+[jpackage-generic]
+name=JPackage generic
+#baseurl=http://mirrors.dotsrc.org/pub/jpackage/5.0/generic/free/
+mirrorlist=http://www.jpackage.org/mirrorlist.php?dist=generic&type=free&release=5.0
+enabled=1
+gpgcheck=1
+gpgkey=http://www.jpackage.org/jpackage.asc
+EOF
+```
+
+Results
+
+```
+[root@myhost ~]# cat /etc/yum.repos.d/jpackage-generic.repo
+[jpackage-generic]
+name=JPackage generic
+#baseurl=http://mirrors.dotsrc.org/pub/jpackage/5.0/generic/free/
+mirrorlist=http://www.jpackage.org/mirrorlist.php?dist=generic&type=free&release=5.0
+enabled=1
+gpgcheck=1
+gpgkey=http://www.jpackage.org/jpackage.asc
+
+```
+
+###Spacewalk
+
+Install the Spacewalk repository package.
+
+`[root@myhost ~]# yum install http://yum.spacewalkproject.org/2.6/RHEL/7/x86_64/spacewalk-repo-2.6-0.el7.noarch.rpm`
+
+Results
+
+```
+================================================================================
+ Package          Arch     Version     Repository                          Size
+================================================================================
+Installing:
+ spacewalk-repo   noarch   2.6-0.el7   /spacewalk-repo-2.6-0.el7.noarch   558
+
+Transaction Summary
+================================================================================
+Install  1 Package
+
+Total size: 558
+Installed size: 558
+```
+
+##SELinux
+
+SELinux is enabled and enforcing.
+
+```
+[root@myhost ~]# sestatus
+SELinux status:                 enabled
+SELinuxfs mount:                /sys/fs/selinux
+SELinux root directory:         /etc/selinux
+Loaded policy name:             targeted
+Current mode:                   enforcing
+Mode from config file:          enforcing
+Policy MLS status:              enabled
+Policy deny_unknown status:     allowed
+Max kernel policy version:      28
+```
+
+##Firewall
+
+Minimum firewall requirements are HTTP ports 80 and 443.
+
+If using firewalld, execute
+
+```
+# firewall-cmd --add-service=http
+# firewall-cmd --add-service=https
+```
+
+If using vanilla iptables, execute
+
+```
+iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 80 -j ACCEPT
+iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 443 -j ACCEPT
+```
+
+Below is a script I use to configure a Spacewalk server including TFTP and 5222.
+
+```
+#!/bin/bash
+
+#Flush current policies
+iptables -F
+
+# Set default chain policies
+iptables -P INPUT DROP
+iptables -P FORWARD DROP
+iptables -P OUTPUT ACCEPT
+
+# Allow established sessions to receive traffic
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+# Accept on localhost
+iptables -A INPUT -i lo -j ACCEPT
+
+#ICMP Echo (OPTIONAL)
+iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
+iptables -A INPUT -j REJECT --reject-with icmp-host-prohibited
+
+# Accept incoming SSH
+iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 22 -j ACCEPT
+
+# Spacewalk
+iptables -I INPUT -p udp -m conntrack --ctstate NEW -m udp --dport 69 -j ACCEPT
+iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 80 -j ACCEPT
+iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 443 -j ACCEPT
+iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 5222 -j ACCEPT
+
+# Save Changes
+service iptables save
+
+# Service
+systemctl restart iptables
+systemctl status iptables
+```
+
+Results
+
+```
+[root@myhost ~]# iptables -L
+Chain INPUT (policy DROP)
+target     prot opt source               destination
+ACCEPT     tcp  --  anywhere             anywhere             ctstate NEW tcp dpt:xmpp-client
+ACCEPT     tcp  --  anywhere             anywhere             ctstate NEW tcp dpt:https
+ACCEPT     tcp  --  anywhere             anywhere             ctstate NEW tcp dpt:http
+ACCEPT     udp  --  anywhere             anywhere             ctstate NEW udp dpt:tftp
+ACCEPT     tcp  --  anywhere             anywhere             ctstate NEW tcp dpt:ssh
+ACCEPT     all  --  anywhere             anywhere             ctstate RELATED,ESTABLISHED
+ACCEPT     all  --  anywhere             anywhere
+ACCEPT     icmp --  anywhere             anywhere             icmp echo-request
+REJECT     all  --  anywhere             anywhere             reject-with icmp-host-prohibited
+
+Chain FORWARD (policy DROP)
+target     prot opt source               destination
+
+Chain OUTPUT (policy ACCEPT)
+target     prot opt source               destination
+```
+
+##Packages
+
+Install Spacewalk.
+
+`[root@myhost ~]# yum install spacewalk-postgresql spacewalk-setup-postgresql`
+
+Results
+
+```
+================================================================================
+ Package                    Arch   Version               Repository        Size
+================================================================================
+Installing:
+ spacewalk-postgresql       noarch 2.6.1-1.el7           spacewalk        7.4 k
+ spacewalk-setup-postgresql noarch 2.6.2-1.el7           spacewalk         16 k
+Installing for dependencies:
+ GConf2                     x86_64 3.2.6-8.el7           base             1.0 M
+ PyPAM                      x86_64 0.5.0-19.el7          base              25 k
+ ace-editor                 noarch 1.1.3-3.el7           spacewalk        2.9 M
+ ant                        noarch 1.9.2-9.el7           base             1.9 M
+ antlr-tool                 noarch 2.7.7-30.el7          base             357 k
+ apache-commons-beanutils   noarch 1.8.3-14.el7          base             213 k
+ apache-commons-chain       noarch 1.2-10.el7            epel              91 k
+ apache-commons-cli         noarch 1.2-13.el7            base              50 k
+ apache-commons-codec       noarch 1.8-7.el7             base             223 k
+ apache-commons-collections noarch 3.2.1-22.el7_2        base             509 k
+ apache-commons-daemon      x86_64 1.0.13-6.el7          base              54 k
+ apache-commons-dbcp        noarch 1.4-17.el7            base             167 k
+ apache-commons-digester    noarch 1.8.1-19.el7          base             142 k
+ apache-commons-discovery   noarch 2:0.5-9.el7           epel              81 k
+ apache-commons-fileupload  noarch 1.3.1-4.el7           epel              75 k
+ apache-commons-io          noarch 1:2.4-12.el7          base             189 k
+ apache-commons-lang        noarch 2.6-15.el7            base             276 k
+ apache-commons-logging     noarch 1.1.2-7.el7           base              78 k
+ apache-commons-pool        noarch 1.6-9.el7             base             113 k
+ apache-commons-validator   noarch 1.4.0-8.el7           base             170 k
+ apr                        x86_64 1.4.8-3.el7           base             103 k
+ apr-util                   x86_64 1.5.2-6.el7           base              92 k
+ asm                        noarch 1.5.3-7.jpp5          jpackage-generic 217 k
+ atk                        x86_64 2.14.0-1.el7          base             251 k
+ avalon-framework           noarch 4.3-10.el7            base              88 k
+ avalon-logkit              noarch 2.1-14.el7            base              87 k
+ bcel                       noarch 5.2-18.el7            base             469 k
+ bea-stax                   noarch 1.2.0-9.el7           base             176 k
+ bea-stax-api               noarch 1.2.0-9.el7           base              31 k
+ bootstrap                  noarch 3.0.0-6.el7           spacewalk        123 k
+ bootstrap-datepicker       noarch 1.3.0-3.el7           spacewalk         17 k
+ bsf                        noarch 2.4.0-19.el7          base             106 k
+ bzip2                      x86_64 1.0.6-13.el7          base              52 k
+ c3p0                       noarch 0.9.1.2-2.jpp5        jpackage-generic 583 k
+ cairo                      x86_64 1.14.2-1.el7          base             711 k
+ cal10n                     noarch 0.7.7-4.el7           base              36 k
+ cglib                      noarch 2.1.3-4.jpp5          jpackage-generic 540 k
+ classpathx-mail            noarch 1.1.2-1.jpp5          jpackage-generic 784 k
+ cobbler20                  noarch 2.0.11-62.el7         spacewalk        435 k
+ concurrent                 noarch 1.3.4-9.jpp5          jpackage-generic 223 k
+ copy-jdk-configs           noarch 1.2-1.el7             base              14 k
+ createrepo                 noarch 0.9.9-26.el7          base              92 k
+ cups-libs                  x86_64 1:1.6.3-26.el7        base             356 k
+ dojo                       noarch 1.8.3-4.el7           epel             6.7 M
+ dom4j                      noarch 1.6.1-20.el7          base             277 k
+ dwr                        noarch 3.0rc2-7.el7          spacewalk        1.1 M
+ dwz                        x86_64 0.11-3.el7            base              99 k
+ easymock2                  noarch 2.5.2-12.el7          base              92 k
+ ecj                        x86_64 1:4.2.1-8.el7         base             1.4 M
+ elfutils                   x86_64 0.166-2.el7           base             280 k
+ excalibur                  noarch 1:1.0-0.r508111.13.jpp5
+                                                         jpackage-generic  26 k
+ excalibur-avalon-framework-api
+                            noarch 1:4.3.1-0.r508111.13.jpp5
+                                                         jpackage-generic  29 k
+ excalibur-avalon-framework-impl
+                            noarch 1:4.3.1-0.r508111.13.jpp5
+                                                         jpackage-generic  59 k
+ excalibur-avalon-logkit    noarch 1:2.2.1-0.r508111.13.jpp5
+                                                         jpackage-generic  79 k
+ flac-libs                  x86_64 1.3.0-5.el7_1         base             169 k
+ font-awesome               noarch 4.0.3-2.el7           spacewalk        231 k
+ fontconfig                 x86_64 2.10.95-10.el7        base             229 k
+ fontpackages-filesystem    noarch 1.44-8.el7            base             9.9 k
+ freemarker                 noarch 2.3.15-1.jpp5         jpackage-generic 827 k
+ gdb                        x86_64 7.6.1-94.el7          base             2.4 M
+ gdk-pixbuf2                x86_64 2.31.6-3.el7          base             559 k
+ genisoimage                x86_64 1.1.11-23.el7         base             298 k
+ geronimo-jms               noarch 1.1.1-19.el7          base              31 k
+ geronimo-jms-1.1-api       noarch 1.2-13.jpp5           jpackage-generic  32 k
+ geronimo-jta               noarch 1.1.1-17.el7          base              20 k
+ geronimo-specs-poms        noarch 1.2-13.jpp5           jpackage-generic  21 k
+ geronimo-validation        noarch 1.1-11.el7            epel              45 k
+ giflib                     x86_64 4.1.6-9.el7           base              40 k
+ glassfish-jaf              noarch 1.1.0-5.jpp5          jpackage-generic  82 k
+ graphite2                  x86_64 1.3.6-1.el7_2         base             112 k
+ gsm                        x86_64 1.0.13-11.el7         base              30 k
+ gtk2                       x86_64 2.24.28-8.el7         base             3.4 M
+ hamcrest                   noarch 1.3-6.el7             base             124 k
+ harfbuzz                   x86_64 0.9.36-1.el7          base             156 k
+ hibernate3                 noarch 3.2.4-1.SP1_CP01.9.jpp5
+                                                         jpackage-generic 2.0 M
+ hicolor-icon-theme         noarch 0.12-7.el7            base              42 k
+ hsqldb                     noarch 1:1.8.1.3-14.el7      base             950 k
+ http-parser                x86_64 2.7.1-3.el7           epel              30 k
+ httpd                      x86_64 2.4.6-45.el7.centos   base             2.7 M
+ httpd-tools                x86_64 2.4.6-45.el7.centos   base              84 k
+ isorelax                   noarch 1:0-0.15.release20050331.el7
+                                                         base              75 k
+ jabberd                    x86_64 2.4.0-6.el7           epel             510 k
+ jabberpy                   noarch 0.5-0.27.el7          epel              70 k
+ jakarta-commons-el         noarch 1.0-12.jpp5           jpackage-generic 109 k
+ jakarta-commons-httpclient noarch 1:3.1-16.el7_0        base             241 k
+ jakarta-oro                noarch 2.0.8-16.el7          base              78 k
+ jakarta-taglibs-standard   noarch 1.1.2-14.el7_1        base             303 k
+ jasper-libs                x86_64 1.900.1-29.el7        base             149 k
+ java-1.7.0-openjdk         x86_64 1:1.7.0.121-2.6.8.0.el7_3
+                                                         updates          230 k
+ java-1.7.0-openjdk-devel   x86_64 1:1.7.0.121-2.6.8.0.el7_3
+                                                         updates          9.1 M
+ java-1.7.0-openjdk-headless
+                            x86_64 1:1.7.0.121-2.6.8.0.el7_3
+                                                         updates           25 M
+ java-1.8.0-openjdk         x86_64 1:1.8.0.121-0.b13.el7_3
+                                                         updates          232 k
+ java-1.8.0-openjdk-headless
+                            x86_64 1:1.8.0.121-0.b13.el7_3
+                                                         updates           31 M
+ javamail                   noarch 1.4.6-8.el7           base             758 k
+ javapackages-tools         noarch 3.4.1-11.el7          base              73 k
+ javassist                  noarch 3.16.1-10.el7         base             627 k
+ jaxen                      noarch 1.1.3-11.el7          base             204 k
+ jboss-el-2.2-api           noarch 1.0.1-0.7.20120212git2fabd8.el7
+                                                         base              44 k
+ jboss-jsf-2.1-api          noarch 2.0.2-9.1.el7         epel             628 k
+ jboss-jsp-2.2-api          noarch 1.0.1-10.el7          epel              63 k
+ jboss-jstl-1.2-api         noarch 1.0.3-13.el7          epel             416 k
+ jboss-servlet-3.0-api      noarch 1.0.1-9.el7           base              82 k
+ jcommon                    noarch 1.0.12-3.jpp5         jpackage-generic 297 k
+ jdom                       noarch 1.1.3-6.el7           base             174 k
+ jline                      noarch 1.0-8.el7             base              69 k
+ jpam                       x86_64 0.4-28.el7            spacewalk         21 k
+ jquery-timepicker          noarch 1.3.3-2.el7           spacewalk        9.0 k
+ jquery-ui                  noarch 1.10.4.custom-3.el7   spacewalk         13 k
+ junit                      noarch 4.11-8.el7            base             261 k
+ jython                     noarch 2.2-0.rc2.1.jpp5      jpackage-generic 1.7 M
+ libICE                     x86_64 1.0.9-2.el7           base              65 k
+ libSM                      x86_64 1.2.2-2.el7           base              39 k
+ libX11                     x86_64 1.6.3-3.el7           base             606 k
+ libX11-common              noarch 1.6.3-3.el7           base             162 k
+ libXau                     x86_64 1.0.8-2.1.el7         base              29 k
+ libXcomposite              x86_64 0.4.4-4.1.el7         base              22 k
+ libXcursor                 x86_64 1.1.14-2.1.el7        base              30 k
+ libXdamage                 x86_64 1.1.4-4.1.el7         base              20 k
+ libXext                    x86_64 1.3.3-3.el7           base              39 k
+ libXfixes                  x86_64 5.0.1-2.1.el7         base              18 k
+ libXfont                   x86_64 1.5.1-2.el7           base             150 k
+ libXft                     x86_64 2.3.2-2.el7           base              58 k
+ libXi                      x86_64 1.7.4-2.el7           base              40 k
+ libXinerama                x86_64 1.1.3-2.1.el7         base              14 k
+ libXrandr                  x86_64 1.4.2-2.el7           base              26 k
+ libXrender                 x86_64 0.9.8-2.1.el7         base              25 k
+ libXtst                    x86_64 1.2.2-2.1.el7         base              20 k
+ libXxf86vm                 x86_64 1.1.3-2.1.el7         base              17 k
+ libasyncns                 x86_64 0.8-7.el7             base              26 k
+ libdb4                     x86_64 4.8.30-13.el7         epel             607 k
+ libfontenc                 x86_64 1.1.2-3.el7           base              30 k
+ libgsasl                   x86_64 1.8.0-8.el7           epel             131 k
+ libntlm                    x86_64 1.3-6.el7             base              44 k
+ libogg                     x86_64 2:1.3.0-7.el7         base              24 k
+ libpng                     x86_64 2:1.5.13-7.el7_2      base             213 k
+ libsndfile                 x86_64 1.0.25-10.el7         base             149 k
+ libthai                    x86_64 0.1.14-9.el7          base             187 k
+ libusal                    x86_64 1.1.11-23.el7         base             135 k
+ libvorbis                  x86_64 1:1.3.3-8.el7         base             204 k
+ libxcb                     x86_64 1.11-4.el7            base             189 k
+ libxshmfence               x86_64 1.2-1.el7             base             7.2 k
+ libxslt                    x86_64 1.1.28-5.el7          base             242 k
+ lksctp-tools               x86_64 1.0.17-2.el7          base              88 k
+ log4j                      noarch 1.2.17-15.el7         base             443 k
+ lsof                       x86_64 4.87-4.el7            base             331 k
+ m2crypto                   x86_64 0.21.1-17.el7         base             429 k
+ mailcap                    noarch 2.1.41-2.el7          base              31 k
+ mchange-commons            noarch 0.2.3.4-4.el7         epel             508 k
+ mesa-libEGL                x86_64 11.2.2-2.20160614.el7 base              85 k
+ mesa-libGL                 x86_64 11.2.2-2.20160614.el7 base             162 k
+ mesa-libgbm                x86_64 11.2.2-2.20160614.el7 base              42 k
+ mesa-libglapi              x86_64 11.2.2-2.20160614.el7 base              40 k
+ mod_ssl                    x86_64 1:2.4.6-45.el7.centos base             105 k
+ mod_wsgi                   x86_64 3.4-12.el7_0          base              76 k
+ momentjs                   noarch 2.6.0-4.el7           spacewalk         72 k
+ msv-xsdlib                 noarch 1:2013.5.1-7.el7      base             1.1 M
+ nutch                      noarch 1.0-0.16.20081201040121nightly.el7
+                                                         spacewalk         22 M
+ objectweb-asm              noarch 3.3.1-9.el7           base             197 k
+ osa-common                 noarch 5.11.74-1.el7         spacewalk         47 k
+ osa-dispatcher             noarch 5.11.74-1.el7         spacewalk         41 k
+ osa-dispatcher-selinux     noarch 5.11.74-1.el7         spacewalk         38 k
+ oscache                    noarch 2.4.1-1.jpp5          jpackage-generic 125 k
+ pango                      x86_64 1.36.8-2.el7          base             287 k
+ patch                      x86_64 2.7.1-8.el7           base             110 k
+ patternfly1                noarch 1.3.0-1.el7.centos    ovirt-4.0-patternfly1-noarch-epel
+                                                                          2.3 M
+ pcsc-lite-libs             x86_64 1.8.8-6.el7           base              34 k
+ perl                       x86_64 4:5.16.3-291.el7      base             8.0 M
+ perl-Authen-PAM            x86_64 0.16-16.el7           epel              34 k
+ perl-Authen-SASL           noarch 2.15-10.el7           base              57 k
+ perl-BerkeleyDB            x86_64 0.51-4.el7            epel             148 k
+ perl-Business-ISBN         noarch 2.06-2.el7            base              25 k
+ perl-Business-ISBN-Data    noarch 20120719.001-2.el7    base              24 k
+ perl-Carp                  noarch 1.26-244.el7          base              19 k
+ perl-Class-Load            noarch 0.20-3.el7            base              27 k
+ perl-Class-Singleton       noarch 1.4-14.el7            base              18 k
+ perl-Compress-Raw-Bzip2    x86_64 2.061-3.el7           base              32 k
+ perl-Compress-Raw-Zlib     x86_64 1:2.061-4.el7         base              57 k
+ perl-DBD-Pg                x86_64 2.19.3-4.el7          base             195 k
+ perl-DBI                   x86_64 1.627-4.el7           base             802 k
+ perl-Data-Dumper           x86_64 2.145-3.el7           base              47 k
+ perl-Data-OptList          noarch 0.107-9.el7           base              23 k
+ perl-DateTime              x86_64 2:1.04-5.el7          base             112 k
+ perl-DateTime-Locale       noarch 0.45-6.el7            base             1.6 M
+ perl-DateTime-TimeZone     noarch 1.63-2.el7            base             417 k
+ perl-Digest                noarch 1.17-245.el7          base              23 k
+ perl-Digest-HMAC           noarch 1.03-5.el7            base              16 k
+ perl-Digest-MD5            x86_64 2.52-3.el7            base              30 k
+ perl-Digest-SHA            x86_64 1:5.85-3.el7          base              58 k
+ perl-Digest-SHA1           x86_64 2.13-9.el7            base              50 k
+ perl-Encode                x86_64 2.51-7.el7            base             1.5 M
+ perl-Encode-Locale         noarch 1.03-5.el7            base              16 k
+ perl-Exporter              noarch 5.68-3.el7            base              28 k
+ perl-File-Listing          noarch 6.04-7.el7            base              13 k
+ perl-File-Path             noarch 2.09-2.el7            base              26 k
+ perl-File-Temp             noarch 0.23.01-3.el7         base              56 k
+ perl-Filter                x86_64 1.49-3.el7            base              76 k
+ perl-GSSAPI                x86_64 0.28-9.el7            base              59 k
+ perl-Getopt-Long           noarch 2.40-2.el7            base              56 k
+ perl-HTML-Parser           x86_64 3.71-4.el7            base             115 k
+ perl-HTML-Tagset           noarch 3.20-15.el7           base              18 k
+ perl-HTTP-Cookies          noarch 6.01-5.el7            base              26 k
+ perl-HTTP-Daemon           noarch 6.01-5.el7            base              20 k
+ perl-HTTP-Date             noarch 6.02-8.el7            base              14 k
+ perl-HTTP-Message          noarch 6.06-6.el7            base              82 k
+ perl-HTTP-Negotiate        noarch 6.01-5.el7            base              17 k
+ perl-HTTP-ProxyAutoConfig  noarch 0.3-8.el7             epel              17 k
+ perl-HTTP-Tiny             noarch 0.033-3.el7           base              38 k
+ perl-IO-Compress           noarch 2.061-2.el7           base             260 k
+ perl-IO-HTML               noarch 1.00-2.el7            base              23 k
+ perl-IO-Socket-IP          noarch 0.21-4.el7            base              35 k
+ perl-IO-Socket-SSL         noarch 1.94-5.el7            base             114 k
+ perl-LWP-MediaTypes        noarch 6.02-2.el7            base              24 k
+ perl-List-MoreUtils        x86_64 0.33-9.el7            base              58 k
+ perl-Mail-RFC822-Address   noarch 0.3-12.el7            spacewalk        9.1 k
+ perl-Module-Implementation noarch 0.06-6.el7            base              17 k
+ perl-Module-Runtime        noarch 0.013-4.el7           base              19 k
+ perl-Net-DNS               x86_64 0.72-6.el7            base             308 k
+ perl-Net-Daemon            noarch 0.48-5.el7            base              51 k
+ perl-Net-HTTP              noarch 6.06-2.el7            base              29 k
+ perl-Net-Jabber            noarch 2.0-25.el7            epel             137 k
+ perl-Net-LibIDN            x86_64 0.12-15.el7           base              28 k
+ perl-Net-SSLeay            x86_64 1.55-4.el7            base             285 k
+ perl-Net-XMPP              noarch 1.02-21.el7           epel             123 k
+ perl-Package-DeprecationManager
+                            noarch 0.13-7.el7            base              18 k
+ perl-Package-Stash         noarch 0.34-2.el7            base              34 k
+ perl-Package-Stash-XS      x86_64 0.26-3.el7            base              31 k
+ perl-Params-Util           x86_64 1.07-6.el7            base              38 k
+ perl-Params-Validate       x86_64 1.08-4.el7            base              69 k
+ perl-PathTools             x86_64 3.40-5.el7            base              82 k
+ perl-PlRPC                 noarch 0.2020-14.el7         base              36 k
+ perl-Pod-Escapes           noarch 1:1.04-291.el7        base              51 k
+ perl-Pod-Perldoc           noarch 3.20-4.el7            base              87 k
+ perl-Pod-Simple            noarch 1:3.28-4.el7          base             216 k
+ perl-Pod-Usage             noarch 1.63-3.el7            base              27 k
+ perl-Satcon                noarch 2.6.1-1.el7           spacewalk         14 k
+ perl-Scalar-List-Utils     x86_64 1.27-248.el7          base              36 k
+ perl-Socket                x86_64 2.010-4.el7           base              49 k
+ perl-Storable              x86_64 2.45-3.el7            base              77 k
+ perl-Sub-Install           noarch 0.926-6.el7           base              21 k
+ perl-Text-ParseWords       noarch 3.29-4.el7            base              14 k
+ perl-Thread-Queue          noarch 3.02-2.el7            base              17 k
+ perl-Time-HiRes            x86_64 4:1.9725-3.el7        base              45 k
+ perl-Time-Local            noarch 1.2300-2.el7          base              24 k
+ perl-Time-ParseDate        noarch 2015.103-1.el7        epel              39 k
+ perl-TimeDate              noarch 1:2.30-2.el7          base              52 k
+ perl-Try-Tiny              noarch 0.12-2.el7            base              23 k
+ perl-URI                   noarch 1.60-9.el7            base             106 k
+ perl-WWW-RobotRules        noarch 6.02-5.el7            base              18 k
+ perl-XML-LibXML            x86_64 1:2.0018-5.el7        base             373 k
+ perl-XML-NamespaceSupport  noarch 1.11-10.el7           base              18 k
+ perl-XML-Parser            x86_64 2.41-10.el7           base             223 k
+ perl-XML-SAX               noarch 0.99-9.el7            base              63 k
+ perl-XML-SAX-Base          noarch 1.08-7.el7            base              32 k
+ perl-XML-Simple            noarch 2.20-5.el7            base              74 k
+ perl-XML-Stream            noarch 1.23-9.el7            epel              78 k
+ perl-constant              noarch 1.27-2.el7            base              19 k
+ perl-libs                  x86_64 4:5.16.3-291.el7      base             688 k
+ perl-libwww-perl           noarch 6.05-2.el7            base             205 k
+ perl-macros                x86_64 4:5.16.3-291.el7      base              43 k
+ perl-parent                noarch 1:0.225-244.el7       base              12 k
+ perl-podlators             noarch 2.5.1-3.el7           base             112 k
+ perl-srpm-macros           noarch 1-8.el7               base             4.6 k
+ perl-threads               x86_64 1.87-4.el7            base              49 k
+ perl-threads-shared        x86_64 1.43-6.el7            base              39 k
+ perl-version               x86_64 3:0.99.07-2.el7       base              84 k
+ pixman                     x86_64 0.34.0-1.el7          base             248 k
+ portlet-2.0-api            noarch 1.0-9.el7             epel              55 k
+ postgresql                 x86_64 9.2.18-1.el7          base             3.0 M
+ postgresql-contrib         x86_64 9.2.18-1.el7          base             551 k
+ postgresql-jdbc            noarch 9.2.1002-5.el7        base             447 k
+ postgresql-libs            x86_64 9.2.18-1.el7          base             232 k
+ postgresql-pltcl           x86_64 9.2.18-1.el7          base              59 k
+ postgresql-server          x86_64 9.2.18-1.el7          base             3.8 M
+ psmisc                     x86_64 22.20-11.el7          base             141 k
+ pulseaudio-libs            x86_64 6.0-8.el7             base             581 k
+ pwstrength-bootstrap       noarch 1.0.2-5.el7           spacewalk        7.2 k
+ pyOpenSSL                  x86_64 0.13.1-3.el7          base             133 k
+ pygobject2                 x86_64 2.28.6-11.el7         base             226 k
+ python-debian              noarch 0.1.27-3.el7          epel              92 k
+ python-deltarpm            x86_64 3.6-3.el7             base              31 k
+ python-devel               x86_64 2.7.5-48.el7          base             393 k
+ python-dmidecode           x86_64 3.10.13-11.el7        base              82 k
+ python-gudev               x86_64 147.2-7.el7           base              18 k
+ python-gzipstream          noarch 2.3.3-1.el7           spacewalk         53 k
+ python-hwdata              noarch 1.7.3-4.el7           base              32 k
+ python-javapackages        noarch 3.4.1-11.el7          base              31 k
+ python-lxml                x86_64 3.2.1-4.el7           base             758 k
+ python-netaddr             noarch 0.7.5-7.el7           base             983 k
+ python-psycopg2            x86_64 2.5.1-3.el7           base             132 k
+ python2-simplejson         x86_64 3.10.0-1.el7          epel             188 k
+ qdox                       noarch 1.12.1-10.el7         base             170 k
+ quartz                     noarch 1.8.4-6.el7           spacewalk        406 k
+ redhat-rpm-config          noarch 9.1.0-72.el7.centos   base              78 k
+ redstone-xmlrpc            noarch 1.1_20071120-16.el7   spacewalk         58 k
+ regexp                     noarch 1.5-13.el7            base              47 k
+ relaxngDatatype            noarch 1.0-11.el7            base              15 k
+ rhino                      noarch 1.7R4-5.el7           base             1.0 M
+ rhn-client-tools           noarch 2.6.8-1.el7           spacewalk        483 k
+ rhnlib                     noarch 2.6.3-1.el7           spacewalk         68 k
+ rhnpush                    noarch 5.5.101-1.el7         spacewalk         94 k
+ roboto                     noarch 1.2-3.el7             spacewalk        386 k
+ rpm-build                  x86_64 4.11.3-21.el7         base             145 k
+ rsync                      x86_64 3.0.9-17.el7          base             360 k
+ ruby                       x86_64 2.0.0.648-29.el7      base              68 k
+ ruby-irb                   noarch 2.0.0.648-29.el7      base              89 k
+ ruby-libs                  x86_64 2.0.0.648-29.el7      base             2.8 M
+ rubygem-bigdecimal         x86_64 1.2.0-29.el7          base              80 k
+ rubygem-io-console         x86_64 0.4.2-29.el7          base              51 k
+ rubygem-json               x86_64 1.7.7-29.el7          base              76 k
+ rubygem-psych              x86_64 2.0.0-29.el7          base              78 k
+ rubygem-rdoc               noarch 4.0.0-29.el7          base             319 k
+ rubygems                   noarch 2.0.14.1-29.el7       base             216 k
+ saxpath                    noarch 1.0-3.jpp5            jpackage-generic  34 k
+ select2                    noarch 3.4.5-3.el7           spacewalk         36 k
+ select2-bootstrap-css      noarch 1.3.0-5.el7           spacewalk        6.0 k
+ servletapi4                noarch 4.0.4-6.jpp5          jpackage-generic  76 k
+ simple-core                noarch 3.1.3-7.el7           spacewalk        206 k
+ simple-xml                 noarch 2.6.7-4.el7           spacewalk        336 k
+ sitemesh                   noarch 2.4.1-1.jpp5          jpackage-generic 161 k
+ slf4j                      noarch 1.7.4-3.el7           base             170 k
+ spacewalk-admin            noarch 2.6.1-1.el7           spacewalk         44 k
+ spacewalk-backend          noarch 2.6.75-1.el7          spacewalk        208 k
+ spacewalk-backend-app      noarch 2.6.75-1.el7          spacewalk        161 k
+ spacewalk-backend-applet   noarch 2.6.75-1.el7          spacewalk        157 k
+ spacewalk-backend-config-files
+                            noarch 2.6.75-1.el7          spacewalk        157 k
+ spacewalk-backend-config-files-common
+                            noarch 2.6.75-1.el7          spacewalk        167 k
+ spacewalk-backend-config-files-tool
+                            noarch 2.6.75-1.el7          spacewalk        160 k
+ spacewalk-backend-iss      noarch 2.6.75-1.el7          spacewalk        155 k
+ spacewalk-backend-iss-export
+                            noarch 2.6.75-1.el7          spacewalk        169 k
+ spacewalk-backend-libs     noarch 2.6.75-1.el7          spacewalk        185 k
+ spacewalk-backend-package-push-server
+                            noarch 2.6.75-1.el7          spacewalk        157 k
+ spacewalk-backend-server   noarch 2.6.75-1.el7          spacewalk        530 k
+ spacewalk-backend-sql      noarch 2.6.75-1.el7          spacewalk        176 k
+ spacewalk-backend-sql-postgresql
+                            noarch 2.6.75-1.el7          spacewalk        158 k
+ spacewalk-backend-tools    noarch 2.6.75-1.el7          spacewalk        370 k
+ spacewalk-backend-usix     noarch 2.6.75-1.el7          spacewalk        153 k
+ spacewalk-backend-xml-export-libs
+                            noarch 2.6.75-1.el7          spacewalk        210 k
+ spacewalk-backend-xmlrpc   noarch 2.6.75-1.el7          spacewalk        265 k
+ spacewalk-base             noarch 2.6.6-1.el7           spacewalk         75 k
+ spacewalk-base-minimal     noarch 2.6.6-1.el7           spacewalk         88 k
+ spacewalk-base-minimal-config
+                            noarch 2.6.6-1.el7           spacewalk         75 k
+ spacewalk-branding         noarch 2.5.3-1.el7           spacewalk        327 k
+ spacewalk-certs-tools      noarch 2.5.3-1.el7           spacewalk         89 k
+ spacewalk-common           noarch 2.6.1-1.el7           spacewalk        7.9 k
+ spacewalk-config           noarch 2.6.5-1.el7           spacewalk         34 k
+ spacewalk-doc-indexes      noarch 2.6.2-1.el7           spacewalk        3.7 M
+ spacewalk-html             noarch 2.6.6-1.el7           spacewalk        100 k
+ spacewalk-java             noarch 2.6.49-1.el7          spacewalk        2.6 M
+ spacewalk-java-config      noarch 2.6.49-1.el7          spacewalk        395 k
+ spacewalk-java-lib         noarch 2.6.49-1.el7          spacewalk        7.9 M
+ spacewalk-java-postgresql  noarch 2.6.49-1.el7          spacewalk        390 k
+ spacewalk-jpp-workaround   noarch 2.3.5-1.el7           spacewalk        5.0 k
+ spacewalk-schema           noarch 2.6.16-1.el7          spacewalk        935 k
+ spacewalk-search           noarch 2.6.1-1.el7           spacewalk        3.7 M
+ spacewalk-selinux          noarch 2.3.2-1.el7           spacewalk         19 k
+ spacewalk-setup            noarch 2.6.2-1.el7           spacewalk        102 k
+ spacewalk-setup-jabberd    noarch 2.3.2-1.el7           spacewalk         18 k
+ spacewalk-taskomatic       noarch 2.6.49-1.el7          spacewalk        394 k
+ stringtree-json            noarch 2.0.9-11.el7          spacewalk         12 k
+ struts                     noarch 1.3.10-12.el7         epel             956 k
+ susestudio-java-client     noarch 0.1.4-4.el7           spacewalk         54 k
+ tanukiwrapper              x86_64 3.2.3-16.el7          spacewalk        125 k
+ tcl                        x86_64 1:8.5.13-8.el7        base             1.9 M
+ tftp-server                x86_64 5.2-13.el7            base              44 k
+ tomcat                     noarch 7.0.69-10.el7         base              88 k
+ tomcat-el-2.2-api          noarch 7.0.69-10.el7         base              79 k
+ tomcat-jsp-2.2-api         noarch 7.0.69-10.el7         base              93 k
+ tomcat-lib                 noarch 7.0.69-10.el7         base             3.8 M
+ tomcat-servlet-3.0-api     noarch 7.0.69-10.el7         base             210 k
+ tomcat5-jsp-2.0-api        noarch 5.5.27-7.jpp5         jpackage-generic  72 k
+ tomcat5-servlet-2.4-api    noarch 5.5.27-7.jpp5         jpackage-generic 113 k
+ tomcat6-servlet-2.5-api    noarch 6.0.18-9.jpp5         jpackage-generic  83 k
+ ttmkfdir                   x86_64 3.0.9-42.el7          base              48 k
+ tzdata-java                noarch 2016j-1.el7           updates          182 k
+ udns                       x86_64 0.4-3.el7             epel              60 k
+ unzip                      x86_64 6.0-16.el7            base             169 k
+ uuid                       x86_64 1.6.2-26.el7          base              55 k
+ velocity                   noarch 1.7-10.el7            base             414 k
+ velocity-dvsl              noarch 1.0-2.jpp5            jpackage-generic  39 k
+ velocity-tools             noarch 1.4-1.jpp5            jpackage-generic 145 k
+ ws-jaxme                   noarch 0.5.2-10.el7          base             1.1 M
+ xalan-j2                   noarch 2.7.1-23.el7          base             1.9 M
+ xerces-j2                  noarch 2.11.0-17.el7_0       base             1.1 M
+ xml-commons-apis           noarch 1.4.01-16.el7         base             227 k
+ xml-commons-resolver       noarch 1.2-15.el7            base             108 k
+ xorg-x11-font-utils        x86_64 1:7.5-20.el7          base              87 k
+ xorg-x11-fonts-Type1       noarch 7.5-9.el7             base             521 k
+ xpp3                       noarch 1.1.3.8-11.el7        base             336 k
+ zip                        x86_64 3.0-11.el7            base             260 k
+
+Transaction Summary
+================================================================================
+Install  2 Packages (+389 Dependent packages)
+
+Total download size: 221 M
+Installed size: 624 M
+```
+
+##Spacewalk Setup
+
+To being the setup of Spacewalk use `spacewalk-setup`.
+
+`[root@myhost ~]# spacewalk-setup`
+
+Results
+
+```
+[root@myhost ~]# spacewalk-setup
+* Setting up SELinux..
+** Database: Setting up database connection for PostgreSQL backend.
+** Database: Installing the database:
+** Database: This is a long process that is logged in:
+** Database:   /var/log/rhn/install_db.log
+*** Progress: ####
+** Database: Installation complete.
+** Database: Populating database.
+*** Progress: ###########################
+* Configuring tomcat.
+* Setting up users and groups.
+** GPG: Initializing GPG and importing key.
+** GPG: Creating /root/.gnupg directory
+You must enter an email address.
+Admin Email Address? root@localhost
+* Performing initial configuration.
+* Configuring apache SSL virtual host.
+Should setup configure apache's default ssl server for you (saves original ssl.conf) [Y]?
+** /etc/httpd/conf.d/ssl.conf has been backed up to ssl.conf-swsave
+* Configuring jabberd.
+* Creating SSL certificates.
+CA certificate password?
+Re-enter CA certificate password?
+Organization? your.organization
+Organization Unit [myhost.mydomain.net]?
+Email Address [root@localhost]?
+City? mycity
+State? mystate
+Country code (Examples: "US", "JP", "IN", or type "?" to see a list)? US
+** SSL: Generating CA certificate.
+** SSL: Deploying CA certificate.
+** SSL: Generating server certificate.
+** SSL: Storing SSL certificates.
+* Deploying configuration files.
+* Update configuration in database.
+* Setting up Cobbler..
+Cobbler requires tftp and xinetd services be turned on for PXE provisioning functionality. Enable these services [Y]?
+* Restarting services.
+Installation complete.
+Visit https://myhost.mydomain.net to create the Spacewalk administrator account.
+```
+
+##Backup
+
+Once up and running, backup the system using your established practices. Spacewalk's GitHub has a backup article found here:
+
+https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkBackup
+
+##Done?
+
+The references given below provide details on the configuration components outside the scope of this article.
+
+*LDAP*
+https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkWithLDAP
+
+*Content*
+https://github.com/spacewalkproject/spacewalk/wiki/UploadFedoraContent
+need to determine firewall requirements. documentation language is unclear.
+
+*Client Configuration*
+https://github.com/spacewalkproject/spacewalk/wiki/RegisteringClients
+
+*Monitoring via SSH*
+http://www.redhat.com/docs/manuals/satellite/Red_Hat_Network_Satellite-5.2.0/html/Reference_Guide/s2-mon-rhnmd-sshd.html
+
+*Red Hat*
+http://spacewalk.redhat.com/
+
