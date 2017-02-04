@@ -201,8 +201,6 @@ Results
   centos   1   2   0 wz--n- 49.51g 30.04g
   ```
 
-vgextend 
-
 ##Resize Logical Volume
 1. Execute "vgs" and note "VFree" or available space
 1. Execute "lvextend --resizefs --extents +100%FREE /dev/centos/root"
