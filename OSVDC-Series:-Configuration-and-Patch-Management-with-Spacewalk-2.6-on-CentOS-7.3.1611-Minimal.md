@@ -730,3 +730,5 @@ http://www.redhat.com/docs/manuals/satellite/Red_Hat_Network_Satellite-5.2.0/htm
 *Red Hat*
 http://spacewalk.redhat.com/
 
+##Next
+Next article in the series is X.
