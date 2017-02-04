@@ -5,6 +5,8 @@ Build your own Open Source Virtual Data Center!
 ***
 Originally Published April 2016
 
+Revised: February 4, 2017: added 'Configuration and Patch Management ..'
+
 Revised: September 26, 2016: added 'IdM Integration ..'
 
 Revised: September 18, 2016; added 'Root Certificate Authority ..' & 'Identity Management ..'
