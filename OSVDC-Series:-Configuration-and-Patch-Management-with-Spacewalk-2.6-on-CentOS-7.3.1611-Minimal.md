@@ -721,7 +721,6 @@ https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkWithLDAP
 
 *Content*
 https://github.com/spacewalkproject/spacewalk/wiki/UploadFedoraContent
-need to determine firewall requirements. documentation language is unclear.
 
 *Client Configuration*
 https://github.com/spacewalkproject/spacewalk/wiki/RegisteringClients
