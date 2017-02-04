@@ -1,4 +1,4 @@
-#OSVDC: Configuration and Patch Management with Spacewalk 2.6 on CentOS 7 1611 Minimal
+#OSVDC: Configuration and Patch Management with Spacewalk 2.6 on CentOS 7.3.1611 Minimal
 
 ***
 
