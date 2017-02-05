@@ -718,9 +718,11 @@ https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkBackup
 
 *command-line*
 Synchronization of repository where "channel" is channel label.
+
 `# /usr/bin/spacewalk-repo-sync --channel centos-7-base --type yum`
 
 Log is found in repo-sync.
+
 `# tail /var/log/rhn/repo-sync/centos-7-base.log`
 
 ###References
