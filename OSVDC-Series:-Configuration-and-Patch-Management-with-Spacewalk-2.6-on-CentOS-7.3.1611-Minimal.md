@@ -721,7 +721,11 @@ Synchronization of repository where "channel" is channel label.
 
 `# /usr/bin/spacewalk-repo-sync --channel centos-7-base --type yum`
 
-Log is found in repo-sync.
+Synchronize a parent channel and all its children channels.
+
+`# usr/bin/spacewalk-repo-sync -p centos-7-base`
+
+Logs are found in repo-sync.
 
 `# tail /var/log/rhn/repo-sync/centos-7-base.log`
 
@@ -731,16 +735,20 @@ The references given below provide details on the configuration components outsi
 *LDAP*
 https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkWithLDAP
 
-*Content*
+**Content**
+
 https://github.com/spacewalkproject/spacewalk/wiki/UploadFedoraContent
 
-*Client Configuration*
+**Client Configuration**
+
 https://github.com/spacewalkproject/spacewalk/wiki/RegisteringClients
 
-*Monitoring via SSH*
+**Monitoring via SSH**
+
 http://www.redhat.com/docs/manuals/satellite/Red_Hat_Network_Satellite-5.2.0/html/Reference_Guide/s2-mon-rhnmd-sshd.html
 
-*Red Hat*
+**Red Hat Spacewalk**
+
 http://spacewalk.redhat.com/
 
 ##Next
