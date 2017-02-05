@@ -716,7 +716,8 @@ https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkBackup
 
 ###Notes
 
-*command-line*
+**Command-line**
+
 Synchronization of repository where "channel" is channel label.
 
 `# /usr/bin/spacewalk-repo-sync --channel centos-7-base --type yum`
