@@ -5,7 +5,7 @@
 A virtual machine from a template utilizes one virtual disk. The application administrator has requested an increased capacity from 20 GB to 50 GB. The Linux administrator has chosen to increase capacity of the existing virtual disk versus creating and growing or mounting a second virtual disk.
 
 ##Current State
-Use `pvdisplay`, `gvdisplay`, and `lvdisplay` to review current storage configuration.
+Use `pvdisplay`, `vgdisplay`, and `lvdisplay` to review current storage configuration.
 
 ```
 [root@sw ~]# pvdisplay
