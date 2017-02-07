@@ -722,7 +722,7 @@ Synchronize repository where "channel" is channel label.
 
 `# /usr/bin/spacewalk-repo-sync --channel centos-7-base --type yum`
 
-Synchronize repositories where "parent-channel" is the parent channel label.
+Synchronize parent and its child repositories where "parent-channel" is the parent channel label.
 
 `# /usr/bin/spacewalk-repo-sync --parent-channel centos-7-base`
 
