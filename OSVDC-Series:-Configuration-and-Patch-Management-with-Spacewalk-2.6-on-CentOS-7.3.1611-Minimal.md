@@ -10,7 +10,7 @@ Article 18 of the [Open Source Virtual Data Center Series](https://github.com/rh
 
 Spacewalk is the upstream project for Red Hat Satellite 5.
 
-The purpose of this article is to provide installation instructions for Spacewalk server on CentOS 7 Minimal.
+The purpose of this article is to provide installation instructions for Spacewalk 2.6 on CentOS 7 Minimal (1611).
 
 I would advise for a small business to use a minimum of 2 CPU cores, 2 GB RAM, and 6 GB per channel or repository in addition to 20 GB for the operating system. CPU and RAM resources will grow depending upon how many Linux hosts you manage. Storage will increase based on the number of distributions and channels Spacewalk will support. In my experience in creating parent and child channels for CentOS 7 and Fedora 25, 200 GB of storage is a good starting point. Repositories and channels have a many to one relationship, so you can 'reuse' repositories. 
 
