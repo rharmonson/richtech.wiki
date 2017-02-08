@@ -736,6 +736,7 @@ Logs are found in repo-sync.
 The references given below provide details on the configuration components outside the scope of this article.
 
 *LDAP*
+
 https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkWithLDAP
 
 **Content**
