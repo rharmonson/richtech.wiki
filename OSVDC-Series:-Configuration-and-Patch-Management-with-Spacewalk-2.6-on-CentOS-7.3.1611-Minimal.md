@@ -10,7 +10,7 @@ Article 18 of the [Open Source Virtual Data Center Series](https://github.com/rh
 
 Spacewalk is the upstream project for Red Hat Satellite 5.
 
-The purpose of this article is to provide installation instructions for Spacewalk server on CentOS 7 Minimal. I would advise for a small business to use a minimum of 2 CPU cores, 2 GB RAM, and 6 GB per channel or repository in addition to 20 GB for the operating system. CPU and RAM resources will grow depending upon how many Linux hosts you manage. Storage will increase based on the number of distributions and channels Spacewalk will support. In my experience in creating repositories for CentOS 7 and Fedora 25 with child repositories, 150 GB of storage is a good starting point. 
+The purpose of this article is to provide installation instructions for Spacewalk server on CentOS 7 Minimal. I would advise for a small business to use a minimum of 2 CPU cores, 2 GB RAM, and 6 GB per channel or repository in addition to 20 GB for the operating system. CPU and RAM resources will grow depending upon how many Linux hosts you manage. Storage will increase based on the number of distributions and channels Spacewalk will support. In my experience in creating repositories for CentOS 7 and Fedora 25 with child repositories, 200 GB of storage is a good starting point. 
 
 This installation is using postgresql which will be configured by the Spacewalk installer. You may install and configured postgressql prior to installation or use an Oracle Database. In large organizations, Spacewalk proxies may utilized to distribute workload. See the reference below for additional details.
 
