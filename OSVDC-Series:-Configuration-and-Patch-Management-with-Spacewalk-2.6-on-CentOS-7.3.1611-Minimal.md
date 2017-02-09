@@ -727,7 +727,9 @@ https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkBackup
 
 To register a client, connect to the client, install the client packages, and register the using `rhnreg_ks`.
 
-`[root@myhost ~]# yum install rhn-client-tools rhn-check rhn-setup rhnsd m2crypto yum-rhn-plugin`
+`[root@myhost ~]# yum install rhn-client-tools rhn-check rhn-setup rhnsd m2crypto yum-rhn-plugin rhncfg-actions`
+
+Note `rhncfg-actions` is optional but permits remote command execution.
 
 Results
 
