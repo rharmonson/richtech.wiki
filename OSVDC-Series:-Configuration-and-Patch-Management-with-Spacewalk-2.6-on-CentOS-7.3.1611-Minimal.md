@@ -723,7 +723,7 @@ https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkBackup
 ##Create Children Channels
 2do
 
-##Register Client
+##Register CentOS 7 Client
 
 To register a client, connect to the client, install the client packages, and register the using `rhnreg_ks`.
 
@@ -764,6 +764,17 @@ Register from the client to Spacewalk.
 `[root@myhost ~]# rhnreg_ks --serverUrl=http://192.168.1.222/XMLRPC --activationkey=1-centos7channel`
 
 After registering, the command will exit without displaying a message. Select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal.
+
+##Update CentOS 7 Client
+
+Disable or remove conflicting or unneeded repositories found in `/etc/yum.repo/`. For example the default repositories for CentOS 7. Next, clean yum and update.
+
+```
+[root@myhost ~]# yum clean all
+[root@myhost ~]# yum update
+```
+
+Review the results of update before installing updates.
 
 ##Done?
 
