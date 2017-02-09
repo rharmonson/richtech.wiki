@@ -725,7 +725,7 @@ https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkBackup
 
 ##Register Client
 
-To register a client, install client packages.
+To register a client, connect to the client, install the client packages, and register the using `rhnreg_ks`.
 
 `yum install rhn-client-tools rhn-check rhn-setup rhnsd m2crypto yum-rhn-plugin`
 
@@ -759,9 +759,11 @@ Total download size: 1.9 M
 Installed size: 7.9 M
 ```
 
+Register from the client to Spacewalk.
+
 `rhnreg_ks --serverUrl=http://192.168.101.23/XMLRPC --activationkey=1-centos7key`
 
-After registering, the command will exit without displaying a message, so review within Spacewalk portal by selecting "Systems" and "Recently Registered."
+After registering, the command will exit without displaying a message. Select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal.
 
 ##Done?
 
