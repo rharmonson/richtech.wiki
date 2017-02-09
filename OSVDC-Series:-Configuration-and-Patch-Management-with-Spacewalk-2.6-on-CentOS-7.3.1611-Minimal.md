@@ -136,7 +136,10 @@ Max kernel policy version:      28
 
 ##Firewall
 
-Reference: https://access.redhat.com/solutions/10818
+References:
+
+* https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.6/html/Installation_Guide/sect-Installation_Guide-Additional_Requirements.html
+* https://access.redhat.com/solutions/10818
 
 Minimum firewall requirements are HTTP ports 80 and 443.
 
