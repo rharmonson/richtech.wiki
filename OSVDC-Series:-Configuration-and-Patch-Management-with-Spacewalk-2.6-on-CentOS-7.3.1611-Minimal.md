@@ -727,7 +727,7 @@ https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkBackup
 
 To register a client, connect to the client, install the client packages, and register the using `rhnreg_ks`.
 
-`# yum install rhn-client-tools rhn-check rhn-setup rhnsd m2crypto yum-rhn-plugin`
+`[root@myhost ~]# yum install rhn-client-tools rhn-check rhn-setup rhnsd m2crypto yum-rhn-plugin`
 
 Results
 
@@ -761,7 +761,7 @@ Installed size: 7.9 M
 
 Register from the client to Spacewalk.
 
-`rhnreg_ks --serverUrl=http://192.168.1.222/XMLRPC --activationkey=1-centos7channel`
+`[root@myhost ~]# rhnreg_ks --serverUrl=http://192.168.1.222/XMLRPC --activationkey=1-centos7channel`
 
 After registering, the command will exit without displaying a message. Select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal.
 
@@ -773,17 +773,17 @@ After registering, the command will exit without displaying a message. Select "S
 
 Synchronize repository where "channel" is channel label.
 
-`# /usr/bin/spacewalk-repo-sync --channel centos-7-base --type yum`
+`[root@myhost ~]# /usr/bin/spacewalk-repo-sync --channel centos-7-base --type yum`
 
 Synchronize parent and its child repositories where "parent-channel" is the parent channel label.
 
-`# /usr/bin/spacewalk-repo-sync --parent-channel centos-7-base`
+`[root@myhost ~]# /usr/bin/spacewalk-repo-sync --parent-channel centos-7-base`
 
 Note there is no use of --type with "parent-channel." Also, use `--dry-run` to test syntax.
 
 Logs are found in repo-sync.
 
-`# tail /var/log/rhn/repo-sync/centos-7-base.log`
+`[root@myhost ~]# tail /var/log/rhn/repo-sync/centos-7-base.log`
 
 ###References
 The references given below provide details on the configuration components outside the scope of this article.
