@@ -769,7 +769,7 @@ After registering, the command will exit without displaying a message. Select "S
 
 ##Update CentOS 7 Client
 
-Disable conflicting repositories by editing their files found in `/etc/yum.repo/`. Change the value of "Disabled" from 0 to 1. On CentOS, the CentOS base repository files may not have a "Disabled" so just enter it at the end of the stanza to disable it. Next, clean yum and update.
+Disable conflicting repositories by editing their files found in `/etc/yum.repo/`. Change the value of "Enabled" from 1 to 0. On CentOS, the CentOS base repository files may not have a "Enabled" so just enter `Enabled=0` at the end of the stanza for each repo to disable them. Next, clean yum and update.
 
 ```
 [root@myhost ~]# yum clean all
