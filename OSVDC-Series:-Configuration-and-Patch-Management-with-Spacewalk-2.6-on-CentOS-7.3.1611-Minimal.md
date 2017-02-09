@@ -763,13 +763,13 @@ Installed size: 7.9 M
 
 Register from the client to Spacewalk.
 
-`[root@myhost ~]# rhnreg_ks --serverUrl=http://192.168.1.222/XMLRPC --activationkey=1-centos7channel`
+`[root@myhost ~]# rhnreg_ks --serverUrl=http://<FQDN_or_IPADDR>/XMLRPC --activationkey=1-centos7channel`
 
 After registering, the command will exit without displaying a message. Select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal.
 
 ##Update CentOS 7 Client
 
-Disable or remove conflicting or unneeded repositories found in `/etc/yum.repo/`. For example the default repositories for CentOS 7. Next, clean yum and update.
+Disable conflicting repositories by editing their files found in `/etc/yum.repo/`. Change the value of "Disabled" from 0 to 1. On CentOS, the CentOS base repository files may not have a "Disabled" so just enter it at the end of the stanza to disable it. Next, clean yum and update.
 
 ```
 [root@myhost ~]# yum clean all
