@@ -136,6 +136,8 @@ Max kernel policy version:      28
 
 ##Firewall
 
+Reference: https://access.redhat.com/solutions/10818
+
 Minimum firewall requirements are HTTP ports 80 and 443.
 
 If using firewalld, execute
