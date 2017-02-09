@@ -806,7 +806,7 @@ Logs are found in repo-sync.
 ###References
 The references given below provide details on the configuration components outside the scope of this article.
 
-*LDAP*
+**LDAP**
 
 https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkWithLDAP
 
@@ -821,6 +821,10 @@ https://github.com/spacewalkproject/spacewalk/wiki/RegisteringClients
 **Monitoring via SSH**
 
 http://www.redhat.com/docs/manuals/satellite/Red_Hat_Network_Satellite-5.2.0/html/Reference_Guide/s2-mon-rhnmd-sshd.html
+
+**OSAD**
+
+https://fedorahosted.org/spacewalk/wiki/OSADSetup
 
 **Red Hat Spacewalk**
 
