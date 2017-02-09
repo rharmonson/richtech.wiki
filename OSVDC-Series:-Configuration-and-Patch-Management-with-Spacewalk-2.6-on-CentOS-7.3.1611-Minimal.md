@@ -765,7 +765,7 @@ Register from the client to Spacewalk.
 
 `[root@myhost ~]# rhnreg_ks --serverUrl=http://<FQDN_or_IPADDR>/XMLRPC --activationkey=1-centos7channel`
 
-After registering, the command will exit without displaying a message. Select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal.
+After registering, the command will exit without displaying a message. Select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal. If you stumble, you can remove the system using the Spacewalk portal, then return to the client to execute the command above again using the --force option.
 
 ##Update CentOS 7 Client
 
