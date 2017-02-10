@@ -867,7 +867,7 @@ http://www.redhat.com/docs/manuals/satellite/Red_Hat_Network_Satellite-5.2.0/htm
 
 **Using SSL Certificates**
 
-https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html-single/Client_Configuration_Guide/index.html#Using_Activation_Keys_to_Register_Clients_with_RednbspHat_Satellite
+* https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html-single/Client_Configuration_Guide/index.html#Using_Activation_Keys_to_Register_Clients_with_RednbspHat_Satellite
 
 **Monitoring**
 
@@ -875,7 +875,7 @@ https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html-single/
 
 **OpenSCAP**
 
-https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html-single/User_Guide/index.html#chap-Maintaining_System_Security_Using_OpenSCAP
+* https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html-single/User_Guide/index.html#chap-Maintaining_System_Security_Using_OpenSCAP
 
 **Red Hat Spacewalk**
 
