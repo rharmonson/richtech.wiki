@@ -767,7 +767,7 @@ Minimum client packages to install and update packages using Spacewalk.
 
 Alternatively,
 
-Install the above packages and the rhncfg packages to support push actions from pacewalk to clients.
+Install the above packages and the rhncfg packages to support push actions from Spacewalk to clients.
 
 ```
 [root@myhost ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhncfg rhncfg-actions rhncfg-clientrhnsd yum-rhn-plugin
