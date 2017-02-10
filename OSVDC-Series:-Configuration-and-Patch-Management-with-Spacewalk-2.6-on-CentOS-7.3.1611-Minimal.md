@@ -663,7 +663,7 @@ Installed size: 624 M
 
 ##Spacewalk Setup
 
-To being the setup of Spacewalk use `spacewalk-setup`.
+To begin the setup of Spacewalk use `spacewalk-setup`.
 
 `[root@myhost ~]# spacewalk-setup`
 
