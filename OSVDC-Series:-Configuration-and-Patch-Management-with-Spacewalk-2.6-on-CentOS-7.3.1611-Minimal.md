@@ -141,16 +141,24 @@ References:
 * https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.6/html/Installation_Guide/sect-Installation_Guide-Additional_Requirements.html
 * https://access.redhat.com/solutions/10818
 
-Minimum firewall requirements are HTTP ports 80 and 443.
+Minimum firewall requirements are HTTP ports 80 and 443, however, much of the usefulness of Spacewalk requires the ports listed below. The perspective is from the Spacewalk server so 'inbound' is inbound to Spacewalk.
 
-If using firewalld, execute
+* 69	TCP/UDP	Inbound	Open this port to configure Red Hat Satellite as a PXE server and allow installation and re-installation of PXE-boot enabled systems.
+* 80	TCP	Inbound	Web UI and client requests come in via http.
+* 443	TCP	Inbound	Web UI and client requests come in via https.
+* 4545	TCP	Inbound and Outbound	Red Hat Satellite Monitoring makes connections to rhnmd running on client systems, if Monitoring is enabled and probes are configured for registered systems.
+* 5222	TCP	Inbound	This port pushes actions to client systems.
+
+Example using firewall-cmd for firewalld to add HTTP & HTTPS. 
+
+Example of 80 & 443.
 
 ```
 # firewall-cmd --add-service=http
 # firewall-cmd --add-service=https
 ```
 
-If using vanilla iptables, execute
+Example using vanilla iptables for HTTP & HTTPS.
 
 ```
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 80 -j ACCEPT
@@ -184,9 +192,15 @@ iptables -A INPUT -j REJECT --reject-with icmp-host-prohibited
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 22 -j ACCEPT
 
 # Spacewalk
+##TFTP
 iptables -I INPUT -p udp -m conntrack --ctstate NEW -m udp --dport 69 -j ACCEPT
+iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 69 -j ACCEPT
+##HTTP/S
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 80 -j ACCEPT
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 443 -j ACCEPT
+##rhnmd
+iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 80 -j ACCEPT
+##rhncfg
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 5222 -j ACCEPT
 
 # Save Changes
