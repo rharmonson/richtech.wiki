@@ -151,8 +151,6 @@ Minimum firewall requirements are HTTP ports 80 and 443, however, much of the us
 
 Example using firewall-cmd for firewalld to add HTTP & HTTPS. 
 
-Example of 80 & 443.
-
 ```
 # firewall-cmd --add-service=http
 # firewall-cmd --add-service=https
@@ -202,14 +200,14 @@ iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 22 -j ACCEPT
 ##HTTP/S
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 80 -j ACCEPT
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 443 -j ACCEPT
-##Monitoring; rhnmd
-iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 4545 -j ACCEPT
+##Monitoring; rhnmd / alternatively, use SSH with keys
+#iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 4545 -j ACCEPT
 ##Configuration; osad
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 5222 -j ACCEPT
 ##Spacewalk Proxy
 #iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 5269 -j ACCEPT
 ##Postgresql (external)
-#iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 5222 -j ACCEPT
+#iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 5432 -j ACCEPT
 
 # Save Changes
 service iptables save
@@ -754,7 +752,7 @@ https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkBackup
 
 To register a client, connect to the client, install the client packages, and register the using `rhnreg_ks`.
 
-Minimum client packages to install and updating packages using Spacewalk.
+Minimum client packages to install and update packages using Spacewalk.
 
 * m2crypto
 * rhn-check
@@ -763,13 +761,23 @@ Minimum client packages to install and updating packages using Spacewalk.
 * rhnsd
 * yum-rhn-plugin
 
-`[root@myhost ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhnsd yum-rhn-plugin`
+```
+[root@myhost ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhnsd yum-rhn-plugin
+```
+
+Alternatively,
+
+Install the above packages and the rhncfg packages to support push actions from pacewalk to clients.
+
+```
+[root@myhost ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhncfg rhncfg-actions rhncfg-clientrhnsd yum-rhn-plugin
+```
 
 ***
 
-*Alternatively*
+**REFERENCE**
 
-Install the complete list of client packages as appropriate to utilize all Spacewalk functionality.
+Complete list of client-side related packages.
 
 * osad
 * rhn-check
@@ -836,6 +844,7 @@ Disable conflicting repositories by editing their files found in `/etc/yum.repo/
 
 ```
 [root@myhost ~]# yum clean all
+[root@myhost ~]# yum repolist
 [root@myhost ~]# yum update
 ```
 
@@ -894,7 +903,8 @@ http://www.redhat.com/docs/manuals/satellite/Red_Hat_Network_Satellite-5.2.0/htm
 
 **Monitoring**
 
-https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html-single/User_Guide/index.html#chap-Monitoring
+* https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html-single/User_Guide/index.html#chap-Monitoring
+* https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html-single/User_Guide/index.html#Configuring_SSH
 
 **OpenSCAP**
 
