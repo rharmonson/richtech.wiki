@@ -165,7 +165,7 @@ iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 80 -j ACCEPT
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 443 -j ACCEPT
 ```
 
-Below is a script I use to configure a Spacewalk server including TFTP and 5222.
+Below is a script to configure a Spacewalk server. Note some services are commented out. Remove the comment or "#" if needed.
 
 ```
 #!/bin/bash
@@ -191,17 +191,25 @@ iptables -A INPUT -j REJECT --reject-with icmp-host-prohibited
 # Accept incoming SSH
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 22 -j ACCEPT
 
-# Spacewalk
-##TFTP
-iptables -I INPUT -p udp -m conntrack --ctstate NEW -m udp --dport 69 -j ACCEPT
-iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 69 -j ACCEPT
+# Spacewalk-start
+# Services not needed are commented out.
+##DHCP
+#iptables -I INPUT -p udp -m conntrack --ctstate NEW -m udp --dport 67 -j ACCEPT
+#iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 67 -j ACCEPT
+##PXE
+#iptables -I INPUT -p udp -m conntrack --ctstate NEW -m udp --dport 69 -j ACCEPT
+#iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 69 -j ACCEPT
 ##HTTP/S
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 80 -j ACCEPT
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 443 -j ACCEPT
-##rhnmd
-iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 80 -j ACCEPT
-##rhncfg
+##Monitoring; rhnmd
+iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 4545 -j ACCEPT
+##Configuration; osad
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 5222 -j ACCEPT
+##Spacewalk Proxy
+#iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 5269 -j ACCEPT
+##Postgresql (external)
+#iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 5222 -j ACCEPT
 
 # Save Changes
 service iptables save
@@ -878,6 +886,7 @@ http://www.redhat.com/docs/manuals/satellite/Red_Hat_Network_Satellite-5.2.0/htm
 
 * https://github.com/spacewalkproject/spacewalk/wiki/OSADSetup
 * https://github.com/spacewalkproject/spacewalk/wiki/OsadHowTo
+* https://access.redhat.com/documentation/en-US/Red_Hat_Network_Satellite/5.0/html/Installation_Guide/s1-maintenance-push-clients.html
 
 **Using SSL Certificates**
 
@@ -890,6 +899,10 @@ https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html-single/
 **OpenSCAP**
 
 * https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html-single/User_Guide/index.html#chap-Maintaining_System_Security_Using_OpenSCAP
+
+**SMTP Notifications**
+
+* https://access.redhat.com/documentation/en-US/Red_Hat_Network_Satellite/5.0/html/Installation_Guide/s1-installation-sendmail.html
 
 **Red Hat Spacewalk**
 
