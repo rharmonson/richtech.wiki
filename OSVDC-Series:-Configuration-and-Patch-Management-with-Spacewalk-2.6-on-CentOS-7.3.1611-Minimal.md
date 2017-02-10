@@ -747,7 +747,7 @@ Minimum client packages to install and updating packages using Spacewalk.
 
 *Alternatively*
 
-Install the complete client packages list to utilize all Spacewalk functionality.
+Install the complete list of client packages as appropriate to utilize all Spacewalk functionality.
 
 * osad
 * rhn-check
