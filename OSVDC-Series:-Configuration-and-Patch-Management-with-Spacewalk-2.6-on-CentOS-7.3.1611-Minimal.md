@@ -732,9 +732,45 @@ https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkBackup
 
 To register a client, connect to the client, install the client packages, and register the using `rhnreg_ks`.
 
-`[root@myhost ~]# yum install rhn-client-tools rhn-check rhn-setup rhnsd m2crypto yum-rhn-plugin rhncfg rhncfg-actions rhncfg-client`
+Minimum client packages to install and updating packages using Spacewalk.
 
-Note that `rhncfg`, `rhncfg-actions`, and `rhncfg-client` are optional but permit remote command execution.
+* m2crypto
+* rhn-check
+* rhn-client-tools
+* rhn-setup
+* rhnsd
+* yum-rhn-plugin
+
+`[root@myhost ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhnsd yum-rhn-plugin`
+
+***
+
+*Alternatively*
+
+Install the complete client packages list to utilize all Spacewalk functionality.
+
+* osad
+* rhn-check
+* rhn-client-tools
+* rhn-custom-info
+* rhn-setup
+* rhn-setup-gnome
+* rhn-virtualization-common
+* rhn-virtualization-guest
+* rhn-virtualization-host
+* rhncfg
+* rhncfg-actions
+* rhncfg-client
+* rhncfg-management
+* rhnlib
+* rhnmd
+* rhnsd
+* spacewalk-koan
+* yum-rhn-plugin`
+
+Reference: https://github.com/spacewalkproject/spacewalk/wiki/ClientPackages
+
+***
 
 Results
 
@@ -808,15 +844,17 @@ The references given below provide details on the configuration components outsi
 
 **LDAP**
 
-https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkWithLDAP
+* https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkWithLDAP
 
 **Content**
 
-https://github.com/spacewalkproject/spacewalk/wiki/UploadFedoraContent
+* https://github.com/spacewalkproject/spacewalk/wiki/UploadContent
+* https://github.com/spacewalkproject/spacewalk/wiki/UploadFedoraContent
 
 **Client Configuration**
 
-https://github.com/spacewalkproject/spacewalk/wiki/RegisteringClients
+* https://github.com/spacewalkproject/spacewalk/wiki/ClientPackages
+* https://github.com/spacewalkproject/spacewalk/wiki/RegisteringClients
 
 **Monitoring via SSH**
 
@@ -824,7 +862,8 @@ http://www.redhat.com/docs/manuals/satellite/Red_Hat_Network_Satellite-5.2.0/htm
 
 **OSAD**
 
-https://fedorahosted.org/spacewalk/wiki/OSADSetup
+* https://github.com/spacewalkproject/spacewalk/wiki/OSADSetup
+* https://github.com/spacewalkproject/spacewalk/wiki/OsadHowTo
 
 **Using SSL Certificates**
 
