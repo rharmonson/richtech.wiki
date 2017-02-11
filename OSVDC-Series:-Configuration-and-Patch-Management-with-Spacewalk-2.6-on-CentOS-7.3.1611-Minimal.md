@@ -1048,7 +1048,7 @@ mtime_upload is enabled
 run is enabled
 ```
 
-After enabling actions on the client, test using the Spacewalk portal. Remember, port 5222/tcp must accept incoming connection from the client to the Spacewalk server and client, obviously, must be registered.
+After enabling actions on the client, test using the Spacewalk portal. Remember, port 5222/tcp must accept incoming connection from the client to the Spacewalk server.
 
 1. Logon to the Spacewalk portal
 1. Select "Systems" tab
