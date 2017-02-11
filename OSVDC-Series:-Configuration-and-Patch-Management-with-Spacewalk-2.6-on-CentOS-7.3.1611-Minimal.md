@@ -1129,6 +1129,8 @@ The references given below provide details on the configuration components outsi
 
 **Monitoring**
 
+* https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.6/html/Reference_Guide/sect-Reference_Guide-Monitoring-Configuring_the_Red_Hat_Network_Monitoring_Daemon_rhnmd.html
+https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.6/html/Reference_Guide/sect-Reference_Guide-Red_Hat_Network_Monitoring_Daemon_rhnmd-Installing_the_SSH_key.html
 * https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html-single/User_Guide/index.html#chap-Monitoring
 * https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html-single/User_Guide/index.html#Configuring_SSH
 
