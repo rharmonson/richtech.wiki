@@ -931,7 +931,7 @@ Minimum client packages to install and update packages using Spacewalk.
 * rhnsd
 * yum-rhn-plugin
 
-In addition, we will also be installing the rhncfg client packages to support push actions.
+In addition, we will also be installing the rhncfg client packages to support Spacewalk push actions.
 
 ```
 [root@myclient ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhncfg rhncfg-actions rhncfg-client rhnsd yum-rhn-plugin
@@ -969,13 +969,13 @@ Installed size: 7.9 M
 
 Register from the client to Spacewalk.
 
-`[root@myclient ~]# rhnreg_ks --serverUrl=http://myspacewalk.mydomain.net/XMLRPC --activationkey=1-centos7channel`
+`[root@myclient ~]# rhnreg_ks --serverUrl=http://myspacewalk.mydomain.net/XMLRPC --activationkey=1-centos7key`
 
 After registering, the command will exit without displaying a message. Select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal. If you stumble, you can remove the system using the Spacewalk portal, then return to the client to execute the command above again using the --force option.
 
 ##Update CentOS 7 Client
 
-Disable conflicting repositories by editing their files found in `/etc/yum.repo/`. Change the value of "enabled" from 1 to 0. On CentOS, the CentOS base repository files may not have a "enabled" so just enter `enabled=0` at the end of the stanza for each repo to disable them. Next, clean yum and update.
+Disable conflicting repositories by editing their files found in `/etc/yum.repo/`. Change the value of "enabled" from 1 to 0. On CentOS, the CentOS base repository files may not have a "enabled" so just enter `enabled=0` at the end of the stanza for each repo to disable them. Next, clean yum, review the repolist, then update.
 
 ```
 [root@myclient ~]# yum clean all
@@ -983,7 +983,14 @@ Disable conflicting repositories by editing their files found in `/etc/yum.repo/
 [root@myclient ~]# yum update
 ```
 
-Review the results of update before proceeding and take note of any prompts to install third party repository GPG keys. If prompted to install a key, they will need to be installed on spacewalk clients prior to enabling updates for clients from the Spacewalk portal. Installation of CentOS results with keys in /etc/pki/rpm-gpg/, however, when using rpm --import <gpg-key> the key is stored in a database found /var/lib/rpm. My practice is to download the keys using curl or wget into /etc/pki/rpm-gpg/ then import into the rpm database.
+Review the results of update before proceeding and take note of any prompts to install third party repository GPG keys. If prompted to install a key, they will need to be installed on spacewalk clients prior to enabling updates for clients from the Spacewalk portal. Installation of CentOS results with keys in /etc/pki/rpm-gpg/, however, when using rpm --import <gpg-key> the key is stored in a database found /var/lib/rpm. My practice is to download the keys using curl or wget into /etc/pki/rpm-gpg/ then import into the rpm database for each client.
+
+***
+*Suggestion*
+
+If you have a significant number of Linux hosts that need to have GPG keys installed, consider using Ansible. The setup of Ansible defaults to using SSH keys but you can pass an argument to use passwords. Spacewalk's configuration Channel is powerful, but Ansible is an amazing tool to supplement Spacewalk. Setup SSH keys for long term use.
+
+***
 
 For example, the GPG key for the space-walk client channel is needed to verify its RPM packages.
 
