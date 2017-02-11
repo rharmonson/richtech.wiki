@@ -8,16 +8,15 @@ Published February 4, 2017
 
 Article 18 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
-Spacewalk is the upstream project for Red Hat Satellite 5.
+Spacewalk is the upstream project for Red Hat Satellite 5 also known as Satellite Classic. It is a group of services to patch, configure, and monitor Linux hosts.
 
-The purpose of this article is to provide installation instructions for Spacewalk 2.6 on CentOS 7 Minimal (1611).
+##Purpose
 
-For a small business, use a minimum of 2 CPU cores, 2 GB RAM, and 6 GB per channel or repository in addition to 20 GB for the operating system. CPU and RAM resources will grow depending upon how many Linux hosts Spacewalk manages. Storage will increase based on the number of repositories Spacewalk supports. In my experience in creating parent and child channels for CentOS 7 and Fedora 25, 250 GB of storage is a good starting point. Repositories and channels have a many to one relationship, so you can 'reuse' repositories. 
+The purpose of this article is to provide installation instructions for Spacewalk 2.6 on CentOS 7 Minimal (1611) server and clients.
 
-This installation is using postgresql which will be configured by the Spacewalk installer. You may install and configured postgressql prior to installation or use an Oracle Database. In large organizations, Spacewalk proxies may utilized to distribute workload. See the reference below for additional details.
+##Resource Requirements
 
-Reference:
-https://github.com/spacewalkproject/spacewalk/wiki/HowToInstall.
+For a small business, use a minimum of 2 CPU cores, 2 GB RAM, and 6 GB per channel or repository in addition to 20 GB for the operating system. CPU and RAM resources will grow depending upon how many Linux hosts Spacewalk manages. Storage will increase based on the number of repositories Spacewalk supports. In my experience CentOS 7 and Fedora 25 parent and child channels will need more than 150 GB of storage. I would advise beginning with 200 to 300 GB of storage. Repositories and channels have a many to one relationship, so you can 'reuse' repositories.
 
 ##CentOS 7 Minimal Install
 
@@ -245,6 +244,12 @@ target     prot opt source               destination
 ```
 
 ##Packages
+
+The package installation assumes the use of postgresql that will be configured by the Spacewalk installer. You may install and configured postgressql prior to installation or use an Oracle Database. In large organizations, Spacewalk proxies may be utilized to distribute workloads. The installation packages will differ for the alternative installation methods. See the reference below for package details .
+
+Reference:
+https://github.com/spacewalkproject/spacewalk/wiki/HowToInstall.
+
 
 Install Spacewalk.
 
