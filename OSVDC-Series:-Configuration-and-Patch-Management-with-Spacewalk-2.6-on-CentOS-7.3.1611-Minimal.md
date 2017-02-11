@@ -887,6 +887,30 @@ Each parent channel has an activation key associated with it which must be speci
 1. Select Base Channel: CentOS 7
 1. Select "Create Activiation Key" button
 
+##Repository Synchronization
+
+After the creation of a channel, its repository will need to be synchronized prior to use. For the initial synchronization, use the command line for it provides ongoing standard and error output that the web portal does not. After the initial synchronization, schedule regular channel updates and use the portal or command line to synchronize updates to refresh as needed between scheduled synchronizations.
+
+Initial synchronization of the EPEL repository can take a day or more depending on bandwidth, so use screen or tmux to preserve your SSH sessions.
+
+##Initial Synchronization
+
+Synchronize using `spacewalk-repo-sync --channel <channel_label> --type yum` where "channel" is channel label not channel name found for each channel under Channels --> Manage Software Channels.
+
+Execute the following one at a time until they complete successfully. If the synchronization is interrupted, execute again, it will resume after completing a verification.
+
+```
+[root@myhost ~]# spacewalk-repo-sync --channel centos-7-base --type yum
+[root@myhost ~]# spacewalk-repo-sync --channel centos-7-updates --type yum
+[root@myhost ~]# spacewalk-repo-sync --channel epel-7 --type yum
+[root@myhost ~]# spacewalk-repo-sync --channel spacewalk-rhel7-client --type yum
+```
+
+Once completed, review the results by
+
+1. Select "Channels"
+1. Select "Show All Child Channels"
+
 ##Register CentOS 7 Client
 
 To register a client, connect to the client, install the client packages, and register the using `rhnreg_ks`.
@@ -900,46 +924,11 @@ Minimum client packages to install and update packages using Spacewalk.
 * rhnsd
 * yum-rhn-plugin
 
-```
-[root@myclient ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhnsd yum-rhn-plugin
-```
-
-Alternatively,
-
-Install the above packages and the rhncfg packages to support push actions from Spacewalk to clients.
+In addition, we will also be installing the rhncfg client packages to support push actions.
 
 ```
 [root@myclient ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhncfg rhncfg-actions rhncfg-client rhnsd yum-rhn-plugin
 ```
-
-***
-
-**REFERENCE**
-
-Complete list of client-side related packages.
-
-* osad
-* rhn-check
-* rhn-client-tools
-* rhn-custom-info
-* rhn-setup
-* rhn-setup-gnome
-* rhn-virtualization-common
-* rhn-virtualization-guest
-* rhn-virtualization-host
-* rhncfg
-* rhncfg-actions
-* rhncfg-client
-* rhncfg-management
-* rhnlib
-* rhnmd
-* rhnsd
-* spacewalk-koan
-* yum-rhn-plugin`
-
-Reference: https://github.com/spacewalkproject/spacewalk/wiki/ClientPackages
-
-***
 
 Results
 
