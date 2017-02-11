@@ -1060,7 +1060,7 @@ After enabling actions on the client, test using the Spacewalk portal. Remember,
 1. Select "Verify Selected Packages" button (bottom right)
 1. Select "Confirm" to schedule the action
 1. Select "Schedule" (top)
-1. Note the "Package Verify scheduled by <admin>" and status "Pending"
+1. Note the "Package Verify scheduled by *admin*" and status "Pending"
 
 At this point, all action await for the client to connect (see the note below). I am impatient, so we will force a check form the client.
 
