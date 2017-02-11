@@ -771,7 +771,7 @@ To create a repository
 ***
 **Mirrors**
 
-Use mirror sites for your repositories that are geographically nearest to you not the example I provided. Typically, a repository nearer you will perform better. For example, I have several universities in my state or province, so I use them instead of the project's master repositories as shown in my examples.
+Use mirror sites for your repositories that are geographically nearest to you. Typically, a repository nearer to you will perform better. For example, I have several universities in my state or province, so I use them instead of the project's master repositories as shown in my examples.
 
 ***
 
