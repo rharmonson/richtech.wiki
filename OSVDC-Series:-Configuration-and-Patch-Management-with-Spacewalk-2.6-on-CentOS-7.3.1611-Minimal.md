@@ -1048,6 +1048,29 @@ mtime_upload is enabled
 run is enabled
 ```
 
+After enabling actions on the client, test using the Spacewalk portal. Remember, port 5222/tcp must accept incoming connection from the client to the Spacewalk server and client, obviously, must be registered.
+
+1. Logon to the Spacewalk portal
+1. Select "Systems" tab
+1. Select a registered system
+1. Select "Software" sub tab
+1. Select "Packages" tab
+1. Select "Verify" tab
+1. Select and check mark the first package
+1. Select "Verify Selected Packages" button (bottom right)
+1. Select "Confirm" to schedule the action
+1. Select "Schedule" (top)
+1. Note the "Package Verify scheduled by <admin>" and status "Pending"
+
+At this point, all action await for the client to connect (see the note below). I am impatient, so we will force a check form the client.
+
+1. Logon to the Spacewalk client
+1. Execute as root/sudo `rhn_check`
+
+Once rhn_check has completed, the bash prompt will return without a message. Return to the Spacewalk portal and refresh the Schedule page. It should stated the action was "Succeeded."
+
+
+
 ***
 **NOTE**
 
