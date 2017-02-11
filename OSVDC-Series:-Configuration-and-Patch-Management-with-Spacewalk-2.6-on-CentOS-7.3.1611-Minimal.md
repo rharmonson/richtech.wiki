@@ -854,6 +854,13 @@ Disable conflicting repositories by editing their files found in `/etc/yum.repo/
 
 Review the results of update before installing updates.
 
+***
+**NOTE**
+
+rhnsd service utilizes `rhn_check` and by default a Spacewalk client will check in every 240 minutes or 4 hours as set in /etc/sysconfig/rhn/rhnsd.
+
+***
+
 ##Done?
 
 ###Notes
