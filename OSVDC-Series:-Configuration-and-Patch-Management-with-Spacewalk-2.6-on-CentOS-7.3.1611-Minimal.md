@@ -137,7 +137,7 @@ Max kernel policy version:      28
 
 Spacewalk as implemented in this guide has the Firewall requirements for 80, 443, and 5222.
 
-The perspective of the firewalls is from the Spacewalk server so 'inbound' is inbound to the Spacewalk server.
+The perspective of the firewalls is from the Spacewalk server so 'inbound' is incoming connections to the Spacewalk server.
 
 * 80	TCP	Inbound	Web UI and client requests come in via http.
 * 443	TCP	Inbound	Web UI and client requests come in via https.
