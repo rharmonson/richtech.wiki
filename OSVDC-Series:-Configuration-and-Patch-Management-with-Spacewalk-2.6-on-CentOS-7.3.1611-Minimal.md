@@ -247,7 +247,7 @@ References:
 
 ##Packages
 
-The package installation assumes the use of postgresql that will be configured by the Spacewalk installer. You may install and configured postgressql prior to installation or use an Oracle Database. In large organizations, Spacewalk proxies may be utilized to distribute workloads. The installation packages will differ for the alternative installation methods. See the reference below for package details .
+The package installation assumes the use of postgresql that will be configured by the Spacewalk installer. You may install and configured postgressql prior to installation or use an Oracle Database. In large organizations, Spacewalk proxies may be utilized to distribute workloads or to cache data across network links. The installation packages will differ for the alternative installation methods. See the reference below for package details .
 
 Reference:
 https://github.com/spacewalkproject/spacewalk/wiki/HowToInstall.
