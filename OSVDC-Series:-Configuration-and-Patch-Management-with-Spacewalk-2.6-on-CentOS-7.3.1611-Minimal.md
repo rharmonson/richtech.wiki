@@ -135,11 +135,6 @@ Max kernel policy version:      28
 
 ##Firewall
 
-References:
-
-* https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.6/html/Installation_Guide/sect-Installation_Guide-Additional_Requirements.html
-* https://access.redhat.com/solutions/10818
-
 Minimum firewall requirements are HTTP ports 80 and 443, however, much of the usefulness of Spacewalk requires the ports listed below. The perspective is from the Spacewalk server so 'inbound' is inbound to Spacewalk.
 
 * 69	TCP/UDP	Inbound	Open this port to configure Red Hat Satellite as a PXE server and allow installation and re-installation of PXE-boot enabled systems.
@@ -242,6 +237,11 @@ target     prot opt source               destination
 Chain OUTPUT (policy ACCEPT)
 target     prot opt source               destination
 ```
+
+References:
+
+* https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.6/html/Installation_Guide/sect-Installation_Guide-Additional_Requirements.html
+* https://access.redhat.com/solutions/10818
 
 ##Packages
 
