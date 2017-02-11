@@ -794,7 +794,7 @@ Repeat the instructions above for CentOS 7 Updates, EPEL, and Spacewalk client r
 
 ##Create Parent Channel
 
-To create a channel
+To create the CentOS 7 parent channel
 
 1. Logon to the Spacewalk portal
 1. Select the "Channel" Tab
@@ -836,7 +836,7 @@ The Key ID is the 8 digit prior to the date which happens to be the last 8 digit
 
 To create children channels for the CentOS 7 parent channel, we repeat the steps used to the create the parent channel but change the value for "Parent Channel" from "None" to "CentOS 7" and enter the child channel specific values.
 
-**CentOS 7 Updates**
+**CentOS 7 Updates Child Channel**
 
 * Channel Name: CentOS 7 Updates
 * Channel Label: centos-7-updates
@@ -849,7 +849,7 @@ To create children channels for the CentOS 7 parent channel, we repeat the steps
 * GPG key Fingerprint: 6341 AB27 53D7 8A78 A7C2  7BB1 24C6 A8A7 F4A8 0EB5
 * CentOS 7 Update Repo
 
-**EPEL**
+**EPEL 7 Child Channel**
 
 * Channel Name: EPEL 7
 * Channel Label: epel-7
@@ -862,7 +862,7 @@ To create children channels for the CentOS 7 parent channel, we repeat the steps
 * GPG key Fingerprint: 91E9 7D7C 4A5E 96F1 7F3E  888F 6A2F AEA2 352C 64E5
 * EPEL 7 Repo
 
-**Spacewalk Client**
+**Spacewalk Client Child Channel**
 
 * Channel Name: Spacewalk RHEL 7 Client
 * Channel Label: spacewalk-rhel7-client
@@ -877,7 +877,7 @@ To create children channels for the CentOS 7 parent channel, we repeat the steps
 
 ##Channel Activation Key
 
-Each parent channel has an activation key associated with it which must be specified when configuring a Spacewalk Client. On creation of an activiation key, it will generate a random key or you can specify the key. Each client can only use one parent channel.
+Each parent channel has an activation key associated with it which must be specified when configuring a Spacewalk Client. On creation of an activation key, it will generate a random key or you can specify the key. Each client can only use one parent channel.
 
 1. Select "Systems" tab
 1. Select "Activation Keys" menu
