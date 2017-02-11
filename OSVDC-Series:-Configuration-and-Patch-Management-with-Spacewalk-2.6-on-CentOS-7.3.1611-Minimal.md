@@ -135,7 +135,7 @@ Max kernel policy version:      28
 
 ##Firewall
 
-Minimum firewall requirements are HTTP ports 80 and 443, however, much of the usefulness of Spacewalk requires the ports listed below. The perspective is from the Spacewalk server so 'inbound' is inbound to Spacewalk.
+Minimum firewall requirements are HTTP ports 80 and 443, however, much of the usefulness of Spacewalk requires the ports listed below. The perspective is from the Spacewalk server so 'inbound' is inbound to the Spacewalk server.
 
 * 69	TCP/UDP	Inbound	Open this port to configure Red Hat Satellite as a PXE server and allow installation and re-installation of PXE-boot enabled systems.
 * 80	TCP	Inbound	Web UI and client requests come in via http.
