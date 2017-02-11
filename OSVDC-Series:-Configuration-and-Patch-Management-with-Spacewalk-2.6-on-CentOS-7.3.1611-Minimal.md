@@ -743,14 +743,126 @@ Once up and running, backup the system using your established practices. Spacewa
 
 https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkBackup
 
+##CentOS 7 Channel
+
+Using CentOS 7 to illustrate the creation of a Channel, we will begin by creating repositories, channels, then an initial repository synchronization.
+
 ##Create Repositories
-2do
+
+To create a repository
+
+1. Logon to the Spacewalk portal
+1. Select the "Channel" Tab
+1. Select "Manage Software Channels" menu (left pane)
+1. Select "Manage Repositories" sub menu
+1. Select "+ Create Repository"
+1. Enter Repository Label: "CentOS 7 Base Repo"
+1. Enter Repository URL: "http://mirror.centos.org/centos/7/os/x86_64/"
+1. Accept the default Repository Type: yum
+1. Select "Create Repository" button
+
+***
+**Mirrors**
+
+Use mirror sites for your repositories that are geographically nearest to you not the example I provided. Typically, a repository nearer you will perform better. For example, I have several universities in my state or province, so I use them instead of the project's master repositories as shown in my examples.
+
+***
+
+Repeat the instructions above for CentOS 7 Updates, EPEL, and Spacewalk client repositories.
+
+**CentOS 7 Updates**
+
+* Repository Label: CentOS 7 Updates Repo
+* Repository URL: http://mirror.centos.org/centos/7/updates/x86_64/
+
+**EPEL**
+
+* Repository Label: EPEL 7 Repo
+* Repository URL: http://dl.fedoraproject.org/pub/epel/7/x86_64/
+
+**Spacewalk Client**
+
+* Repository Label: Spacewalk RHEL 7 Client Repo
+* Repository URL: http://yum.spacewalkproject.org/latest-client/RHEL/7/x86_64/
 
 ##Create Parent Channel
-2do
+
+To create a channel
+
+1. Logon to the Spacewalk portal
+1. Select the "Channel" Tab
+1. Select "Manage Software Channels" menu (left pane)
+1. Select "+ Create Channel"
+1. Enter Channel Name: "CentOS 7"
+1. Enter Channel Label: "centos-7-base"
+1. Accept the default Parent Channel: None
+1. Accept the default Architecture: x86_64
+1. Select Yum Repository Checksum Type: SHA256
+1. Enter Channel Summary: "CentOS 7 Channel"
+1. Enter GPG key URL: "http://mirror.centos.org/centos/7/os/x86_64/RPM-GPG-KEY-CentOS-7"
+1. Enter key ID: "F4A80EB5"
+1. Enter key Fingerprint: "6341 AB27 53D7 8A78 A7C2  7BB1 24C6 A8A7 F4A8 0EB5"
+1. Select "Create Channel" button
+
+***
+
+**GPG**
+
+How do you obtain the GPG information? The key may exist in /etc/pki/rpm-gpg/, otherwise, copy and paste the URL for the repository in your internet browser. Look for a file starting with 'RPM-GPG-KEY' at the root directory. Sometimes the keys will reside elsewhere, but, typically, they will be at the root or in a parent directory.
+
+Download the file if necessary then execute the following:
+
+```
+[root@myhost rpm-gpg]# gpg --with-fingerprint RPM-GPG-KEY-CentOS-7
+pub  4096R/F4A80EB5 2014-06-23 CentOS-7 Key (CentOS 7 Official Signing Key) <security@centos.org>
+      Key fingerprint = 6341 AB27 53D7 8A78 A7C2  7BB1 24C6 A8A7 F4A8 0EB5
+```
+
+The Key ID is the 8 digit prior to the date which happens to be the last 8 digits of the key fingerprint. 
+
+***
 
 ##Create Children Channels
-2do
+
+To create children channels for the CentOS 7 parent channel, we repeat the steps used to the create the parent channel but change the value for "Parent Channel" from "None" to "CentOS 7" and enter the child channel specific values.
+
+**CentOS 7 Updates**
+
+* Channel Name: CentOS 7 Updates
+* Channel Label: centos-7-updates
+* Parent Channel: CentOS 7
+* Architecture: x86_64
+* Yum Repository Checksum Type: SHA256
+* Channel Summary: CentOS 7 Updates Channel
+* GPG key URL: http://mirror.centos.org/centos/7/os/x86_64/RPM-GPG-KEY-CentOS-7
+* GPG key ID: F4A80EB5
+* GPG key Fingerprint: 6341 AB27 53D7 8A78 A7C2  7BB1 24C6 A8A7 F4A8 0EB5
+
+**EPEL**
+
+* Channel Name: EPEL 7
+* Channel Label: epel-7
+* Parent Channel: CentOS 7
+* Architecture: x86_64
+* Yum Repository Checksum Type: SHA256
+* Channel Summary: Extra Packages for Enterprise Linux 7 Channel
+* GPG key URL: https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-7
+* GPG key ID: 352C64E5
+* GPG key Fingerprint: 91E9 7D7C 4A5E 96F1 7F3E  888F 6A2F AEA2 352C 64E5
+
+**Spacewalk Client**
+
+* Channel Name: Spacewalk RHEL 7 Client
+* Channel Label: spacewalk-rhel7-client
+* Parent Channel: CentOS 7
+* Architecture: x86_64
+* Yum Repository Checksum Type: SHA256
+* Channel Summary: Spacewalk RHEL 7 Client Channel
+* GPG key URL: http://yum.spacewalkproject.org/RPM-GPG-KEY-spacewalk-2015
+* GPG key ID: B8002DE1
+* GPG key Fingerprint: A5FC 508C DD3C C46D 3C3B  4612 DCC9 81CD B800 2DE1
+
+##Activation Key
 
 ##Register CentOS 7 Client
 
