@@ -891,7 +891,14 @@ Each parent channel has an activation key associated with it which must be speci
 
 After the creation of a channel, its repository will need to be synchronized prior to use. For the initial synchronization, use the command line for it provides ongoing standard and error output that the web portal does not. After the initial synchronization, schedule regular channel updates and use the portal or command line to synchronize updates to refresh as needed between scheduled synchronizations.
 
-Initial synchronization of the EPEL repository can take a day or more depending on bandwidth, so use screen or tmux to preserve your SSH sessions.
+***
+**Warning**
+
+Initial synchronization of the EPEL repository can take a day or more depending on bandwidth, so use screen or tmux to preserve your SSH sessions. Daniel Miessler has an excellent primer on tmux.
+
+* https://danielmiessler.com/study/tmux/
+
+***
 
 ##Initial Synchronization
 
