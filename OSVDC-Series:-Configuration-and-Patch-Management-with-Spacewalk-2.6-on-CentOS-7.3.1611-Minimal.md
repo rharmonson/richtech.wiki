@@ -189,25 +189,30 @@ iptables -A INPUT -j REJECT --reject-with icmp-host-prohibited
 # Accept incoming SSH
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 22 -j ACCEPT
 
-# Spacewalk-start
+#***Spacewalk:START
 # Services not needed are commented out.
+
 ##DHCP
 #iptables -I INPUT -p udp -m conntrack --ctstate NEW -m udp --dport 67 -j ACCEPT
 #iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 67 -j ACCEPT
+
 ##PXE
 #iptables -I INPUT -p udp -m conntrack --ctstate NEW -m udp --dport 69 -j ACCEPT
 #iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 69 -j ACCEPT
+
 ##HTTP/S
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 80 -j ACCEPT
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 443 -j ACCEPT
+
 ##Monitoring; rhnmd / alternatively, use SSH with keys
 #iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 4545 -j ACCEPT
-##Configuration; osad
+
+##Configuration; rhn_check and osad
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 5222 -j ACCEPT
+
 ##Spacewalk Proxy
 #iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 5269 -j ACCEPT
-##Postgresql (external)
-#iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 5432 -j ACCEPT
+#***Spacewalk:END
 
 # Save Changes
 service iptables save
