@@ -190,7 +190,7 @@ iptables -A INPUT -j REJECT --reject-with icmp-host-prohibited
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 22 -j ACCEPT
 
 #***Spacewalk:START
-# Services not needed are commented out.
+# Uncomment services as desired.
 
 ##DHCP
 #iptables -I INPUT -p udp -m conntrack --ctstate NEW -m udp --dport 67 -j ACCEPT
