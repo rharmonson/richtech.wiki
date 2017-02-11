@@ -876,7 +876,7 @@ total 24
 Executing a query against the rpm database will now result with the Spacewalk GPG key.
 
 ```
-[root@amp rpm-gpg]#  rpm -q gpg-pubkey --qf '%{name}-%{version}-%{release} --> %{summary}\n'
+[root@myclient rpm-gpg]#  rpm -q gpg-pubkey --qf '%{name}-%{version}-%{release} --> %{summary}\n'
 ```
 
 Results
@@ -895,8 +895,21 @@ Include adding the keys as part of your build process or virtual machine templat
 
 After installing the rhncfg packages, permit it to execute actions.
 
-To enable 
-
+```
+[root@myclient rpm-gpg]# rhn-actions-control --report
+deploy is disabled
+diff is disabled
+upload is disabled
+mtime_upload is disabled
+run is disabled
+[root@myclient rpm-gpg]# rhn-actions-control --enable-all
+[root@myclient rpm-gpg]# rhn-actions-control --report
+deploy is enabled
+diff is enabled
+upload is enabled
+mtime_upload is enabled
+run is enabled
+```
 
 ***
 **NOTE**
