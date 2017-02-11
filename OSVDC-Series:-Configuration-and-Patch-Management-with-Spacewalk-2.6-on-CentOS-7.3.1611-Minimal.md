@@ -774,7 +774,7 @@ Alternatively,
 Install the above packages and the rhncfg packages to support push actions from Spacewalk to clients.
 
 ```
-[root@myhost ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhncfg rhncfg-actions rhncfg-clientrhnsd yum-rhn-plugin
+[root@myhost ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhncfg rhncfg-actions rhncfg-client rhnsd yum-rhn-plugin
 ```
 
 ***
@@ -838,7 +838,7 @@ Installed size: 7.9 M
 
 Register from the client to Spacewalk.
 
-`[root@myhost ~]# rhnreg_ks --serverUrl=http://<FQDN_or_IPADDR>/XMLRPC --activationkey=1-centos7channel`
+`[root@myhost ~]# rhnreg_ks --serverUrl=http://myspacewalk.mydomain.net/XMLRPC --activationkey=1-centos7channel`
 
 After registering, the command will exit without displaying a message. Select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal. If you stumble, you can remove the system using the Spacewalk portal, then return to the client to execute the command above again using the --force option.
 
@@ -852,7 +852,28 @@ Disable conflicting repositories by editing their files found in `/etc/yum.repo/
 [root@myhost ~]# yum update
 ```
 
-Review the results of update before installing updates.
+Review the results of update before proceeding and take note of any prompts to install third party repository GPG keys. If prompted to install a key, they will need to be installed on spacewalk clients prior to enabling updates for clients from the Spacewalk portal. Installation of CentOS results with keys in /etc/pki/rpm-gpg/, however, when using rpm --import <gpg-key> the key is stored in a database found /var/lib/rpm. One practice is to install the keys using curl or wget into /etc/pki/rpm-gpg/.
+
+For example, the GPG key for the space-walk client channel is needed to verify its RPM packages.
+
+```
+[root@oa tmp]# cd /etc/pki/rpm-gpg/
+[root@oa rpm-gpg]# curl -O http://yum.spacewalkproject.org/RPM-GPG-KEY-spacewalk-2015
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   881  100   881    0     0   1434      0 --:--:-- --:--:-- --:--:--  1434
+[root@oa rpm-gpg]# ll
+total 24
+-rw-r--r--. 1 root root 1690 Dec  9  2015 RPM-GPG-KEY-CentOS-7
+-rw-r--r--. 1 root root 1004 Dec  9  2015 RPM-GPG-KEY-CentOS-Debug-7
+-rw-r--r--. 1 root root 1690 Dec  9  2015 RPM-GPG-KEY-CentOS-Testing-7
+-rw-r--r--. 1 root root 1662 Jul 23  2016 RPM-GPG-KEY-EPEL-7
+-rw-r--r--  1 root root  881 Feb 11 06:55 RPM-GPG-KEY-spacewalk-2015
+-rw-r--r--. 1 root root 1715 Aug 30 05:50 RPM-GPG-ovirt-4.0
+[root@oa rpm-gpg]#
+```
+
+Include adding the keys as part of your build process or virtual machine templates.
 
 ***
 **NOTE**
@@ -935,7 +956,6 @@ Next article in the series is X.
 
 ========scratch==========
 
-`rpm --import http://yum.spacewalkproject.org/RPM-GPG-KEY-spacewalk-2015`
 
 ```
 ================================================================================
