@@ -920,3 +920,25 @@ http://spacewalk.redhat.com/
 
 ##Next
 Next article in the series is X.
+
+
+========scratch==========
+
+```
+================================================================================
+ Package                 Arch    Version          Repository               Size
+================================================================================
+Installing:
+ rhncfg                  noarch  5.10.99-1.el7    spacewalk-rhel7-client   73 k
+ rhncfg-actions          noarch  5.10.99-1.el7    spacewalk-rhel7-client   46 k
+ rhncfg-client           noarch  5.10.99-1.el7    spacewalk-rhel7-client   43 k
+Installing for dependencies:
+ spacewalk-backend-usix  noarch  2.6.75-1.el7     spacewalk-rhel7-client  153 k
+
+Transaction Summary
+================================================================================
+Install  3 Packages (+1 Dependent package)
+
+Total download size: 315 k
+Installed size: 341 k
+```
