@@ -225,18 +225,17 @@ systemctl status iptables
 Results
 
 ```
-[root@myhost ~]# iptables -L
+[root@myhost ~]# iptables -L -n
 Chain INPUT (policy DROP)
 target     prot opt source               destination
-ACCEPT     tcp  --  anywhere             anywhere             ctstate NEW tcp dpt:xmpp-client
-ACCEPT     tcp  --  anywhere             anywhere             ctstate NEW tcp dpt:https
-ACCEPT     tcp  --  anywhere             anywhere             ctstate NEW tcp dpt:http
-ACCEPT     udp  --  anywhere             anywhere             ctstate NEW udp dpt:tftp
-ACCEPT     tcp  --  anywhere             anywhere             ctstate NEW tcp dpt:ssh
-ACCEPT     all  --  anywhere             anywhere             ctstate RELATED,ESTABLISHED
-ACCEPT     all  --  anywhere             anywhere
-ACCEPT     icmp --  anywhere             anywhere             icmp echo-request
-REJECT     all  --  anywhere             anywhere             reject-with icmp-host-prohibited
+ACCEPT     tcp  --  0.0.0.0/0            0.0.0.0/0            ctstate NEW tcp dpt:5222
+ACCEPT     tcp  --  0.0.0.0/0            0.0.0.0/0            ctstate NEW tcp dpt:443
+ACCEPT     tcp  --  0.0.0.0/0            0.0.0.0/0            ctstate NEW tcp dpt:80
+ACCEPT     tcp  --  0.0.0.0/0            0.0.0.0/0            ctstate NEW tcp dpt:22
+ACCEPT     all  --  0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+ACCEPT     all  --  0.0.0.0/0            0.0.0.0/0
+ACCEPT     icmp --  0.0.0.0/0            0.0.0.0/0            icmptype 8
+REJECT     all  --  0.0.0.0/0            0.0.0.0/0            reject-with icmp-host-prohibited
 
 Chain FORWARD (policy DROP)
 target     prot opt source               destination
