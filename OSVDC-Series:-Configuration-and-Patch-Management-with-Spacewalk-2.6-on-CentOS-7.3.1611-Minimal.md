@@ -1115,13 +1115,13 @@ The references given below provide details on the configuration components outsi
 
 **Monitoring via SSH**
 
-http://www.redhat.com/docs/manuals/satellite/Red_Hat_Network_Satellite-5.2.0/html/Reference_Guide/s2-mon-rhnmd-sshd.html
+* https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.6/html/Reference_Guide/sect-Reference_Guide-Monitoring.html
 
 **OSAD**
 
 * https://github.com/spacewalkproject/spacewalk/wiki/OSADSetup
 * https://github.com/spacewalkproject/spacewalk/wiki/OsadHowTo
-* https://access.redhat.com/documentation/en-US/Red_Hat_Network_Satellite/5.0/html/Installation_Guide/s1-maintenance-push-clients.html
+* https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html/Installation_Guide/Enabling_Push_to_Clients.html
 
 **Using SSL Certificates**
 
@@ -1138,7 +1138,7 @@ http://www.redhat.com/docs/manuals/satellite/Red_Hat_Network_Satellite-5.2.0/htm
 
 **SMTP Notifications**
 
-* https://access.redhat.com/documentation/en-US/Red_Hat_Network_Satellite/5.0/html/Installation_Guide/s1-installation-sendmail.html
+* https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html/Installation_Guide/sect-Red_Hat_Satellite-Installation_Guide-Configuration-Message_Transfer_Agent_MTA_Configuration.html
 
 **Red Hat Spacewalk**
 
