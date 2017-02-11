@@ -803,6 +803,9 @@ To create a channel
 1. Enter key ID: "F4A80EB5"
 1. Enter key Fingerprint: "6341 AB27 53D7 8A78 A7C2  7BB1 24C6 A8A7 F4A8 0EB5"
 1. Select "Create Channel" button
+1. Select "Repositories" subtab
+1. Select (check) "CentOS 7 Base Repo"
+1. Select "Update Repositories" button
 
 ***
 
@@ -837,6 +840,7 @@ To create children channels for the CentOS 7 parent channel, we repeat the steps
 * GPG key URL: http://mirror.centos.org/centos/7/os/x86_64/RPM-GPG-KEY-CentOS-7
 * GPG key ID: F4A80EB5
 * GPG key Fingerprint: 6341 AB27 53D7 8A78 A7C2  7BB1 24C6 A8A7 F4A8 0EB5
+* CentOS 7 Update Repo
 
 **EPEL**
 
@@ -849,6 +853,7 @@ To create children channels for the CentOS 7 parent channel, we repeat the steps
 * GPG key URL: https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-7
 * GPG key ID: 352C64E5
 * GPG key Fingerprint: 91E9 7D7C 4A5E 96F1 7F3E  888F 6A2F AEA2 352C 64E5
+* EPEL 7 Repo
 
 **Spacewalk Client**
 
@@ -861,8 +866,19 @@ To create children channels for the CentOS 7 parent channel, we repeat the steps
 * GPG key URL: http://yum.spacewalkproject.org/RPM-GPG-KEY-spacewalk-2015
 * GPG key ID: B8002DE1
 * GPG key Fingerprint: A5FC 508C DD3C C46D 3C3B  4612 DCC9 81CD B800 2DE1
+* Spacewalk RHEL 7 Client Repo
 
-##Activation Key
+##Channel Activation Key
+
+Each parent channel has an activation key associated with it which must be specified when configuring a Spacewalk Client. On creation of an activiation key, it will generate a random key or you can specify the key. Each client can only use one parent channel.
+
+1. Select "Systems" tab
+1. Select "Activation Keys" menu
+1. Select "+ Create Key" in center pane
+1. Enter a Description: "CentOS 7 Channel Key"
+1. Either enter a key or leave blank: "centos7key" (results with "1-centos7key" as the key)
+1. Select Base Channel: CentOS 7
+1. Select "Create Activiation Key" button
 
 ##Register CentOS 7 Client
 
