@@ -1026,7 +1026,7 @@ gpg-pubkey-fe590cb7-533d77ee --> gpg(oVirt <infra@ovirt.org>)
 gpg-pubkey-b8002de1-553126bd --> gpg(Spacewalk <spacewalk-devel@redhat.com>)
 ```
 
-Include adding the keys as part of your build process or virtual machine templates.
+Include adding the keys as part of your system build process.
 
 ##Actions
 
