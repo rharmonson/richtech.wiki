@@ -810,7 +810,7 @@ To create a channel
 1. Enter key ID: "F4A80EB5"
 1. Enter key Fingerprint: "6341 AB27 53D7 8A78 A7C2  7BB1 24C6 A8A7 F4A8 0EB5"
 1. Select "Create Channel" button
-1. Select "Repositories" subtab
+1. Select "Repositories" sub tab
 1. Select (check) "CentOS 7 Base Repo"
 1. Select "Update Repositories" button
 
