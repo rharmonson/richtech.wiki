@@ -904,7 +904,7 @@ Initial synchronization of the EPEL repository can take a day or more depending 
 
 Synchronize using `spacewalk-repo-sync --channel <channel_label> --type yum` where "channel" is channel label not channel name found for each channel under Channels --> Manage Software Channels.
 
-Execute the following one at a time until they complete successfully. If the synchronization is interrupted, execute again, it will resume after completing a verification.
+Execute the following one at a time until they complete successfully. If the synchronization is interrupted, execute again, it will resume after completing a verification. Also, log are found in `/var/log/rhn/repo-sync/` using the file name *channel_label*.log, e.g. centos-7-base.log. 
 
 ```
 [root@myhost ~]# spacewalk-repo-sync --channel centos-7-base --type yum
@@ -913,7 +913,7 @@ Execute the following one at a time until they complete successfully. If the syn
 [root@myhost ~]# spacewalk-repo-sync --channel spacewalk-rhel7-client --type yum
 ```
 
-Once completed, review the results by
+Once completed, review the results
 
 1. Select "Channels"
 1. Select "Show All Child Channels"
@@ -1062,14 +1062,12 @@ After enabling actions on the client, test using the Spacewalk portal. Remember,
 1. Select "Schedule" (top)
 1. Note the "Package Verify scheduled by *admin*" and status "Pending"
 
-At this point, all action await for the client to connect (see the note below). I am impatient, so we will force a check form the client.
+At this point, actions await for client connections (see the note below). I am impatient, so we will force a check from the client.
 
 1. Logon to the Spacewalk client
-1. Execute as root/sudo `rhn_check`
+1. Execute `rhn_check`
 
-Once rhn_check has completed, the bash prompt will return without a message. Return to the Spacewalk portal and refresh the Schedule page. It should stated the action was "Succeeded."
-
-
+Once rhn_check has completed, the bash prompt will return without a message. Return to the Spacewalk portal and refresh the Schedule page. It should now display that the action "Succeeded."
 
 ***
 **NOTE**
