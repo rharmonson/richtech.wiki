@@ -885,7 +885,6 @@ Results
 gpg-pubkey-f4a80eb5-53a7ff4b --> gpg(CentOS-7 Key (CentOS 7 Official Signing Key) <security@centos.org>)
 gpg-pubkey-352c64e5-52ae6884 --> gpg(Fedora EPEL (7) <epel@fedoraproject.org>)
 gpg-pubkey-fe590cb7-533d77ee --> gpg(oVirt <infra@ovirt.org>)
-gpg-pubkey-85c6cd8a-4e060c35 --> gpg(Nux.Ro (rpm builder) <rpm@li.nux.ro>)
 gpg-pubkey-b8002de1-553126bd --> gpg(Spacewalk <spacewalk-devel@redhat.com>)
 ```
 
