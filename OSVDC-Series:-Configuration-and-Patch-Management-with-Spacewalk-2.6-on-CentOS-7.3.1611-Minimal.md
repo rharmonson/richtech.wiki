@@ -23,19 +23,19 @@ https://github.com/spacewalkproject/spacewalk/wiki/HowToInstall.
 
 Complete a 7 Minimal installation using, generally, the defaults and updating before proceeding.
 
-My CentOS 7 1611 Minimal build follows the installation guide found here:
+My CentOS 7 1611 Minimal build follows the installation guide found at the URI below, however, I do depart from a default installation by ripping out NetworkManager and firewalld.
 
 https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide
 
 ###Virtual Disk
 
-Building from an oVirt virtual machine template, it was necessary to expand or add additional virtual disk storage for repositories. I extended the Linux LVM root volume using the method described in the link below. A seperate storage location from operating system is advisable in large production environments.
+Building from an oVirt virtual machine template, it is necessary to expand or add additional virtual disk storage for repositories. I extend the Linux LVM root volume using the method described in the link below. A separate storage location from operating system is advisable in large production environments.
 
 https://github.com/rharmonson/richtech/wiki/OSVDC-Series:--Virtual-Disk-Management-on-oVirt-4-and-CentOS-7
 
 ##Name Resolution
 
-The Spacewalk server name must resolve. Update your DNS zone as appropriate or if DNS is not present, edit /etc/hosts to add the IP address and host name.
+The Spacewalk server name must resolve. Update your DNS zone as appropriate or if DNS is not present, edit /etc/hosts to add the IP address and host name to the Spacewalk host and clients.
 
 ##Yum Repositories
 
