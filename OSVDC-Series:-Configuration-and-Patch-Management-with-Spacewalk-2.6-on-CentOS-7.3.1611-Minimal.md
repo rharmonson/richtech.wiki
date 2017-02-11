@@ -143,7 +143,7 @@ The perspective of the firewalls is from the Spacewalk server so 'inbound' is in
 * 443	TCP	Inbound	Web UI and client requests come in via https.
 * 5222	TCP	Inbound	This port pushes actions to client systems.
 
-Example using firewall-cmd for firewalld to add HTTP & HTTPS. 
+Example using firewall-cmd for firewalld.
 
 ```
 # firewall-cmd --add-service=http
@@ -151,7 +151,7 @@ Example using firewall-cmd for firewalld to add HTTP & HTTPS.
 # firewall-cmd --add-service=xmpp-client
 ```
 
-Example using vanilla iptables for HTTP & HTTPS.
+Example using iptables.
 
 ```
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 80 -j ACCEPT
