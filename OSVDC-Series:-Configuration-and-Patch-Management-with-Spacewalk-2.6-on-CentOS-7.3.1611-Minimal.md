@@ -766,7 +766,7 @@ Minimum client packages to install and update packages using Spacewalk.
 * yum-rhn-plugin
 
 ```
-[root@myhost ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhnsd yum-rhn-plugin
+[root@myclient ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhnsd yum-rhn-plugin
 ```
 
 Alternatively,
@@ -774,7 +774,7 @@ Alternatively,
 Install the above packages and the rhncfg packages to support push actions from Spacewalk to clients.
 
 ```
-[root@myhost ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhncfg rhncfg-actions rhncfg-client rhnsd yum-rhn-plugin
+[root@myclient ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhncfg rhncfg-actions rhncfg-client rhnsd yum-rhn-plugin
 ```
 
 ***
@@ -838,7 +838,7 @@ Installed size: 7.9 M
 
 Register from the client to Spacewalk.
 
-`[root@myhost ~]# rhnreg_ks --serverUrl=http://myspacewalk.mydomain.net/XMLRPC --activationkey=1-centos7channel`
+`[root@myclient ~]# rhnreg_ks --serverUrl=http://myspacewalk.mydomain.net/XMLRPC --activationkey=1-centos7channel`
 
 After registering, the command will exit without displaying a message. Select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal. If you stumble, you can remove the system using the Spacewalk portal, then return to the client to execute the command above again using the --force option.
 
@@ -847,22 +847,22 @@ After registering, the command will exit without displaying a message. Select "S
 Disable conflicting repositories by editing their files found in `/etc/yum.repo/`. Change the value of "enabled" from 1 to 0. On CentOS, the CentOS base repository files may not have a "enabled" so just enter `enabled=0` at the end of the stanza for each repo to disable them. Next, clean yum and update.
 
 ```
-[root@myhost ~]# yum clean all
-[root@myhost ~]# yum repolist
-[root@myhost ~]# yum update
+[root@myclient ~]# yum clean all
+[root@myclient ~]# yum repolist
+[root@myclient ~]# yum update
 ```
 
-Review the results of update before proceeding and take note of any prompts to install third party repository GPG keys. If prompted to install a key, they will need to be installed on spacewalk clients prior to enabling updates for clients from the Spacewalk portal. Installation of CentOS results with keys in /etc/pki/rpm-gpg/, however, when using rpm --import <gpg-key> the key is stored in a database found /var/lib/rpm. One practice is to install the keys using curl or wget into /etc/pki/rpm-gpg/.
+Review the results of update before proceeding and take note of any prompts to install third party repository GPG keys. If prompted to install a key, they will need to be installed on spacewalk clients prior to enabling updates for clients from the Spacewalk portal. Installation of CentOS results with keys in /etc/pki/rpm-gpg/, however, when using rpm --import <gpg-key> the key is stored in a database found /var/lib/rpm. My practice is to download the keys using curl or wget into /etc/pki/rpm-gpg/ then import into the rpm database.
 
 For example, the GPG key for the space-walk client channel is needed to verify its RPM packages.
 
 ```
-[root@oa tmp]# cd /etc/pki/rpm-gpg/
-[root@oa rpm-gpg]# curl -O http://yum.spacewalkproject.org/RPM-GPG-KEY-spacewalk-2015
+[root@myclient ~]# cd /etc/pki/rpm-gpg/
+[root@myclient rpm-gpg]# curl -O http://yum.spacewalkproject.org/RPM-GPG-KEY-spacewalk-2015
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
 100   881  100   881    0     0   1434      0 --:--:-- --:--:-- --:--:--  1434
-[root@oa rpm-gpg]# ll
+[root@myclient rpm-gpg]# ll
 total 24
 -rw-r--r--. 1 root root 1690 Dec  9  2015 RPM-GPG-KEY-CentOS-7
 -rw-r--r--. 1 root root 1004 Dec  9  2015 RPM-GPG-KEY-CentOS-Debug-7
@@ -870,15 +870,38 @@ total 24
 -rw-r--r--. 1 root root 1662 Jul 23  2016 RPM-GPG-KEY-EPEL-7
 -rw-r--r--  1 root root  881 Feb 11 06:55 RPM-GPG-KEY-spacewalk-2015
 -rw-r--r--. 1 root root 1715 Aug 30 05:50 RPM-GPG-ovirt-4.0
-[root@oa rpm-gpg]#
+[root@myclient rpm-gpg]# rpm --import RPM-GPG-KEY-spacewalk-2015
+```
+
+Executing a query against the rpm database will now result with the Spacewalk GPG key.
+
+```
+[root@amp rpm-gpg]#  rpm -q gpg-pubkey --qf '%{name}-%{version}-%{release} --> %{summary}\n'
+```
+
+Results
+
+```
+gpg-pubkey-f4a80eb5-53a7ff4b --> gpg(CentOS-7 Key (CentOS 7 Official Signing Key) <security@centos.org>)
+gpg-pubkey-352c64e5-52ae6884 --> gpg(Fedora EPEL (7) <epel@fedoraproject.org>)
+gpg-pubkey-fe590cb7-533d77ee --> gpg(oVirt <infra@ovirt.org>)
+gpg-pubkey-85c6cd8a-4e060c35 --> gpg(Nux.Ro (rpm builder) <rpm@li.nux.ro>)
+gpg-pubkey-b8002de1-553126bd --> gpg(Spacewalk <spacewalk-devel@redhat.com>)
 ```
 
 Include adding the keys as part of your build process or virtual machine templates.
 
+##Actions
+
+After installing the rhncfg packages, permit it to execute actions.
+
+To enable 
+
+
 ***
 **NOTE**
 
-rhnsd service utilizes `rhn_check` and by default a Spacewalk client will check in every 240 minutes or 4 hours as set in /etc/sysconfig/rhn/rhnsd.
+rhnsd service utilizes `rhn_check` and by default a Spacewalk client will check in every 240 minutes or 4 hours as set in /etc/sysconfig/rhn/rhnsd. From a Spacewalk client, you can execute `rhn_check` to force a check in during initial testing. 
 
 ***
 
