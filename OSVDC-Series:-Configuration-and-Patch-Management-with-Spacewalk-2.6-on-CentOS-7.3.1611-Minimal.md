@@ -924,6 +924,8 @@ Next article in the series is X.
 
 ========scratch==========
 
+`rpm --import http://yum.spacewalkproject.org/RPM-GPG-KEY-spacewalk-2015`
+
 ```
 ================================================================================
  Package                 Arch    Version          Repository               Size
