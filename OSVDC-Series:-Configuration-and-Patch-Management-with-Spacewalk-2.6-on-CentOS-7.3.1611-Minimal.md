@@ -1202,6 +1202,10 @@ The references given below provide details on the configuration components outsi
 * https://github.com/spacewalkproject/spacewalk/wiki/OsadHowTo
 * https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html/Installation_Guide/Enabling_Push_to_Clients.html
 
+jabberd
+
+* https://access.redhat.com/solutions/327903
+
 **Using SSL Certificates**
 
 * https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html-single/Client_Configuration_Guide/index.html#Using_Activation_Keys_to_Register_Clients_with_RednbspHat_Satellite
