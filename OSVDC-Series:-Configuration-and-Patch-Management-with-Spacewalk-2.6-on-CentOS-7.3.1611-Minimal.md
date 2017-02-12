@@ -1226,9 +1226,13 @@ https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.6/html/Referen
 
 * https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html/Installation_Guide/sect-Red_Hat_Satellite-Installation_Guide-Configuration-Message_Transfer_Agent_MTA_Configuration.html
 
+**Troubleshooting**
+
+* https://access.redhat.com/documentation/en-US/Red_Hat_Network_Satellite/5.4/html/Installation_Guide/chap-Installation_Guide-Troubleshooting.html
+
 **Red Hat Spacewalk**
 
-http://spacewalk.redhat.com/
+* http://spacewalk.redhat.com/
 
 ##Next
 Next article in the series is X.
