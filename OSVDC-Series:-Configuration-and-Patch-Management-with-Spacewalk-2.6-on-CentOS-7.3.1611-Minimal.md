@@ -118,11 +118,9 @@ Installed size: 558
 
 ##SELinux
 
-SELinux *was* enabled and enforcing for entirety of this guide until hitting the Spacewalk client section *Action (osad)* due to SELinux breaking jabberd. If you have no intent of using osad, leave it on, otherwise, I would suggest setting it to permissive.
+SELinux *was* enabled and enforcing for entirety of this guide until hitting the Spacewalk client section [Action (osad)](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7.3.1611-Minimal#action-osad) due to SELinux breaking jabberd. If you have no intent of using pushing actions to managed systems with osad (and jabberd), leave it on, otherwise, set to permissive.
 
-**POS!**
-
-I will add Spacewalk+jabberd to the increasing long and aging list of SELinux *fixes* to investigate. Check back for updates.
+Check back for updates, for I may create a custom SELinux module for Spacewalk. Maybe.
 
 ```
 [root@myhost ~]# sestatus
