@@ -1205,7 +1205,8 @@ The references given below provide details on the configuration components outsi
 * https://github.com/spacewalkproject/spacewalk/wiki/OsadHowTo
 * https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html/Installation_Guide/Enabling_Push_to_Clients.html
 * https://access.redhat.com/solutions/327903
-* https://access.redhat.com/solutions/327903
+* https://github.com/spacewalkproject/spacewalk/pull/462
+* https://github.com/spacewalkproject/spacewalk/pull/462/files
 
 **Using SSL Certificates**
 
