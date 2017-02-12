@@ -118,7 +118,11 @@ Installed size: 558
 
 ##SELinux
 
-SELinux is enabled and enforcing.
+SELinux *was* enabled and enforcing for entirety of this guide until hitting the Spacewalk client section *Action (osad)* due to SELinux breaking jabberd. If you have no intent of using osad, leave it on, otherwise, I would suggest setting it to permissive.
+
+**POS!**
+
+I will add Spacewalk+jabberd to the increasing long and aging list of SELinux *fixes* to investigate. Check back for updates.
 
 ```
 [root@myhost ~]# sestatus
