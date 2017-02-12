@@ -1275,7 +1275,7 @@ Installed size: 341 k
 
 **WARNING**
 
-If push actions is not working, verify the osa-dispatcher service is running on the Spacewalk server by executing `systemctl status osa-dispatcher -l` then `journalctl -xe`. If jabberd is referenced, you may be running into a poorly configured systemd file. Create the following file then execute `systemctl daemon-reload`. Reboot and verify osa-dispatcher is working.
+If push actions do not work, verify the osa-dispatcher service is running on the Spacewalk server by executing `systemctl status osa-dispatcher -l` then `journalctl -xe`. If jabberd is referenced, you may be running into a poorly configured systemd file. Create the following file then execute `systemctl daemon-reload`. Reboot and verify osa-dispatcher is working.
 
 ```
 [root@sw ~]# cat /etc/systemd/system/osa-dispatcher.service.d/10-dependency.conf
