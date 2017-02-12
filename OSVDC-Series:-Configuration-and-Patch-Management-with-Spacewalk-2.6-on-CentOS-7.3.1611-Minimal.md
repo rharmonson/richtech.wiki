@@ -920,6 +920,8 @@ Once completed, review the results
 
 ##Register CentOS 7 Client
 
+###Client Packages
+
 To register a client, connect to the client, install the client packages, and register the using `rhnreg_ks`.
 
 Minimum client packages to install and update packages using Spacewalk.
@@ -967,9 +969,21 @@ Total download size: 1.9 M
 Installed size: 7.9 M
 ```
 
+###Certificate
+
+Download the Spacewalk certificate.
+
+```
+[root@myclient rhn]# /usr/share/rhn/
+[root@myclient rhn]# curl -O http://myhost.mydomain.net/pub/RHN-ORG-TRUSTED-SSL-CERT
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  5471  100  5471    0     0    986      0  0:00:05  0:00:05 --:--:--  1356
+```
+
 Register from the client to Spacewalk.
 
-`[root@myclient ~]# rhnreg_ks --serverUrl=http://myspacewalk.mydomain.net/XMLRPC --activationkey=1-centos7key`
+`[root@myclient ~]# rhnreg_ks --serverUrl=http://myspacewalk.mydomain.net/XMLRPC --sslCACert=/usr/share/rhn/RHN-ORG-TRUSTED-SSL-CERT --activationkey=1-centos7key`
 
 After registering, the command will exit without displaying a message. Select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal. If you stumble, you can remove the system using the Spacewalk portal, then return to the client to execute the command above again using the --force option.
 
@@ -1080,7 +1094,7 @@ rhnsd service utilizes `rhn_check` and by default a Spacewalk client will check 
 
 ##Action (osad)
 
-To push actions from the Spacewalker server to a system or a group of systems, osad needs to be installed and configured on clients.
+To push actions from the Spacewalker server to a system or a group of systems, osad needs to be installed and configured on clients as well as completing the installation of the certificate as described in section *Certificate* above.
 
 Install the osad package on the client.
 
@@ -1119,17 +1133,6 @@ Update `osad.conf` to use the Spacewalk server's certificate.
 # server_name
 osa_ssl_cert = /usr/share/rhn/RHN-ORG-TRUSTED-SSL-CERT
 ```
-
-Download the certificate.
-
-```
-[root@myclient rhn]# /usr/share/rhn/
-[root@myclient rhn]# curl -O http://myhost.mydomain.net/pub/RHN-ORG-TRUSTED-SSL-CERT
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100  5471  100  5471    0     0    986      0  0:00:05  0:00:05 --:--:--  1356
-```
-
 Enable, start, and check status of the osad service.
 
 ```
