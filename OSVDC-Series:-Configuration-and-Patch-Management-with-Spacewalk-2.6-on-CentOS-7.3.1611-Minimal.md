@@ -1270,3 +1270,22 @@ Install  3 Packages (+1 Dependent package)
 Total download size: 315 k
 Installed size: 341 k
 ```
+
+***
+
+**WARNING**
+
+If push actions is not working, verify the osa-dispatcher service is running on the Spacewalk server by executing `systemctl status osa-dispatcher -l` then `journalctl -xe`. If jabberd is referenced, you may be running into a poorly configured systemd file. Create the following file then execute `systemctl daemon-reload`. Reboot and verify osa-dispatcher is working.
+
+```
+[root@sw ~]# cat /etc/systemd/system/osa-dispatcher.service.d/10-dependency.conf
+[Unit]
+After=jabberd-c2s.service
+
+[Service]
+ExecStartPre=/bin/sleep 60
+```
+
+Reference: * https://github.com/spacewalkproject/spacewalk/pull/462
+
+***
