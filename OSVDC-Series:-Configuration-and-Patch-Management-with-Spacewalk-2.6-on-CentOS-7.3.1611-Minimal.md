@@ -1239,6 +1239,18 @@ Next article in the series is X.
 
 ========scratch==========
 
+##Services
+
+See `man rhn-satellite` for managing the suite of Spacewalk services.
+
+1. postgresql.service
+1. jabberd.service
+1. tomcat.service
+1. httpd.service
+1. osa-dispatcher.service
+1. rhn-search.service
+1. cobblerd
+1. taskomatic.service
 
 ```
 ================================================================================
