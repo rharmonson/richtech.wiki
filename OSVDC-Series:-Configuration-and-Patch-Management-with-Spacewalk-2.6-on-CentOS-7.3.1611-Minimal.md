@@ -25,8 +25,6 @@ Complete a 7 Minimal installation using, generally, the defaults and updating be
 
 My CentOS 7 1611 Minimal build follows the installation guide found at the URI below, however, I do depart from a default installation by ripping out NetworkManager and firewalld.
 
-The guide provides instructions for disabling ipv6. Apparently, osa-dispatcher will not utilize ipv4 loopback and requires ipv6 to connect to jabberd. *_smooth_move_devs_* 
-
 https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide
 
 ###Virtual Disk
@@ -183,7 +181,7 @@ iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 # Accept on localhost
 iptables -A INPUT -i lo -j ACCEPT
 
-#ICMP Echo (OPTIONAL)
+#ICMP Echo (OPTIONAL) / Spacewalk OSA requires echo-request (type 8)
 iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
 iptables -A INPUT -j REJECT --reject-with icmp-host-prohibited
 
