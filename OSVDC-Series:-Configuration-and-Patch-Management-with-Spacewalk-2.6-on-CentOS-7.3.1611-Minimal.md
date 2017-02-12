@@ -1198,14 +1198,12 @@ The references given below provide details on the configuration components outsi
 
 * https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.6/html/Reference_Guide/sect-Reference_Guide-Monitoring.html
 
-**OSAD**
+**OSAD (& jabberd)**
 
 * https://github.com/spacewalkproject/spacewalk/wiki/OSADSetup
 * https://github.com/spacewalkproject/spacewalk/wiki/OsadHowTo
 * https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.7/html/Installation_Guide/Enabling_Push_to_Clients.html
-
-jabberd
-
+* https://access.redhat.com/solutions/327903
 * https://access.redhat.com/solutions/327903
 
 **Using SSL Certificates**
