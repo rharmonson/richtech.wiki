@@ -1032,7 +1032,7 @@ Include adding the keys as part of your system build process.
 
 Spacewalk's client rhncfg packages initiates (pulls) instructions (actions) from the Spacewalk server every 240 minutes with rhn_check. The timer can be decreased to a minimum of 60 minutes. A very nice feature, but if you want to initiate (push) to systems, you will want to implement osad as well; next section.
 
-After installing the rhncfg packages, permit it to execute actions.
+The rhncfg packages were installed above in section *Register CentOS 7 Client*. Now permit rhncfg to execute actions.
 
 ```
 [root@myclient rpm-gpg]# rhn-actions-control --report
@@ -1064,7 +1064,7 @@ After enabling actions on the client, test using the Spacewalk portal. Remember,
 1. Select "Schedule" (top)
 1. Note the "Package Verify scheduled by *admin*" and status "Pending"
 
-At this point, actions await for client connections (see the note below). I am impatient, so we will force a check from the client.
+At this point, actions await for the next scheduled client connection (see the note below). To test, we will force a check from the client.
 
 1. Logon to the Spacewalk client
 1. Execute `rhn_check`
