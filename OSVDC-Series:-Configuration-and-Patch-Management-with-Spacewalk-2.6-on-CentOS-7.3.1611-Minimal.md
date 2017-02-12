@@ -2,7 +2,8 @@
 
 ***
 
-Published February 4, 2017
+Published: February ??, 2017
+Initial draft: February 4, 2017
 
 ***
 
