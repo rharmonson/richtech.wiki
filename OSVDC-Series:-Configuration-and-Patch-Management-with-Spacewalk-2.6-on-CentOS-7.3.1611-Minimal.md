@@ -25,7 +25,7 @@ Complete a 7 Minimal installation using, generally, the defaults and updating be
 
 My CentOS 7 1611 Minimal build follows the installation guide found at the URI below, however, I do depart from a default installation by ripping out NetworkManager and firewalld.
 
-The guide provides instructions for disabling ipv6. Apparently, jabberd requires ipv6 so skip that section.
+The guide provides instructions for disabling ipv6. Apparently, osa-dispatcher will not utilize ipv4 loopback and requires ipv6 to connect to jabberd. *_smooth_move_devs_* 
 
 https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide
 
