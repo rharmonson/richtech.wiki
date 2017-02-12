@@ -1028,7 +1028,9 @@ gpg-pubkey-b8002de1-553126bd --> gpg(Spacewalk <spacewalk-devel@redhat.com>)
 
 Include adding the keys as part of your system build process.
 
-##Actions
+##Actions (rhncfg)
+
+Spacewalk's client rhncfg packages initiates (pulls) instructions (actions) from the Spacewalk server every 240 minutes with rhn_check. The timer can be decreased to a minimum of 60 minutes. A very nice feature, but if you want to initiate (push) to systems, you will want to implement osad as well; next section.
 
 After installing the rhncfg packages, permit it to execute actions.
 
@@ -1075,6 +1077,78 @@ Once rhn_check has completed, the bash prompt will return without a message. Ret
 rhnsd service utilizes `rhn_check` and by default a Spacewalk client will check in every 240 minutes or 4 hours as set in /etc/sysconfig/rhn/rhnsd. From a Spacewalk client, you can execute `rhn_check` to force a check in during initial testing. 
 
 ***
+
+##Action (osad)
+
+To push actions from the Spacewalker server to a system or a group of systems, osad needs to be installed and configured on clients.
+
+Install the osad package on the client.
+
+```
+[root@myclient ~]# yum install osad
+```
+
+Results
+
+```
+================================================================================
+ Package        Arch       Version             Repository                  Size
+================================================================================
+Installing:
+ osad           noarch     5.11.74-1.el7       spacewalk-rhel7-client      45 k
+Installing for dependencies:
+ jabberpy       noarch     0.5-0.27.el7        epel-7                      70 k
+ osa-common     noarch     5.11.74-1.el7       spacewalk-rhel7-client      47 k
+
+Transaction Summary
+================================================================================
+Install  1 Package (+2 Dependent packages)
+
+Total download size: 162 k
+Installed size: 509 k
+Is this ok [y/d/N]:
+```
+
+Update `osad.conf` to use the Spacewalk server's certificate.
+
+```
+[root@myclient ~]# vi /etc/sysconfig/rhn/osad.conf
+
+# Use a different certificate from what up2date is using
+# This should point to the satellite certificate for
+# server_name
+osa_ssl_cert = /usr/share/rhn/RHN-ORG-TRUSTED-SSL-CERT
+```
+
+Download the certificate.
+
+```
+[root@myclient rhn]# /usr/share/rhn/
+[root@myclient rhn]# curl -O http://myhost.mydomain.net/pub/RHN-ORG-TRUSTED-SSL-CERT
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  5471  100  5471    0     0    986      0  0:00:05  0:00:05 --:--:--  1356
+```
+
+Enable, start, and check status of the osad service.
+
+```
+[root@myclient ~]# systemctl enable osad
+Created symlink from /etc/systemd/system/multi-user.target.wants/osad.service to /usr/lib/systemd/system/osad.service.
+[root@myclient ~]# systemctl start osad
+[root@myclient ~]# systemctl status osad
+● osad.service - OSAD daemon
+   Loaded: loaded (/usr/lib/systemd/system/osad.service; enabled; vendor preset: disabled)
+   Active: active (running) since Sat 2017-02-11 13:47:48 PST; 38s ago
+  Process: 3602 ExecStart=/usr/sbin/osad --pid-file /var/run/osad.pid (code=exited, status=0/SUCCESS)
+ Main PID: 3605 (osad)
+   CGroup: /system.slice/osad.service
+           └─3605 /usr/bin/python -s /usr/sbin/osad --pid-file /var/run/osad....
+
+Feb 11 13:47:38 myclient.mydomain.net systemd[1]: Starting OSAD daemon...
+Feb 11 13:47:48 myclient.mydomain.net systemd[1]: Started OSAD daemon.
+[root@myclient ~]#
+```
 
 ##Done?
 
