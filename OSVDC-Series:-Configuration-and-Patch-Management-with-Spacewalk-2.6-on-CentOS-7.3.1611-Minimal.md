@@ -1082,9 +1082,19 @@ After registering, the command will exit without a message. From the Spacewalk p
 
 GPG keys are used to validate or authenticate RPM packages. Prior to using Spacewalk repositories, a Spacewalk client must have the GPG keys for each corresponding repository for registered parent and child channels.
 
-Installation of CentOS results with keys in /etc/pki/rpm-gpg/, however, when using rpm --import <gpg-key> the key is stored in a database found /var/lib/rpm. My practice is to download the GPG keys for each repository to the registered parent and child channels using curl (or wget) into /etc/pki/rpm-gpg/ then import into the rpm database for each client.
+Identify what GPG keys are current installed.
 
-For example, the GPG key for the space-walk client channel is needed to verify its RPM packages.
+```
+[root@myclient rpm-gpg]#  rpm -q gpg-pubkey --qf '%{name}-%{version}-%{release} --> %{summary}\n'
+
+gpg-pubkey-f4a80eb5-53a7ff4b --> gpg(CentOS-7 Key (CentOS 7 Official Signing Key) <security@centos.org>)
+gpg-pubkey-352c64e5-52ae6884 --> gpg(Fedora EPEL (7) <epel@fedoraproject.org>)
+gpg-pubkey-fe590cb7-533d77ee --> gpg(oVirt <infra@ovirt.org>)
+```
+
+The CentOS 7 Official Signing Key shown above is used for external and Spacewalk centos-7-base and centos-7-updates repositories; the Fedora EPEL 7 key is used for the external and Spacewalk epel-7 repository; and the oVirt key is for the Open Virtualization Project external repository and does not reside on Spacewalk--oVirt's repo is HUGE so I opted to not spacewalk-repo-sync it. However, we are missing the spacewalk-client repository.
+
+My practice is to download the GPG keys for each repository to the registered parent and child channels using curl (or wget) into /etc/pki/rpm-gpg/ then import into the rpm database for each client. Let's retrieve the missing spacewalk-client key and import.
 
 ```
 [root@myclient ~]# cd /etc/pki/rpm-gpg/
