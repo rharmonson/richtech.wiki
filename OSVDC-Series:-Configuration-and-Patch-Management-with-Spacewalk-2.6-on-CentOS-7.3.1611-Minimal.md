@@ -1085,7 +1085,7 @@ GPG keys are used to validate or authenticate RPM packages. Prior to using Space
 Identify what GPG keys are current installed.
 
 ```
-[root@myclient rpm-gpg]#  rpm -q gpg-pubkey --qf '%{name}-%{version}-%{release} --> %{summary}\n'
+[root@myclient rpm-gpg]# rpm -q gpg-pubkey --qf '%{name}-%{version}-%{release} --> %{summary}\n'
 
 gpg-pubkey-f4a80eb5-53a7ff4b --> gpg(CentOS-7 Key (CentOS 7 Official Signing Key) <security@centos.org>)
 gpg-pubkey-352c64e5-52ae6884 --> gpg(Fedora EPEL (7) <epel@fedoraproject.org>)
