@@ -3,27 +3,30 @@
 ***
 
 Published: February ??, 2017
+
 Initial draft: February 4, 2017
 
 ***
 
-Article 18 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
+Article 18 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center).
 
 Spacewalk is the upstream project for Red Hat Satellite 5 also known as Satellite Classic. It is a group of services to patch, configure, and monitor Linux hosts.
 
 ##Purpose
 
-The purpose of this article is to provide installation instructions for Spacewalk 2.6 on CentOS 7 Minimal (1611) server and clients.
+The purpose of this article is to provide installation instructions on the installation and configuration of a Spacewalk 2.6 server and configuration of clients both using CentOS release 7.3.1611.
 
-##Resource Requirements
+##Server Resource Requirements
 
-For a small business, use a minimum of 2 CPU cores, 2 GB RAM, and 6 GB per channel or repository in addition to 20 GB for the operating system. CPU and RAM resources will grow depending upon how many Linux hosts Spacewalk manages. Storage will increase based on the number of repositories Spacewalk supports. In my experience CentOS 7 and Fedora 25 parent and child channels will need more than 150 GB of storage. I would advise beginning with 200 to 300 GB of storage. Repositories and channels have a many to one relationship, so you can 'reuse' repositories.
+For a small business, use a minimum of 2 CPU cores, 2 GB RAM, and 6 GB per channel or repository in addition to 20 GB for the operating system. CPU and RAM resources will grow depending upon how many Linux hosts Spacewalk manages. Storage requiremetns will increase based on the number of repositories Spacewalk supports. In my experience CentOS 7 and Fedora 25 parent and child channels will need more than 150 GB of storage. I would advise beginning with 200 to 300 GB of storage.
 
 ##CentOS 7 Minimal Install
 
-Complete a 7 Minimal installation using, generally, the defaults and updating before proceeding.
+Complete a 7 Minimal installation using, generally, the defaults and update before proceeding.
 
-My CentOS 7 1611 Minimal build follows the installation guide found at the URI below, however, I do depart from a default installation by ripping out NetworkManager and firewalld.
+My CentOS 7 1611 Minimal build follows the installation guide found at the URL below, however, I do depart from a default installation by ripping out NetworkManager and firewalld.
+
+**NEED TO REVISE BUILD 1511 to 1611. COMING SOON**
 
 https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide
 
@@ -35,7 +38,7 @@ https://github.com/rharmonson/richtech/wiki/OSVDC-Series:--Virtual-Disk-Manageme
 
 ##Name Resolution
 
-The Spacewalk server name must resolve. Update your DNS zone as appropriate or if DNS is not present, edit /etc/hosts to add the IP address and host name to the Spacewalk host and clients.
+The Spacewalk server name must resolve for the Spacewalk server and clients. Update your DNS zone as appropriate or if DNS is not present, edit /etc/hosts to add the Spacewalk server's IP address and host name to all participating systems.
 
 ##Yum Repositories
 
@@ -94,7 +97,7 @@ gpgkey=http://www.jpackage.org/jpackage.asc
 
 ```
 
-###Spacewalk
+###Spacewalk Server
 
 Install the Spacewalk repository package.
 
@@ -119,9 +122,7 @@ Installed size: 558
 
 ##SELinux
 
-SELinux *was* enabled and enforcing for entirety of this guide until hitting the Spacewalk client section [Action (osad)](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7.3.1611-Minimal#action-osad) due to SELinux breaking jabberd. If you have no intent of using pushing actions to managed systems with osad (and jabberd), leave it on, otherwise, set to permissive.
-
-Check back for updates, for I may create a custom SELinux module for Spacewalk. Maybe.
+SELinux was enabled and enforcing for entirety of this guide. However, it is advisable to set SELinux to permissive during the installation and testing then review the audit logs to identify potential problems to correct. Truth is I simply forgot to change SELinux from enforcing to permissive during this guide and got lucky that SELinux didn't steal more hour from my diminishing life.
 
 ```
 [root@myhost ~]# sestatus
@@ -188,10 +189,10 @@ iptables -A INPUT -j REJECT --reject-with icmp-host-prohibited
 # Accept incoming SSH
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 22 -j ACCEPT
 
-#***Spacewalk:START
+#*****Spacewalk:START
 # Uncomment services as desired.
 
-##DHCP/bootp
+##DHCP
 #iptables -I INPUT -p udp -m conntrack --ctstate NEW -m udp --dport 67 -j ACCEPT
 #iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 67 -j ACCEPT
 
@@ -211,7 +212,7 @@ iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 5222 -j ACCEP
 
 ##Spacewalk Proxy
 #iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 5269 -j ACCEPT
-#***Spacewalk:END
+#*****Spacewalk:END
 
 # Save Changes
 service iptables save
@@ -250,7 +251,7 @@ References:
 
 ##Packages
 
-The package installation assumes the use of postgresql that will be configured by the Spacewalk installer. You may install and configured postgressql prior to installation or use an Oracle Database. In large organizations, Spacewalk proxies may be utilized to distribute workloads or to cache data across network links. The installation packages will differ for the alternative installation methods. See the reference below for package details .
+The package installation assumes the use of postgresql that will be configured by the Spacewalk installer. You may install and configured postgressql prior to installation or use an Oracle Database. In large organizations, Spacewalk proxies may be utilized to distribute workloads or to cache data across network links. The installation packages will differ for the alternative installation methods. See the reference below for package details 
 
 Reference:
 https://github.com/spacewalkproject/spacewalk/wiki/HowToInstall.
@@ -747,6 +748,71 @@ Installation complete.
 Visit https://myhost.mydomain.net to create the Spacewalk administrator account.
 ```
 
+##Services
+
+Before proceeding, verify services are operating by starting the services one at a time. Begin with shutting them down using rhn-satellite then systemctl to start and review each service.
+
+```
+[root@myhost ~]# rhn-satellite stop
+[root@myhost ~]# systemctl start postgresql.service
+[root@myhost ~]# systemctl status postgresql.service
+[root@myhost ~]# systemctl start jabberd.service
+[root@myhost ~]# systemctl status jabberd.service
+[root@myhost ~]# systemctl start tomcat.service
+[root@myhost ~]# systemctl status tomcat.service
+[root@myhost ~]# systemctl start httpd.service
+[root@myhost ~]# systemctl status httpd.service
+[root@myhost ~]# systemctl start osa-dispatcher.service
+[root@myhost ~]# systemctl status osa-dispatcher.service
+[root@myhost ~]# systemctl start rhn-search.service
+[root@myhost ~]# systemctl status rhn-search.service
+[root@myhost ~]# systemctl start cobblerd
+[root@myhost ~]# systemctl status cobblerd
+[root@myhost ~]# systemctl start taskomatic.service
+[root@myhost ~]# systemctl status taskomatic.service
+```
+
+**List of Spacewalk Services**
+
+*(in starup order)*
+
+1. postgresql.service
+1. jabberd.service
+1. tomcat.service
+1. httpd.service
+1. osa-dispatcher.service
+1. rhn-search.service
+1. cobblerd
+1. taskomatic.service
+
+See `man rhn-satellite` for managing the suite of Spacewalk services for general system administration.
+
+***
+
+**osa-dispatcher**
+
+The service osa-dispatcher uses jabberd. As of February 2017, I ran into the bug or misconfiguration cited in the URL below. Essentially, osa-dispatcher is starting before jabberd and its dependency have completed their initial load resulting in osa-dispatcher faulting. This will result in Spacewalk's push actions not working.
+
+The solution presented was to add a dependency on jabber-2fs to osa-dispatcher unit file. It does not work reliably. However, if you review the discussion closely, one of the posters used a timer process to delay the execution of osa-dispatcher for 60 seconds. A solution that does work (for me).
+
+The solution.
+
+```
+[root@myhost ~]# mkdir /etc/systemd/system/osa-dispatcher.service.d
+[root@myhost ~]# vi /etc/systemd/system/osa-dispatcher.service.d/10-dependency.conf
+```
+
+Copy+paste
+
+```
+[Service]
+ExecStartPre=/bin/sleep 60
+```
+
+* https://github.com/spacewalkproject/spacewalk/pull/462
+
+***
+
 ##Backup
 
 Once up and running, backup the system using your established practices. Spacewalk's GitHub has a backup article found here:
@@ -772,25 +838,26 @@ To create a repository
 1. Select "Create Repository" button
 
 ***
+
 **Mirrors**
 
 Use mirror sites for your repositories that are geographically nearest to you. Typically, a repository nearer to you will perform better. For example, I have several universities in my state or province, so I use them instead of the project's master repositories as shown in my examples.
 
 ***
 
-Repeat the instructions above for CentOS 7 Updates, EPEL, and Spacewalk client repositories.
+Repeat the instructions above for CentOS 7 Updates, EPEL, and Spacewalk client repositories using the values given below.
 
-**CentOS 7 Updates**
+**CentOS 7 Updates Repo**
 
 * Repository Label: CentOS 7 Updates Repo
 * Repository URL: http://mirror.centos.org/centos/7/updates/x86_64/
 
-**EPEL**
+**EPEL Repo**
 
 * Repository Label: EPEL 7 Repo
 * Repository URL: http://dl.fedoraproject.org/pub/epel/7/x86_64/
 
-**Spacewalk Client**
+**Spacewalk Client Repo**
 
 * Repository Label: Spacewalk RHEL 7 Client Repo
 * Repository URL: http://yum.spacewalkproject.org/latest-client/RHEL/7/x86_64/
@@ -837,7 +904,7 @@ The Key ID is the 8 digit prior to the date which happens to be the last 8 digit
 
 ##Create Children Channels
 
-To create children channels for the CentOS 7 parent channel, we repeat the steps used to the create the parent channel but change the value for "Parent Channel" from "None" to "CentOS 7" and enter the child channel specific values.
+To create children channels for the CentOS 7 parent channel, we repeat the steps used to create the parent channel but change the value for "Parent Channel" from "None" to "CentOS 7" and enter the child channel specific values.
 
 **CentOS 7 Updates Child Channel**
 
@@ -903,7 +970,7 @@ Initial synchronization of the EPEL repository can take a day or more depending 
 
 ***
 
-##Initial Synchronization
+###Initial Synchronization
 
 Synchronize using `spacewalk-repo-sync --channel <channel_label> --type yum` where "channel" is channel label not channel name found for each channel under Channels --> Manage Software Channels.
 
@@ -921,7 +988,9 @@ Once completed, review the results
 1. Select "Channels"
 1. Select "Show All Child Channels"
 
-##Register CentOS 7 Client
+##Spacewalk Client
+
+The Spacewalk client is a CentOS 7 Minimal virtual machine using, generally, default settings.
 
 ###Client Packages
 
@@ -936,10 +1005,10 @@ Minimum client packages to install and update packages using Spacewalk.
 * rhnsd
 * yum-rhn-plugin
 
-In addition, we will also be installing the rhncfg client packages to support Spacewalk push actions.
+In addition, we will also be installing the rhncfg and osad client packages to support Spacewalk push actions.
 
 ```
-[root@myclient ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhncfg rhncfg-actions rhncfg-client rhnsd yum-rhn-plugin
+[root@myclient ~]# yum install m2crypto osad rhn-check rhn-client-tools rhn-setup rhncfg rhncfg-actions rhncfg-client rhnsd yum-rhn-plugin
 ```
 
 Results
@@ -974,10 +1043,12 @@ Installed size: 7.9 M
 
 ###Certificate
 
+The Spacewalk server's public certificate is needed to establish a jabber connection from the client in support of osad.
+
 Download the Spacewalk certificate.
 
 ```
-[root@myclient rhn]# /usr/share/rhn/
+[root@myclient rhn]# cd /usr/share/rhn/
 [root@myclient rhn]# curl -O http://myhost.mydomain.net/pub/RHN-ORG-TRUSTED-SSL-CERT
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
@@ -988,7 +1059,7 @@ Register from the client to Spacewalk.
 
 `[root@myclient ~]# rhnreg_ks --serverUrl=http://myspacewalk.mydomain.net/XMLRPC --sslCACert=/usr/share/rhn/RHN-ORG-TRUSTED-SSL-CERT --activationkey=1-centos7key`
 
-After registering, the command will exit without displaying a message. Select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal. If you stumble, you can remove the system using the Spacewalk portal, then return to the client to execute the command above again using the --force option.
+After registering, the command will exit without displaying a message. From the Spacewalk portal, select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal. If you stumble, you can remove the system using the Spacewalk portal, then return to the client to execute the command above to register again but you must add the --force option.
 
 ##Update CentOS 7 Client
 
@@ -1239,18 +1310,6 @@ Next article in the series is X.
 
 ========scratch==========
 
-##Services
-
-See `man rhn-satellite` for managing the suite of Spacewalk services.
-
-1. postgresql.service
-1. jabberd.service
-1. tomcat.service
-1. httpd.service
-1. osa-dispatcher.service
-1. rhn-search.service
-1. cobblerd
-1. taskomatic.service
 
 ```
 ================================================================================
@@ -1277,14 +1336,6 @@ Installed size: 341 k
 
 If push actions do not work, verify the osa-dispatcher service is running on the Spacewalk server by executing `systemctl status osa-dispatcher -l` then `journalctl -xe`. If jabberd is referenced, you may be running into a poorly configured systemd file. Create the following file then execute `systemctl daemon-reload`. Reboot and verify osa-dispatcher is working.
 
-```
-[root@sw ~]# cat /etc/systemd/system/osa-dispatcher.service.d/10-dependency.conf
-[Unit]
-After=jabberd-c2s.service
-
-[Service]
-ExecStartPre=/bin/sleep 60
-```
 
 Reference: * https://github.com/spacewalkproject/spacewalk/pull/462
 
