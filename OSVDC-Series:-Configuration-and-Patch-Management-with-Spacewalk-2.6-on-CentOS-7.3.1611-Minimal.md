@@ -44,7 +44,7 @@ The Spacewalk server name must resolve for the Spacewalk server and clients. Upd
 
 The following repositories are needed for Spacewalk.
 
-###EPEL
+###EPEL Repository
 
 Extra Packages for Enterprise Linux.
 
@@ -67,7 +67,7 @@ Total download size: 14 k
 Installed size: 24 k
 ```
 
-###JPackage
+###JPackage Repository
 
 Copy and paste to the shell as root to create the jpackage repository.
 
@@ -97,7 +97,7 @@ gpgkey=http://www.jpackage.org/jpackage.asc
 
 ```
 
-###Spacewalk Server
+###Spacewalk Repository
 
 Install the Spacewalk repository package.
 
