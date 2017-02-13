@@ -1215,6 +1215,8 @@ Feb 11 13:47:48 myclient.mydomain.net systemd[1]: Started OSAD daemon.
 [root@myclient ~]#
 ```
 
+You can force a rhn_check or reboot and review the system update on the Spacewalk server.
+
 ##Done?
 
 ###References
