@@ -1334,7 +1334,27 @@ Feb 11 13:47:48 myclient.mydomain.net systemd[1]: Started OSAD daemon.
 [root@myclient ~]#
 ```
 
-You can force a rhn_check or reboot and review the system update on the Spacewalk server.
+***
+
+**Missed Package Dependency?!**
+
+If osad fails to start and `systemctl status osad.service -l` displays the following:
+
+```
+Feb 12 22:57:50 myclient.mydomain.net systemd[1]: Starting OSAD daemon...
+Feb 12 22:57:50 myclient.mydomain.net osad[1150]: Unable to load module osad
+Feb 12 22:57:50 myclient.mydomain.net osad[1150]: No module named i18n
+Feb 12 22:57:50 myclient.mydomain.net systemd[1]: osad.service: control process exited, code=exited status=1
+Feb 12 22:57:50 myclient.mydomain.net systemd[1]: Failed to start OSAD daemon.
+Feb 12 22:57:50 myclient.mydomain.net systemd[1]: Unit osad.service entered failed state.
+Feb 12 22:57:50 myclient.mydomain.net systemd[1]: osad.service failed.
+```
+
+Schedule an update using the Spacewalk portal for the system, force a check in using `rhn_check` from the client, and reboot the client after updates complete. The osad service should be running after the reboot.
+
+The package rhnlib was installed earlier and it provides i18n. It is present and the presence of i18n in the package can be verified using `rpm -ql rhnlib | grep i18n`.
+
+***
 
 ##Done?
 
