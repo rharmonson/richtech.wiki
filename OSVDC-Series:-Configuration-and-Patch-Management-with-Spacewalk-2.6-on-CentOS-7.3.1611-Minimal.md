@@ -1152,6 +1152,61 @@ Include adding the keys as part of your system build process.
 
 After registering, the command will exit without a message. From the Spacewalk portal, select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal. If you stumble, you can remove the system using the Spacewalk portal, then return to the client to execute the command above to register again but you must add the --force option.
 
+###Disable Repositories
+
+Prior to using Spacewalk Channels, conflicting repositories in `/etc/yum.repo/` need to be disabled. Change the value of "enabled" from 1 to 0. On CentOS, the CentOS base repository files may not have an "enabled" so just enter `enabled=0` at the end of the stanza for each repository to disable them.
+
+For example, revise /etc/yum.repos.d/CentOS-Base.repo and add enabled=0 to disable the repositories.
+
+```
+[base]
+name=CentOS-$releasever - Base
+mirrorlist=http://mirrorlist.centos.org/?release=$releasever&arch=$basearch&repo=os&infra=$infra
+#baseurl=http://mirror.centos.org/centos/$releasever/os/$basearch/
+gpgcheck=1
+enabled=0
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
+
+#released updates
+[updates]
+name=CentOS-$releasever - Updates
+mirrorlist=http://mirrorlist.centos.org/?release=$releasever&arch=$basearch&repo=updates&infra=$infra
+#baseurl=http://mirror.centos.org/centos/$releasever/updates/$basearch/
+gpgcheck=1
+enabled=0
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
+
+#additional packages that may be useful
+[extras]
+name=CentOS-$releasever - Extras
+mirrorlist=http://mirrorlist.centos.org/?release=$releasever&arch=$basearch&repo=extras&infra=$infra
+#baseurl=http://mirror.centos.org/centos/$releasever/extras/$basearch/
+gpgcheck=1
+enabled=0
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
+
+and more..
+```
+
+Next, clean yum and review the repolist before proceeding to the next section.
+
+```
+[root@myclient ~]# yum clean all
+[root@myclient ~]# yum repolist
+```
+
+Results
+
+```
+repo id                                  repo name                        status
+centos-7-base                            CentOS 7                          9,363
+centos-7-updates                         CentOS 7 Updates                    807
+epel-7                                   EPEL 7                           11,208
+spacewalk-rhel7-client                   Spacewalk RHEL 7 Client              25
+```
+
+The results from `yum repolist` mirrors our Spacewalk "CentOS 7" parent and child channels.
+
 ###Additional Client Packages
 
 To utilize the Spacewalk Configuration Channels and initiate push actions.
@@ -1162,14 +1217,35 @@ To utilize the Spacewalk Configuration Channels and initiate push actions.
 * rhncfg-client
 
 ```
+[root@myclient yum.repos.d]# yum install osad rhncfg rhncfg-actions rhncfg-client
 ```
 
 Results
 
 ```
+================================================================================
+ Package                 Arch    Version          Repository               Size
+================================================================================
+Installing:
+ osad                    noarch  5.11.74-1.el7    spacewalk-rhel7-client   45 k
+ rhncfg                  noarch  5.10.99-1.el7    spacewalk-rhel7-client   73 k
+ rhncfg-actions          noarch  5.10.99-1.el7    spacewalk-rhel7-client   46 k
+ rhncfg-client           noarch  5.10.99-1.el7    spacewalk-rhel7-client   43 k
+Installing for dependencies:
+ jabberpy                noarch  0.5-0.27.el7     epel-7                   70 k
+ osa-common              noarch  5.11.74-1.el7    spacewalk-rhel7-client   47 k
+ spacewalk-backend-usix  noarch  2.6.75-1.el7     spacewalk-rhel7-client  153 k
+
+Transaction Summary
+================================================================================
+Install  4 Packages (+3 Dependent packages)
+
+Total download size: 477 k
+Installed size: 850 k
+Is this ok [y/d/N]:
 ```
 
-##Actions (rhncfg)
+###Actions (rhncfg)
 
 Spacewalk's client rhncfg packages initiates (pulls) instructions (actions) from the Spacewalk server every 240 minutes with rhn_check. A very nice feature, but if you want to initiate (push) from the Spacewalk server to systems, you will want to implement osad (next section) as well.
 
@@ -1216,11 +1292,11 @@ Once rhn_check has completed, the bash prompt will return without a message. Ret
 
 **NOTE**
 
-rhnsd service utilizes `rhn_check` and by default a Spacewalk client will check in every 240 minutes or 4 hours as set in /etc/sysconfig/rhn/rhnsd. The timer can be decreased to a minimum of 60 minutes. From a Spacewalk client, you can execute `rhn_check` to force a check in during initial testing. 
+The rhnsd service utilizes `rhn_check` and by default a Spacewalk client will check in every 240 minutes or 4 hours as set in /etc/sysconfig/rhn/rhnsd. The timer can be decreased to a minimum of 60 minutes. From a Spacewalk client, you can execute `rhn_check` to force a check in during initial testing. 
 
 ***
 
-##Action (osad)
+###Action (osad)
 
 To push actions from the Spacewalker server to a system or a group of systems without waiting for the 240 minutes timer, Spacewalk server utilizes osa-dispatcher and client-side osad processes. These processes communicate using the jabber messaging protocol.
 
