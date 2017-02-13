@@ -1004,11 +1004,37 @@ Note there is no use of --type with "parent-channel." Also, use `--dry-run` to t
 
 The Spacewalk client is a CentOS 7 Minimal virtual machine using, generally, default settings. *Do not* `yum update` after the operating system installation for we will update using Spacewalk.
 
+##Repository
+
+The Spacewalk Client packages reside on Spacewalk Client repository. Once the client is registered to the Spacewalk the repository will be disabled.
+
+**Spacewalk-client Repository**
+
+```
+[root@myclient ~]# yum install http://yum.spacewalkproject.org/2.6/RHEL/7/x86_64/spacewalk-repo-2.6-0.el7.noarch.rpm
+```
+
+Results
+
+```
+================================================================================
+ Package          Arch     Version     Repository                          Size
+================================================================================
+Installing:
+ spacewalk-repo   noarch   2.6-0.el7   /spacewalk-repo-2.6-0.el7.noarch   558
+
+Transaction Summary
+================================================================================
+Install  1 Package
+
+Total size: 558
+Installed size: 558
+Is this ok [y/d/N]:
+```
+
 ###Client Packages
 
-To register a client, connect to the client, install the client packages, and register  using `rhnreg_ks`.
-
-Minimum Spacewalk client packages to utilize Spacewalk Software Channels.
+Minimum Spacewalk client packages to register and utilize Spacewalk Software Channels.
 
 * m2crypto
 * rhn-check
@@ -1017,21 +1043,41 @@ Minimum Spacewalk client packages to utilize Spacewalk Software Channels.
 * rhnsd
 * yum-rhn-plugin
 
-To utilize the Spacewalk Configuration Channels and initiate push actions.
-
-* osad
-* rhncfg
-* rhncfg-actions
-* rhncfg-client
+Due to installing the repository above, clean yum before proceeding using `yum clean all`, then install the Spacewalk-client packages. Note that we are not installing osad and rhncfg packages for they are not available.
 
 ```
-[root@myclient ~]# yum install m2crypto osad rhn-check rhn-client-tools rhn-setup rhncfg rhncfg-actions rhncfg-client rhnsd yum-rhn-plugin
+[root@myclient ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhnsd yum-rhn-plugin
 ```
 
 Results
 
 ```
+================================================================================
+ Package                 Arch          Version                Repository   Size
+================================================================================
+Installing:
+ m2crypto                x86_64        0.21.1-17.el7          base        429 k
+ rhn-check               noarch        2.0.2-8.el7            base         52 k
+ rhn-client-tools        noarch        2.0.2-8.el7            base        407 k
+ rhn-setup               noarch        2.0.2-8.el7            base         87 k
+ rhnsd                   x86_64        5.0.13-5.el7           base         48 k
+ yum-rhn-plugin          noarch        2.0.1-6.el7            base         80 k
+Installing for dependencies:
+ libxml2-python          x86_64        2.9.1-6.el7_2.3        base        247 k
+ pyOpenSSL               x86_64        0.13.1-3.el7           base        133 k
+ pygobject2              x86_64        2.28.6-11.el7          base        226 k
+ python-dmidecode        x86_64        3.10.13-11.el7         base         82 k
+ python-gudev            x86_64        147.2-7.el7            base         18 k
+ python-hwdata           noarch        1.7.3-4.el7            base         32 k
+ rhnlib                  noarch        2.5.65-2.el7           base         65 k
 
+Transaction Summary
+================================================================================
+Install  6 Packages (+7 Dependent packages)
+
+Total download size: 1.9 M
+Installed size: 7.9 M
+Is this ok [y/d/N]:
 ```
 
 ###Certificate
@@ -1048,13 +1094,7 @@ Download the Spacewalk certificate.
 100  5471  100  5471    0     0    986      0  0:00:05  0:00:05 --:--:--  1356
 ```
 
-Register from the client to Spacewalk.
-
-`[root@myclient ~]# rhnreg_ks --serverUrl=http://myspacewalk.mydomain.net/XMLRPC --sslCACert=/usr/share/rhn/RHN-ORG-TRUSTED-SSL-CERT --activationkey=1-centos7key`
-
-After registering, the command will exit without a message. From the Spacewalk portal, select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal. If you stumble, you can remove the system using the Spacewalk portal, then return to the client to execute the command above to register again but you must add the --force option.
-
-##GPG Keys
+###GPG Keys
 
 GPG keys are used to validate or authenticate RPM packages. Prior to using Spacewalk repositories, a Spacewalk client must have the GPG keys for each corresponding repository for registered parent and child channels.
 
@@ -1092,7 +1132,7 @@ total 24
 Executing a query against the rpm database will now result with the Spacewalk GPG key.
 
 ```
-[root@myclient rpm-gpg]#  rpm -q gpg-pubkey --qf '%{name}-%{version}-%{release} --> %{summary}\n'
+[root@myclient rpm-gpg]# rpm -q gpg-pubkey --qf '%{name}-%{version}-%{release} --> %{summary}\n'
 ```
 
 Results
@@ -1106,11 +1146,34 @@ gpg-pubkey-b8002de1-553126bd --> gpg(Spacewalk <spacewalk-devel@redhat.com>)
 
 Include adding the keys as part of your system build process.
 
+###Registration
+
+`[root@myclient ~]# rhnreg_ks --serverUrl=http://myspacewalk.mydomain.net/XMLRPC --sslCACert=/usr/share/rhn/RHN-ORG-TRUSTED-SSL-CERT --activationkey=1-centos7key`
+
+After registering, the command will exit without a message. From the Spacewalk portal, select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal. If you stumble, you can remove the system using the Spacewalk portal, then return to the client to execute the command above to register again but you must add the --force option.
+
+###Additional Client Packages
+
+To utilize the Spacewalk Configuration Channels and initiate push actions.
+
+* osad
+* rhncfg
+* rhncfg-actions
+* rhncfg-client
+
+```
+```
+
+Results
+
+```
+```
+
 ##Actions (rhncfg)
 
 Spacewalk's client rhncfg packages initiates (pulls) instructions (actions) from the Spacewalk server every 240 minutes with rhn_check. A very nice feature, but if you want to initiate (push) from the Spacewalk server to systems, you will want to implement osad (next section) as well.
 
-The rhncfg packages were installed above in section *Register CentOS 7 Client*. Now permit rhncfg to execute actions.
+The rhncfg packages were installed above in the section titled *Additional Spacewalk client Packages*.
 
 ```
 [root@myclient rpm-gpg]# rhn-actions-control --report
@@ -1159,7 +1222,11 @@ rhnsd service utilizes `rhn_check` and by default a Spacewalk client will check 
 
 ##Action (osad)
 
-To push actions from the Spacewalker server to a system or a group of systems, osad needs to be installed and configured on clients as well as completing the installation of the certificate. Both the installation and certified were completed in the sections above. Next we need to configure osad.
+To push actions from the Spacewalker server to a system or a group of systems without waiting for the 240 minutes timer, Spacewalk server utilizes osa-dispatcher and client-side osad processes. These processes communicate using the jabber messaging protocol.
+
+The osad package was installed above in the section titled *Additional Spacewalk client Packages*. The additional prerequesite, the Spacewalk server certificate, was met in the section titled *Certificate*.
+
+Next we need to configure osad.
 
 Update `osad.conf` to use the Spacewalk server's certificate.
 
