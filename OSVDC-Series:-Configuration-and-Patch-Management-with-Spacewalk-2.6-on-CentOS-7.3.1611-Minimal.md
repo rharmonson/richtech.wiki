@@ -774,7 +774,7 @@ Before proceeding, verify services are operating by starting the services one at
 
 **List of Spacewalk Services**
 
-*(in startup order)*
+If using systemctl, services are in startup order. To shutdown, reverse the order.
 
 1. postgresql.service
 1. jabberd.service
@@ -988,15 +988,27 @@ Once completed, review the results
 1. Select "Channels"
 1. Select "Show All Child Channels"
 
+***
+
+**spacewalk-repo-sync**
+
+After initial synch, use the --parent-channel to synchronize parent and its child repositories where "parent-channel" is the parent channel label.
+
+`[root@myhost ~]# /usr/bin/spacewalk-repo-sync --parent-channel centos-7-base`
+
+Note there is no use of --type with "parent-channel." Also, use `--dry-run` to test syntax of spacewalk-repo-sync.
+
+***
+
 ##Spacewalk Client
 
-The Spacewalk client is a CentOS 7 Minimal virtual machine using, generally, default settings.
+The Spacewalk client is a CentOS 7 Minimal virtual machine using, generally, default settings. *Do not* `yum update` after the operating system installation for we will update using Spacewalk.
 
 ###Client Packages
 
-To register a client, connect to the client, install the client packages, and register the using `rhnreg_ks`.
+To register a client, connect to the client, install the client packages, and register  using `rhnreg_ks`.
 
-Minimum client packages to install and update packages using Spacewalk.
+Minimum Spacewalk client packages to utilize Spacewalk Software Channels.
 
 * m2crypto
 * rhn-check
@@ -1005,7 +1017,12 @@ Minimum client packages to install and update packages using Spacewalk.
 * rhnsd
 * yum-rhn-plugin
 
-In addition, we will also be installing the rhncfg and osad client packages to support Spacewalk push actions.
+To utilize the Spacewalk Configuration Channels and initiate push actions.
+
+* osad
+* rhncfg
+* rhncfg-actions
+* rhncfg-client
 
 ```
 [root@myclient ~]# yum install m2crypto osad rhn-check rhn-client-tools rhn-setup rhncfg rhncfg-actions rhncfg-client rhnsd yum-rhn-plugin
@@ -1059,26 +1076,13 @@ Register from the client to Spacewalk.
 
 `[root@myclient ~]# rhnreg_ks --serverUrl=http://myspacewalk.mydomain.net/XMLRPC --sslCACert=/usr/share/rhn/RHN-ORG-TRUSTED-SSL-CERT --activationkey=1-centos7key`
 
-After registering, the command will exit without displaying a message. From the Spacewalk portal, select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal. If you stumble, you can remove the system using the Spacewalk portal, then return to the client to execute the command above to register again but you must add the --force option.
+After registering, the command will exit without a message. From the Spacewalk portal, select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal. If you stumble, you can remove the system using the Spacewalk portal, then return to the client to execute the command above to register again but you must add the --force option.
 
-##Update CentOS 7 Client
+##GPG Keys
 
-Disable conflicting repositories by editing their files found in `/etc/yum.repo/`. Change the value of "enabled" from 1 to 0. On CentOS, the CentOS base repository files may not have a "enabled" so just enter `enabled=0` at the end of the stanza for each repo to disable them. Next, clean yum, review the repolist, then update.
+GPG keys are used to validate or authenticate RPM packages. Prior to using Spacewalk repositories, a Spacewalk client must have the GPG keys for each corresponding repository for registered parent and child channels.
 
-```
-[root@myclient ~]# yum clean all
-[root@myclient ~]# yum repolist
-[root@myclient ~]# yum update
-```
-
-Review the results of update before proceeding and take note of any prompts to install third party repository GPG keys. If prompted to install a key, they will need to be installed on spacewalk clients prior to enabling updates for clients from the Spacewalk portal. Installation of CentOS results with keys in /etc/pki/rpm-gpg/, however, when using rpm --import <gpg-key> the key is stored in a database found /var/lib/rpm. My practice is to download the keys using curl or wget into /etc/pki/rpm-gpg/ then import into the rpm database for each client.
-
-***
-*Suggestion*
-
-If you have a significant number of Linux hosts that need to have GPG keys installed, consider using Ansible. The setup of Ansible defaults to using SSH keys but you can pass an argument to use passwords. Spacewalk's configuration Channel is powerful, but Ansible is an amazing tool to supplement Spacewalk. Setup SSH keys for long term use.
-
-***
+Installation of CentOS results with keys in /etc/pki/rpm-gpg/, however, when using rpm --import <gpg-key> the key is stored in a database found /var/lib/rpm. My practice is to download the GPG keys for each repository to the registered parent and child channels using curl (or wget) into /etc/pki/rpm-gpg/ then import into the rpm database for each client.
 
 For example, the GPG key for the space-walk client channel is needed to verify its RPM packages.
 
@@ -1118,7 +1122,7 @@ Include adding the keys as part of your system build process.
 
 ##Actions (rhncfg)
 
-Spacewalk's client rhncfg packages initiates (pulls) instructions (actions) from the Spacewalk server every 240 minutes with rhn_check. The timer can be decreased to a minimum of 60 minutes. A very nice feature, but if you want to initiate (push) to systems, you will want to implement osad as well; next section.
+Spacewalk's client rhncfg packages initiates (pulls) instructions (actions) from the Spacewalk server every 240 minutes with rhn_check. A very nice feature, but if you want to initiate (push) from the Spacewalk server to systems, you will want to implement osad (next section) as well.
 
 The rhncfg packages were installed above in section *Register CentOS 7 Client*. Now permit rhncfg to execute actions.
 
@@ -1160,42 +1164,16 @@ At this point, actions await for the next scheduled client connection (see the n
 Once rhn_check has completed, the bash prompt will return without a message. Return to the Spacewalk portal and refresh the Schedule page. It should now display that the action "Succeeded."
 
 ***
+
 **NOTE**
 
-rhnsd service utilizes `rhn_check` and by default a Spacewalk client will check in every 240 minutes or 4 hours as set in /etc/sysconfig/rhn/rhnsd. From a Spacewalk client, you can execute `rhn_check` to force a check in during initial testing. 
+rhnsd service utilizes `rhn_check` and by default a Spacewalk client will check in every 240 minutes or 4 hours as set in /etc/sysconfig/rhn/rhnsd. The timer can be decreased to a minimum of 60 minutes. From a Spacewalk client, you can execute `rhn_check` to force a check in during initial testing. 
 
 ***
 
 ##Action (osad)
 
-To push actions from the Spacewalker server to a system or a group of systems, osad needs to be installed and configured on clients as well as completing the installation of the certificate as described in section *Certificate* above.
-
-Install the osad package on the client.
-
-```
-[root@myclient ~]# yum install osad
-```
-
-Results
-
-```
-================================================================================
- Package        Arch       Version             Repository                  Size
-================================================================================
-Installing:
- osad           noarch     5.11.74-1.el7       spacewalk-rhel7-client      45 k
-Installing for dependencies:
- jabberpy       noarch     0.5-0.27.el7        epel-7                      70 k
- osa-common     noarch     5.11.74-1.el7       spacewalk-rhel7-client      47 k
-
-Transaction Summary
-================================================================================
-Install  1 Package (+2 Dependent packages)
-
-Total download size: 162 k
-Installed size: 509 k
-Is this ok [y/d/N]:
-```
+To push actions from the Spacewalker server to a system or a group of systems, osad needs to be installed and configured on clients as well as completing the installation of the certificate. Both the installation and certified were completed in the sections above. Next we need to configure osad.
 
 Update `osad.conf` to use the Spacewalk server's certificate.
 
@@ -1228,24 +1206,6 @@ Feb 11 13:47:48 myclient.mydomain.net systemd[1]: Started OSAD daemon.
 ```
 
 ##Done?
-
-###Notes
-
-**Command-line**
-
-Synchronize repository where "channel" is channel label.
-
-`[root@myhost ~]# /usr/bin/spacewalk-repo-sync --channel centos-7-base --type yum`
-
-Synchronize parent and its child repositories where "parent-channel" is the parent channel label.
-
-`[root@myhost ~]# /usr/bin/spacewalk-repo-sync --parent-channel centos-7-base`
-
-Note there is no use of --type with "parent-channel." Also, use `--dry-run` to test syntax.
-
-Logs are found in repo-sync.
-
-`[root@myhost ~]# tail /var/log/rhn/repo-sync/centos-7-base.log`
 
 ###References
 The references given below provide details on the configuration components outside the scope of this article.
@@ -1306,37 +1266,3 @@ https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.6/html/Referen
 
 ##Next
 Next article in the series is X.
-
-
-========scratch==========
-
-
-```
-================================================================================
- Package                 Arch    Version          Repository               Size
-================================================================================
-Installing:
- rhncfg                  noarch  5.10.99-1.el7    spacewalk-rhel7-client   73 k
- rhncfg-actions          noarch  5.10.99-1.el7    spacewalk-rhel7-client   46 k
- rhncfg-client           noarch  5.10.99-1.el7    spacewalk-rhel7-client   43 k
-Installing for dependencies:
- spacewalk-backend-usix  noarch  2.6.75-1.el7     spacewalk-rhel7-client  153 k
-
-Transaction Summary
-================================================================================
-Install  3 Packages (+1 Dependent package)
-
-Total download size: 315 k
-Installed size: 341 k
-```
-
-***
-
-**WARNING**
-
-If push actions do not work, verify the osa-dispatcher service is running on the Spacewalk server by executing `systemctl status osa-dispatcher -l` then `journalctl -xe`. If jabberd is referenced, you may be running into a poorly configured systemd file. Create the following file then execute `systemctl daemon-reload`. Reboot and verify osa-dispatcher is working.
-
-
-Reference: * https://github.com/spacewalkproject/spacewalk/pull/462
-
-***
