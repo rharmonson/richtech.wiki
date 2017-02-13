@@ -1031,31 +1031,7 @@ To utilize the Spacewalk Configuration Channels and initiate push actions.
 Results
 
 ```
-================================================================================
- Package                 Arch          Version                Repository   Size
-================================================================================
-Installing:
- m2crypto                x86_64        0.21.1-17.el7          base        429 k
- rhn-check               noarch        2.0.2-8.el7            base         52 k
- rhn-client-tools        noarch        2.0.2-8.el7            base        407 k
- rhn-setup               noarch        2.0.2-8.el7            base         87 k
- rhnsd                   x86_64        5.0.13-5.el7           base         48 k
- yum-rhn-plugin          noarch        2.0.1-6.el7            base         80 k
-Installing for dependencies:
- libxml2-python          x86_64        2.9.1-6.el7_2.3        base        247 k
- pyOpenSSL               x86_64        0.13.1-3.el7           base        133 k
- pygobject2              x86_64        2.28.6-11.el7          base        226 k
- python-dmidecode        x86_64        3.10.13-11.el7         base         82 k
- python-gudev            x86_64        147.2-7.el7            base         18 k
- python-hwdata           noarch        1.7.3-4.el7            base         32 k
- rhnlib                  noarch        2.5.65-2.el7           base         65 k
 
-Transaction Summary
-================================================================================
-Install  6 Packages (+7 Dependent packages)
-
-Total download size: 1.9 M
-Installed size: 7.9 M
 ```
 
 ###Certificate
