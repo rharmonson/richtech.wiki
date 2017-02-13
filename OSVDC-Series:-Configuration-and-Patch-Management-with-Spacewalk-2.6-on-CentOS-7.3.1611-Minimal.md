@@ -774,7 +774,7 @@ Before proceeding, verify services are operating by starting the services one at
 
 **List of Spacewalk Services**
 
-*(in starup order)*
+*(in startup order)*
 
 1. postgresql.service
 1. jabberd.service
