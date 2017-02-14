@@ -1002,11 +1002,74 @@ Note there is no use of --type with "parent-channel." Also, use `--dry-run` to t
 
 ##Spacewalk Client
 
-The Spacewalk client is a CentOS 7 Minimal virtual machine using, generally, default settings. Execute `yum update` after the operating system installation. If you do not, you may run into challenges with rhnreg_ks and osad.
+The Spacewalk client is a CentOS 7 Minimal virtual machine using, generally, default settings.
+
+###Client Repositories
+
+The external CentOS 7 repository contains a number of Spacewalk (rhn) client packages. If used, you will likely experience problems andnNot surprising since the Spacewalk server and client would not be the same version.
+
+**EPEL**
+
+The Spacewalk web site calls out that EPEL may have needed dependencies for the Spacewalk-client packages.
+
+```
+[root@myclient ~]# yum install epel-release
+```
+
+Results
+
+```
+================================================================================
+ Package                Arch             Version         Repository        Size
+================================================================================
+Installing:
+ epel-release           noarch           7-9             extras            14 k
+
+Transaction Summary
+================================================================================
+Install  1 Package
+
+Total download size: 14 k
+Installed size: 24 k
+Is this ok [y/d/N]:
+```
+
+**Spacewalk-client**
+
+The CentOS base repository has many of the Spacewalk packages, but there are definite problems with them at this time. Trust me. So we will be using the Spacewalk Client and EPEL repository. 
+
+```
+[root@myclient ~]# yum install http://yum.spacewalkproject.org/2.6-client/RHEL/7/x86_64/spacewalk-client-repo-2.6-0.el7.noarch.rpm
+```
+
+Results
+
+```
+================================================================================
+ Package         Arch   Version   Repository                               Size
+================================================================================
+Installing:
+ spacewalk-client-repo
+                 noarch 2.6-0.el7 /spacewalk-client-repo-2.6-0.el7.noarch 426
+
+Transaction Summary
+================================================================================
+Install  1 Package
+
+Total size: 426
+Installed size: 426
+Is this ok [y/d/N]:
+```
+
+Clean yum, update, and reboot before proceeding.
+
+```
+[root@myclient ~]# yum clean all && yum -y update && reboot
+```
 
 ###Client Packages
 
-Spacewalk client packages to register and utilize basic Spacewalk features like Software Channels resides within the external, not our Spacewalk server, CentOS 7 base repository.
+Spacewalk client packages to register and utilize basic Spacewalk features like registration and Software Channels are listed below.
 
 * m2crypto
 * rhn-check
@@ -1015,7 +1078,7 @@ Spacewalk client packages to register and utilize basic Spacewalk features like 
 * rhnsd
 * yum-rhn-plugin
 
-Due to installing the repository above, clean yum before proceeding using `yum clean all`, then install the Spacewalk-client packages. Note that we are not installing osad and rhncfg packages for they are not available, yet.
+Install the Spacewalk-client packages.
 
 ```
 [root@myclient ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhnsd yum-rhn-plugin
@@ -1025,31 +1088,31 @@ Results
 
 ```
 ================================================================================
- Package                 Arch          Version                Repository   Size
+ Package              Arch       Version             Repository            Size
 ================================================================================
 Installing:
- m2crypto                x86_64        0.21.1-17.el7          base        429 k
- rhn-check               noarch        2.0.2-8.el7            base         52 k
- rhn-client-tools        noarch        2.0.2-8.el7            base        407 k
- rhn-setup               noarch        2.0.2-8.el7            base         87 k
- rhnsd                   x86_64        5.0.13-5.el7           base         48 k
- yum-rhn-plugin          noarch        2.0.1-6.el7            base         80 k
+ m2crypto             x86_64     0.21.1-17.el7       base                 429 k
+ rhn-check            noarch     2.6.8-1.el7         spacewalk-client      58 k
+ rhn-client-tools     noarch     2.6.8-1.el7         spacewalk-client     483 k
+ rhn-setup            noarch     2.6.8-1.el7         spacewalk-client      94 k
+ rhnsd                x86_64     5.0.25-1.el7        spacewalk-client      47 k
+ yum-rhn-plugin       noarch     2.6.3-1.el7         spacewalk-client      84 k
 Installing for dependencies:
- libxml2-python          x86_64        2.9.1-6.el7_2.3        base        247 k
- pyOpenSSL               x86_64        0.13.1-3.el7           base        133 k
- pygobject2              x86_64        2.28.6-11.el7          base        226 k
- python-dmidecode        x86_64        3.10.13-11.el7         base         82 k
- python-gudev            x86_64        147.2-7.el7            base         18 k
- python-hwdata           noarch        1.7.3-4.el7            base         32 k
- rhnlib                  noarch        2.5.65-2.el7           base         65 k
+ libxml2-python       x86_64     2.9.1-6.el7_2.3     base                 247 k
+ pyOpenSSL            x86_64     0.13.1-3.el7        base                 133 k
+ pygobject2           x86_64     2.28.6-11.el7       base                 226 k
+ python-dmidecode     x86_64     3.10.13-11.el7      base                  82 k
+ python-gudev         x86_64     147.2-7.el7         base                  18 k
+ python-hwdata        noarch     1.7.3-4.el7         base                  32 k
+ rhnlib               noarch     2.6.3-1.el7         spacewalk-client      68 k
 
 Transaction Summary
 ================================================================================
 Install  6 Packages (+7 Dependent packages)
 
-Total download size: 1.9 M
-Installed size: 7.9 M
-Is this ok [y/d/N]:
+Total download size: 2.0 M
+Installed size: 8.3 M
+Is this ok [y/d/N]: 
 ```
 
 ###Certificate
@@ -1327,11 +1390,15 @@ Feb 12 22:57:50 myclient.mydomain.net systemd[1]: Unit osad.service entered fail
 Feb 12 22:57:50 myclient.mydomain.net systemd[1]: osad.service failed.
 ```
 
-*Clearly a dependency check is missing.* You can try updating "rhnlib" or `yum -y update && reboot`.
+This error was fixed by using the Spacewalk client versus CentOS 7 external repository and `yum update`.
 
-The package rhnlib was installed earlier and it provides i18n. It is present and the presence of i18n in the package can be verified using `rpm -ql rhnlib | grep i18n`.
+It may be as simple as updating package rhnlib which provides i18n. Untested. The presence of i18n in the package can be verified using `rpm -ql rhnlib | grep i18n`.
 
 ***
+
+Repeat the test we used for rhncfg but instead of using rhn_check, the scheduled task should complete within a few minutes.
+
+##Done!?
 
 ##References
 The references given below provide details on the configuration components outside the scope of this article.
