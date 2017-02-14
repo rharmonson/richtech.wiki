@@ -2,7 +2,7 @@
 
 ***
 
-Published: February ??, 2017
+Published: February 13, 2017
 
 Initial draft: February 4, 2017
 
@@ -1400,7 +1400,7 @@ Repeat the test we used for rhncfg but instead of using rhn_check, the scheduled
 
 ##Done!?
 
-1. An oversight on my part was the CentOS 7 Extras repository. Advise creating and repository and child channel for it.
+1. An oversight on my part was the CentOS 7 Extras repository. Advise creating the repository and child channel for it.
 
 ##References
 The references given below provide details on the configuration components outside the scope of this article.
