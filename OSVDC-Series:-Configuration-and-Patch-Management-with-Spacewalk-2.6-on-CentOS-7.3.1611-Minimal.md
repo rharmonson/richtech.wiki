@@ -1006,11 +1006,11 @@ The Spacewalk client is a CentOS 7 Minimal virtual machine using, generally, def
 
 ###Client Repositories
 
-The external CentOS 7 repository contains a number of Spacewalk (rhn) client packages. If used, you will likely experience problems andnNot surprising since the Spacewalk server and client would not be the same version.
+The external CentOS 7 repository contains a number of Spacewalk (rhn) client packages. If used, you will likely experience problems and. Not surprising since the Spacewalk server and client would be different versions.
 
 **EPEL**
 
-The Spacewalk web site calls out that EPEL may have needed dependencies for the Spacewalk-client packages.
+The Spacewalk web site calls out that EPEL may have needed dependencies for the Spacewalk-client packages. I didn't see any, but better safe than sorry.
 
 ```
 [root@myclient ~]# yum install epel-release
@@ -1036,7 +1036,7 @@ Is this ok [y/d/N]:
 
 **Spacewalk-client**
 
-The CentOS base repository has many of the Spacewalk packages, but there are definite problems with them at this time. Trust me. So we will be using the Spacewalk Client and EPEL repository. 
+Install the Spacewalk client repository. Note the client version is 2.6 which is the same for our Spacewalk 2.6 server.
 
 ```
 [root@myclient ~]# yum install http://yum.spacewalkproject.org/2.6-client/RHEL/7/x86_64/spacewalk-client-repo-2.6-0.el7.noarch.rpm
