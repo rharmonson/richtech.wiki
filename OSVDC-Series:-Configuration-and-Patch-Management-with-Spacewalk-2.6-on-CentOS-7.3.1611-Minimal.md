@@ -1327,7 +1327,7 @@ Feb 12 22:57:50 myclient.mydomain.net systemd[1]: Unit osad.service entered fail
 Feb 12 22:57:50 myclient.mydomain.net systemd[1]: osad.service failed.
 ```
 
-First, try updating rhnlib by executing `yum update rhnlib` then start and check status of osad as shown above. If osad continues to fails, execute `yum -y update && reboot` then check osad status. The osad service should be running.
+First, try updating rhnlib by executing `yum update rhnlib` then start and check status of osad as shown above. If osad continues to fails, execute `yum -y update && reboot` then check osad status or, alternatively, use the Spacewalk server and `rhn_check` to trigger updates. The osad service should be running.
 
 *Clearly a dependency check is missing.*
 
