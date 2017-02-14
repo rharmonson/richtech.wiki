@@ -1004,37 +1004,9 @@ Note there is no use of --type with "parent-channel." Also, use `--dry-run` to t
 
 The Spacewalk client is a CentOS 7 Minimal virtual machine using, generally, default settings. *Do not* `yum update` after the operating system installation for we will update using Spacewalk.
 
-##Repository
-
-The Spacewalk Client packages reside on Spacewalk Client repository. Once the client is registered to the Spacewalk the repository will be disabled.
-
-**Spacewalk-client Repository**
-
-```
-[root@myclient ~]# yum install http://yum.spacewalkproject.org/2.6/RHEL/7/x86_64/spacewalk-repo-2.6-0.el7.noarch.rpm
-```
-
-Results
-
-```
-================================================================================
- Package          Arch     Version     Repository                          Size
-================================================================================
-Installing:
- spacewalk-repo   noarch   2.6-0.el7   /spacewalk-repo-2.6-0.el7.noarch   558
-
-Transaction Summary
-================================================================================
-Install  1 Package
-
-Total size: 558
-Installed size: 558
-Is this ok [y/d/N]:
-```
-
 ###Client Packages
 
-Minimum Spacewalk client packages to register and utilize Spacewalk Software Channels.
+Spacewalk client packages to register and utilize basic Spacewalk features like Software Channels resides within the external, not our Spacewalk server, CentOS 7 base repository.
 
 * m2crypto
 * rhn-check
@@ -1043,7 +1015,7 @@ Minimum Spacewalk client packages to register and utilize Spacewalk Software Cha
 * rhnsd
 * yum-rhn-plugin
 
-Due to installing the repository above, clean yum before proceeding using `yum clean all`, then install the Spacewalk-client packages. Note that we are not installing osad and rhncfg packages for they are not available.
+Due to installing the repository above, clean yum before proceeding using `yum clean all`, then install the Spacewalk-client packages. Note that we are not installing osad and rhncfg packages for they are not available, yet.
 
 ```
 [root@myclient ~]# yum install m2crypto rhn-check rhn-client-tools rhn-setup rhnsd yum-rhn-plugin
