@@ -1333,9 +1333,7 @@ The package rhnlib was installed earlier and it provides i18n. It is present and
 
 ***
 
-##Done?
-
-###References
+##References
 The references given below provide details on the configuration components outside the scope of this article.
 
 **LDAP**
