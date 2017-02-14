@@ -1327,7 +1327,9 @@ Feb 12 22:57:50 myclient.mydomain.net systemd[1]: Unit osad.service entered fail
 Feb 12 22:57:50 myclient.mydomain.net systemd[1]: osad.service failed.
 ```
 
-Schedule an update using the Spacewalk portal for the system, force a check in using `rhn_check` from the client, and reboot the client after updates complete. The osad service should be running after the reboot.
+First, try updating rhnlib by executing `yum update rhnlib` then start and check status of osad as shown above. If osad continues to fails, execute `yum -y update && reboot` then check osad status. The osad service should be running.
+
+*Clearly a dependency check is missing.*
 
 The package rhnlib was installed earlier and it provides i18n. It is present and the presence of i18n in the package can be verified using `rpm -ql rhnlib | grep i18n`.
 
