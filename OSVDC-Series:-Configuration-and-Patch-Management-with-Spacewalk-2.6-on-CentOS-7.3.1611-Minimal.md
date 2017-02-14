@@ -1,8 +1,8 @@
-#[DRAFT]OSVDC: Configuration and Patch Management with Spacewalk 2.6 on CentOS 7.3.1611 Minimal
+#OSVDC: Configuration and Patch Management with Spacewalk 2.6 on CentOS 7.3.1611 Minimal
 
 ***
 
-Published: February 13, 2017
+Published: February 14, 2017
 
 Initial draft: February 4, 2017
 
@@ -852,6 +852,12 @@ Repeat the instructions above for CentOS 7 Updates, EPEL, and Spacewalk client r
 * Repository Label: CentOS 7 Updates Repo
 * Repository URL: http://mirror.centos.org/centos/7/updates/x86_64/
 
+**CentOS 7 Extras Repo**
+
+* Repository Label: CentOS 7 Extras Repo
+* Repository URL: http://mirror.centos.org/centos/7/extras/x86_64/
+
+
 **EPEL Repo**
 
 * Repository Label: EPEL 7 Repo
@@ -919,6 +925,19 @@ To create children channels for the CentOS 7 parent channel, we repeat the steps
 * GPG key Fingerprint: 6341 AB27 53D7 8A78 A7C2  7BB1 24C6 A8A7 F4A8 0EB5
 * CentOS 7 Update Repo
 
+**CentOS 7 Extras Child Channel**
+
+* Channel Name: CentOS 7 Extras
+* Channel Label: centos-7-extras
+* Parent Channel: CentOS 7
+* Architecture: x86_64
+* Yum Repository Checksum Type: SHA256
+* Channel Summary: CentOS 7 Extras Channel
+* GPG key URL: http://mirror.centos.org/centos/7/os/x86_64/RPM-GPG-KEY-CentOS-7
+* GPG key ID: F4A80EB5
+* GPG key Fingerprint: 6341 AB27 53D7 8A78 A7C2  7BB1 24C6 A8A7 F4A8 0EB5
+* CentOS 7 Extras Repo
+
 **EPEL 7 Child Channel**
 
 * Channel Name: EPEL 7
@@ -979,6 +998,7 @@ Execute the following one at a time until they complete successfully. If the syn
 ```
 [root@myhost ~]# spacewalk-repo-sync --channel centos-7-base --type yum
 [root@myhost ~]# spacewalk-repo-sync --channel centos-7-updates --type yum
+[root@myhost ~]# spacewalk-repo-sync --channel centos-7-extras --type yum
 [root@myhost ~]# spacewalk-repo-sync --channel epel-7 --type yum
 [root@myhost ~]# spacewalk-repo-sync --channel spacewalk-rhel7-client --type yum
 ```
@@ -1241,6 +1261,7 @@ Results
 repo id                                  repo name                        status
 centos-7-base                            CentOS 7                          9,363
 centos-7-updates                         CentOS 7 Updates                    807
+centos-7-extras                          CentOS 7 Extras                       #
 epel-7                                   EPEL 7                           11,208
 spacewalk-rhel7-client                   Spacewalk RHEL 7 Client              25
 ```
@@ -1400,7 +1421,6 @@ Repeat the test we used for rhncfg but instead of using rhn_check, the scheduled
 
 ##Done!?
 
-1. An oversight on my part was not creating a CentOS 7 Extras repository. Advise creating the repository and child channel for it.
 1. Update client firewalls to permit icmp type 8 (ping) from Spacewalk server.
 
 ##References
