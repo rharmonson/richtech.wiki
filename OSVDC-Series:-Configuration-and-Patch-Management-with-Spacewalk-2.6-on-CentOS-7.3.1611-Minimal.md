@@ -1098,6 +1098,11 @@ total 24
 -rw-r--r--. 1 root root 1662 Jul 23  2016 RPM-GPG-KEY-EPEL-7
 -rw-r--r--  1 root root  881 Feb 11 06:55 RPM-GPG-KEY-spacewalk-2015
 -rw-r--r--. 1 root root 1715 Aug 30 05:50 RPM-GPG-ovirt-4.0
+```
+
+Import key
+
+```
 [root@myclient rpm-gpg]# rpm --import RPM-GPG-KEY-spacewalk-2015
 ```
 
