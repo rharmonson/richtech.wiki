@@ -1002,7 +1002,7 @@ Note there is no use of --type with "parent-channel." Also, use `--dry-run` to t
 
 ##Spacewalk Client
 
-The Spacewalk client is a CentOS 7 Minimal virtual machine using, generally, default settings. *Do not* `yum update` after the operating system installation for we will update using Spacewalk.
+The Spacewalk client is a CentOS 7 Minimal virtual machine using, generally, default settings. Execute `yum update` after the operating system installation. If you do not, you may run into challenges with rhnreg_ks and osad.
 
 ###Client Packages
 
@@ -1327,9 +1327,7 @@ Feb 12 22:57:50 myclient.mydomain.net systemd[1]: Unit osad.service entered fail
 Feb 12 22:57:50 myclient.mydomain.net systemd[1]: osad.service failed.
 ```
 
-First, try updating rhnlib by executing `yum update rhnlib` then start and check status of osad as shown above. If osad continues to fails, execute `yum -y update && reboot` then check osad status or, alternatively, use the Spacewalk server and `rhn_check` to trigger updates. The osad service should be running.
-
-*Clearly a dependency check is missing.*
+*Clearly a dependency check is missing.* You can try updating "rhnlib" but a yum update was to be completed before client configuration. Did you forget? If so `yum -y update && reboot`.
 
 The package rhnlib was installed earlier and it provides i18n. It is present and the presence of i18n in the package can be verified using `rpm -ql rhnlib | grep i18n`.
 
