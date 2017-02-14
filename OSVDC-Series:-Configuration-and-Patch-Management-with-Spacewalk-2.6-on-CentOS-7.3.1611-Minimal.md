@@ -1327,7 +1327,7 @@ Feb 12 22:57:50 myclient.mydomain.net systemd[1]: Unit osad.service entered fail
 Feb 12 22:57:50 myclient.mydomain.net systemd[1]: osad.service failed.
 ```
 
-*Clearly a dependency check is missing.* You can try updating "rhnlib" but a yum update was to be completed before client configuration. Did you forget? If so `yum -y update && reboot`.
+*Clearly a dependency check is missing.* You can try updating "rhnlib" or `yum -y update && reboot`.
 
 The package rhnlib was installed earlier and it provides i18n. It is present and the presence of i18n in the package can be verified using `rpm -ql rhnlib | grep i18n`.
 
