@@ -80,7 +80,7 @@ The PBIS package modifies a variety of files including file within /etc/pam.d an
 ***
 **Feedback**
 
-Github user *docsmooth* provided this very insightful and helpful feedback PBIS.
+Github user *docsmooth* on February 17, 2017, provided this very insightful and helpful feedback on PBIS and the topic above.
 
 >The following options are more "PBIS-like" methods of doing the same thing:
 >
