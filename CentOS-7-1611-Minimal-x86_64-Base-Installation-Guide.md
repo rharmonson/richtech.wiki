@@ -256,7 +256,7 @@ https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/De
 
 ###Disable IPv6
 
-Previously, I disabled IPv6 everywhere for my host builds. Unfortunately, developers for some ungodly reason are increasingly using the IPv6 loopback device `::1` versus the IPv4, loopback `127.0.0.1`. I agree, they should be repeated beaten with a Windows 10 laptop. To overcome this idiocy, disable IPv6 for each interface versus the enter host using sysctl.conf. I provide instructions in the section titled "Disable IPv6 Everywere" if you want to kill IPv6 for the entirety of the box.
+Previously, I disabled IPv6 everywhere for my host builds. Unfortunately, developers for some ungodly reason are increasingly using the IPv6 loopback device `::1` versus the IPv4 loopback `127.0.0.1`. I agree, they should be repeated beaten with a Windows 10 laptop. To overcome this idiocy, disable IPv6 for each interface versus the enter host using sysctl.conf. I provide instructions in the section titled "Disable IPv6 Everywhere" if you want to kill IPv6 for the entirety of the box.
 
 View IPv6 Settings using `sysctl -a`
 
@@ -310,7 +310,7 @@ Using `ip addr` review the results and note there is no IPv6 address associated 
 ```
 
 ***
-**Disable IPv6 Everywere**
+**Disable IPv6 Everywhere**
 
 To disable the use of IPv6 for everything on the Linux host, Enable "all" and "default" within sysctl.conf to ensure no interfaces uses IPv6.
 
@@ -362,7 +362,7 @@ rtt min/avg/max/mdev = 8.256/9.808/13.490/1.924 ms
 ```
 
 
-## iptables & firewalld
+##firewalld & iptables
 
 As with NetworkManager, I have found no compelling reason to use firewalld. It sits on top of iptables and adds unnecessary complexity.
 
@@ -442,7 +442,9 @@ If you receive error "Failed to execute operation: Access denied" when using sys
 
 ***
 
-Create file, `vi default.fw`
+##Firewall Policies
+
+Create file, `vi ipv4-default.fw`
 
 ```
 #!/bin/bash
@@ -476,7 +478,89 @@ systemctl restart iptables
 systemctl status iptables
 ```
 
-Set the file to executable using `chmod +x default.fw` then execute `./default.fw`. Review the change using `iptables -L -n -v`.
+Set the file to executable using `chmod +x ipv4-default.fw` then execute `./ipv4-default.fw`. Review the change using `iptables -L -nv`.
+
+Results
+
+```
+[root@localhost ~]# iptables -L -nv
+Chain INPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination 
+    1    52 ACCEPT     tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate NEW tcp dpt:22
+   62  6175 ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+    0     0 ACCEPT     all  --  lo     *       0.0.0.0/0            0.0.0.0/0   
+    0     0 ACCEPT     icmp --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 8
+    1   226 REJECT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            reject-with icmp-host-prohibited
+
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination 
+
+Chain OUTPUT (policy ACCEPT 46 packets, 7368 bytes)
+ pkts bytes target     prot opt in     out     source               destination 
+
+```
+
+If you did not disable IPv6 'everywhere,' its may be permitting all incoming connections.
+
+```
+[root@localhost ~]# ip6tables -L -nv
+Chain INPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination 
+
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination 
+
+Chain OUTPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination 
+
+```
+
+As with IPv4, create a file ipv6-default.fw, enter policies, set as executable, execute, and review changes.
+
+```
+[root@myhost~]# cat ipv6-default.fw
+#!/bin/bash
+
+#Flush current policies
+ip6tables -F
+
+# Set default chain policies
+ip6tables -P INPUT DROP
+ip6tables -P FORWARD DROP
+ip6tables -P OUTPUT DROP
+
+# Allow established sessions to receive traffic
+ip6tables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+# Accept on localhost
+ip6tables -A INPUT -i lo -j ACCEPT
+ip6tables -A OUTPUT -o lo -j ACCEPT
+
+# Save Changes
+service ip6tables save
+
+# Service
+systemctl restart ip6tables
+systemctl status ip6tables
+```
+
+Results
+
+```
+[root@myhost~]# ip6tables -L -nv
+Chain INPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination 
+    0     0 ACCEPT     all      *      *       ::/0                 ::/0                 ctstate RELATED,ESTABLISHED
+    0     0 ACCEPT     all      lo     *       ::/0                 ::/0        
+
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination 
+
+Chain OUTPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination 
+    0     0 ACCEPT     all      *      lo      ::/0                 ::/0        
+
+```
 
 ##Time zone
 
@@ -547,41 +631,62 @@ Set the current local time and date using `timedatectl 2016-04-02 17:48:12`. The
 Time synchronization can play a big role in kerberos authentication and other services. By default "chrony" is installed instead of the "ntpd." To update chrony time sources, `# vi /etc/chrony.conf` and update or add "server" values.
 
 ##EPEL (optional)
-EPEL repository is optional. The installation steps are as follows:
-* Install the repository's key, so the package can be verified and trusted.
-* Install the repository package for your distribution.
-* Configure, if desired, the repository configuration files found `/etc/yum.repos.d`.
+To install Extra Packages for Linux (EPEL), simply install the package from the CentOS base repository.
 
-For CentOS 7 64 bit
 ```
-[root@myhost ~]# rpm --import https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-7
-[root@myhost ~]# yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+[root@myhost~]# yum install epel-release
+```
+
+
+Results
+
+```
+================================================================================
+ Package                Arch             Version         Repository        Size
+================================================================================
+Installing:
+ epel-release           noarch           7-9             extras            14 k
+
+Transaction Summary
+================================================================================
+Install  1 Package
+
+Total download size: 14 k
+Installed size: 24 k
+Is this ok [y/d/N]:
+```
+
+##oVirt 4 Guest (optional)
+
+If using CentOS 7 Minimal as an oVirt Guest (virtual machine), install your version of the oVirt repository and guest agent.
+
+###oVirt Repository
+
+```
+[root@myhost ~]# yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release40.rpm
 ```
 
 Results
 
 ```
 ================================================================================
- Package          Arch       Version    Repository                         Size
+ Package              Arch        Version           Repository             Size
 ================================================================================
 Installing:
- epel-release     noarch     7-7        /epel-release-latest-7.noarch      24 k
+ ovirt-release40      noarch      4.0.6.1-1         /ovirt-release40      6.0 k
 
 Transaction Summary
 ================================================================================
 Install  1 Package
 
-Total size: 24 k
-Installed size: 24 k
-Is this ok [y/d/N]: y
+Total size: 6.0 k
+Installed size: 6.0 k
+Is this ok [y/d/N]:
 ```
 
-##oVirt Guest (optional)
-
-If using CentOS 7 Minimal as an oVirt Guest (virtual machine), install the oVirt repository and guest agent.
+###oVirt Guest
 
 ```
-[root@myhost ~]# yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm
 [root@myhost ~]# yum install ovirt-guest-agent-common
 ```
 
@@ -593,18 +698,18 @@ Results
                                                                            Size
 ================================================================================
 Installing:
- ovirt-guest-agent-common      noarch      1.0.12-3.el7         epel       69 k
+ ovirt-guest-agent-common      noarch      1.0.12-4.el7         epel       69 k
 Installing for dependencies:
  libnl                         x86_64      1.1.4-3.el7          base      128 k
  python-ethtool                x86_64      0.8-5.el7            base       33 k
- qemu-guest-agent              x86_64      10:2.3.0-4.el7       base      121 k
+ qemu-guest-agent              x86_64      10:2.5.0-3.el7       base      133 k
  usermode                      x86_64      1.111-5.el7          base      193 k
 
 Transaction Summary
 ================================================================================
 Install  1 Package (+4 Dependent packages)
 
-Total download size: 544 k
+Total download size: 556 k
 Installed size: 1.8 M
 Is this ok [y/d/N]:
 ```
@@ -613,32 +718,34 @@ Enable and start the agent.
 
 ```
 [root@myhost ~]# systemctl enable ovirt-guest-agent
+[root@myhost ~]# systemctl status ovirt-guest-agent
+● ovirt-guest-agent.service - oVirt Guest Agent
+   Loaded: loaded (/usr/lib/systemd/system/ovirt-guest-agent.service; enabled; vendor preset: disabled)
+   Active: inactive (dead)
 [root@myhost ~]# systemctl start ovirt-guest-agent
 [root@myhost ~]# systemctl status ovirt-guest-agent
 ● ovirt-guest-agent.service - oVirt Guest Agent
    Loaded: loaded (/usr/lib/systemd/system/ovirt-guest-agent.service; enabled; vendor preset: disabled)
-   Active: active (running) since Sun 2016-08-07 15:54:42 PDT; 8s ago
-  Process: 19530 ExecStartPre=/bin/chown ovirtagent:ovirtagent /run/ovirt-guest-agent.pid (code=exited, status=0/SUCCESS)
-  Process: 19526 ExecStartPre=/bin/touch /run/ovirt-guest-agent.pid (code=exited, status=0/SUCCESS)
-  Process: 19524 ExecStartPre=/sbin/modprobe virtio_console (code=exited, status=0/SUCCESS)
- Main PID: 19532 (python)
+   Active: active (running) since Sat 2017-02-18 15:47:56 PST; 4s ago
+  Process: 1388 ExecStartPre=/bin/chown ovirtagent:ovirtagent /run/ovirt-guest-agent.pid (code=exited, status=0/SUCCESS)
+  Process: 1385 ExecStartPre=/bin/touch /run/ovirt-guest-agent.pid (code=exited, status=0/SUCCESS)
+  Process: 1383 ExecStartPre=/sbin/modprobe virtio_console (code=exited, status=0/SUCCESS)
+ Main PID: 1391 (python)
    CGroup: /system.slice/ovirt-guest-agent.service
-           └─19532 /usr/bin/python /usr/share/ovirt-guest-agent/ovirt-guest-a...
+           └─1391 /usr/bin/python /usr/share/ovirt-guest-agent/ovirt-guest-ag...
 
-Aug 07 15:54:42 myhost.mydomain.net systemd[1]: Starting oVirt Guest Ag...
-Aug 07 15:54:42 myhost.mydomain.net systemd[1]: Started oVirt Guest Agent.
-Aug 07 15:54:42 myhost.mydomain.net userhelper[19540]: pam_succeed_if(o...
-Aug 07 15:54:42 myhost.mydomain.net userhelper[19540]: running '/usr/sh...
-Aug 07 15:54:43 myhost.mydomain.net userhelper[19542]: pam_succeed_if(o...
-Aug 07 15:54:43 myhost.mydomain.net userhelper[19543]: pam_succeed_if(d...
-Aug 07 15:54:43 myhost.mydomain.net userhelper[19543]: running '/usr/sh...
-Aug 07 15:54:43 myhost.mydomain.net userhelper[19542]: running '/usr/sh...
+Feb 18 15:47:56 myhost.mydomain.net systemd[1]: Starting oVirt Guest Agent...
+Feb 18 15:47:56 myhost.mydomain.net systemd[1]: Started oVirt Guest Agent.
+Feb 18 15:47:56 myhost.mydomain.net userhelper[1401]: pam_succeed_if(ovirt-...
+Feb 18 15:47:56 myhost.mydomain.net userhelper[1400]: pam_succeed_if(ovirt-...
+Feb 18 15:47:56 myhost.mydomain.net userhelper[1401]: running '/usr/share/o...
+Feb 18 15:47:56 myhost.mydomain.net userhelper[1400]: running '/usr/share/o...
+Feb 18 15:47:56 myhost.mydomain.net userhelper[1403]: pam_succeed_if(diskma...
+Feb 18 15:47:56 myhost.mydomain.net userhelper[1403]: running '/usr/share/o...
+Feb 18 15:47:56 myhost.mydomain.net userhelper[1411]: pam_succeed_if(ovirt-...
+Feb 18 15:47:56 myhost.mydomain.net userhelper[1411]: running '/usr/share/o...
 Hint: Some lines were ellipsized, use -l to show in full.
-
 ```
-
-
-
 
 ##Update
 
