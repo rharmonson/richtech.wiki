@@ -152,47 +152,41 @@ By default, the CentOS installation will have created ifcfg for detected interfa
 
 **View Interfaces**
 
-Connect the interface to be configured and use `ip addr` identify the 'up' interface.
+Connect the interface to be configured and use `ip addr` identify the 'up' interface if using more than one interface.
 
-For example
+For example with DHCP
 
 ```
 [root@myhost ~]# ip addr
-1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
        valid_lft forever preferred_lft forever
     inet6 ::1/128 scope host
        valid_lft forever preferred_lft forever
-2: eno1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state DOWN qlen 1000
-    link/ether 0c:c4:7a:43:13:ee brd ff:ff:ff:ff:ff:ff
-3: eno2: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN qlen 1000
-    link/ether 0c:c4:7a:43:13:ef brd ff:ff:ff:ff:ff:ff
-4: enp6s0f0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
-    link/ether 00:15:17:19:3d:6e brd ff:ff:ff:ff:ff:ff
-5: enp6s0f1: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc pfifo_fast state DOWN qlen 1000
-    link/ether 00:15:17:19:3d:6f brd ff:ff:ff:ff:ff:ff
-6: enp1s0f4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state DOWN qlen 1000
-    link/ether 00:07:43:33:87:10 brd ff:ff:ff:ff:ff:ff
-7: enp1s0f4d1: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN qlen 1000
-    link/ether 00:07:43:33:87:18 brd ff:ff:ff:ff:ff:ff
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
+    link/ether 00:1a:4a:16:01:66 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.1.109/24 brd 192.168.1.255 scope global dynamic eth0
+       valid_lft 3431sec preferred_lft 3431sec
+    inet6 fe80::21a:4aff:fe16:166/64 scope link
+       valid_lft forever preferred_lft forever
 ```
 
-Note interface enp6s0f0 is in an `UP` state. This is the interface to be configured.
+Note interface eth0 is in an `UP` state. This is the interface to be configured.
 
 **Configure Interface**
 
-Create and/or edit a configuration file using `vi /etc/sysconfig/network-scripts/ifcfg-enp6s0f0` and replace the values given in the example below with yours; IPADDR, PREFIX, and GATEWAY. The entry "DEFROUTE=yes" assumes the interface is to be the default route for unknown routes. All other interfaces should have "DEFROUTE=no."
+Create and/or edit a configuration file using `vi /etc/sysconfig/network-scripts/ifcfg-eth0` and replace the values given in the example below with yours; IPADDR, PREFIX, and GATEWAY. The entry "DEFROUTE=yes" assumes the interface is to be the default route for unknown routes. All other interfaces should have "DEFROUTE=no."
 
 ```
-DEVICE=enp6s0f0
 TYPE=Ethernet
 BOOTPROTO=none
+DEFROUTE=yes
+DEVICE=eth0
 ONBOOT=yes
-IPADDR=192.168.1.1
+IPADDR=192.168.1.2
 PREFIX=24
 GATEWAY=192.168.1.254
-DEFROUTE=yes
 ```
 
 After saving the ifcfg file, restart network services.
@@ -204,29 +198,19 @@ After saving the ifcfg file, restart network services.
 Results
 
 ```
-[root@myhost ~]# ip addr
-1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN
+[root@myhost~]# ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
        valid_lft forever preferred_lft forever
     inet6 ::1/128 scope host
        valid_lft forever preferred_lft forever
-2: eno1: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN qlen 1000
-    link/ether 0c:c4:7a:43:13:ee brd ff:ff:ff:ff:ff:ff
-3: eno2: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN qlen 1000
-    link/ether 0c:c4:7a:43:13:ef brd ff:ff:ff:ff:ff:ff
-4: enp6s0f0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
-    link/ether 00:15:17:19:3d:6e brd ff:ff:ff:ff:ff:ff
-    inet 192.168.1.1/24 brd 192.168.1.255 scope global enp6s0f0
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
+    link/ether 00:1a:4a:16:01:66 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.1.2/24 brd 192.168.1.255 scope global dynamic eth0
+       valid_lft 3431sec preferred_lft 3431sec
+    inet6 fe80::21a:4aff:fe16:166/64 scope link
        valid_lft forever preferred_lft forever
-    inet6 fe80::215:17ff:fe19:3d6e/64 scope link
-       valid_lft forever preferred_lft forever
-5: enp6s0f1: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN qlen 1000
-    link/ether 00:15:17:19:3d:6f brd ff:ff:ff:ff:ff:ff
-6: enp1s0f4: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN qlen 1000
-    link/ether 00:07:43:33:87:10 brd ff:ff:ff:ff:ff:ff
-7: enp1s0f4d1: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN qlen 1000
-    link/ether 00:07:43:33:87:18 brd ff:ff:ff:ff:ff:ff
 ```
 
 ***
@@ -244,15 +228,16 @@ Results
 Additional interfaces if needed have a much simpler configuration.
 
 ```
-[root@myhost ~]# vi /etc/sysconfig/network-scripts/ifcfg-enp1s0f4
-DEVICE=enp1s0f4
+[root@myhost ~]# vi /etc/sysconfig/network-scripts/ifcfg-eth1
+
 TYPE=Ethernet
 BOOTPROTO=none
+DEFROUTE=yes
+DEVICE=eth1
 ONBOOT=yes
 IPADDR=192.168.2.1
 PREFIX=24
 GATEWAY=192.168.2.254
-DEFROUTE=no
 ```
 
 If using bonds, bridges, or teams, details can be found here:
@@ -266,6 +251,78 @@ Reference
 ```
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/ch-Network_Interfaces.html#s1-networkscripts-files
 ```
+
+###Disable IPv6
+
+Previously, I disabled IPv6 everywhere for my host builds. Unfortunately, developers for some ungodly reason are increasingly using the IPv6 loopback device `::1` versus the IPv4, loopback `127.0.0.1`. I agree, they should be repeated beaten with a Windows 10 laptop. To overcome this idiocy, disable IPv6 for each interface versus the enter host using sysctl.conf. I provide instructions in the section titled "Disable IPv6 Everywere" if you want to kill IPv6 for the entirety of the box.
+
+View IPv6 Settings using `sysctl -a`
+
+```
+[root@myhost ~]# sysctl -a | grep -i ipv6.conf.*.disable_ipv6
+[root@localhost ~]# sysctl -a | grep -i ipv6.conf.*.disable_ipv6
+net.ipv6.conf.all.disable_ipv6 = 0
+net.ipv6.conf.default.disable_ipv6 = 0
+net.ipv6.conf.eth0.disable_ipv6 = 0
+net.ipv6.conf.lo.disable_ipv6 = 0
+
+```
+
+Note the value of "0" means the feature is not enabled. Enable the "eth0" disable policy to stop the eth0 interface from using IPv6.
+
+Edit `vi /etc/sysctl.conf` which will have no entries. We will add and enable eth0.disable for IPv6.
+
+Results
+
+```
+[root@myhost ~]# vi /etc/sysctl.conf
+# System default settings live in /usr/lib/sysctl.d/00-system.conf.
+# To override those settings, enter new settings here, or in an /etc/sysctl.d/<name>.conf file
+#
+# For more information, see sysctl.conf(5) and sysctl.d(5).
+net.ipv6.conf.eth0.disable_ipv6=1
+```
+
+At this point, you can reboot or use `sysctl` to load the updated /etc/sysctl.conf.
+
+```
+[root@myhost~]# sysctl --load=/etc/sysctl.conf
+net.ipv6.conf.eth0.disable_ipv6 = 1
+```
+
+Using `ip addr` review the results and note there is no IPv6 address associated with eth0.
+
+```
+[root@localhost ~]# ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
+    link/ether 00:1a:4a:16:01:66 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.101.249/24 brd 192.168.101.255 scope global dynamic eth0
+       valid_lft 2510sec preferred_lft 2510sec
+
+```
+
+***
+**Disable IPv6 Everywere**
+
+To disable the use of IPv6 for everything on the Linux host, Enable "all" and "default" within sysctl.conf to ensure no interfaces uses IPv6.
+
+```
+[root@myhost ~]# vi /etc/sysctl.conf
+# System default settings live in /usr/lib/sysctl.d/00-system.conf.
+# To override those settings, enter new settings here, or in an /etc/sysctl.d/<name>.conf file
+#
+# For more information, see sysctl.conf(5) and sysctl.d(5).
+net.ipv6.conf.all.disable_ipv6=1
+net.ipv6.conf.default.disable_ipv6=1
+```
+
+***
 
 ###NOZEROCONF
 
@@ -303,59 +360,6 @@ PING www.google.com (74.125.239.48) 56(84) bytes of data.
 rtt min/avg/max/mdev = 8.256/9.808/13.490/1.924 ms
 ```
 
-###Disable IPv6
-
-I don't use IPv6, so until such time as I need it, I disable it. Besides, it is just as easy to re-enable as it is to disable.
-
-View IPv6 Settings using `sysctl -a`
-
-```
-[root@myhost ~]# sysctl -a | grep -i ipv6.conf.*.disable_ipv6
-net.ipv6.conf.all.disable_ipv6 = 0
-net.ipv6.conf.default.disable_ipv6 = 0
-net.ipv6.conf.eno1.disable_ipv6 = 0
-net.ipv6.conf.eno2.disable_ipv6 = 0
-net.ipv6.conf.enp1s0f4.disable_ipv6 = 0
-net.ipv6.conf.enp1s0f4d1.disable_ipv6 = 0
-net.ipv6.conf.enp6s0f0.disable_ipv6 = 0
-net.ipv6.conf.enp6s0f1.disable_ipv6 = 0
-net.ipv6.conf.lo.disable_ipv6 = 0
-```
-
-Note the value of "0" means the feature is not enabled. Enable "all" and "default" to ensure no interfaces uses IPv6.
-
-Edit `vi /etc/sysctl.conf` which will have no entries. We will add and enable all.disable and default.disable for IPv6.
-
-Results
-
-```
-[root@myhost ~]# vi /etc/sysctl.conf
-[root@myhost ~]# cat /etc/sysctl.conf
-# System default settings live in /usr/lib/sysctl.d/00-system.conf.
-# To override those settings, enter new settings here, or in an /etc/sysctl.d/<name>.conf file
-#
-# For more information, see sysctl.conf(5) and sysctl.d(5).
-net.ipv6.conf.all.disable_ipv6=1
-net.ipv6.conf.default.disable_ipv6=1
-```
-
-At this point, you can reboot or use `sysctl` to load the updated /etc/sysctl.conf.
-
-```
-[root@myhost ~]# sysctl --load=/etc/sysctl.conf
-net.ipv6.conf.all.disable_ipv6 = 1
-net.ipv6.conf.default.disable_ipv6 = 1
-[root@myhost ~]# sysctl -a | grep -i ipv6.conf.*.disable_ipv6
-net.ipv6.conf.all.disable_ipv6 = 1
-net.ipv6.conf.default.disable_ipv6 = 1
-net.ipv6.conf.eno1.disable_ipv6 = 1
-net.ipv6.conf.eno2.disable_ipv6 = 1
-net.ipv6.conf.enp1s0f4.disable_ipv6 = 1
-net.ipv6.conf.enp1s0f4d1.disable_ipv6 = 1
-net.ipv6.conf.enp6s0f0.disable_ipv6 = 1
-net.ipv6.conf.enp6s0f1.disable_ipv6 = 1
-net.ipv6.conf.lo.disable_ipv6 = 1
-```
 
 ## iptables & firewalld
 
