@@ -49,7 +49,7 @@ For example:
 
 During the install, you will need to provide a repository URL such as:
 
-`http://mirror.centos.org/centos/7/os/x86_64/`
+`http://mirrors.ocf.berkeley.edu/centos/7/os/x86_64/`
 
 For the Minimal installation media, click the Minimal link.
 
@@ -64,13 +64,14 @@ View current host name
 ```
 [root@localhost ~]# hostnamectl
    Static hostname: localhost.localdomain
-         Icon name: computer-desktop
-           Chassis: desktop
-        Machine ID: b2dc04fb1430417cad1042a40ac5189f
-           Boot ID: daaed889abfa4b45ad4120d25ff493d8
+         Icon name: computer-vm
+           Chassis: vm
+        Machine ID: 35313d6a330746b787785c2db7e97ce1
+           Boot ID: 4cd94f85c3ca4de6bcb4cf87c7f551f9
+    Virtualization: kvm
   Operating System: CentOS Linux 7 (Core)
        CPE OS Name: cpe:/o:centos:centos:7
-            Kernel: Linux 3.10.0-327.el7.x86_64
+            Kernel: Linux 3.10.0-514.6.1.el7.x86_64
       Architecture: x86-64
 ```
 
@@ -86,13 +87,14 @@ Results
 ```
 [root@localhost ~]# hostnamectl
    Static hostname: myhost.mydomain.net
-         Icon name: computer-desktop
-           Chassis: desktop
-        Machine ID: b2dc04fb1430417cad1042a40ac5189f
-           Boot ID: daaed889abfa4b45ad4120d25ff493d8
+         Icon name: computer-vm
+           Chassis: vm
+        Machine ID: 35313d6a330746b787785c2db7e97ce1
+           Boot ID: 4cd94f85c3ca4de6bcb4cf87c7f551f9
+    Virtualization: kvm
   Operating System: CentOS Linux 7 (Core)
        CPE OS Name: cpe:/o:centos:centos:7
-            Kernel: Linux 3.10.0-327.el7.x86_64
+            Kernel: Linux 3.10.0-514.6.1.el7.x86_64
       Architecture: x86-64
 ```
 
@@ -127,32 +129,20 @@ Results
 
 ```
 ================================================================================
- Package                 Arch        Version                Repository     Size
+ Package                  Arch        Version               Repository     Size
 ================================================================================
 Removing:
- NetworkManager          x86_64      1:1.0.6-29.el7_2       @updates      9.1 M
+ NetworkManager           x86_64      1:1.4.0-14.el7_3      @updates       10 M
 Removing for dependencies:
- NetworkManager-tui      x86_64      1:1.0.6-29.el7_2       @updates      254 k
+ NetworkManager-team      x86_64      1:1.4.0-14.el7_3      @updates       53 k
+ NetworkManager-tui       x86_64      1:1.4.0-14.el7_3      @updates      266 k
+ NetworkManager-wifi      x86_64      1:1.4.0-14.el7_3      @updates      144 k
 
 Transaction Summary
 ================================================================================
-Remove  1 Package (+1 Dependent package)
+Remove  1 Package (+3 Dependent packages)
 
-Installed size: 9.4 M
-================================================================================
- Package                  Arch        Version              Repository      Size
-================================================================================
-Removing:
- NetworkManager           x86_64      1:1.0.6-27.el7       @anaconda      9.1 M
-Removing for dependencies:
- NetworkManager-tui       x86_64      1:1.0.6-27.el7       @anaconda      254 k
- NetworkManager-wifi      x86_64      1:1.0.6-27.el7       @anaconda      115 k
-
-Transaction Summary
-================================================================================
-Remove  1 Package (+2 Dependent packages)
-
-Installed size: 9.5 M
+Installed size: 11 M
 Is this ok [y/N]:
 ```
 
