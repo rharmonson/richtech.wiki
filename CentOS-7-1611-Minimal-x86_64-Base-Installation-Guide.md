@@ -133,6 +133,8 @@ Results
 ================================================================================
 Removing:
  NetworkManager           x86_64      1:1.4.0-14.el7_3      @updates       10 M
+ NetworkManager-libnm     x86_64     1:1.4.0-14.el7_3        @updates     1.1 M
+
 Removing for dependencies:
  NetworkManager-team      x86_64      1:1.4.0-14.el7_3      @updates       53 k
  NetworkManager-tui       x86_64      1:1.4.0-14.el7_3      @updates      266 k
@@ -140,9 +142,9 @@ Removing for dependencies:
 
 Transaction Summary
 ================================================================================
-Remove  1 Package (+3 Dependent packages)
+Remove  2 Package (+3 Dependent packages)
 
-Installed size: 11 M
+Installed size: 12 M
 Is this ok [y/N]:
 ```
 
@@ -321,7 +323,6 @@ To disable the use of IPv6 for everything on the Linux host, Enable "all" and "d
 net.ipv6.conf.all.disable_ipv6=1
 net.ipv6.conf.default.disable_ipv6=1
 ```
-
 ***
 
 ###NOZEROCONF
@@ -370,21 +371,41 @@ My preference is to remove firewalld and use iptables directly.
 ###Remove firewalld
 
 ```
-[root@myhost ~]# systemctl disable firewalld
-[root@myhost ~]# systemctl stop firewalld
-[root@myhost ~]# yum remove firewalld
+[root@myhost~]# systemctl stop firewalld
+[root@myhost~]# systemctl disable firewalld
+Removed symlink /etc/systemd/system/basic.target.wants/firewalld.service.
+Removed symlink /etc/systemd/system/dbus-org.fedoraproject.FirewallD1.service.
+[root@myhost~]# yum remove firewalld
+Loaded plugins: fastestmirror
+Resolving Dependencies
+--> Running transaction check
+---> Package firewalld.noarch 0:0.4.3.2-8.1.el7_3 will be erased
+--> Finished Dependency Resolution
+
+Dependencies Resolved
+
+================================================================================
+ Package          Arch          Version                   Repository       Size
+================================================================================
+Removing:
+ firewalld        noarch        0.4.3.2-8.1.el7_3         @updates        1.7 M
+
+Transaction Summary
+================================================================================
+Remove  1 Package
+
+Installed size: 1.7 M
+Is this ok [y/N]:
 ```
 
 ###Install iptables-services
 
 ```
-# yum install iptables-services
-
 ================================================================================
  Package                  Arch          Version               Repository   Size
 ================================================================================
 Installing:
- iptables-services        x86_64        1.4.21-16.el7         base         50 k
+ iptables-services        x86_64        1.4.21-17.el7         base         50 k
 
 Transaction Summary
 ================================================================================
@@ -392,21 +413,24 @@ Install  1 Package
 
 Total download size: 50 k
 Installed size: 24 k
-Is this ok [y/d/N]: y
+Is this ok [y/d/N]:
+```
 
-[root@myhost ~]# systemctl enable iptables
+Enable and start iptables-services.
+
+```[root@myhost~]# systemctl enable iptables
 Created symlink from /etc/systemd/system/basic.target.wants/iptables.service to /usr/lib/systemd/system/iptables.service.
-[root@myhost ~]# systemctl start  iptables
-[root@myhost ~]# systemctl status iptables
+[root@myhost~]# systemctl start iptables
+[root@myhost~]# systemctl status iptables
 ● iptables.service - IPv4 firewall with iptables
    Loaded: loaded (/usr/lib/systemd/system/iptables.service; enabled; vendor preset: disabled)
-   Active: active (exited) since Sun 2016-08-07 15:02:42 PDT; 8s ago
-  Process: 1524 ExecStart=/usr/libexec/iptables/iptables.init start (code=exited, status=0/SUCCESS)
- Main PID: 1524 (code=exited, status=0/SUCCESS)
+   Active: active (exited) since Sat 2017-02-18 15:12:52 PST; 5s ago
+  Process: 1405 ExecStart=/usr/libexec/iptables/iptables.init start (code=exited, status=0/SUCCESS)
+ Main PID: 1405 (code=exited, status=0/SUCCESS)
 
-Aug 07 15:02:42 myhost.mydomain.net systemd[1]: Starting IPv4 firewall ...
-Aug 07 15:02:42 myhost.mydomain.net iptables.init[1524]: iptables: Appl...
-Aug 07 15:02:42 myhost.mydomain.net systemd[1]: Started IPv4 firewall w...
+Feb 18 15:12:52 localhost.localdomain systemd[1]: Starting IPv4 firewall with...
+Feb 18 15:12:52 localhost.localdomain iptables.init[1405]: iptables: Applying...
+Feb 18 15:12:52 localhost.localdomain systemd[1]: Started IPv4 firewall with ...
 Hint: Some lines were ellipsized, use -l to show in full.
 ```
 
