@@ -418,7 +418,8 @@ Is this ok [y/d/N]:
 
 Enable and start iptables-services.
 
-```[root@myhost~]# systemctl enable iptables
+```
+[root@myhost~]# systemctl enable iptables
 Created symlink from /etc/systemd/system/basic.target.wants/iptables.service to /usr/lib/systemd/system/iptables.service.
 [root@myhost~]# systemctl start iptables
 [root@myhost~]# systemctl status iptables
@@ -436,7 +437,7 @@ Hint: Some lines were ellipsized, use -l to show in full.
 
 ***
 
-*Note*
+**Note**
 
 If you receive error "Failed to execute operation: Access denied" when using systemctl to disable firewalld, you disabled "Security Policy" during the graphical install. Install iptables-services
 
