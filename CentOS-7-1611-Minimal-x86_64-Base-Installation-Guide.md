@@ -1,8 +1,8 @@
-#[DRAFT]CentOS 7.3.1611 Minimal x86_64 Base Installation Guide
+#CentOS 7.3.1611 Minimal x86_64 Base Installation Guide
 
 ***
 
-Published February ??, 2017
+Published February 19, 2017
 
 ***
 
