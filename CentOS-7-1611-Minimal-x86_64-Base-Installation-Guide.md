@@ -15,17 +15,23 @@ CentOS FAQ can be found at `http://wiki.centos.org/FAQ/CentOS7`.
 **Base CentOS Installation Task Overview**
 
 * Obtain media
-* Installation
+* Install
 * Host Name
 * Network
+* Disable IPv6
+* NOZEROCONF
 * Name Resolution
-* iptables & firewalld
+* firewalld & iptables
+* Firewall Policies
 * Time zone
 * Time & Date
 * Network Time
 * EPEL
-* oVirt Guest
+* oVirt 4 Guest
+* CloudInit
+* Spacewalk Client
 * Update
+* Done
 
 ***
 **NOTE**
@@ -262,7 +268,7 @@ View IPv6 Settings using `sysctl -a`
 
 ```
 [root@myhost ~]# sysctl -a | grep -i ipv6.conf.*.disable_ipv6
-[root@localhost ~]# sysctl -a | grep -i ipv6.conf.*.disable_ipv6
+[root@myhost ~]# sysctl -a | grep -i ipv6.conf.*.disable_ipv6
 net.ipv6.conf.all.disable_ipv6 = 0
 net.ipv6.conf.default.disable_ipv6 = 0
 net.ipv6.conf.eth0.disable_ipv6 = 0
@@ -295,7 +301,7 @@ net.ipv6.conf.eth0.disable_ipv6 = 1
 Using `ip addr` review the results and note there is no IPv6 address associated with eth0.
 
 ```
-[root@localhost ~]# ip addr
+[root@myhost ~]# ip addr
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -429,9 +435,9 @@ Created symlink from /etc/systemd/system/basic.target.wants/iptables.service to 
   Process: 1405 ExecStart=/usr/libexec/iptables/iptables.init start (code=exited, status=0/SUCCESS)
  Main PID: 1405 (code=exited, status=0/SUCCESS)
 
-Feb 18 15:12:52 localhost.localdomain systemd[1]: Starting IPv4 firewall with...
-Feb 18 15:12:52 localhost.localdomain iptables.init[1405]: iptables: Applying...
-Feb 18 15:12:52 localhost.localdomain systemd[1]: Started IPv4 firewall with ...
+Feb 18 15:12:52 myhost.mydomain.net systemd[1]: Starting IPv4 firewall with...
+Feb 18 15:12:52 myhost.mydomain.net iptables.init[1405]: iptables: Applying...
+Feb 18 15:12:52 myhost.mydomain.net systemd[1]: Started IPv4 firewall with ...
 Hint: Some lines were ellipsized, use -l to show in full.
 ```
 
@@ -484,7 +490,7 @@ Set the file to executable using `chmod +x ipv4-default.fw` then execute `./ipv4
 Results
 
 ```
-[root@localhost ~]# iptables -L -nv
+[root@myhost ~]# iptables -L -nv
 Chain INPUT (policy DROP 0 packets, 0 bytes)
  pkts bytes target     prot opt in     out     source               destination 
     1    52 ACCEPT     tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate NEW tcp dpt:22
@@ -504,7 +510,7 @@ Chain OUTPUT (policy ACCEPT 46 packets, 7368 bytes)
 If you did not disable IPv6 'everywhere,' its may be permitting all incoming connections.
 
 ```
-[root@localhost ~]# ip6tables -L -nv
+[root@myhost ~]# ip6tables -L -nv
 Chain INPUT (policy ACCEPT 0 packets, 0 bytes)
  pkts bytes target     prot opt in     out     source               destination 
 
@@ -1029,7 +1035,7 @@ Is this ok [y/N]:
 I install a number of optional packages for my builds including:
 
 ```
-[root@localhost ~]# yum install deltarpm yum-utils tmux
+[root@myhost ~]# yum install deltarpm yum-utils tmux
 ```
 
 Results
