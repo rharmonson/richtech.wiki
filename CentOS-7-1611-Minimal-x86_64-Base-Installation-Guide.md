@@ -29,7 +29,7 @@ CentOS FAQ can be found at http://wiki.centos.org/FAQ/CentOS7.
 * [Network Time](#network-time)
 * [EPEL (optional)](#epel-optional)
 * [oVirt 4 Guest (optional)](#ovirt-4-guest-optional)
-* [CloudInit](#cloudinit)
+* [CloudInit (optional)](#cloudinit-optional)
 * [Spacewalk Client (optional)](#spacewalk-client-optional)
 * [Update](#update)
 * [VM Template](#vm-template)
