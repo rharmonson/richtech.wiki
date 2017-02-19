@@ -2,6 +2,8 @@
 
 ***
 
+Revision: February 19, 2017; Updated CentOS 7.3.1611 build guide
+
 Published: February 14, 2017
 
 Initial draft: February 4, 2017
@@ -24,11 +26,9 @@ For a small business, use a minimum of 2 CPU cores, 2 GB RAM, and 6 GB per chann
 
 Complete a 7 Minimal installation using, generally, the defaults and update before proceeding.
 
-My CentOS 7 1611 Minimal build follows the installation guide found at the URL below, however, I do depart from a default installation by ripping out NetworkManager and firewalld.
+My CentOS 7 1611 Minimal build follows the installation guide found at the URL below, however, I do depart from a default installation by ripping out NetworkManager and firewalld. If using either of the two, adjust the instructions as necessary.
 
-**NEED TO REVISE BUILD 1511 to 1611. COMING SOON**
-
-https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide
+https://github.com/rharmonson/richtech/wiki/CentOS-7-1611-Minimal-x86_64-Base-Installation-Guide
 
 ###Virtual Disk
 
