@@ -993,10 +993,61 @@ Is this ok [y/d/N]:
 
 The basic build is complete. However, you may want to consider the following:
 
+##Disable Postfix
+
+Depending on the purpose of the system, postfix may not be needed.
+
+```
+[root@myhost ~]# systemctl stop postfix
+[root@myhost ~]# systemctl disable postfix
+Removed symlink /etc/systemd/system/multi-user.target.wants/postfix.service.
+[root@myhost ~]# yum remove postfix
+Loaded plugins: fastestmirror
+Resolving Dependencies
+--> Running transaction check
+---> Package postfix.x86_64 2:2.10.1-6.el7 will be erased
+--> Finished Dependency Resolution
+
+Dependencies Resolved
+
+================================================================================
+ Package         Arch           Version                 Repository         Size
+================================================================================
+Removing:
+ postfix         x86_64         2:2.10.1-6.el7          @anaconda          12 M
+
+Transaction Summary
+================================================================================
+Remove  1 Package
+
+Installed size: 12 M
+Is this ok [y/N]:
+```
+
 ##Additional Packages
 
 I install a number of optional packages for my builds including:
 
-1. deltarpm
-1. yum-utils
-1. tmux
+```
+[root@localhost ~]# yum install deltarpm yum-utils tmux
+```
+
+Results
+
+```
+================================================================================
+ Package            Arch            Version                 Repository     Size
+================================================================================
+Installing:
+ deltarpm           x86_64          3.6-3.el7               base           82 k
+ tmux               x86_64          1.8-4.el7               base          243 k
+ yum-utils          noarch          1.1.31-40.el7           base          116 k
+
+Transaction Summary
+================================================================================
+Install  3 Packages
+
+Total download size: 441 k
+Installed size: 1.1 M
+Is this ok [y/d/N]:
+```
