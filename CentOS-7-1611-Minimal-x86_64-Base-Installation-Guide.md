@@ -267,12 +267,11 @@ https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/De
 
 ###Disable IPv6
 
-Previously, I disabled IPv6 everywhere for my host builds. Unfortunately, developers for some ungodly reason are increasingly using the IPv6 loopback device `::1` versus the IPv4 loopback `127.0.0.1`. *I agree, they should be repeated beaten with a Windows 10 laptop.* To overcome this idiocy, disable IPv6 for each interface versus the enter host using sysctl.conf. I provide instructions in the section titled "Disable IPv6 Everywhere" if you want to kill IPv6 for the entirety of the box.
+Previously, I disabled IPv6 everywhere for my host builds. Unfortunately, developers for some ungodly reason are increasingly using the IPv6 loopback device `::1` versus the IPv4 loopback `127.0.0.1`. As a consequence, some services will break without `::1`. *I agree, they should be repeated beaten with a Windows 10 laptop.* To overcome this idiocy, disable IPv6 for each interface versus the entire host using sysctl.conf. I provide instructions in the section titled "Disable IPv6 Everywhere" if you want to kill IPv6 for the entirety of the box.
 
 View IPv6 Settings using `sysctl -a`
 
 ```
-[root@myhost ~]# sysctl -a | grep -i ipv6.conf.*.disable_ipv6
 [root@myhost ~]# sysctl -a | grep -i ipv6.conf.*.disable_ipv6
 net.ipv6.conf.all.disable_ipv6 = 0
 net.ipv6.conf.default.disable_ipv6 = 0
@@ -296,14 +295,14 @@ Results
 net.ipv6.conf.eth0.disable_ipv6=1
 ```
 
-At this point, you can reboot or use `sysctl` to load the updated /etc/sysctl.conf.
+At this point, you can reboot or use `sysctl` to load /etc/sysctl.conf.
 
 ```
 [root@myhost~]# sysctl --load=/etc/sysctl.conf
 net.ipv6.conf.eth0.disable_ipv6 = 1
 ```
 
-Using `ip addr` review the results and note there is no IPv6 address associated with eth0.
+Using `ip addr` note there is no IPv6 address associated with eth0.
 
 ```
 [root@myhost ~]# ip addr
@@ -321,9 +320,10 @@ Using `ip addr` review the results and note there is no IPv6 address associated 
 ```
 
 ***
+
 **Disable IPv6 Everywhere**
 
-To disable the use of IPv6 for everything on the Linux host, Enable "all" and "default" within sysctl.conf to ensure no interfaces uses IPv6.
+To disable the use of IPv6 for everything on the Linux host, enable "all" and "default" within sysctl.conf to ensure no interfaces uses IPv6.
 
 ```
 [root@myhost ~]# vi /etc/sysctl.conf
@@ -338,14 +338,14 @@ net.ipv6.conf.default.disable_ipv6=1
 
 ###NOZEROCONF
 
-Add the following line to /etc/sysconfig/network to prevent zero configuration networking, i.e. 169.254.0.0/16. Ick!
+Add the following line to /etc/sysconfig/network to prevent zero configuration networking, i.e. 169.254.0.0/16 in the absence of static or DHCP IP address assignment. Ick!
 ```
 NOZEROCONF=yes
 ```
 
 ###Name Resolution
 
-Network Manager may have updated resolv.conf to reflect ifcfg's DNS1, DNS2, and DOMAIN settings. If not, `vi /etc/resolv.conf` and update appropriately. Mine is given below.
+Network Manager or DHClient may have updated resolv.conf to reflect ifcfg's DNS1, DNS2, and DOMAIN settings. If not, `vi /etc/resolv.conf` and update appropriately. Mine is given below.
 
 ```
 [root@myhost network-scripts]# cat /etc/resolv.conf
@@ -375,7 +375,7 @@ rtt min/avg/max/mdev = 8.256/9.808/13.490/1.924 ms
 
 ##firewalld & iptables
 
-As with NetworkManager, I have found no compelling reason to use firewalld. It sits on top of iptables and adds unnecessary complexity.
+As with NetworkManager, I see no compelling reason for firewalld. It sits on top of iptables and adds unnecessary complexity.
 
 My preference is to remove firewalld and use iptables directly.
 
@@ -450,13 +450,23 @@ Hint: Some lines were ellipsized, use -l to show in full.
 
 **Note**
 
-If you receive error "Failed to execute operation: Access denied" when using systemctl to disable firewalld, you disabled "Security Policy" during the graphical install. Install iptables-services
+If you receive error "Failed to execute operation: Access denied" when using systemctl to disable firewalld, you may have disabled "Security Policy" during the graphical install which resulted it in not being installed.
 
 ***
 
 ##Firewall Policies
 
+Assuming the default policies are insufficient--they most assuredly are insufficient, create an iptables script to configure IPv4 policies. If IPv6 is enabled, need to create an ip6tables script as well. 
+
 Create file, `vi ipv4-default.fw`
+
+```
+[root@myhost~]# touch ipv4-default.fw
+[root@myhost~]# chmod +x ipv4-default.fw
+[root@myhost~]# vi ipv4-default.fw
+```
+
+copy+paste
 
 ```
 #!/bin/bash
@@ -512,7 +522,7 @@ Chain OUTPUT (policy ACCEPT 46 packets, 7368 bytes)
 
 ```
 
-If you did not disable IPv6 'everywhere,' its may be permitting all incoming connections.
+If you did not disable IPv6 'everywhere,' it is probably permitting all incoming connections.
 
 ```
 [root@myhost ~]# ip6tables -L -nv
@@ -530,7 +540,14 @@ Chain OUTPUT (policy ACCEPT 0 packets, 0 bytes)
 As with IPv4, create a file ipv6-default.fw, enter policies, set as executable, execute, and review changes.
 
 ```
-[root@myhost~]# cat ipv6-default.fw
+[root@myhost~]# touch ipv6-default.fw
+[root@myhost~]# chmod +x ipv6-default.fw
+[root@myhost~]# vi ipv6-default.fw
+```
+
+copy+paste
+
+```
 #!/bin/bash
 
 #Flush current policies
@@ -578,7 +595,7 @@ Chain OUTPUT (policy DROP 0 packets, 0 bytes)
 
 As much as I love the idea of SELinux, the reality is that developers as a whole have not adopted its use. As a consequence, I have lost far too many hours trouble shooting installation failures to identify SELinux as the culprit. I have not given up entirely on SELinux, but I would advise setting it to "permissive" when installing new services and testing. Once testing is complete, set SELinux to "enforcing" and test again.
 
-Update the SELinux config file `vi /etc/selinux/config` then set the default value from enforcing to `SELINUX=permissive`.
+Update the SELinux config file `vi /etc/selinux/config` to `SELINUX=permissive`.
 
 ##Time zone
 
@@ -634,10 +651,7 @@ NTP synchronized: no
                   Sun 2016-11-06 01:00:00 PST
 ```
 
-References:
-```
-http://www.server-world.info/en/note?os=CentOS_7&p=timezone
-```
+References http://www.server-world.info/en/note?os=CentOS_7&p=timezone
 
 ##Time & Date
 
@@ -676,7 +690,7 @@ Is this ok [y/d/N]:
 
 ##oVirt 4 Guest (optional)
 
-If using CentOS 7 Minimal as an oVirt Guest (virtual machine), install your version of the oVirt repository and guest agent.
+If using CentOS 7 as an oVirt Guest (virtual machine), install your version of the oVirt repository and guest agent. I am using oVirt 4.0.
 
 ###oVirt Repository
 
@@ -767,7 +781,7 @@ Hint: Some lines were ellipsized, use -l to show in full.
 
 ##CloudInit (optional)
 
-CloudInit handles early initialization of virtual machines. I use the cloud-init service with oVirt to configure network and other settings when initializing from virtual machines templates.
+CloudInit handles early initialization of virtual machines. I use the cloud-init service with oVirt to configure network settings, passwords, and other settings when initializing from virtual machines templates.
 
 ```
 [root@myhost~]# yum install cloud-init
@@ -825,7 +839,11 @@ Installed size: 31 M
 Is this ok [y/d/N]:
 ```
 
-After installation, the cloud-init service is already enabled and will be running next reboot.
+After installation, the cloud-init service is already enabled and will be running after reboot. I find it constant complaining to be a nuisance, so I stop and disable the service until it is time to seal the virtual machine.
+
+```
+[root@myhost~]# systemctl disable cloud-init
+```
 
 ##Spacewalk 2.6 Client (optional)
 
@@ -833,7 +851,7 @@ Spacewalk is the upstream project for Satellite 5 aka Satellite Classic. I use i
 
 ###Spacewalk Client Repository
 
-Install the repository's package to enable it.
+Install the repository's package matching the Spacewalk server.
 
 ```
 [root@myclient ~]# yum install http://yum.spacewalkproject.org/2.6-client/RHEL/7/x86_64/spacewalk-client-repo-2.6-0.el7.noarch.rpm
@@ -860,7 +878,7 @@ Is this ok [y/d/N]:
 
 ###Spacewalk Client Packages
 
-Spacewalk client packages to register and utilize basic Spacewalk features like registration
+Spacewalk client packages to register and utilize core Spacewalk features like registration.
 
 ```
 [root@myhost~]#  yum install m2crypto rhn-check rhn-client-tools rhn-setup rhnsd yum-rhn-plugin
@@ -899,13 +917,13 @@ Is this ok [y/d/N]:
 
 To utilize Spacewalk, the host must be registered and additional functionality will require additional packages and configuration. Details on the steps to complete a Spacewalk client setup are found at the URL below.
 
-```
-https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7.3.1611-Minimal#spacewalk-client
-```
+
+* https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7.3.1611-Minimal#spacewalk-client
+
 
 ##Update
 
-Update CentOS base installation prior to building services.
+If using the CentOS 7 Minimal installation media, update prior to building services. If using the CentOS 7 NetInstall media, there should be no updates needed.
 
 ```
 [root@myhost ~]# yum update
@@ -916,7 +934,7 @@ Update CentOS base installation prior to building services.
 If using the Linux host created using the instruction above as a virtual machine (VM) tempalte, I use the following process to prepare the VM. 
 
 1. Clean yum
-1. Clear machine-id; deletion is problematic next boot
+1. Clear machine-id
 1. Enable cloud-init
 1. Delete SSH host keys
 1. Delete logs, history
@@ -966,7 +984,7 @@ sys-unconfig
 
 ## Done!?
 
-The basic build is complete. However, you may want to consider the following:
+The build is complete. However, you may want to consider the following:
 
 ##Disable Postfix
 
