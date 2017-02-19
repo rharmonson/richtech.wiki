@@ -30,7 +30,7 @@ CentOS FAQ can be found at http://wiki.centos.org/FAQ/CentOS7.
 * [EPEL (optional)](#epel-optional)
 * [oVirt 4 Guest (optional)](#ovirt-4-guest-optional)
 * [CloudInit (optional)](#cloudinit-optional)
-* [Spacewalk Client (optional)](#spacewalk-client-optional)
+* [Spacewalk 2.6 Client (optional)](#spacewalk-26-client-optional)
 * [Update](#update)
 * [VM Template](#vm-template)
 * [Done](#done)
