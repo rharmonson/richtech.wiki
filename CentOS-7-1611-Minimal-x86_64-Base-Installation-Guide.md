@@ -15,25 +15,25 @@ CentOS FAQ can be found at http://wiki.centos.org/FAQ/CentOS7.
 **Base CentOS Installation Task Overview**
 
 * [Obtain Media](#obtain-media)
-* Install
-* Host Name
-* Network
-* Disable IPv6
-* NOZEROCONF
-* Name Resolution
-* firewalld & iptables
-* Firewall Policies
-* SELinux
-* Time zone
-* Time & Date
-* Network Time
-* EPEL
-* oVirt 4 Guest
-* CloudInit
-* Spacewalk Client
-* Update
-* VM Template
-* Done
+* [Install](#Install)
+* [Host Name](#Host-Name)
+* [Network](#Network)
+* [Disable IPv6](#Disable-IPv6)
+* [NOZEROCONF](#NOZEROCONF)
+* [Name Resolution](#Name-Resolution)
+* [firewalld & iptables](#firewalld-&-iptables)
+* [Firewall Policies](#Firewall-Policies)
+* [SELinux](#SELinux)
+* [Time Zone](#Time-Zone)
+* [Time & Date](#Time-&-Date)
+* [Network Time](#Network-Time)
+* [EPEL (optional)](#EPEL-(optional))
+* [oVirt 4 Guest (optional)](#oVirt 4 Guest-(optional))
+* [CloudInit](#CloudInit)
+* [Spacewalk Client (optional)](#Spacewalk-Client-(optional))
+* [Update](#Update)
+* [VM Template](#VM Template)
+* [Done](#Done)
 
 ***
 
