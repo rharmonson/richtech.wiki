@@ -23,6 +23,7 @@ CentOS FAQ can be found at `http://wiki.centos.org/FAQ/CentOS7`.
 * Name Resolution
 * firewalld & iptables
 * Firewall Policies
+* SELinux
 * Time zone
 * Time & Date
 * Network Time
@@ -569,6 +570,12 @@ Chain OUTPUT (policy DROP 0 packets, 0 bytes)
 
 ```
 
+##SELinux
+
+As much as I love the idea of SELinux, the reality is that developers as a whole have not adopted its use. As a consequence, I have lost far too many hours trouble shooting installation failures to identify SELinux as the culprit. I have not given up entirely on SELinux, but I would advise setting it to "permissive" when installing new services and testing. Once testing is complete, set SELinux to "enforcing" and test again.
+
+Update the SELinux config file `vi /etc/selinux/config` then set the default value from enforcing to `SELINUX=permissive`.
+
 ##Time zone
 
 After installation, the default time zone is America/New_York. CentOS 7 uses `timedatectl` to manage time and date related settings.
@@ -1029,12 +1036,6 @@ Remove  1 Package
 Installed size: 12 M
 Is this ok [y/N]:
 ```
-
-##SELinux
-
-As much as I love the idea of SELinux, the reality is that developers as a whole have not adopted its use. As a consequence, I have lost far too many hours trouble shooting installation failures to identify SELinux as the culprit. I have not given up entirely on SELinux, but I would advise setting it to "permissive" when installing new services and testing. Once testing is complete, set SELinux to "enforcing" and test again.
-
-Update the SELinux config file `vi /etc/selinux/config` then set the default value from enforcing to `selinux=permissive`.
 
 ##Additional Packages
 
