@@ -880,7 +880,7 @@ Installed size: 8.3 M
 Is this ok [y/d/N]:
 ```
 
-To utilize Spacewalk, the host must be registered and additional functionality will require add additional configurations. Details on the steps to complete a Spacewalk client setup are found at the URL below.
+To utilize Spacewalk, the host must be registered and additional functionality will require additional packages and configuration. Details on the steps to complete a Spacewalk client setup are found at the URL below.
 
 ```
 https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7.3.1611-Minimal#spacewalk-client
