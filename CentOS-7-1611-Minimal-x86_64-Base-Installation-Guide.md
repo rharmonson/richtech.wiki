@@ -32,6 +32,7 @@ CentOS FAQ can be found at `http://wiki.centos.org/FAQ/CentOS7`.
 * CloudInit
 * Spacewalk Client
 * Update
+* VM Template
 * Done
 
 ***
@@ -907,99 +908,57 @@ Update CentOS base installation prior to building services.
 [root@myhost ~]# yum update
 ```
 
-Results
+##VM Template
+
+If using the Linux host created using the instruction above as a virtual machine (VM) tempalte, I use the following process to prepare the VM. 
+
+1. Clean yum
+1. Clear machine-id; deletion is problematic next boot
+1. Enable cloud-init
+1. Delete SSH host keys
+1. Delete logs, history
+1. sys-unconfig (clears host specific information then poweroff)
+1. Convert virtual machine to template
+1. Deploy virtual machine using template
+
+To simplify the process further, create a file, set it as executable and paste the following. Execute using `./sealvm.sh` as the last step in the template build process.
 
 ```
-================================================================================
- Package                        Arch    Version                  Repository
-                                                                           Size
-================================================================================
-Installing:
- kernel                         x86_64  3.10.0-327.28.2.el7      updates   33 M
-Updating:
- NetworkManager-libnm           x86_64  1:1.0.6-30.el7_2         updates  498 k
- avahi-autoipd                  x86_64  0.6.31-15.el7_2.1        updates   39 k
- avahi-libs                     x86_64  0.6.31-15.el7_2.1        updates   61 k
- bash                           x86_64  4.2.46-20.el7_2          updates  1.0 M
- bind-libs-lite                 x86_64  32:9.9.4-29.el7_2.3      updates  724 k
- bind-license                   noarch  32:9.9.4-29.el7_2.3      updates   82 k
- ca-certificates                noarch  2015.2.6-70.1.el7_2      updates  428 k
- chkconfig                      x86_64  1.3.61-5.el7_2.1         updates  173 k
- coreutils                      x86_64  8.22-15.el7_2.1          updates  3.2 M
- cronie                         x86_64  1.4.11-14.el7_2.1        updates   90 k
- cronie-anacron                 x86_64  1.4.11-14.el7_2.1        updates   35 k
- cyrus-sasl-lib                 x86_64  2.1.26-20.el7_2          updates  155 k
- dbus                           x86_64  1:1.6.12-14.el7_2        updates  306 k
- dbus-libs                      x86_64  1:1.6.12-14.el7_2        updates  151 k
- device-mapper                  x86_64  7:1.02.107-5.el7_2.5     updates  252 k
- device-mapper-event            x86_64  7:1.02.107-5.el7_2.5     updates  167 k
- device-mapper-event-libs       x86_64  7:1.02.107-5.el7_2.5     updates  169 k
- device-mapper-libs             x86_64  7:1.02.107-5.el7_2.5     updates  305 k
- device-mapper-persistent-data  x86_64  0.6.2-1.el7_2            updates  366 k
- dracut                         x86_64  033-360.el7_2.1          updates  311 k
- dracut-config-rescue           x86_64  033-360.el7_2.1          updates   50 k
- dracut-network                 x86_64  033-360.el7_2.1          updates   90 k
- glibc                          x86_64  2.17-106.el7_2.8         updates  3.6 M
- glibc-common                   x86_64  2.17-106.el7_2.8         updates   11 M
- gmp                            x86_64  1:6.0.0-12.el7_1         updates  280 k
- gnutls                         x86_64  3.3.8-14.el7_2           updates  662 k
- grub2                          x86_64  1:2.02-0.34.el7.centos   updates  1.5 M
- grub2-tools                    x86_64  1:2.02-0.34.el7.centos   updates  3.3 M
- initscripts                    x86_64  9.49.30-1.el7_2.3        updates  429 k
- iproute                        x86_64  3.10.0-54.el7_2.1        updates  526 k
- kernel-tools                   x86_64  3.10.0-327.28.2.el7      updates  2.4 M
- kernel-tools-libs              x86_64  3.10.0-327.28.2.el7      updates  2.3 M
- kexec-tools                    x86_64  2.0.7-38.el7_2.1         updates  306 k
- kpartx                         x86_64  0.4.9-85.el7_2.5         updates   60 k
- krb5-libs                      x86_64  1.13.2-12.el7_2          updates  843 k
- libblkid                       x86_64  2.23.2-26.el7_2.3        updates  167 k
- libgudev1                      x86_64  219-19.el7_2.12          updates   66 k
- libmount                       x86_64  2.23.2-26.el7_2.3        updates  169 k
- libndp                         x86_64  1.2-6.el7_2              updates   31 k
- libssh2                        x86_64  1.4.3-10.el7_2.1         updates  134 k
- libuuid                        x86_64  2.23.2-26.el7_2.3        updates   74 k
- libxml2                        x86_64  2.9.1-6.el7_2.3          updates  668 k
- logrotate                      x86_64  3.8.6-7.el7_2            updates   66 k
- lvm2                           x86_64  7:2.02.130-5.el7_2.5     updates  1.0 M
- lvm2-libs                      x86_64  7:2.02.130-5.el7_2.5     updates  873 k
- mariadb-libs                   x86_64  1:5.5.47-1.el7_2         updates  755 k
- microcode_ctl                  x86_64  2:2.1-12.el7_2.1         updates  535 k
- nspr                           x86_64  4.11.0-1.el7_2           updates  126 k
- nss                            x86_64  3.21.0-9.el7_2           updates  850 k
- nss-softokn                    x86_64  3.16.2.3-14.2.el7_2      updates  305 k
- nss-softokn-freebl             x86_64  3.16.2.3-14.2.el7_2      updates  204 k
- nss-sysinit                    x86_64  3.21.0-9.el7_2           updates   55 k
- nss-tools                      x86_64  3.21.0-9.el7_2           updates  487 k
- nss-util                       x86_64  3.21.0-2.2.el7_2         updates   72 k
- numactl-libs                   x86_64  2.0.9-6.el7_2            updates   29 k
- openldap                       x86_64  2.4.40-9.el7_2           updates  348 k
- openssh                        x86_64  6.6.1p1-25.el7_2         updates  435 k
- openssh-clients                x86_64  6.6.1p1-25.el7_2         updates  639 k
- openssh-server                 x86_64  6.6.1p1-25.el7_2         updates  436 k
- openssl                        x86_64  1:1.0.1e-51.el7_2.5      updates  712 k
- openssl-libs                   x86_64  1:1.0.1e-51.el7_2.5      updates  952 k
- pcre                           x86_64  8.32-15.el7_2.1          updates  420 k
- polkit                         x86_64  0.112-7.el7_2            updates  166 k
- procps-ng                      x86_64  3.3.10-5.el7_2           updates  287 k
- python-perf                    x86_64  3.10.0-327.28.2.el7      updates  2.4 M
- python-pyudev                  noarch  0.15-7.el7_2.1           updates   54 k
- selinux-policy                 noarch  3.13.1-60.el7_2.7        updates  376 k
- selinux-policy-targeted        noarch  3.13.1-60.el7_2.7        updates  3.9 M
- sudo                           x86_64  1.8.6p7-17.el7_2         updates  732 k
- systemd                        x86_64  219-19.el7_2.12          updates  5.1 M
- systemd-libs                   x86_64  219-19.el7_2.12          updates  358 k
- systemd-sysv                   x86_64  219-19.el7_2.12          updates   53 k
- tuned                          noarch  2.5.1-4.el7_2.3          updates  193 k
- tzdata                         noarch  2016f-1.el7              updates  439 k
- util-linux                     x86_64  2.23.2-26.el7_2.3        updates  1.9 M
+[root@myhost~]# touch sealvm.sh
+[root@myhost~]# chmod +x sealvm.sh
+[root@myhost~]# vi sealvm.sh
+```
 
-Transaction Summary
-================================================================================
-Install   1 Package
-Upgrade  75 Packages
+cut+paste
 
-Total download size: 96 M
-Is this ok [y/d/N]:
+```
+#!/bin/bash
+yum clean all
+systemctl enable cloud-init
+> /etc/machine-id
+rm -f /etc/ssh/ssh_host_rm -rf /root/.ssh/
+rm -f /root/anaconda-ks.cfg
+rm -f /root/.bash_history
+unset HISTFILE
+rm -f /var/log/boot.log
+rm -f /var/log/btmp
+rm -f /var/log/cron
+rm -f /var/log/dmesg
+rm -f /var/log/dmesg.old
+rm -f /var/log/grubby
+rm -f /var/log/lastlog
+rm -f /var/log/maillog
+rm -f /var/log/messages
+rm -f /var/log/secure
+rm -f /var/log/spooler
+rm -f /var/log/tallylog
+rm -f /var/log/wpa_supplicant.log
+rm -f /var/log/wtmp
+rm -f /var/log/yum.log
+rm -f /var/log/audit/audit.log
+rm -f /var/log/ovirt-guest-agent/ovirt-guest-agent.log
+rm -f /var/log/tuned/tuned.log
+sys-unconfig
 ```
 
 ## Done!?
