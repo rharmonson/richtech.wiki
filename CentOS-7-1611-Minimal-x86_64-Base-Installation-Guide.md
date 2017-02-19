@@ -748,6 +748,111 @@ Feb 18 15:47:56 myhost.mydomain.net userhelper[1411]: running '/usr/share/o...
 Hint: Some lines were ellipsized, use -l to show in full.
 ```
 
+##CloudInit (optional)
+
+CloudInit handles early initialization of virtual machines. I use the cloud-init service with oVirt to configure network and other settings when initializing from virtual machines templates.
+
+```
+[root@myhost~]# yum install cloud-init
+```
+
+Results
+
+```
+================================================================================
+ Package                          Arch   Version                  Repository
+                                                                           Size
+================================================================================
+Installing:
+ cloud-init                       x86_64 0.7.5-10.el7.centos.1    extras  418 k
+Installing for dependencies:
+ PyYAML                           x86_64 3.10-11.el7              base    153 k
+ audit-libs-python                x86_64 2.6.5-3.el7              base     70 k
+ checkpolicy                      x86_64 2.5-4.el7                base    290 k
+ jbigkit-libs                     x86_64 2.0-11.el7               base     46 k
+ libcgroup                        x86_64 0.41-11.el7              base     65 k
+ libjpeg-turbo                    x86_64 1.2.90-5.el7             base    134 k
+ libsemanage-python               x86_64 2.5-5.1.el7_3            updates 104 k
+ libtiff                          x86_64 4.0.3-27.el7_3           updates 170 k
+ libwebp                          x86_64 0.3.0-3.el7              base    170 k
+ libyaml                          x86_64 0.1.4-11.el7_0           base     55 k
+ net-tools                        x86_64 2.0-0.17.20131004git.el7 base    304 k
+ policycoreutils-python           x86_64 2.5-11.el7_3             updates 445 k
+ python-IPy                       noarch 0.75-6.el7               base     32 k
+ python-backports                 x86_64 1.0-8.el7                base    5.8 k
+ python-backports-ssl_match_hostname
+                                  noarch 3.4.0.2-4.el7            base     12 k
+ python-chardet                   noarch 2.2.1-1.el7_1            base    227 k
+ python-cheetah                   x86_64 2.4.4-5.el7.centos       extras  341 k
+ python-jsonpatch                 noarch 1.2-3.el7.centos         extras   14 k
+ python-jsonpointer               noarch 1.9-2.el7                base     13 k
+ python-markdown                  noarch 2.4.1-1.el7.centos       extras  186 k
+ python-pillow                    x86_64 2.0.0-19.gitd1c6db8.el7  base    438 k
+ python-prettytable               noarch 0.7.2-2.el7.centos       extras   37 k
+ python-pygments                  noarch 1.4-9.el7                base    599 k
+ python-requests                  noarch 2.6.0-1.el7_1            base     94 k
+ python-setuptools                noarch 0.9.8-4.el7              base    396 k
+ python-six                       noarch 1.9.0-2.el7              base     29 k
+ python-urllib3                   noarch 1.10.2-2.el7_1           base    100 k
+ python2-boto                     noarch 2.44.0-1.el7             epel    1.7 M
+ python2-pyasn1                   noarch 0.1.9-7.el7              base    100 k
+ python2-rsa                      noarch 3.4.1-1.el7              epel     67 k
+ setools-libs                     x86_64 3.3.8-1.1.el7            base    612 k
+
+Transaction Summary
+================================================================================
+Install  1 Package (+31 Dependent packages)
+
+Total download size: 7.3 M
+Installed size: 31 M
+Is this ok [y/d/N]:
+```
+
+After installation, the cloud-init service is already enabled and will be running next reboot.
+
+##Spacewalk 2.6 Client (optional)
+
+Spacewalk is the upstream project for Satellite 5 aka Satellite Classic. I use it for patch and configuration management and a guide to build it can be found at [Spacewalk 2.6](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7.3.1611-Minimal).
+
+###Spacewalk Client Repository
+
+Install the repository's package to enable it.
+
+```
+[root@myclient ~]# yum install http://yum.spacewalkproject.org/2.6-client/RHEL/7/x86_64/spacewalk-client-repo-2.6-0.el7.noarch.rpm
+```
+
+Results
+
+```
+================================================================================
+ Package         Arch   Version   Repository                               Size
+================================================================================
+Installing:
+ spacewalk-client-repo
+                 noarch 2.6-0.el7 /spacewalk-client-repo-2.6-0.el7.noarch 426
+
+Transaction Summary
+================================================================================
+Install  1 Package
+
+Total size: 426
+Installed size: 426
+Is this ok [y/d/N]:
+```
+
+###Spacewalk Client Packages
+
+```
+
+```
+
+Results
+
+```
+
+```
+
 ##Update
 
 Update CentOS base installation prior to building services.
