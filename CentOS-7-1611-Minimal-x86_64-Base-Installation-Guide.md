@@ -812,7 +812,7 @@ After installation, the cloud-init service is already enabled and will be runnin
 
 ##Spacewalk 2.6 Client (optional)
 
-Spacewalk is the upstream project for Satellite 5 aka Satellite Classic. I use it for patch and configuration management and a guide to build it can be found at [Spacewalk 2.6](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7.3.1611-Minimal).
+Spacewalk is the upstream project for Satellite 5 aka Satellite Classic. I use it for patch and configuration management and a guide to build the Spacewalk 2.6 Server can be found at [Spacewalk 2.6](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7.3.1611-Minimal).
 
 ###Spacewalk Client Repository
 
@@ -843,14 +843,47 @@ Is this ok [y/d/N]:
 
 ###Spacewalk Client Packages
 
-```
+Spacewalk client packages to register and utilize basic Spacewalk features like registration
 
+```
+[root@myhost~]#  yum install m2crypto rhn-check rhn-client-tools rhn-setup rhnsd yum-rhn-plugin
 ```
 
 Results
 
 ```
+================================================================================
+ Package              Arch       Version             Repository            Size
+================================================================================
+Installing:
+ m2crypto             x86_64     0.21.1-17.el7       base                 429 k
+ rhn-check            noarch     2.6.8-1.el7         spacewalk-client      58 k
+ rhn-client-tools     noarch     2.6.8-1.el7         spacewalk-client     483 k
+ rhn-setup            noarch     2.6.8-1.el7         spacewalk-client      94 k
+ rhnsd                x86_64     5.0.25-1.el7        spacewalk-client      47 k
+ yum-rhn-plugin       noarch     2.6.3-1.el7         spacewalk-client      84 k
+Installing for dependencies:
+ libxml2-python       x86_64     2.9.1-6.el7_2.3     base                 247 k
+ pyOpenSSL            x86_64     0.13.1-3.el7        base                 133 k
+ pygobject2           x86_64     2.28.6-11.el7       base                 226 k
+ python-dmidecode     x86_64     3.10.13-11.el7      base                  82 k
+ python-gudev         x86_64     147.2-7.el7         base                  18 k
+ python-hwdata        noarch     1.7.3-4.el7         base                  32 k
+ rhnlib               noarch     2.6.3-1.el7         spacewalk-client      68 k
 
+Transaction Summary
+================================================================================
+Install  6 Packages (+7 Dependent packages)
+
+Total download size: 2.0 M
+Installed size: 8.3 M
+Is this ok [y/d/N]:
+```
+
+To utilize Spacewalk, the host must be registered and additional functionality will require add additional configurations. Details on the steps to complete a Spacewalk client setup are found at the URL below.
+
+```
+https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7.3.1611-Minimal#spacewalk-client
 ```
 
 ##Update
