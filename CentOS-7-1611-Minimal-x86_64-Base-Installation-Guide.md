@@ -6,7 +6,7 @@ Published February 19, 2017
 
 ***
 
-The purpose of this guide is provide the steps to install and configure a standardized CentOS 7.3.1611 aka Red Hat Enterprise Linux (RHEL) 7.3 Minimal x86_64 base operating system. In addition, several sections to prepare an installation for use with virtualization platforms.
+The purpose of this guide is provide the steps to install and configure a standardized CentOS 7.3.1611 (aka RHEL) x86_64 base operating system. In addition, several optional sections prepare the installation for use with virtualization platforms.
 
 Current CentOS-7 Release Notes can be found at https://wiki.centos.org/Manuals/ReleaseNotes/CentOS7.
 
