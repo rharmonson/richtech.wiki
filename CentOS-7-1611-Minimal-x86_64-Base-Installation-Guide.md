@@ -8,9 +8,9 @@ Published February ??, 2017
 
 The purpose of this guide is provide the steps to install and configure a standardized CentOS 7.3.1611 aka Red Hat Enterprise Linux (RHEL) 7.3 Minimal x86_64 base operating system.
 
-Current CentOS-7 Release Notes can be found at `https://wiki.centos.org/Manuals/ReleaseNotes/CentOS7`.
+Current CentOS-7 Release Notes can be found at https://wiki.centos.org/Manuals/ReleaseNotes/CentOS7.
 
-CentOS FAQ can be found at `http://wiki.centos.org/FAQ/CentOS7`.
+CentOS FAQ can be found at http://wiki.centos.org/FAQ/CentOS7.
 
 **Base CentOS Installation Task Overview**
 
