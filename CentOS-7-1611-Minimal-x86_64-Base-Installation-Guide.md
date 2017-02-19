@@ -118,7 +118,7 @@ If you have multiple interfaces, connect an Ethernet cable to the desired port, 
 
 ###Removing Network Manager
 
-For Minimal installations of CentOS, my preference is to remove Network Manager. I have seen no compelling reason to use it on a server.
+For Minimal installations of CentOS, my preference is to remove Network Manager. I see no compelling reason to use it on a server.
 
 Begin by stopping and disabling NetworkManager
 
@@ -161,7 +161,7 @@ Is this ok [y/N]:
 
 ###Hand Crafting `ifcfg` Files
 
-By default, the CentOS installation will have created ifcfg for detected interfaces, so the first step is to backup the original files with the exception of `ifcfg-lo` which will remain unmodified. Note that all files starting with "ifcfg" will be processed at start of the network service unless appending `.orig`. When backing up the files, either place in a different directory or append `.orig`.
+By default, the CentOS installation will have created ifcfg files for detected interfaces. Backup the original files with the exception of `ifcfg-lo` which will remain unmodified. Note that all files starting with "ifcfg" within network-scripts will be processed at start of the network service unless appending `.orig`. When backing up the files, either place in a different directory or append `.orig`.
 
 **View Interfaces**
 
@@ -185,11 +185,11 @@ For example with DHCP
        valid_lft forever preferred_lft forever
 ```
 
-Note interface eth0 is in an `UP` state. This is the interface to be configured.
+Note interface eth0 is in an `UP` state. This is the interface to be configured. The example only has one interface, however, additional interfaces without a network cable would not show an "UP" state.
 
 **Configure Interface**
 
-Create and/or edit a configuration file using `vi /etc/sysconfig/network-scripts/ifcfg-eth0` and replace the values given in the example below with yours; IPADDR, PREFIX, and GATEWAY. The entry "DEFROUTE=yes" assumes the interface is to be the default route for unknown routes. All other interfaces should have "DEFROUTE=no."
+Create or edit a configuration file using `vi /etc/sysconfig/network-scripts/ifcfg-eth0` and replace the values given in the example below with yours; IPADDR, PREFIX, and GATEWAY. The entry "DEFROUTE=yes" assumes the interface is to be the default route for unknown routes. All other interfaces should have "DEFROUTE=no." You may find many more values within the original ifcfg files for use with NetworkManager. If not using NetworkManager, these can be safely removed.
 
 ```
 TYPE=Ethernet
@@ -228,7 +228,7 @@ Results
 
 ***
 
-*Notes*
+**Notes**
 
 1. `NM_MANAGED=no` disables Network Manager for an interface, if using Network Manager
 1. `IPV6INIT=no` disables IPv6 for an interface
@@ -267,7 +267,7 @@ https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/De
 
 ###Disable IPv6
 
-Previously, I disabled IPv6 everywhere for my host builds. Unfortunately, developers for some ungodly reason are increasingly using the IPv6 loopback device `::1` versus the IPv4 loopback `127.0.0.1`. I agree, they should be repeated beaten with a Windows 10 laptop. To overcome this idiocy, disable IPv6 for each interface versus the enter host using sysctl.conf. I provide instructions in the section titled "Disable IPv6 Everywhere" if you want to kill IPv6 for the entirety of the box.
+Previously, I disabled IPv6 everywhere for my host builds. Unfortunately, developers for some ungodly reason are increasingly using the IPv6 loopback device `::1` versus the IPv4 loopback `127.0.0.1`. *I agree, they should be repeated beaten with a Windows 10 laptop.* To overcome this idiocy, disable IPv6 for each interface versus the enter host using sysctl.conf. I provide instructions in the section titled "Disable IPv6 Everywhere" if you want to kill IPv6 for the entirety of the box.
 
 View IPv6 Settings using `sysctl -a`
 
