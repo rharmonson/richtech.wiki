@@ -14,7 +14,7 @@ CentOS FAQ can be found at http://wiki.centos.org/FAQ/CentOS7.
 
 **Base CentOS Installation Task Overview**
 
-* Obtain media
+* [Obtain Media](#obtain-media)
 * Install
 * Host Name
 * Network
@@ -36,8 +36,11 @@ CentOS FAQ can be found at http://wiki.centos.org/FAQ/CentOS7.
 * Done
 
 ***
+
 **NOTE**
+
 The "Minimal" in the article title was originally in reference to the Minimal installation media. However, this guide is applicable to any CentOS 7 1611 media installation and not limited to the "Minimal" installation media.
+
 ***
 
 ##Obtain Media
