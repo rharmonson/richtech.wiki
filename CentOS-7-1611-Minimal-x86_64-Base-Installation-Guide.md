@@ -595,7 +595,7 @@ Chain OUTPUT (policy DROP 0 packets, 0 bytes)
 
 As much as I love the idea of SELinux, the reality is that developers as a whole have not adopted its use. As a consequence, I have lost far too many hours trouble shooting installation failures to identify SELinux as the culprit. I have not given up entirely on SELinux, but I would advise setting it to "permissive" when installing new services and testing. Once testing is complete, set SELinux to "enforcing" and test again.
 
-Update the SELinux config file `vi /etc/selinux/config` to `SELINUX=permissive`.
+Update the SELinux config file `vi /etc/selinux/config` to `SELINUX=permissive`. Execute `setenforce 0` to set the current session to permissive or reboot utilize the update config. 
 
 ##Time zone
 
