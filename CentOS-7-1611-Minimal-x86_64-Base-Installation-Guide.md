@@ -845,6 +845,10 @@ After installation, the cloud-init service is already enabled and will be runnin
 [root@myhost~]# systemctl disable cloud-init
 ```
 
+Reference
+
+* https://access.redhat.com/documentation/en-us/red_hat_virtualization/4.0/html/virtual_machine_management_guide/sect-using_cloud-init_to_automate_the_configuration_of_virtual_machines
+
 ##Spacewalk 2.6 Client (optional)
 
 Spacewalk is the upstream project for Satellite 5 aka Satellite Classic. I use it for patch and configuration management and a guide to build the Spacewalk 2.6 Server can be found at [Spacewalk 2.6](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7.3.1611-Minimal).
@@ -937,8 +941,8 @@ If using the Linux host created using the instructions above as a virtual machin
 1. Clear machine-id
 1. Enable cloud-init
 1. Delete SSH host keys
-1. Delete logs, history
-1. sys-unconfig (clears host specific information then poweroff)
+1. Delete history and logs
+1. sys-unconfig
 1. Convert virtual machine to template
 1. Deploy virtual machine using template
 
@@ -981,6 +985,10 @@ rm -f /var/log/ovirt-guest-agent/ovirt-guest-agent.log
 rm -f /var/log/tuned/tuned.log
 sys-unconfig
 ```
+
+Reference
+
+* https://access.redhat.com/documentation/en-us/red_hat_virtualization/4.0/html/virtual_machine_management_guide/chap-templates#sect-Sealing_Virtual_Machines_in_Preparation_for_Deployment_as_Templates
 
 ## Done!?
 
