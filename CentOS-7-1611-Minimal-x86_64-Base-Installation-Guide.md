@@ -466,7 +466,7 @@ Create file, `vi ipv4-default.fw`
 [root@myhost~]# vi ipv4-default.fw
 ```
 
-copy+paste
+copy+paste, save, then `./ipv4-default.fw`
 
 ```
 #!/bin/bash
@@ -545,7 +545,7 @@ As with IPv4, create a file ipv6-default.fw, enter policies, set as executable, 
 [root@myhost~]# vi ipv6-default.fw
 ```
 
-copy+paste
+copy+paste, save, then `./ipv6-default.fw`
 
 ```
 #!/bin/bash
