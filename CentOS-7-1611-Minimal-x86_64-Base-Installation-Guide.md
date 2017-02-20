@@ -931,7 +931,7 @@ If using the CentOS 7 Minimal installation media, update prior to building servi
 
 ##VM Template
 
-If using the Linux host created using the instruction above as a virtual machine (VM) tempalte, I use the following process to prepare the VM. 
+If using the Linux host created using the instructions above as a virtual machine (VM) tempalte, I use the following process to prepare the VM. 
 
 1. Clean yum
 1. Clear machine-id
