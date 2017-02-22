@@ -795,7 +795,7 @@ Action (approve/reject/cancel/update/validate/assign/unassign): update
 If there is no need to modify the default values, enter `approve` versus `update`. Alternatively, execute the same command but use `--action approve` to approve.
 
 ```
-[root@ca ~]# pki -c '!Magia121ca' -d ~/.dogtag/nssdb/ -n "PKI Administrator for mydomain.net"  cert-request-review 7 --action approve
+[root@ca ~]# pki -c 'Password1' -d ~/.dogtag/nssdb/ -n "PKI Administrator for mydomain.net"  cert-request-review 7 --action approve
 ------------------------------
 Approved certificate request 7
 ------------------------------
@@ -809,7 +809,7 @@ Approved certificate request 7
 Export the signed certificate for use by the FreeIPA Master and ipa-server-install.
 
 ```
-[root@ca ~]# pki -c '!Magia121ca' -d ~/.dogtag/nssdb/ -n "PKI Administrator for mydomain.net"  cert-show 7 --encoded --output ipa.cert
+[root@ca ~]# pki -c 'Password1' -d ~/.dogtag/nssdb/ -n "PKI Administrator for mydomain.net"  cert-show 7 --encoded --output ipa.cert
 -----------------
 Certificate "0x7"
 -----------------
