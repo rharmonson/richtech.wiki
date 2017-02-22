@@ -772,7 +772,7 @@ Import CA certificate (Y/n)?
 Prior to approving a certificate, you can review and modify the request by executing the command below using the nssdb password, the nickname, and request ID.
 
 ``` 
-# pki -c '!Magia121ca' -d ~/.dogtag/nssdb/ -n "PKI Administrator for mydomain.net" cert-request-review 7 --file /tmp/csr7request
+# pki -c 'Password1' -d ~/.dogtag/nssdb/ -n "PKI Administrator for mydomain.net" cert-request-review 7 --file /tmp/csr7request
 ```
 
 then, open the file in another terminal or SSH connection to edit. For example, the Root CA certificate is 20 years, so my practice is to use 10 years for subordinate CAs. Update policy attribute "notAfter" from 2036 to 2026. Nice! No need to create a new certificate template to alter the validity range.
