@@ -1419,6 +1419,58 @@ It may be as simple as updating package rhnlib which provides i18n. Untested. Th
 
 Repeat the test we used for rhncfg but instead of using rhn_check, the scheduled task should complete within a few minutes.
 
+**Registration Script**
+
+I am experimenting with the following script to register and complete remaining configuration. It half-baked, admittedly.
+
+```
+#!/bin/bash
+# Spacewalk Registration
+
+# Register
+echo "Registering with Spacewalk.."
+rhnreg_ks --serverUrl=http://sw.intranet.harmonson.net/XMLRPC --sslCACert=/usr/share/rhn/RHN-ORG-TRUSTED-SSL-CERT --activationkey=1-centos7key
+read -p "Press enter to continue"
+
+# Yum Clean
+echo "clean yum"
+yum clean all
+
+# Disable External Repos Supported by Spacewalk
+echo "Disable CentOS Repos"
+sed -i 's/enabled=1/enabled=0/g' /etc/yum.repos.d/CentOS-Base.repo
+echo "Disable EPEL Repos"
+sed -i 's/enabled=1/enabled=0/g' /etc/yum.repos.d/epel.repo
+echo "Disable Spacewalk-client Repos"
+sed -i 's/enabled=1/enabled=0/g' /etc/yum.repos.d/spacewalk-client.repo
+yum repolist
+read -p "Press enter to continue"
+
+# Install rhcfg & osad package
+echo "Install rhncfg & osad packages."
+yum install osad rhncfg rhncfg-actions rhncfg-client
+
+# Enable Actions
+echo "Enable all actions"
+rhn-actions-control --enable-all
+rhn-actions-control --report
+read -p "Press enter to continue"
+
+# Set osad certificate
+echo "Set osad certificate."
+sed -i 's/osa_ssl_cert[ ]=/osa_ssl_cert = \/usr\/share\/rhn\/RHN-ORG-TRUSTED-SSL-CERT/g' /etc/sysconfig/rhn/osad.conf
+cat /etc/sysconfig/rhn/osad.conf
+read -p "Press enter to continue"
+
+# Start osad
+echo "Enable and start osad."
+systemctl enable osad
+systemctl start osad
+systemctl status osad
+echo " "
+echo "Done!"
+```
+
 ##Done!?
 
 1. Update client firewalls to permit icmp type 8 (ping) from Spacewalk server.
