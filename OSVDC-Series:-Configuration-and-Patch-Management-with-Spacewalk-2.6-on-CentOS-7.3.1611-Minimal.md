@@ -1421,7 +1421,7 @@ Repeat the test we used for rhncfg but instead of using rhn_check, the scheduled
 
 **Registration Script**
 
-I am experimenting with the following script to register and complete remaining configuration. It half-baked, admittedly.
+I am experimenting with the following script to register and complete remaining configuration. It is half-baked, admittedly.
 
 ```
 #!/bin/bash
