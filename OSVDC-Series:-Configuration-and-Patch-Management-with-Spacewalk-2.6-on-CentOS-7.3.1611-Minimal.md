@@ -2,6 +2,8 @@
 
 ***
 
+Revision: February 24, 2017; added section "Registration Script"
+
 Revision: February 19, 2017; Updated CentOS 7.3.1611 build guide
 
 Published: February 14, 2017
@@ -1419,7 +1421,7 @@ It may be as simple as updating package rhnlib which provides i18n. Untested. Th
 
 Repeat the test we used for rhncfg but instead of using rhn_check, the scheduled task should complete within a few minutes.
 
-**Registration Script**
+##Registration Script
 
 I am experimenting with the following script to register and complete remaining configuration. It is half-baked, admittedly.
 
