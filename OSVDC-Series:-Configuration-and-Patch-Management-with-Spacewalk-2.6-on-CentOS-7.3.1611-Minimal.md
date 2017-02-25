@@ -1472,7 +1472,7 @@ echo "Set osad certificate."
 sed -i 's/osa_ssl_cert[ ]=/osa_ssl_cert = \/usr\/share\/rhn\/RHN-ORG-TRUSTED-SSL-CERT/g' /etc/sysconfig/rhn/osad.conf
 cat /etc/sysconfig/rhn/osad.conf
 echo ""
-echo "Did osa_ssl_cert update to RHN-ORG-TRUSTED-SSL-CERT?:
+echo "Did osa_ssl_cert update to RHN-ORG-TRUSTED-SSL-CERT?"
 read -p "Press enter to continue"
 
 # Start osad
