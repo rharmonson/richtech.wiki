@@ -1430,36 +1430,49 @@ I am experimenting with the following script to register and complete remaining 
 # Register
 echo "Registering with Spacewalk.."
 rhnreg_ks --serverUrl=http://sw.intranet.harmonson.net/XMLRPC --sslCACert=/usr/share/rhn/RHN-ORG-TRUSTED-SSL-CERT --activationkey=1-centos7key
+echo "Registration complete?"
+echo ""
+echo "Registration successfully completed with Check Spacewalk Server?"
 read -p "Press enter to continue"
 
 # Yum Clean
-echo "clean yum"
+echo "Clean yum."
 yum clean all
+echo "Clean completed."
 
 # Disable External Repos Supported by Spacewalk
-echo "Disable CentOS Repos"
+echo "Disabling CentOS Repository."
 sed -i 's/enabled=1/enabled=0/g' /etc/yum.repos.d/CentOS-Base.repo
-echo "Disable EPEL Repos"
+echo "Disabling EPEL Repository."
 sed -i 's/enabled=1/enabled=0/g' /etc/yum.repos.d/epel.repo
-echo "Disable Spacewalk-client Repos"
+echo "Disabling Spacewalk-client Repository."
 sed -i 's/enabled=1/enabled=0/g' /etc/yum.repos.d/spacewalk-client.repo
 yum repolist
+echo ""
+echo "Repositories disabled?"
 read -p "Press enter to continue"
 
 # Install rhcfg & osad package
 echo "Install rhncfg & osad packages."
 yum install osad rhncfg rhncfg-actions rhncfg-client
+echo ""
+echo "Packages installed?"
+read -p "Press enter to continue"
 
 # Enable Actions
 echo "Enable all actions"
 rhn-actions-control --enable-all
 rhn-actions-control --report
+echo ""
+echo "Actions enabled?"
 read -p "Press enter to continue"
 
 # Set osad certificate
 echo "Set osad certificate."
 sed -i 's/osa_ssl_cert[ ]=/osa_ssl_cert = \/usr\/share\/rhn\/RHN-ORG-TRUSTED-SSL-CERT/g' /etc/sysconfig/rhn/osad.conf
 cat /etc/sysconfig/rhn/osad.conf
+echo ""
+echo "Did osa_ssl_cert update to RHN-ORG-TRUSTED-SSL-CERT?:
 read -p "Press enter to continue"
 
 # Start osad
@@ -1468,7 +1481,11 @@ systemctl enable osad
 systemctl start osad
 systemctl status osad
 echo " "
-echo "Done!"
+echo "All tasks completed!"
+echo ""
+echo "Hit enter to reboot or CTRL-c to exit."
+read -p "Press enter to continue"
+reboot
 ```
 
 ##Done!?
