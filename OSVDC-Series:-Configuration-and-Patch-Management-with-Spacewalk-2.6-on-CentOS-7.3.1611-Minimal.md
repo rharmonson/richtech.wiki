@@ -1425,7 +1425,7 @@ I am experimenting with the following script to register and complete remaining 
 
 ```
 #!/bin/bash
-# Spacewalk Registration
+# reg-spacewalk.sh: Spacewalk Registration
 
 # Register
 echo "Registering with Spacewalk.."
