@@ -170,6 +170,26 @@ vpnserver/hamcore.se2
 **Compile**
 
 Time to compile or make SoftEther. 
+
+***
+**`which`**
+
+A number of readers have reported the following error:
+
+```
+root@001 vpnserver]# make
+"grep" command not found.
+Installation is aborted.
+make: *** [default] Error 1
+[root@001 vpnserver]#
+```
+
+The solution is to `yum install which`.
+
+Readers dbaflight, shaunie2fly, danuid, and *cguroo* reported the problem. Thank you!
+
+***
+
 ```
 # cd /usr/local/vpnserver
 # make
