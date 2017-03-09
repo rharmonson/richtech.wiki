@@ -4,7 +4,7 @@ Article x of the [Open Source Virtual Data Center Series](https://github.com/rha
 
 ***
 
-Published March 9, 2017
+Published September ??, 2017
 
 ***
 
@@ -513,7 +513,7 @@ Setup will create this initial suffix for you,
 but you may have more than one suffix.
 Use the directory server utilities to create additional suffixes.
 
-Suffix [dc=intranet, dc=harmonson, dc=net]:
+Suffix [dc=mydomain, dc=net]:
 
 ==============================================================================
 Certain directory server operations require an administrative user.
