@@ -4,7 +4,7 @@ Article x of the [Open Source Virtual Data Center Series](https://github.com/rha
 
 ***
 
-Published September ??, 2017
+Published March ??, 2017
 
 ***
 
