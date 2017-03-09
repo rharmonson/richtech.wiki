@@ -458,15 +458,15 @@ If you receive error "Failed to execute operation: Access denied" when using sys
 
 Assuming the default policies are insufficient--they most assuredly are insufficient, create an iptables script to configure IPv4 policies. If IPv6 is enabled, need to create an ip6tables script as well. 
 
-Create file, `vi ipv4-default.fw`
+Create file, `vi ip4-default.fw`
 
 ```
-[root@myhost~]# touch ipv4-default.fw
-[root@myhost~]# chmod +x ipv4-default.fw
-[root@myhost~]# vi ipv4-default.fw
+[root@myhost~]# touch ip4-default.fw
+[root@myhost~]# chmod +x ip4-default.fw
+[root@myhost~]# vi ip4-default.fw
 ```
 
-copy+paste, save, then `./ipv4-default.fw`
+copy+paste, save, then `./ip4-default.fw`
 
 ```
 #!/bin/bash
@@ -500,7 +500,7 @@ systemctl restart iptables
 systemctl status iptables
 ```
 
-Set the file to executable using `chmod +x ipv4-default.fw` then execute `./ipv4-default.fw`. Review the change using `iptables -L -nv`.
+Set the file to executable using `chmod +x ip4-default.fw` then execute `./ip4-default.fw`. Review the change using `iptables -L -nv`.
 
 Results
 
@@ -537,15 +537,15 @@ Chain OUTPUT (policy ACCEPT 0 packets, 0 bytes)
 
 ```
 
-As with IPv4, create a file ipv6-default.fw, enter policies, set as executable, execute, and review changes.
+As with IPv4, create a file ip6-default.fw, enter policies, set as executable, execute, and review changes.
 
 ```
-[root@myhost~]# touch ipv6-default.fw
-[root@myhost~]# chmod +x ipv6-default.fw
-[root@myhost~]# vi ipv6-default.fw
+[root@myhost~]# touch ip6-default.fw
+[root@myhost~]# chmod +x ip6-default.fw
+[root@myhost~]# vi ip6-default.fw
 ```
 
-copy+paste, save, then `./ipv6-default.fw`
+copy+paste, save, then `./ip6-default.fw`
 
 ```
 #!/bin/bash
