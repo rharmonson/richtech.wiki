@@ -24,12 +24,12 @@ https://github.com/rharmonson/richtech/wiki/CentOS-7-1611-Minimal-x86_64-Base-In
 
 ##Firewall
 
-Create a file "ipv4-dogtag.fw" to execute and document our firewall policies. Once created either pipe into bash or chmod +x to execute `./ipv4-dogtag.fw`.
+Create a file "ip4-dogtag.fw" to execute and document our firewall policies. Once created either pipe into bash or chmod +x to execute `./ip4-dogtag.fw`.
 
 ```
-[root@ca ~]# touch ipv4-dogtag.fw
-[root@ca ~]# chmod +x ipv4-dogtag.fw
-[root@ca ~]# vi ipv4-dogtag.fw
+[root@ca ~]# touch ip4-dogtag.fw
+[root@ca ~]# chmod +x ip4-dogtag.fw
+[root@ca ~]# vi ip4-dogtag.fw
 ```
 
 copy+paste+save
@@ -75,7 +75,7 @@ systemctl status iptables
 Execute
 
 ```
-[root@ca ~]# ./ipv4-dogtag.fw
+[root@ca ~]# ./ip4-dogtag.fw
 ```
 
 Results
@@ -108,7 +108,7 @@ DNS in my environment will be FreeIPA, but the Dogtag CA is a dependency to buil
 [root@ca ~]# cat /etc/hosts
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
 ::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
-192.168.121.30  myhost.mydomain.net ca
+192.168.121.30  ca.mydomain.net myhost
 ```
 
 ##Entropy (optional)
@@ -133,6 +133,22 @@ Enable haveged
 [root@ca ~]# systemctl enable haveged
 [root@ca ~]# systemctl start haveged
 [root@ca ~]# systemctl status haveged
+● haveged.service - Entropy Daemon based on the HAVEGE algorithm
+   Loaded: loaded (/usr/lib/systemd/system/haveged.service; enabled; vendor preset: disabled)
+   Active: active (running) since Thu 2017-03-09 10:14:20 PST; 13min ago
+     Docs: man:haveged(8)
+           http://www.issihosts.com/haveged/
+ Main PID: 642 (haveged)
+   CGroup: /system.slice/haveged.service
+           └─642 /usr/sbin/haveged -w 1024 -v 1 --Foreground
+
+Mar 09 10:14:20 ca.mydomain.net systemd[1]: Started Entropy Daemon base...
+Mar 09 10:14:20 ca.mydomain.net systemd[1]: Starting Entropy Daemon bas...
+Mar 09 10:14:21 ca.mydomain.net haveged[642]: haveged: ver: 1.9.1; arch...
+Mar 09 10:14:21 ca.mydomain.net haveged[642]: haveged: cpu: (L4 VC); da...
+Mar 09 10:14:21 ca.mydomain.net haveged[642]: haveged: tot tests(BA8): ...
+Mar 09 10:14:21 ca.mydomain.net haveged[642]: haveged: fills: 0, genera...
+Hint: Some lines were ellipsized, use -l to show in full.
 
 ```
 
@@ -455,7 +471,7 @@ with the following command line option to specify the hostname:
 
     General.FullMachineName=your.hostname.domain.name
 
-Computer name [ca.intranet.harmonson.net]:
+Computer name [ca.mydomain.net]:
 
 ==============================================================================
 The server must run as a specific user in a specific group.
@@ -528,8 +544,8 @@ Created symlink from /etc/systemd/system/multi-user.target.wants/dirsrv.target t
    Loaded: loaded (/usr/lib/systemd/system/dirsrv.target; enabled; vendor preset: disabled)
    Active: active since Tue 2017-02-21 19:19:57 PST; 6s ago
 
-Feb 21 19:19:57 ca.intranet.harmonson.net systemd[1]: Reached target 389 Dire...
-Feb 21 19:19:57 ca.intranet.harmonson.net systemd[1]: Starting 389 Directory ...
+Feb 21 19:19:57 ca.mydomain.net systemd[1]: Reached target 389 Dire...
+Feb 21 19:19:57 ca.mydomain.net systemd[1]: Starting 389 Directory ...
 Hint: Some lines were ellipsized, use -l to show in full.
 ```
 
@@ -576,7 +592,7 @@ Administrator:
   Export certificate to [/root/.dogtag/pki-tomcat/ca_admin.cert]:
 
 Directory Server:
-  Hostname [ca.intranet.harmonson.net]:
+  Hostname [ca.mydomain.net]:
   Use a secure LDAPS connection (Yes/No/Quit) [N]?
   LDAP Port [389]:
   Bind DN [cn=Directory Manager]:
@@ -584,7 +600,7 @@ Directory Server:
   Base DN [o=pki-tomcat-CA]:
 
 Security Domain:
-  Name [intranet.harmonson.net Security Domain]:
+  Name [mydomain.net Security Domain]:
 
 Begin installation (Yes/No/Quit)? yes
 
@@ -609,7 +625,7 @@ Created symlink from /etc/systemd/system/multi-user.target.wants/pki-tomcatd.tar
             systemctl restart pki-tomcatd@pki-tomcat.service
 
       The URL for the subsystem is:
-            https://ca.intranet.harmonson.net:8443/ca
+            https://ca.mydomain.net:8443/ca
 
       PKI instances will be enabled upon system boot
 
@@ -628,6 +644,3 @@ Import the certificate into Firefox by selecting menu, Preferences, Advanced, Vi
 
 ##Next
 Next article in the series is Identity Management with FreeIPA Server 4.3 on CentOS 7.3.1611.
-
-
-
