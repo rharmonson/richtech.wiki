@@ -1,10 +1,10 @@
-#[DRAFT]OSVDC: Root Certificate Authority (PKI) with Dogtag 10.3 on CentOS 7.3.1611
+#OSVDC: Root Certificate Authority (PKI) with Dogtag 10.3 on CentOS 7.3.1611
 
 Article x of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
 ***
 
-Published March ??, 2017
+Published March 9, 2017
 
 ***
 
