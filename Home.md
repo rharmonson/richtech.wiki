@@ -6,8 +6,10 @@ Enjoy!
 
 Currently authoring ["How to Build an Open Source Virtual Data Center"](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center) aka OSVDC Series.
 
-Most recent articles as of February 2017
+Most recent articles as of March 2017
 
+* [Identity Management with FreeIPA Server 4.4 on CentOS 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Identity-Management-with-FreeIPA-Server-4.4-on-CentOS-7.3.1611)
+* [Root Certificate Authority (PKI) with Dogtag 10.3 on CentOS 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Root-Certificate-Authority-%28PKI%29-with-Dogtag-10.3-on-CentOS-7.3.1611)
 * [Configuration and Patch Management with Spacewalk 2.6 on Centos 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7.3.1611-Minimal)
 * [CentOS 7 1611 Minimal x86_64 Base Installation Guide](https://github.com/rharmonson/richtech/wiki/CentOS-7-1611-Minimal-x86_64-Base-Installation-Guide)
 * [Audio and Video Services using Ampache 3.8 on CentOS 7.2.1511](https://github.com/rharmonson/richtech/wiki/Audio-and-Video-Services-using-Ampache-3.8-on-CentOS-7.2.1511)
