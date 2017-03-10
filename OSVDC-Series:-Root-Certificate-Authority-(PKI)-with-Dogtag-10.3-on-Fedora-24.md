@@ -4,15 +4,27 @@ Article 14 of the [Open Source Virtual Data Center Series](https://github.com/rh
 
 ***
 
+Revision March 10, 2017; link to the CentOS 7.3.1611 version
+
 Published September 28, 2016
 
 ***
 
+***
+
+**FreeIPA 4.4 on CentOS 7.3.1611**
+
+The reason I originally used Fedora was due to the fact FreeIPA 4.3 on CentOS 7.2.1511 did not support the use of an external CA. As of FreeIPA 4.4 on CentOS 7.3.1611, it is supported and the guide can be found here:
+
+[Identity Management with FreeIPA Server 4.4 on CentOS 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Identity-Management-with-FreeIPA-Server-4.4-on-CentOS-7.3.1611)
+
+***
+
+##Purpose
+
 The purpose of this guide is to provide instructions on building an off-line Root Certificate Authority (CA) to issue Subordinate CA certificates. My specific use case is for use with FreeIPA, but it is applicable, generally, for any internal PKI implementation.
 
 Why off-line? A Root CA should not be accessible and should be a carefully guarded asset. If an unauthorized individual obtained the Root CA private key, the entire PKI system is compromised. Best case, the PKI will need to be demolished, a new one built, and all certificates replaced. Depending on the size of your organization and the prevalence of certificates, recovery could be a lengthy and costly endeavor.
-
-***
 
 ##Fedora 24 Base Installation
 
