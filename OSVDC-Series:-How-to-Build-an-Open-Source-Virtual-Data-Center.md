@@ -5,6 +5,8 @@ Build your own Open Source Virtual Data Center!
 ***
 Originally Published April 2016
 
+Revised: March 10, 2017; added 'Root CA on CentOS 7.6.1611' & 'FreeIPA 4.4 on CentOS 7.6.1611'
+
 Revised: February 4, 2017: added 'Configuration and Patch Management ..'
 
 Revised: September 26, 2016: added 'IdM Integration ..'
@@ -38,6 +40,8 @@ Revised: April 19, 2016; Added 'Cluster Shutdown and Startup'
 1. [IdM Integration of oVirt 3.6 and FreeIPA 4.3](https://github.com/rharmonson/richtech/wiki/%23OSVDC-Series:-IdM-Integration-of-oVirt-3.6-and-FreeIPA-4.3)
 1. [Secure Remote Access with SoftEther VPN Server and Client 4.2](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Secure-Remote-Access-with-SoftEther-VPN-Server-and-Client-4.2)
 1. [Configuration and Patch Management with Spacewalk 2.6 on Centos 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7.3.1611-Minimal)
+1. [Root Certificate Authority (PKI) with Dogtag 10.3 on CentOS 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Root-Certificate-Authority-%28PKI%29-with-Dogtag-10.3-on-CentOS-7.3.1611)
+1. [Identity Management with FreeIPA Server 4.4 on CentOS 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Identity-Management-with-FreeIPA-Server-4.4-on-CentOS-7.3.1611)
 
 ## Purpose
 
