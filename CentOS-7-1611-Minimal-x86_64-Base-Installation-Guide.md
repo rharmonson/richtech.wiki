@@ -2,6 +2,8 @@
 
 ***
 
+Revision March 9, 2017; Small tweak of "Disable IPv6"
+
 Published February 19, 2017
 
 ***
@@ -267,7 +269,7 @@ https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/De
 
 ###Disable IPv6
 
-Previously, I disabled IPv6 everywhere for my host builds. Unfortunately, developers for some ungodly reason are increasingly using the IPv6 loopback device `::1` versus the IPv4 loopback `127.0.0.1`. As a consequence, some services will break without `::1`. *I agree, they should be repeated beaten with a Windows 10 laptop.* To overcome this idiocy, disable IPv6 for each interface versus the entire host using sysctl.conf. I provide instructions in the section titled "Disable IPv6 Everywhere" if you want to kill IPv6 for the entirety of the box.
+Previously, I disabled IPv6 everywhere for my host builds. Unfortunately, developers are increasingly using the IPv6 and as a consequence, some services will break without it. To overcome this potential requirement, disable IPv6 for interfaces but permit its use at the kernel level. I provide instructions in the section titled "Disable IPv6 Everywhere" if you want to kill IPv6 for the entirety of the box.
 
 View IPv6 Settings using `sysctl -a`
 
@@ -292,6 +294,7 @@ Results
 # To override those settings, enter new settings here, or in an /etc/sysctl.d/<name>.conf file
 #
 # For more information, see sysctl.conf(5) and sysctl.d(5).
+net.ipv6.conf.all.disable_ipv6 = 1
 net.ipv6.conf.eth0.disable_ipv6=1
 ```
 
@@ -299,6 +302,7 @@ At this point, you can reboot or use `sysctl` to load /etc/sysctl.conf.
 
 ```
 [root@myhost~]# sysctl --load=/etc/sysctl.conf
+net.ipv6.conf.all.disable_ipv6 = 1
 net.ipv6.conf.eth0.disable_ipv6 = 1
 ```
 
