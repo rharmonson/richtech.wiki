@@ -1,5 +1,11 @@
 #CentOS 7 Minimal: Two-factor Authentication using FreeRADIUS 3, SSSD 1.12, & Google Authenticator
 
+***
+
+Last revised July 2016
+
+***
+
 ##Objective
 The primary objective of this article is to provide a *free* two-factor authentication solution for use with VPN solutions.
 
