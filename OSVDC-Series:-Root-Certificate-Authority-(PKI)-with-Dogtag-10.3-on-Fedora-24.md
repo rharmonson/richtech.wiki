@@ -12,11 +12,11 @@ Published September 28, 2016
 
 ***
 
-**FreeIPA 4.4 on CentOS 7.3.1611**
+**Dogtag 10.3 on CentOS 7.3.1611**
 
-The reason I originally used Fedora was due to the fact FreeIPA 4.3 on CentOS 7.2.1511 did not support the use of an external CA. As of FreeIPA 4.4 on CentOS 7.3.1611, it is supported and the guide can be found here:
+The reason I originally used Fedora was due to the fact FreeIPA 4.3 on CentOS 7.2.1511 did not support the use of an external CA. As of FreeIPA 4.4 on CentOS 7.3.1611, it is supported. The CentOS 7.3.1611 guide can be found here:
 
-[Identity Management with FreeIPA Server 4.4 on CentOS 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Identity-Management-with-FreeIPA-Server-4.4-on-CentOS-7.3.1611)
+[Root Certificate Authority (PKI) with Dogtag 10.3 on CentOS 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Root-Certificate-Authority-%28PKI%29-with-Dogtag-10.3-on-CentOS-7.3.1611)
 
 ***
 
