@@ -108,7 +108,7 @@ DNS in my environment will be FreeIPA, but the Dogtag CA is a dependency to buil
 [root@ca ~]# cat /etc/hosts
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
 ::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
-192.168.121.30  ca.mydomain.net ca
+192.168.10.30  ca.mydomain.net ca
 ```
 
 ##Entropy (optional)
