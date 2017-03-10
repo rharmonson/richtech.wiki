@@ -1552,4 +1552,4 @@ https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.6/html/Referen
 * http://spacewalk.redhat.com/
 
 ##Next
-Next article in the series is X.
+Next article in the series is [Root Certificate Authority (PKI) with Dogtag 10.3 on CentOS 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Root-Certificate-Authority-%28PKI%29-with-Dogtag-10.3-on-CentOS-7.3.1611).
