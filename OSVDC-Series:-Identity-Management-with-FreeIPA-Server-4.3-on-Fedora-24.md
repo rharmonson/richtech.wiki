@@ -4,11 +4,25 @@ Article 15 of the [Open Source Virtual Data Center Series](https://github.com/rh
 
 ***
 
+Revised March 10, 2017; added CentOS 7.3.1611 link
+
 Published September 28, 2016
 
 ***
 
-Prior to beginning the installation of FreeIPA, complete a minimal installation of Fedora 24. Some of the guidance given in this article assume certains operating sytem charactistics like the removal of firewalld and NetworkManager. My guide on Fedora 24 Minimal Base Installation is found here:
+***
+
+**FreeIPA 4.4 on CentOS 7.3.1611**
+
+The reason I originally used Fedora was due to the fact FreeIPA 4.3 on CentOS 7.2.1511 did not support the use of an external CA. As of FreeIPA 4.4 on CentOS 7.3.1611, it is supported and the guide can be found here:
+
+[Identity Management with FreeIPA Server 4.4 on CentOS 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Identity-Management-with-FreeIPA-Server-4.4-on-CentOS-7.3.1611)
+
+***
+
+##Fedora 24
+
+Prior to beginning the installation of FreeIPA, complete a minimal installation of Fedora 24. Some of the guidance given in this article assume certain operating system characteristics like the removal of firewalld and NetworkManager. My guide on Fedora 24 Minimal Base Installation is found here:
 
 https://github.com/rharmonson/richtech/wiki/Fedora-24-Minimal-Base-Installation-Guide
 
