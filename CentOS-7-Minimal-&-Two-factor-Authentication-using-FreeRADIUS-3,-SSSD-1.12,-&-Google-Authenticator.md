@@ -890,5 +890,5 @@ tcpdump: listening on eno16777728, link-type EN10MB (Ethernet), capture size 655
 
 *Note* the ^C above which is `ctrl+c` to stop the tcpdump process.
 
-Now using scp or winscp, copy the capture to a workstation for analysis using Wireshark or you favorite package analysis tool then archive it for future use.
+Now using scp or winscp, copy the capture to a workstation for analysis using Wireshark or you favorite packet analysis tool then archive it for future use.
 
