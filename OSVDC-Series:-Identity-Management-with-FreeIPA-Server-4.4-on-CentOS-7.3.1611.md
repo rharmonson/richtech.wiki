@@ -4,7 +4,9 @@ Article 20 of the [Open Source Virtual Data Center Series](https://github.com/rh
 
 ***
 
-Published March 10, 2017
+Revised: March 14, 2017; added "Default Shell"
+
+Published: March 10, 2017
 
 ***
 
