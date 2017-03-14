@@ -2,13 +2,13 @@
 
 ***
 
-Revision: February 24, 2017; added section "Registration Script"
+Revised: March 13, 2017; add "spacewalk-hostname-rename"
 
-Revision: February 19, 2017; Updated CentOS 7.3.1611 build guide
+Revised: February 24, 2017; added section "Registration Script"
+
+Revised: February 19, 2017; Updated CentOS 7.3.1611 build guide
 
 Published: February 14, 2017
-
-Initial draft: February 4, 2017
 
 ***
 
@@ -1488,6 +1488,14 @@ echo ""
 echo "Hit enter to reboot or CTRL-c to exit."
 read -p "Press enter to continue"
 reboot
+```
+
+##`spacewalk-hostname-rename`
+
+If you need to change the hostname or IP address, you will need to install `spacewalk-utils` and use the `spacewalk-hostname-rename` utility.
+
+```
+# spacewalk-hostname-rename <ip_address>
 ```
 
 ##Done!?
