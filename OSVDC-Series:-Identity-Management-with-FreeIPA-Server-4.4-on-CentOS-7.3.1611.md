@@ -1581,7 +1581,7 @@ Verify your system date and time use `# ntpdc -c sysinfo`. Kerberos authenticati
 
 Note that IPA installer will modify the /etc/ntp.conf file using the centos.pool.ntp.org servers. Update as desired.
 
-###`/etc/resolv.conf`
+### `/etc/resolv.conf`
 Update resolv.conf to use a secondary and if available tertiary FreeIPA DNS host within the same realm. Use 127.0.0.1 as primary then add the FreeIPA replica as the secondary to the FreeIPA Master and vice versa as the secondary on the replica. 
 
 ## FreeIPA Notes
