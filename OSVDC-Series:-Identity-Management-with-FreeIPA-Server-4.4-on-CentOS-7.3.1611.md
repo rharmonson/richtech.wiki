@@ -1611,6 +1611,21 @@ Update resolv.conf to use a secondary and if available tertiary FreeIPA DNS host
 1. `ipa-client-install --mkhomedir --enable-dns-updates`
 1. Use "admin" credentials or equivalent
 
+###Default Shell
+
+To set the default shell for new users, execute the following from an IPA Master or Replica:
+
+```
+# kinit admin
+# ipa config-mod --defaultshell=/bin/bash
+```
+
+To update the default shell for existing users, execute the following:
+
+```
+ipa user-mod <user> --shell=/bin/bash
+```
+
 ##Next
 
 Next article in the series is x.
