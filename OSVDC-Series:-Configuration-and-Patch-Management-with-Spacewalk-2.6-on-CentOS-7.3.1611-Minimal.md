@@ -1270,7 +1270,7 @@ spacewalk-rhel7-client                   Spacewalk RHEL 7 Client              25
 
 The results from `yum repolist` mirrors our Spacewalk "CentOS 7" parent and child channels.
 
-###Additional Client Packages
+### Additional Client Packages
 
 To utilize the Spacewalk Configuration Channels and initiate push actions.
 
@@ -1490,7 +1490,7 @@ read -p "Press enter to continue"
 reboot
 ```
 
-##`spacewalk-hostname-rename`
+## `spacewalk-hostname-rename`
 
 If you need to change the hostname or IP address, you will need to install `spacewalk-utils` and use the `spacewalk-hostname-rename` utility.
 
