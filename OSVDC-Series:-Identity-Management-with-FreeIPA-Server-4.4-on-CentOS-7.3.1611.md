@@ -1608,7 +1608,7 @@ Update resolv.conf to use a secondary and if available tertiary FreeIPA DNS host
 1. `yum install ipa-client`
 1. Update chrony or ntp to use Master and Replica
 1. Update resolv.conf to use Master and Replica
-1. `ipa-client-install --enable-dns-updates`
+1. `ipa-client-install --mkhomedir --enable-dns-updates`
 1. Use "admin" credentials or equivalent
 
 ##Next
