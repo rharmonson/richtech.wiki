@@ -1501,9 +1501,9 @@ If you need to change the hostname or IP address, you will need to install `spac
 Reboot Spacewalk, logon to Spacewalk portal.
 
 1. Select "Admin"
-1. Select "Engine Status"
-1. All should read "Success" however if Cobbler shows failed the likely culprit is name resolution
-1. Update DNS records
+1. Select "Task Engine Status"
+1. All should read "Finished" however if Cobbler shows failed the likely culprit is name resolution
+1. Update DNS record for the Spacewalk server
 1. Update /etc/hosts if using static
 
 ##Done!?
