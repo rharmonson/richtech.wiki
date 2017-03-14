@@ -1498,6 +1498,14 @@ If you need to change the hostname or IP address, you will need to install `spac
 # spacewalk-hostname-rename <ip_address>
 ```
 
+Reboot Spacewalk, logon to Spacewalk portal.
+
+1. Select "Admin"
+1. Select "Engine Status"
+1. All should read "Success" however if Cobbler shows failed the likely culprit is name resolution
+1. Update DNS records
+1. Update /etc/hosts if using static
+
 ##Done!?
 
 1. Update client firewalls to permit icmp type 8 (ping) from Spacewalk server.
