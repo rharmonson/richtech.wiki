@@ -2,6 +2,8 @@
 
 ***
 
+Revision March 13, 2017; change ifcfg from PREFIX to NETMASK to support cloud-ini
+
 Revision March 9, 2017; Small tweak of "Disable IPv6"
 
 Published February 19, 2017
@@ -191,7 +193,7 @@ Note interface eth0 is in an `UP` state. This is the interface to be configured.
 
 **Configure Interface**
 
-Create or edit a configuration file using `vi /etc/sysconfig/network-scripts/ifcfg-eth0` and replace the values given in the example below with yours; IPADDR, PREFIX, and GATEWAY. The entry "DEFROUTE=yes" assumes the interface is to be the default route for unknown routes. All other interfaces should have "DEFROUTE=no." You may find many more values within the original ifcfg files for use with NetworkManager. If not using NetworkManager, these can be safely removed.
+Create or edit a configuration file using `vi /etc/sysconfig/network-scripts/ifcfg-eth0` and replace the values given in the example below with yours; IPADDR, NETMASK, and GATEWAY. The entry "DEFROUTE=yes" assumes the interface is to be the default route for unknown routes. All other interfaces should have "DEFROUTE=no." You may find many more values within the original ifcfg files for use with NetworkManager. If not using NetworkManager, these can be safely removed.
 
 ```
 TYPE=Ethernet
@@ -200,7 +202,7 @@ DEFROUTE=yes
 DEVICE=eth0
 ONBOOT=yes
 IPADDR=192.168.1.2
-PREFIX=24
+NETMASK=255.255.255.0
 GATEWAY=192.168.1.254
 ```
 
@@ -236,7 +238,7 @@ Results
 1. `IPV6INIT=no` disables IPv6 for an interface
 1. `DEFROUTE=no` or `DEFROUTE=yes` excludes or sets an interface as the default route, respectively, if using Network Manager
 1. `PEERDNS=yes` adds the interface's DNS settings to the `/etc/resolv.conf`
-1. `NETMASK` is an alternative to `PREFIX`
+1. `PREFIX` is an alternative to `NETMASK`
 
 ***
 
@@ -251,7 +253,7 @@ DEFROUTE=yes
 DEVICE=eth1
 ONBOOT=yes
 IPADDR=192.168.2.1
-PREFIX=24
+NETMASK=255.255.255.0
 GATEWAY=192.168.2.254
 ```
 
