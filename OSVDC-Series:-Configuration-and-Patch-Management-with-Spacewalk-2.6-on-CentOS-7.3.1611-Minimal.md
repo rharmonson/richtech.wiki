@@ -1,4 +1,4 @@
-#OSVDC: Configuration and Patch Management with Spacewalk 2.6 on CentOS 7.3.1611 Minimal
+# OSVDC: Configuration and Patch Management with Spacewalk 2.6 on CentOS 7.3.1611 Minimal
 
 ***
 
@@ -16,15 +16,15 @@ Article 18 of the [Open Source Virtual Data Center Series](https://github.com/rh
 
 Spacewalk is the upstream project for Red Hat Satellite 5 also known as Satellite Classic. It is a group of services to patch, configure, and monitor Linux hosts.
 
-##Purpose
+## Purpose
 
 The purpose of this article is to provide installation instructions on the installation and configuration of a Spacewalk 2.6 server and configuration of clients both using CentOS release 7.3.1611.
 
-##Server Resource Requirements
+## Server Resource Requirements
 
 For a small business, use a minimum of 2 CPU cores, 2 GB RAM, and 6 GB per channel or repository in addition to 20 GB for the operating system. CPU and RAM resources will grow depending upon how many Linux hosts Spacewalk manages. Storage requirements will increase based on the number of repositories Spacewalk supports. In my experience CentOS 7 and Fedora 25 parent and child channels will need more than 150 GB of storage. I would advise beginning with 200 to 300 GB of storage.
 
-##CentOS 7 Minimal Install
+## CentOS 7 Minimal Install
 
 Complete a 7 Minimal installation using, generally, the defaults and update before proceeding.
 
@@ -32,21 +32,21 @@ My CentOS 7 1611 Minimal build follows the installation guide found at the URL b
 
 https://github.com/rharmonson/richtech/wiki/CentOS-7-1611-Minimal-x86_64-Base-Installation-Guide
 
-###Virtual Disk
+### Virtual Disk
 
 Building from an oVirt virtual machine template, it is necessary to expand or add additional virtual disk storage for repositories. I extend the Linux LVM root volume using the method described in the link below. A separate storage location from operating system is advisable in large production environments.
 
 https://github.com/rharmonson/richtech/wiki/OSVDC-Series:--Virtual-Disk-Management-on-oVirt-4-and-CentOS-7
 
-##Name Resolution
+## Name Resolution
 
 The Spacewalk server name must resolve for the Spacewalk server and clients. Update your DNS zone as appropriate or if DNS is not present, edit /etc/hosts to add the Spacewalk server's IP address and host name to all participating systems.
 
-##Yum Repositories
+## Yum Repositories
 
 The following repositories are needed for Spacewalk.
 
-###EPEL Repository
+### EPEL Repository
 
 Extra Packages for Enterprise Linux.
 
@@ -69,7 +69,7 @@ Total download size: 14 k
 Installed size: 24 k
 ```
 
-###JPackage Repository
+### JPackage Repository
 
 Copy and paste to the shell as root to create the jpackage repository.
 
@@ -122,7 +122,7 @@ Total size: 558
 Installed size: 558
 ```
 
-##SELinux
+## SELinux
 
 SELinux was enabled and enforcing for entirety of this guide. However, it is advisable to set SELinux to permissive during the installation and testing then review the audit logs to identify potential problems to correct. Truth is I simply forgot to change SELinux from enforcing to permissive during this guide and got lucky that SELinux didn't steal more hours from my diminishing life span.
 
@@ -139,7 +139,7 @@ Policy deny_unknown status:     allowed
 Max kernel policy version:      28
 ```
 
-##Firewall
+## Firewall
 
 Spacewalk as implemented in this guide has the Firewall requirements for 80, 443, and 5222.
 
@@ -251,7 +251,7 @@ References:
 * https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.6/html/Installation_Guide/sect-Installation_Guide-Additional_Requirements.html
 * https://access.redhat.com/solutions/10818
 
-##Packages
+## Packages
 
 The package installation assumes the use of postgresql that will be configured by the Spacewalk installer. You may install and configured postgressql prior to installation or use an Oracle Database. In large organizations, Spacewalk proxies may be utilized to distribute workloads or to cache data across network links. The installation packages will differ for the alternative installation methods. See the reference below for package details 
 
@@ -698,7 +698,7 @@ Total download size: 221 M
 Installed size: 624 M
 ```
 
-##Spacewalk Setup
+## Spacewalk Setup
 
 To begin the setup of Spacewalk use `spacewalk-setup`.
 
@@ -750,7 +750,7 @@ Installation complete.
 Visit https://myhost.mydomain.net to create the Spacewalk administrator account.
 ```
 
-##Services
+## Services
 
 Before proceeding, verify services are operating by starting the services one at a time. Begin with shutting them down using rhn-satellite then systemctl to start and review each service.
 
@@ -815,13 +815,13 @@ ExecStartPre=/bin/sleep 60
 
 ***
 
-##Backup
+## Backup
 
 Once up and running, backup the system using your established practices. Spacewalk's GitHub has a backup article found here:
 
 https://github.com/spacewalkproject/spacewalk/wiki/SpacewalkBackup
 
-##CentOS 7 Channel
+## CentOS 7 Channel
 
 Using CentOS 7 to illustrate the creation of a Channel, we will begin by creating repositories, channels, then an initial repository synchronization.
 
@@ -870,7 +870,7 @@ Repeat the instructions above for CentOS 7 Updates, EPEL, and Spacewalk client r
 * Repository Label: Spacewalk RHEL 7 Client Repo
 * Repository URL: http://yum.spacewalkproject.org/latest-client/RHEL/7/x86_64/
 
-##Create Parent Channel
+## Create Parent Channel
 
 To create the CentOS 7 parent channel
 
@@ -910,7 +910,7 @@ The Key ID is the 8 digit prior to the date which happens to be the last 8 digit
 
 ***
 
-##Create Children Channels
+## Create Children Channels
 
 To create children channels for the CentOS 7 parent channel, we repeat the steps used to create the parent channel but change the value for "Parent Channel" from "None" to "CentOS 7" and enter the child channel specific values.
 
@@ -966,7 +966,7 @@ To create children channels for the CentOS 7 parent channel, we repeat the steps
 * GPG key Fingerprint: A5FC 508C DD3C C46D 3C3B  4612 DCC9 81CD B800 2DE1
 * Spacewalk RHEL 7 Client Repo
 
-##Channel Activation Key
+## Channel Activation Key
 
 Each parent channel has an activation key associated with it which must be specified when configuring a Spacewalk Client. On creation of an activation key, it will generate a random key or you can specify the key. Each client can only use one parent channel.
 
@@ -978,7 +978,7 @@ Each parent channel has an activation key associated with it which must be speci
 1. Select Base Channel: CentOS 7
 1. Select "Create Activiation Key" button
 
-##Repository Synchronization
+## Repository Synchronization
 
 After the creation of a channel, its repository will need to be synchronized prior to use. For the initial synchronization, use the command line for it provides ongoing standard and error output that the web portal does not. After the initial synchronization, schedule regular channel updates and use the portal or command line to synchronize updates to refresh as needed between scheduled synchronizations.
 
@@ -991,7 +991,7 @@ Initial synchronization of the EPEL repository can take a day or more depending 
 
 ***
 
-###Initial Synchronization
+### Initial Synchronization
 
 Synchronize using `spacewalk-repo-sync --channel <channel_label> --type yum` where "channel" is channel label not channel name found for each channel under Channels --> Manage Software Channels.
 
@@ -1022,11 +1022,11 @@ Note there is no use of --type with "parent-channel." Also, use `--dry-run` to t
 
 ***
 
-##Spacewalk Client
+## Spacewalk Client
 
 The Spacewalk client is a CentOS 7 Minimal virtual machine using, generally, default settings.
 
-###Client Repositories
+### Client Repositories
 
 The external CentOS 7 repository contains a number of Spacewalk (rhn) client packages. If used, you will likely experience problems and. Not surprising since the Spacewalk server and client would be different versions.
 
@@ -1089,7 +1089,7 @@ Clean yum, update, and reboot before proceeding.
 [root@myclient ~]# yum clean all && yum -y update && reboot
 ```
 
-###Client Packages
+### Client Packages
 
 Spacewalk client packages to register and utilize basic Spacewalk features like registration and Software Channels are listed below.
 
@@ -1137,7 +1137,7 @@ Installed size: 8.3 M
 Is this ok [y/d/N]: 
 ```
 
-###Certificate
+### Certificate
 
 The Spacewalk server's public certificate is needed to establish a jabber connection from the client in support of osad.
 
@@ -1151,7 +1151,7 @@ Download the Spacewalk certificate.
 100  5471  100  5471    0     0    986      0  0:00:05  0:00:05 --:--:--  1356
 ```
 
-###GPG Keys
+### GPG Keys
 
 GPG keys are used to validate or authenticate RPM packages. Prior to using Spacewalk repositories, a Spacewalk client must have the GPG keys for each corresponding repository for registered parent and child channels.
 
@@ -1208,13 +1208,13 @@ gpg-pubkey-b8002de1-553126bd --> gpg(Spacewalk <spacewalk-devel@redhat.com>)
 
 Include adding the keys as part of your system build process.
 
-###Registration
+### Registration
 
 `[root@myclient ~]# rhnreg_ks --serverUrl=http://myspacewalk.mydomain.net/XMLRPC --sslCACert=/usr/share/rhn/RHN-ORG-TRUSTED-SSL-CERT --activationkey=1-centos7key`
 
 After registering, the command will exit without a message. From the Spacewalk portal, select "Systems" and "Recently Registered" to view the registered client within Spacewalk's portal. If you stumble, you can remove the system using the Spacewalk portal, then return to the client to execute the command above to register again but you must add the --force option.
 
-###Disable Repositories
+### Disable Repositories
 
 Prior to using Spacewalk Channels, conflicting repositories in `/etc/yum.repo/` need to be disabled. Change the value of "enabled" from 1 to 0. On CentOS, the CentOS base repository files may not have an "enabled" so just enter `enabled=0` at the end of the stanza for each repository to disable them.
 
@@ -1308,7 +1308,7 @@ Installed size: 850 k
 Is this ok [y/d/N]:
 ```
 
-###Actions (rhncfg)
+### Actions (rhncfg)
 
 Spacewalk's client rhncfg packages initiates (pulls) instructions (actions) from the Spacewalk server every 240 minutes with rhn_check. A very nice feature, but if you want to initiate (push) from the Spacewalk server to systems, you will want to implement osad (next section) as well.
 
@@ -1359,7 +1359,7 @@ The rhnsd service utilizes `rhn_check` and by default a Spacewalk client will ch
 
 ***
 
-###Action (osad)
+### Action (osad)
 
 To push actions from the Spacewalker server to a system or a group of systems without waiting for the 240 minutes timer, Spacewalk server utilizes osa-dispatcher and client-side osad processes. These processes communicate using the jabber messaging protocol.
 
@@ -1421,7 +1421,7 @@ It may be as simple as updating package rhnlib which provides i18n. Untested. Th
 
 Repeat the test we used for rhncfg but instead of using rhn_check, the scheduled task should complete within a few minutes.
 
-##Registration Script
+## Registration Script
 
 I am experimenting with the following script to register and complete remaining configuration. It is half-baked, admittedly.
 
@@ -1506,11 +1506,11 @@ Reboot Spacewalk, logon to Spacewalk portal.
 1. Update DNS record for the Spacewalk server
 1. Update /etc/hosts if using static
 
-##Done!?
+## Done!?
 
 1. Update client firewalls to permit icmp type 8 (ping) from Spacewalk server.
 
-##References
+## References
 The references given below provide details on the configuration components outside the scope of this article.
 
 **LDAP**
@@ -1567,5 +1567,5 @@ https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/5.6/html/Referen
 
 * http://spacewalk.redhat.com/
 
-##Next
+## Next
 Next article in the series is [Root Certificate Authority (PKI) with Dogtag 10.3 on CentOS 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Root-Certificate-Authority-%28PKI%29-with-Dogtag-10.3-on-CentOS-7.3.1611).
