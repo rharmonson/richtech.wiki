@@ -1,4 +1,4 @@
-#OSVDC: Identity Management with FreeIPA Server 4.4 on CentOS 7.3.1611
+# OSVDC: Identity Management with FreeIPA Server 4.4 on CentOS 7.3.1611
 
 Article 20 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
@@ -10,16 +10,16 @@ Published: March 10, 2017
 
 ***
 
-##Purpose
+## Purpose
 
 The purpose of this guide is to provide instructions on building FreeIPA Master and Replica directory services for use by Linux.
 
-##FreeIPA
+## FreeIPA
 
  FreeIPA provides directory (LDAP), authentication (Kerberos), name resolution (DNS) and time (DNS) services. You can learn more about FreeIPA from the project's web site found at https://www.freeipa.org/.
 
 
-##CentOS 7
+## CentOS 7
 
 Complete a 7 installation using, generally, the defaults and update before proceeding.
 
@@ -27,16 +27,16 @@ My CentOS 7.3.1611 build follows the installation guide found at the URL below, 
 
 https://github.com/rharmonson/richtech/wiki/CentOS-7-1611-Minimal-x86_64-Base-Installation-Guide
 
-##Resources
+## Resources
 
 Using virtual machines to provide FreeIPA services can be done with as little as 1 vCPU and 1 GB RAM. However, my observation is with no workloads that the RAM will be at 80% utilization. I would advise for a small business to utilize 1 to 2 vCPUs and 2 GB RAM. Monitor and increase as necessary.
 
 For installation on hardware, any current 1U/pancake server should far exceed FreeIPA’s requirements. 
 
-##FreeIPA Master
+## FreeIPA Master
 
 
-###Firewall Requirements
+### Firewall Requirements
 
 FreeIPA has the following firewall requirements for incoming connections:
 ```
@@ -52,7 +52,7 @@ FreeIPA has the following firewall requirements for incoming connections:
       * 123: ntp
 ```
 
-##Firewall
+## Firewall
 
 Create a file "ip4-freeipa.fw" to execute and document our firewall policies. Once created either pipe into bash or chmod +x to execute `./ip4-freeipa.fw`.
 
@@ -150,7 +150,7 @@ Chain OUTPUT (policy ACCEPT 18 packets, 2416 bytes)
  pkts bytes target     prot opt in     out     source               destination
 ```
 
-###Authconfig (optional)
+### Authconfig (optional)
 
 During the creation of the IPA Master or Replica, you may provide the `--mkhomedir` argument to auto-creates home directories. `--mkhomedir` executes the authconfig command below. If you forgot to provide the argument, execute command given below. This feature is convenient, but optional.
 
@@ -159,7 +159,7 @@ Execute the following:
 # authconfig --enablemkhomedir --update
 ```
 
-###Time (optional)
+### Time (optional)
 
 In theory, the FreeIPA's installer will disabled chrony and update to use ntpd. I prefer to setup and validate prior to installation.
 
@@ -248,7 +248,7 @@ Hint: Some lines were ellipsized, use -l to show in full.
 
 You can update time sources using `vi /etc/ntp.conf` at any point, but remember to execute `systemctl restart ntpd`. The FreeIPA Replica will be configured to point to FreeIPA Master.
 
-###Entropy (optional)
+### Entropy (optional)
 
 There are different solutions for entropy and each have their advantages and disadvantages. At this time, I am using haveged for testing oVirt’s /dev/random device results in insufficient entropy warning. Its use is optional.
 
@@ -300,7 +300,7 @@ Feb 22 15:04:47 ipa1.mydomain.net haveged[1735]: haveged: fills: 0, ...
 Hint: Some lines were ellipsized, use -l to show in full.
 ```
 
-###Install FreeIPA Group
+### Install FreeIPA Group
 
 To install FreeIPA and related identity packages
 
@@ -616,7 +616,7 @@ Installed size: 352 M
 Is this ok [y/d/N]:
 ```
 
-###Configure IPA Master Server
+### Configure IPA Master Server
 
 It is time to configure FreeIPA. I am using an external Root CA, thus the `--external-ca` option. More on the Root CA can be found here:
 
@@ -802,7 +802,7 @@ The installation writes a file to /tmp/. Since /tmp/ is wiped on reboot, do not 
 
 ***
 
-###Root CA & FreeIPA Master
+### Root CA & FreeIPA Master
 
 From the FreeIPA Master, copy the FreeIPA certificate signing request to the Root CA.
 
@@ -1215,7 +1215,7 @@ These files are required to create replicas. The password for these
 files is the Directory Manager password
 ```
 
-###IPA Services
+### IPA Services
 
 Review FreeIPA services by first obtaining a kerberos ticket using `kinit admin` then the password you provided during the installation. Then execute `ipactl status`.
 
@@ -1234,7 +1234,7 @@ ipa-dnskeysyncd Service: RUNNING
 ipa: INFO: The ipactl command was successful
 ```
 
-###PTR Records
+### PTR Records
 
 If you have managed Microsoft Domain Controllers, you are familiar with DDNS and automatic updates to PTR records. By default, FreeIPA does not permit PTR udpates, but it does have a nifty feature to auto-create PTR records when A/AAAA records are created.  Please read the section titled "Security Considerations" at this web page:
 
@@ -1292,13 +1292,13 @@ Enable PTR record synchronization for *forward* zone.
 
 Note both the forward and reverse zones have "Dynamic Update" enabled by default which is a dependency for PTR synchronization. 
 
-##FreeIPA Replica
+## FreeIPA Replica
 
-###Replica Server Build
+### Replica Server Build
 
 Complete the above build up to but not including "Configure IPA Master Server" then complete the Replica install. After the Replica installation return and complete section titled "PTR Records." My premise for duplicating the Master configuration on the Replica is that at a later date, the Replica may need to be promoted to the Master. Update `/etc/resolv.conf` resolve against the FreeIPA Master, 192.168.10.31. Also, time synch errors may occur during the installation due to ntpd running. You can ignore the error or `systemctl stop ntpd` and `systemctl disable ntpd`. It will be enabled and modified by the installer to use the FreeIPA Master when using `--force-ntp`. If any errors occur, use `--debug` to increase the verbosity.
 
-###Client Installation
+### Client Installation
 
 With FreeIPA 10.3.2, the host destined to be the replica is joined as a client, reboot, then promote to a FreeIPA Replica.
 
@@ -1361,7 +1361,7 @@ Configuring mydomain.net as NIS domain.
 Client configuration complete.
 ```
 
-###Promote to Replica
+### Promote to Replica
 
 ```
 [root@ipa2 ~]# ipa-replica-install --mkhomedir
@@ -1497,7 +1497,7 @@ If you are experiencing connection check failures to the IPA Master, I would adv
 
 ***
 
-###DNS & Replica
+### DNS & Replica
 
 You will note that CA and DNS services did not install on the FreeIPA Replica. This is problematic for FreeIPA client's name resolution if the Master is down for maintenance even briefly, so let's add DNS.
 
@@ -1576,7 +1576,7 @@ Restarting the web server
 
 ```
 
-###Time
+### Time
 Verify your system date and time use `# ntpdc -c sysinfo`. Kerberos authentication will fail if time drift is off (+ or -) by 5 minutes. 
 
 Note that IPA installer will modify the /etc/ntp.conf file using the centos.pool.ntp.org servers. Update as desired.
@@ -1586,25 +1586,25 @@ Update resolv.conf to use a secondary and if available tertiary FreeIPA DNS host
 
 ## FreeIPA Notes
 
-###Password Reset
+### Password Reset
 
 ```
 # ovirt-aaa-jdbc-tool user password-reset admin --password-valid-to='yyyy-MM-dd hh:mm:ssZ'
 ```
 
-###Unlock Account
+### Unlock Account
 
 ```
 # ovirt-aaa-jdbc-tool user unlock admin
 ```
 
-###Uninstall FreeIPA
+### Uninstall FreeIPA
 
 ```
 # ipa-server-install --uninstall
 ```
 
-###Client Install
+### Client Install
 
 1. `yum -y update`
 1. `yum install ipa-client`
@@ -1613,7 +1613,7 @@ Update resolv.conf to use a secondary and if available tertiary FreeIPA DNS host
 1. `ipa-client-install --mkhomedir --enable-dns-updates`
 1. Use "admin" credentials or equivalent
 
-###Default Shell
+### Default Shell
 
 To set the default shell for new users, execute the following from an IPA Master or Replica:
 
@@ -1628,6 +1628,6 @@ To update the default shell for existing users, execute the following:
 ipa user-mod <user> --shell=/bin/bash
 ```
 
-##Next
+## Next
 
 Next article in the series is x.
