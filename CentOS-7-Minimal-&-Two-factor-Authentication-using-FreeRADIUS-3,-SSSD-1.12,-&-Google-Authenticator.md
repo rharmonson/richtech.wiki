@@ -1,4 +1,4 @@
-#CentOS 7 Minimal: Two-factor Authentication using FreeRADIUS 3, SSSD 1.12, & Google Authenticator
+# CentOS 7 Minimal: Two-factor Authentication using FreeRADIUS 3, SSSD 1.12, & Google Authenticator
 
 ***
 
@@ -6,27 +6,27 @@ Last revised July 2016
 
 ***
 
-##Objective
+## Objective
 The primary objective of this article is to provide a *free* two-factor authentication solution for use with VPN solutions.
 
-##Prerequisites
+## Prerequisites
 Before beginning, you will need to complete a minimal installation of CentOS 7 build 1503 or RHEL 7.1 and `yum update`. You can use my [GUIDE](https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-x86_64-Base-Installation-Guide) found at the URL below. Note the instructions to configure Extra Packages for Enterprise Linux (EPEL) repository is not a requirement and can be ignored.
 
 `https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-x86_64-Base-Installation-Guide`
 
 In addition, *consistent and accurate time* is a key requirement for the operation of the proposed solution. The FreeRADIUS host will be utilizing SSSD integration with Active Directory and as such both must have the same time. In addition, Google Authenticator service and the device with the Google Authenticator App must have consistent time as well if using time based One Time Passwords (OTP). If problems occur during this tutorial with either SSSD or Google Authenticator, verify the time is correct.
 
-##Architecture Overview
+## Architecture Overview
 ![Architecture Diagram](https://cloud.githubusercontent.com/assets/7966126/7761484/365419ae-ffdb-11e4-9bad-4aa043d2c427.jpg)
 
-##FreeRADIUS Components
+## FreeRADIUS Components
 * CentOS 7 (1503) or Red Hat Enterprise Linux 7.1 Minimal
 * FreeRADIUS
 * System Security Services Daemon (SSSD)
 * Google Authenticator Pam Library, Service, & APP
 * Pluggable Authentication Module (PAM)
 
-##Firewall Requirements
+## Firewall Requirements
 User to NAS
 * TCP 443; SSL VPN
 
@@ -40,7 +40,7 @@ RADIUS to Active Directory
 * TCP 389; LDAP
 * TCP 3268 Global Catalog
 
-##Installation Overview
+## Installation Overview
 1. Base CentOS 7 installation
 1. FreeRADIUS Installation
 1. Test FreeRADIUS local Unix account
@@ -55,9 +55,9 @@ RADIUS to Active Directory
 1. Test FreeRADIUS & NAS
 1. Tidy Up! (optional)
 
-##FreeRADIUS
+## FreeRADIUS
 
-###Install FreeRADIUS
+### Install FreeRADIUS
 ```
 [root@2fcosrad7 ~]# yum install freeradius freeradius-utils
 ```
@@ -126,7 +126,7 @@ Installed size: 51 M
 Is this ok [y/d/N]:
 ```
 
-###Configure FreeRADIUS
+### Configure FreeRADIUS
 
 ***
 **Note!**
@@ -216,7 +216,7 @@ Reply-Message = "Your account has been disabled."
 DEFAULT Auth-Type := PAM
 ```
 
-###Test FreeRADIUS with an UNIX account
+### Test FreeRADIUS with an UNIX account
 
 Start radiusd in debug mode
 ```
@@ -249,9 +249,9 @@ Received Access-Accept Id 194 from 127.0.0.1:1812 to 127.0.0.1:39289 length 20
 
 **Received Access-Accept** should be the response, otherwise you will receive a reject. If so, backup and check your work and correct errors before proceeding.
 
-##SSSD
+## SSSD
 
-###Install SSSD
+### Install SSSD
 ```
 [root@2fcosrad7 ~]# yum install sssd realmd adcli
 ```
@@ -331,7 +331,7 @@ realm permit -g vpnusers
 
 Alternatively, you use --group versus -g
 
-###Test SSSD
+### Test SSSD
 
 Utilize a group member, richard, of vpnusers to login at the console or SSH.
 ```
@@ -344,7 +344,7 @@ Creating home directory for richard@2factor.net.
 [richard@2factor.net@2fcosrad7 ~]$
 ```
 
-###Test FreeRADIUS with a SSSD account
+### Test FreeRADIUS with a SSSD account
 Start FreeRADIUS in debug mode
 ```
 [root@2fcosrad7 ~]# radiusd -X
@@ -368,9 +368,9 @@ Received Access-Accept Id 251 from 127.0.0.1:1812 to 127.0.0.1:53104 length 20
 
 Success results with "Received Access-Accept." Use 'ctrl+c' to kill the radiusd daemon.
 
-##Google Authenticator
+## Google Authenticator
 
-###Install compile requirements
+### Install compile requirements
 ```
 [root@2fcosrad7 ~]# yum install pam-devel make gcc-c++ git
 ```
@@ -408,7 +408,7 @@ Installed size: 107 M
 Is this ok [y/d/N]:
 ```
 
-###Obtain Source
+### Obtain Source
 
 Note the current directory is root's home or `~`
 ```
@@ -423,7 +423,7 @@ Receiving objects: 100% (1056/1056), 2.27 MiB | 920.00 KiB/s, done.
 Resolving deltas: 100% (509/509), done.
 ```
 
-###Build Binaries
+### Build Binaries
 Build the libpam found in /google-authenticator/libpam.
 ```
 [root@2fcosrad7 ~]# cd ~/google-authenticator/libpam/
@@ -463,7 +463,7 @@ pam_google_authenticator_unittest.c:84:33: warning: argument to ‘sizeof’ in 
 gcc -g   -rdynamic -o pam_google_authenticator_unittest pam_google_authenticator_unittest.o base32.o hmac.o sha1.o -lc  -ldl
 ```
 
-###Install binaries
+### Install binaries
 ```
 [root@2fcosrad7 libpam]# make install
 ```
@@ -474,7 +474,7 @@ cp pam_google_authenticator.so /lib64/security
 cp google-authenticator /usr/local/bin
 ```
 
-###Setup User
+### Setup User
 On-board the user using su and google-authenticator command.
 ```
 [root@2fcosrad7 ~]# su - richard@2factor.net
@@ -518,7 +518,7 @@ Do you want to enable rate-limiting (y/n) y
 
 The secret key is required to configure the Google Authenticator App so note and secure it in a safe place. The emergency codes are evil but great for testing so copy/paste for initial testing.
 
-##PAM
+## PAM
 The `/etc/pam.d/radiusd` file needs to be configured to utilize both SSSD and Google Authenticator.
 
 Below is the default radiusd pam.d file
@@ -549,7 +549,7 @@ Alternative configuration is to remove 'pam_sss.so' and set 'auth required pam_g
 Account lock-outs need to be taken into consideration. For example, if querying AD first, if you don't take precautions to set thresholds lower than AD, the user account could be locked. Results with the user unable to use their AD credentials to access any services utilizing AD credential during the lock out period, e.g. fifteen minutes.
 ***
 
-##SELinux = permissive
+## SELinux = permissive
 By default SELinux is set to "enforcing" which will prevent access for the FreeRadius service, radiusd, accessing user directories. However, radiusd needs access to `~/.google_authenticator` and as such we need to change from "enforcing" to "permissive."
 
 View current SELinux mode using `getenforce`
@@ -599,7 +599,7 @@ SELINUX=permissive
 SELINUXTYPE=targeted
 ```
 
-##Test FreeRADIUS with SSSD & Google Authenticator
+## Test FreeRADIUS with SSSD & Google Authenticator
 Using the radtest utility, enter the user `richard@2factor.net` which is a member of vpnusers followed with both.
 ```
 radtest <username> (<active directory pasword><google-authenticator emergency code>) localhost 0 testing123
@@ -625,7 +625,7 @@ Received Access-Accept Id 134 from 127.0.0.1:1812 to 127.0.0.1:38338 length 20
 
 Use 'ctrl+c' to kill the radiusd process.
 
-##Firewall
+## Firewall
 The assumption is you have not disabled or stopped the firewall. If you have, execute the following two command.
 ```
 [root@2fcosrad7 ~]# systemctl enable firewalld
@@ -690,7 +690,7 @@ References:
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Security_Guide/sec-Using_Firewalls.html
 ```
 
-###Radiusd service
+### Radiusd service
 Need to enable and start the radiusd service. You killed your prior instances of radiusd using ctrl+c for testing, right?
 ```
 [root@2fcosrad7 ~]# systemctl enable radiusd
@@ -698,40 +698,40 @@ ln -s '/usr/lib/systemd/system/radiusd.service' '/etc/systemd/system/multi-user.
 [root@2fcosrad7 ~]# systemctl start radiusd
 ```
 
-##Install Google Authenticator App
+## Install Google Authenticator App
 Obtain Google Authenticator App for your mobile device via Google Play Store and setup using your secret key, e.g. `FRL4H7J4OOCY4QGA`.
 
-##Test FreeRADIUS with NAS
+## Test FreeRADIUS with NAS
 For the purpose of this tutorial, my Network Access Server (NAS) is PulseSecure SSL VPN solution, formerly known as Juniper, and its IP address is 172.16.1.23. Above we created the connection under the section titled "FreeRADIUS configuration" using configuration file clients.conf.
 
 After configuration of the NAS--I will not illustrate the configuration, but, obviously, use "radius," connect to the login portal.
 
-###Log-in process
+### Log-in process
 1. For user, enter `richard@2factor.net`
 1. For password, enter `[<active_directory_password>+<google_authenticator_otp_token>]` or `Password1437247`
 
 If all goes well, you should successfully login.
 
-##Done?!
+## Done?!
 At this point, we have completed the basic build. The next section "Tidy Up!" provides a number of additional suggestions, but are not requirements.
 
-##Tidy Up!
+## Tidy Up!
 
 ###Delete local test user, raduser
 ```
 [root@2fcosrad7 ~]# userdel -r raduser
 ```
 
-###Update clients.conf
+### Update clients.conf
 Update the /etc/raddb/clients.conf file with an appropriate password for all secrets including the `localhost` connection. For example, change the default localhost from "testing123" to a secret with 12 to 16 upper and lower case characters, numbers, and symbols.
 ```
 [root@2fcosrad7 ~]# vi /etc/raddb/clients.conf
 ```
 
-###Move FreeRADIUS Computer Object
+### Move FreeRADIUS Computer Object
 Ask your Active Directory administrator to move the computer object for your FreeRADIUS host from "Computers" to the correct Active Directory Organization Unit (OU). It's probably not "Computers" and share it is a Linux host for she or he may create a new OU for Linux hosts.
 
-###Enable FreeRADIUS Logs
+### Enable FreeRADIUS Logs
 By default, logs are not enabled.
 
 Update the sites-enabled/default to log accounting information.
@@ -795,7 +795,7 @@ Wed May 20 17:01:13 2015
         Event-Timestamp = 'May 20 2015 17:01:13 PDT'
 ```
 
-###SELinux Access Vector Cache (AVC) Denies
+### SELinux Access Vector Cache (AVC) Denies
 The process below will successfully create a module to resolve radiusd "avc" errors in `/var/log/audit/audit.log`, however, SELinux will continue to prevent access to .google_authenticator file--I am still working to resolve (May, 22, 2015). As such, SELinux will continue to be in permissive mode, but we can remove 'avc' errors and benefit when doing analysis of the audit.log.
 
 Install SELinux utilities
@@ -866,7 +866,7 @@ Removing a module use `-r` to remove a module
 ```
 ***
 
-###Packet Capture
+### Packet Capture
 Once I have a working solution, I feel it is invaluable to capture a user login via tcpdump for comparison when things break in the future. This is how I do it.
 
 Display available adapters
