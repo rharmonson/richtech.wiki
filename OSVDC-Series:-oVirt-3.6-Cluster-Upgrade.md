@@ -1,9 +1,10 @@
 # OSVDC: oVirt 3.6 Cluster Upgrade
 
 ***
-Published: July 1, 2016
 
-Revised: October 20, 2016; added "*" for `yum update "ovirt-engine-setup*"`
+Revised: October 20, 2016; correction `yum update "ovirt-engine-setup*"`
+
+Published: July 1, 2016
 
 ***
 
