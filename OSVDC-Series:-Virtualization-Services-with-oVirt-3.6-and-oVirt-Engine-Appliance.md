@@ -16,7 +16,7 @@ Before beginning, you may want to take out some time to review the section below
 
 Begin by authenticating via console or SSH to the first Compute host with root credentials. 
 
-###oVirt Repository
+### oVirt Repository
 
 Execute the following to install the oVirt Yum Repository.
 
