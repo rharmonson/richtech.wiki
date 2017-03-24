@@ -732,5 +732,10 @@ http://www.ovirt.org/documentation/admin-guide/hosted-engine-backup-and-restore/
 * http://community.redhat.com/blog/2014/10/up-and-running-with-ovirt-3-5/
 * http://community.redhat.com/blog/2014/11/up-and-running-with-ovirt-3-5-part-two/
 
+## Reporting
+
+* http://www.ovirt.org/documentation/how-to/reports/dwh/
+* http://www.ovirt.org/documentation/how-to/reports/reports/
+
 ## Next
 Next article in the series is [oVirt 3.6 Cluster Shutdown and Startup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-3.6-Cluster-Shutdown-and-Startup). 
