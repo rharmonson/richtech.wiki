@@ -1,4 +1,4 @@
-#Virtualization Services with oVirt 3.6 and oVirt Engine Appliance
+# Virtualization Services with oVirt 3.6 and oVirt Engine Appliance
 
 ***
 
@@ -10,7 +10,7 @@ Revised August 19, 2016
 
 Article 8 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
-##oVirt 3.6
+## oVirt 3.6
 
 Before beginning, you may want to take out some time to review the section below titled <i>References</i>. It is not a requirement, but may be useful to bookmark them for later reading.
 
@@ -41,7 +41,7 @@ Total size: 8.1 k
 Installed size: 8.1 k
 ```
 
-###Hosted Engine & Appliance
+### Hosted Engine & Appliance
 
 Install the hosted engine package.
 
@@ -446,7 +446,7 @@ I have been experiencing a number of warnings due to key retrieval failures. For
 # rpm --import http://resources.ovirt.org/pub/keys/RPM-GPG-ovirt
 ```
 
-###oVirt Deploy
+### oVirt Deploy
 
 Time to deploy oVirt and oVirt Engine Appliance on the first Compute host. The minimum requirements for the appliance are 2 CPU cores and 4 GB RAM and recommended requirements are 4 CPU cores and 16 GB RAM as described at http://wiki.ovirt.org/documentation/quickstart/quickstart-guide/. I will be using 4 CPU cores and 8 GB RAM.
 
@@ -524,7 +524,7 @@ Connect using your browser, select "Administration Portal, then authenticate usi
 
 ![ovirtmanager](https://cloud.githubusercontent.com/assets/7966126/14038470/6a99d00c-f20e-11e5-86a0-ecf250792237.jpg)
 
-##Adding 2nd Compute Host
+## Adding 2nd Compute Host
 
 Adding an additional Compute host is pretty simple, however, there are a couple gotchas.
 
@@ -614,7 +614,7 @@ When connecting to the Administration Portal on the oVirt Management Appliance, 
 
 ![osvdc-2ndcomphost](https://cloud.githubusercontent.com/assets/7966126/14238766/742615bc-f9e9-11e5-8980-d31dd6b088c7.jpg)
 
-##NFS Testing
+## NFS Testing
 
 If you ran into problems with storage during the initial deploy, test your storage connectivity. oVirt's website provides a brief and excellent guide found here:
 
@@ -635,7 +635,7 @@ Last login: Tue Mar 22 23:36:03 PDT 2016 on pts/2
 [root@node1 ~]# rmdir /tmp/tmpmnt
 ```
 
-##oVirt Removal
+## oVirt Removal
 
 references:
 
@@ -704,13 +704,13 @@ ovirt-aaa-jdbc-tool user password-reset admin --password-valid-to="2025-08-15 10
 ```
 ***
 
-##Promiscuous
+## Promiscuous
 
 If a virtual machines requires running interfaces in promiscuous mode, review the link below.
 
 https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Secure-Remote-Access-with-SoftEther-VPN-Server-and-Client-4.2#ovirt--promiscuous-mode
 
-##oVirt Hosted Engine Backup
+## oVirt Hosted Engine Backup
 
 1. SSH to Compute node and execute `hosted-engine -–set-maintenance -–mode=global`
 1. SSH to oVirt Hosted Engine
@@ -723,7 +723,7 @@ https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Secure-Remote-Access-w
 Reference: 
 http://www.ovirt.org/documentation/admin-guide/hosted-engine-backup-and-restore/
 
-##References
+## References
 
 * http://www.ovirt.org/Architecture
 * http://www.ovirt.org/Quick_Start_Guide
@@ -732,5 +732,5 @@ http://www.ovirt.org/documentation/admin-guide/hosted-engine-backup-and-restore/
 * http://community.redhat.com/blog/2014/10/up-and-running-with-ovirt-3-5/
 * http://community.redhat.com/blog/2014/11/up-and-running-with-ovirt-3-5-part-two/
 
-##Next
+## Next
 Next article in the series is [oVirt 3.6 Cluster Shutdown and Startup](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-3.6-Cluster-Shutdown-and-Startup). 
