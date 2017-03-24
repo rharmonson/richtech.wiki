@@ -1,4 +1,4 @@
-#OSVDC: oVirt 3.6 Cluster Upgrade
+# OSVDC: oVirt 3.6 Cluster Upgrade
 
 ***
 Published: July 1, 2016
@@ -28,7 +28,7 @@ SSH to oVirt Engine Appliance.
 # engine-setup
 ```
 
-##Hosts
+## Hosts
 
 Connect to oVirt Engine Web Administration web portal. Note the Hosted Engine current Host, e.g. hosted_engine_1. Update that host last.
 
@@ -63,5 +63,5 @@ Done!?
 
 Yes. This assumes you are upgrading within the same minor version, e.g. 3.6.1 to 3.6.2 versus 3.5 to 3.6. Otherwise, select the Cluster within the oVirt Manager portal, edit, and update "Capability Version" to the new release to benefit from its new features.
 
-##Next
+## Next
 Next article in the series is [Root Certificate Authority (PKI) with Dogtag 10.3 on Fedora 24](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Root-Certificate-Authority-%28PKI%29-with-Dogtag-10.3-on-Fedora-24). 
