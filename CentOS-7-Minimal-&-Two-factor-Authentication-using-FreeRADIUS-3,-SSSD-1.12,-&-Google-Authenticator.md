@@ -717,7 +717,7 @@ At this point, we have completed the basic build. The next section "Tidy Up!" pr
 
 ## Tidy Up!
 
-###Delete local test user, raduser
+### Delete local test user, raduser
 ```
 [root@2fcosrad7 ~]# userdel -r raduser
 ```
