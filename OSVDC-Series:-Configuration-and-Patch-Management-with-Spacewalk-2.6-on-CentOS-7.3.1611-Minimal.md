@@ -1315,14 +1315,14 @@ Spacewalk's client rhncfg packages initiates (pulls) instructions (actions) from
 The rhncfg packages were installed above in the section titled *Additional Spacewalk client Packages*.
 
 ```
-[root@myclient rpm-gpg]# rhn-actions-control --report
+[root@myclient ~]# rhn-actions-control --report
 deploy is disabled
 diff is disabled
 upload is disabled
 mtime_upload is disabled
 run is disabled
-[root@myclient rpm-gpg]# rhn-actions-control --enable-all
-[root@myclient rpm-gpg]# rhn-actions-control --report
+[root@myclient ~]# rhn-actions-control --enable-all
+[root@myclient ~]# rhn-actions-control --report
 deploy is enabled
 diff is enabled
 upload is enabled
