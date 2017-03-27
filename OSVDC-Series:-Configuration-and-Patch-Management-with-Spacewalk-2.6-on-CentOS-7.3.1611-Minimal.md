@@ -1510,7 +1510,7 @@ Reboot Spacewalk, logon to Spacewalk portal.
 
 1. Update client firewalls to permit icmp type 8 (ping) from Spacewalk server.
 1. Copy RPM-GPG file to /var/www/html/pub/ for ease of retrieval for Fedora hosts that insist on local copies of GPG files.
-1. If using Spacewalk nightlies, the packages may not signed. *sigh* You have two options. Edit `/etc/yum/pluginconf.d/rhnplugin.conf` and disable
+1. If using Spacewalk nighties, the packages are not signed. I will research further, but at this point I will not bother with creating a repo and channels. Pain!
 
 ## References
 The references given below provide details on the configuration components outside the scope of this article.
