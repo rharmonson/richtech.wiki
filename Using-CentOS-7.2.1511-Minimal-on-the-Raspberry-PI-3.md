@@ -2,7 +2,7 @@
 
 ***
 
-Revised: April 2, 2017; a change on Github now requires a space after `#` otherwise it just prints "#" versus a (sub)header. :(
+Revised: April 2, 2017; Guide is tested with CentOS 7.3.1611 / fixed `#` format issues with recent Github changes :(
 
 Published: October 27, 2016
 
