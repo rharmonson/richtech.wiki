@@ -2,7 +2,7 @@
 
 ***
 
-Revised: April 2, 2017; a change on Github now requires a space after `#` otherwise it is ignore. :(
+Revised: April 2, 2017; a change on Github now requires a space after `#` otherwise it just prints "#" versus a (sub)header. :(
 
 Published: October 27, 2016
 
