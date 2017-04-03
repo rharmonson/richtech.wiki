@@ -1,15 +1,18 @@
-#Using CentOS 7.2.1511 Minimal on the Raspberry PI 3
+# Using CentOS 7.2.1511 Minimal on the Raspberry PI 3
 
 ***
+
+Revised: April 2, 2017; a change on Github now requires a space after `#` otherwise it is ignore. :(
+
 Published: October 27, 2016
 
 ***
 
 
-##Purpose
+## Purpose
 The purpose of this article is to describe how to install CentOS 7.2.1511 or 1603 Minimal on the Raspberry PI 3 B for use as a starting point to install light-weight services such as DNS, NTP, DHCP, Apache, etc.
 
-##Raspberry PI 3
+## Raspberry PI 3
 
 At the cost of $35 and an additional $20 to $30 in accessories the PI3 is a steal for a server providing reasonably light-weight services or workloads.
 
@@ -30,9 +33,9 @@ PI3 Specifications
 *    Micro SD card slot (now push-pull rather than push-push)
 *    VideoCore IV 3D graphics core
 
-##Install CentOS 7
+## Install CentOS 7
 
-###General information
+### General information
 
 https://wiki.centos.org/SpecialInterestGroup/AltArch/Arm32/RaspberryPi3
 
@@ -44,7 +47,7 @@ The default root password is **centos**.
 
 ***
 
-###Media
+### Media
 
 Begin, by obtaining the CentOS media from:
 
@@ -54,13 +57,13 @@ I will be using:
 
 http://mirror.centos.org/altarch/7/isos/armhfp/CentOS-Userland-7-armv7hl-Minimal-1603-RaspberryPi3.img.xz
 
-###Create
+### Create
 
 There are number of methods, and I found this website on xmodulo.com to be very good.
 
 http://xmodulo.com/write-raspberry-pi-image-sd-card.html
 
-##README
+## README
 
 There is a `/README` file that describes remaining steps to complete the Raspbery PI 3 setup including how to expand the root (/) partition to capacity of the media. I found `touch ./rootfs-repartition` failed on reboot with a kernel panic with SanDisk and Samsung 64 GB media, but it did worked with smaller SanDisk 8 GB media.
 
@@ -83,7 +86,7 @@ curl --location https://github.com/RPi-Distro/firmware-nonfree/raw/54bab3d6a6d43
 systemctl reboot
 ```
 
-##Manual Expand RootFS
+## Manual Expand RootFS
 
 There is a `/README` file that describes remaining steps to complete the Raspbery PI 3 setup including how to expand the root (/) partition to capacity of the media. I tried it and it resulted in a kernel panic.
 
@@ -162,7 +165,7 @@ old_desc_blocks = 1, new_desc_blocks = 8
 The filesystem on /dev/mmcblk0p3 is now 15422208 blocks long.
 ```
 
-##Services
+## Services
 
 Immediately after installation, execute `systemctl` and note the two failing services network and kdump. To fix, I did the following:
 
@@ -202,7 +205,7 @@ Since I have no intention of using wireless, disable the wpa_suplicant service u
 
 Reference: http://raspberrypi.stackexchange.com/questions/43720/disable-wifi-wlan0-on-pi-3#43721
 
-##NetworkManager & firewalld
+## NetworkManager & firewalld
 
 I am not a fan of NetworkManager nor firewalld on CentOS Minimal installations, so they have to go!
 
@@ -312,7 +315,7 @@ Executing /sbin/chkconfig network on
 
 If you reboot at this point without completing the next step, execute `dhclient` to obtain an IP address.
 
-##Network Interface
+## Network Interface
 
 I use static IP addresses for infrastructure related services. As such, we need to update ifcfg-eth0.
 
@@ -330,7 +333,7 @@ NETMASK=255.255.255.0
 GATEWAY=192.168.1.254
 ```
 
-##Name Resolution
+## Name Resolution
 
 `# vi /etc/resolv.conf`
 
@@ -340,7 +343,7 @@ nameserver 64.6.64.6 # Verisign: Reston, Virginia
 nameserver 64.6.65.6 # Verisign: Reston, Virginia
 ```
 
-##Host Name
+## Host Name
 
 Use hostnamectl to set host name.
 
@@ -373,7 +376,7 @@ PING www.google.com (172.217.5.100) 56(84) bytes of data.
 rtt min/avg/max/mdev = 26.594/26.682/26.765/0.201 ms
 ```
 
-##Time & Date
+## Time & Date
 
 Use timedatectl to set time, timezone, and/or date.
 
@@ -398,7 +401,7 @@ NTP synchronized: yes
                   Sun 2016-11-06 01:00:00 PST
 ```
 
-##yum
+## yum
 
 Check for yum update using `yum update yum`, then install preferred packages. For example, I install yum related packages and tmux.
 
@@ -435,7 +438,7 @@ Update the system. `tmux` is an alternative to `screen`. It allows reconnecting 
 [root@myhost ~]# yum update -y && reboot
 ```
 
-##Done!?
+## Done!?
 
 At this point, you are ready to add repositories and install packages.
 
