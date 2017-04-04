@@ -1431,7 +1431,7 @@ I am experimenting with the following script to register and complete remaining 
 
 # Register
 echo "Registering with Spacewalk.."
-rhnreg_ks --serverUrl=http://sw.intranet.harmonson.net/XMLRPC --sslCACert=/usr/share/rhn/RHN-ORG-TRUSTED-SSL-CERT --activationkey=1-centos7key
+rhnreg_ks --serverUrl=http://myhost.mydomain.net/XMLRPC --sslCACert=/usr/share/rhn/RHN-ORG-TRUSTED-SSL-CERT --activationkey=1-centos7key
 echo "Registration complete?"
 echo ""
 echo "Registration successfully completed with Check Spacewalk Server?"
