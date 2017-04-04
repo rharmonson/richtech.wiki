@@ -38,7 +38,7 @@ From the Ansible host, using ssh-copy-id to create or update ~/.ssh/authorized w
 ssh-copy-id 192.168.1.2
 ```
 
-## Edit ssd_config
+## Edit sshd_config
 Return to the managed host to update sshd_config.
 
 ```
