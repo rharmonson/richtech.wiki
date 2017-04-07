@@ -1,4 +1,4 @@
-#Fedora 24 Minimal Base Installation Guide
+# Fedora 24 Minimal Base Installation Guide
 
 I use the same process for Fedora 24 as CentOS 7.2.1511 with the cited modifications.
 
