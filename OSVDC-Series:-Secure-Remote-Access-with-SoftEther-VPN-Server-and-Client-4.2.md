@@ -172,7 +172,8 @@ vpnserver/hamcore.se2
 Time to compile or make SoftEther. 
 
 ***
-**`which`**
+
+** `which` **
 
 A number of readers have reported the following error which indicates a missing dependency to compile SoftEther with make.
 
