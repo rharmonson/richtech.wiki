@@ -1,4 +1,4 @@
-#OSVDC: Secure Remote Access with SoftEther VPN Server and Client 4.2
+# OSVDC: Secure Remote Access with SoftEther VPN Server and Client 4.2
 
 ***
 
@@ -12,15 +12,15 @@ This article provides instructions to implement SoftEther VPN Server and Client 
 
 This article's focus will be secure client remote access using SoftEther VPN's native protocol.
 
-##SoftEther VPN Server
+## SoftEther VPN Server
 
-###CentOS 7.2.1511 Minimal x86_64
+### CentOS 7.2.1511 Minimal x86_64
 Begin by completing a base operating system build to your preference or you can follow my guide found here:
 
 https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide
 
 
-###Install Requirements
+### Install Requirements
 After the base OS installation and configuration, install SoftEther VPN Server's build dependencies.
 
 **Requirements**
@@ -81,11 +81,11 @@ Installed size: 67 M
 Is this ok [y/d/N]:
 ```
 
-###SELinux
+### SELinux
 
 Prior to installation and testing, I updated `/etc/selinux/config` from `enforcing` to `permissive`. After testing, I set back to `enforcing`. No problem so far. *knock-on-wood*. It may have been an unnecessary step.
 
-###Firewall
+### Firewall
 
 If you followed my CentOS 7 1511 Minimal guide, firewalld was ripped out and the iptables-services package was installed. If not, revise the script below as necessary. The primary change to my default iptables filter is the addition of `iptables -I INPUT -p tcp --dport 443 -j ACCEPT`. This assumes you will be using the SoftEther VPN client on port 443. After installation and testing, creating an alternative port is painless.
 
@@ -124,7 +124,7 @@ systemctl status iptables
 
 Set the file to executable using `chmod +x softether.fw` then execute `./softether.fw`. Review the change using `iptables -L -n -v`.
 
-###Install SoftEther VPN Servr
+### Install SoftEther VPN Servr
 
 **Download**
 
@@ -273,7 +273,7 @@ Of course, you can use the VPN Server Manager GUI Application for Windows on the
 make[1]: Leaving directory `/usr/local/vpnserver'
 ```
 
-###Start SoftEther
+### Start SoftEther
 Verify vpnserver operations before continuing by starting SoftEther from command-line.
 ```
 # cd /usr/local/vpnserver
@@ -282,7 +282,7 @@ Verify vpnserver operations before continuing by starting SoftEther from command
 
 To close the vpnserver, execute `./vpnserver close`.
 
-###Permissions
+### Permissions
 
 Update file permissions to something a bit more sane.
 
@@ -295,7 +295,7 @@ Update file permissions to something a bit more sane.
 # chmod 700 vpnserver 
 ```
 
-###Create systemd Script
+### Create systemd Script
 
 Create a systemd script to auto-start/stop SoftEther. Kudos to hsaito!
 
@@ -338,13 +338,13 @@ Also, enable and start the service.
 # systemctl start vpnserver
 ```
 
-###Configure SoftEther VPN Server
+### Configure SoftEther VPN Server
 
 Next step is to use the vpncmd command or the SoftEther VPN Server Manager for Windows to configure SoftEther. The URL https://www.softether.org/4-docs/2-howto shows the various network scenarios or topographies for use with SoftEther. Our use case is "remote access," so an excellent starting point is ["Remote Access VPN to LAN"](https://www.softether.org/4-docs/2-howto/1.VPN_for_On-premise/2.Remote_Access_VPN_to_LAN) and ["Build a PC to LAN Remote Access VPN"](https://www.softether.org/4-docs/1-manual/A._Examples_of_Building_VPN_Networks/10.4_Build_a_PC-to-LAN_Remote_Access_VPN).
 
 Next, I would advise following the instructions on configuring ["SecureNAT"](https://www.softether.org/index.php?title=4-docs/1-manual/3._SoftEther_VPN_Server_Manual/3.7_Virtual_NAT_%26_Virtual_DHCP_Servers). In my experience, it is the easiest to setup. Once the setup is complete, move to the section titled ["SoftEther VPN Client"](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Secure-Remote-Access-with-SoftEther-VPN-Server-and-Client-4.2#softether-vpn-client).
 
-###Local Bridge & dnsmasq (optional)
+### Local Bridge & dnsmasq (optional)
 
 After the completion of your secure remote access service, use it. If the performance is acceptable, then move on to another project. However, if you feel that SecureNAT is sluggish, you may benefit using a local bridge. Begin by reading ["Measuring Effective Throughput"](https://www.softether.org/4-docs/1-manual/4._SoftEther_VPN_Client_Manual/4.8_Measuring_Effective_Throughput) and obtain metrics of your SecureNAT implementation. Then read ["Local Bridges"](https://www.softether.org/4-docs/1-manual/3._SoftEther_VPN_Server_Manual/3.6_Local_Bridges). Make sure you have disabled SecureNAT before implementing the local bridge. Obtain metrics using the local bridge and choose the solution that best meets your requirements.
 
@@ -455,11 +455,11 @@ systemctl restart iptables
 systemctl status iptables
 ``` 
 
-##SoftEther VPN Client
+## SoftEther VPN Client
 
 The Windows client works very well and requires little configuration outside of providing the correct host name or IP address, port, and credentials. It's interface, route, and DNS configuration is painless. The Linux client is not as seamless nor does the SoftEther VPN Project provide instruction. This section describes my method to setup the client on Fedora 24.
 
-###Use Case
+### Use Case
 
 The use case is as follows:
 
@@ -472,7 +472,7 @@ The use case is as follows:
 
 Prior to proceeding, complete a Fedora 24 Workstation installation. I successfully tested Gnome, KDE, and several other Spins.
 
-###Download Client
+### Download Client
 
 Obtain the SoftEther VPN Client from http://www.softether-download.com/files/softether/
 using curl.
@@ -491,7 +491,7 @@ using curl.
 
 ```
 
-###Unpack & Compile
+### Unpack & Compile
 
 The compile requirements appear to be the same as the SoftEther VPN Server. With a default Fedora 24 Workstation installation, no additional packages were required to compile.
 
@@ -614,7 +614,7 @@ Change ownership to root, set permissions, then move /usr/local.
 [john@wss temp]$ sudo mv vpnclient/ /usr/local/
 ```
 
-###Start & Configure Client
+### Start & Configure Client
 
 The SoftEther VPN Client is started and stopped using `/usr/local/vpnclient/vpnclient start` or `/vpnclient stop`. To configure the client, use `vpncmd` as shown below. Substitute the values below as desired. Use `help` to show all available commands.
 
@@ -705,7 +705,7 @@ You have two additional options for configuring the SoftEther VPN Client. The fi
 
 ***
 
-###Connection Script
+### Connection Script
 
 The connection process is as follows:
 
@@ -820,11 +820,11 @@ If your intent is to use SoftEther VPN as an always-on or point-to-point solutio
 
 ***
 
-##Done!?
+## Done!?
 
 At this point, you should have a Secure Remote Access solution using SoftEther VPN Server & Client 4.2 on Linux. Once you have a working solution and some time with it up and running, I advise updating the virtual hub, default is vpn, to enable the "No Enumerate to Anonymous Users" to obfuscate the service.
 
-##oVirt & Promiscuous Mode
+## oVirt & Promiscuous Mode
 
 The SoftEther project page calls out that running the SoftEther VPN Server's network interface in promiscuous mode will improve performance. I have not validated the statement. If using oVirt, you have a bit of work to permit an oVirt guest to use promiscuous mode.
 
@@ -877,5 +877,5 @@ Lastly, restart the hosted engine.
 
 ***
 
-##Next
+## Next
 Next article in the series is [Configuration and Patch Management with Spacewalk 2.6 on Centos 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7.3.1611-Minimal).
