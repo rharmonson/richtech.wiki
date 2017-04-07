@@ -1,4 +1,4 @@
-#CentOS 7.3.1611 Minimal x86_64 Base Installation Guide
+# CentOS 7.3.1611 Minimal x86_64 Base Installation Guide
 
 ***
 
@@ -47,7 +47,7 @@ The "Minimal" in the article title was originally in reference to the Minimal in
 
 ***
 
-##Obtain Media
+## Obtain Media
 
 If you are new to Linux or new to CentOS minimal installations, I would advise reviewing all the information at the URL below. For this article, I am using x86_64 version, also, known as 64 bit.
 
@@ -68,11 +68,11 @@ During the install, you will need to provide a repository URL such as:
 
 For the Minimal installation media, click the Minimal link.
 
-##Install
+## Install
 
 Boot from media and, generally, accept the defaults. You have an opportunity to provide time zone, a host name, configure network interfaces, provide DNS IP addresses, domain search, etc. If configured at this point, the installation script automatically configures the resulting installation using these settings. It is a time saver, however, I am going to assume these settings have not been set or changes will be needed.
 
-##Host Name
+## Host Name
 
 View current host name
 
@@ -113,14 +113,14 @@ Results
       Architecture: x86-64
 ```
 
-##Network
-###Network Manager
+## Network
+### Network Manager
 
 Red Hat has been changing how networking is configured and managed with an emphasis on the use of Network Manager. Network Manager is installed and in use by default on CentOS 7. Configure using either `nmtui` or `nmcli`. `nmtui` has a very intuitive interface but `nmcli` is useful for scripting.
 
 If you have multiple interfaces, connect an Ethernet cable to the desired port, then execute `ip addr` to identify the interface. If using DHCP, it will show an IP address assigned. If not using DHCP, you should see 'up' status. Execute `nmtui` and "Edit" the interface then using `nmtui`, again, to "Activate".
 
-###Removing Network Manager
+### Removing Network Manager
 
 For Minimal installations of CentOS, my preference is to remove Network Manager. I see no compelling reason to use it on a server.
 
@@ -163,7 +163,7 @@ Installed size: 12 M
 Is this ok [y/N]:
 ```
 
-###Hand Crafting `ifcfg` Files
+### Hand Crafting `ifcfg` Files
 
 By default, the CentOS installation will have created ifcfg files for detected interfaces. Backup the original files with the exception of `ifcfg-lo` which will remain unmodified. Note that all files starting with "ifcfg" within network-scripts will be processed at start of the network service unless appending `.orig`. When backing up the files, either place in a different directory or append `.orig`.
 
@@ -269,7 +269,7 @@ Reference
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/ch-Network_Interfaces.html#s1-networkscripts-files
 ```
 
-###Disable IPv6
+### Disable IPv6
 
 Previously, I disabled IPv6 everywhere for my host builds. Unfortunately, developers are increasingly using the IPv6 and as a consequence, some services will break without it. To overcome this potential requirement, disable IPv6 for interfaces but permit its use at the kernel level. I provide instructions in the section titled "Disable IPv6 Everywhere" if you want to kill IPv6 for the entirety of the box.
 
@@ -342,14 +342,14 @@ net.ipv6.conf.default.disable_ipv6=1
 ```
 ***
 
-###NOZEROCONF
+### NOZEROCONF
 
 Add the following line to /etc/sysconfig/network to prevent zero configuration networking, i.e. 169.254.0.0/16 in the absence of static or DHCP IP address assignment. Ick!
 ```
 NOZEROCONF=yes
 ```
 
-###Name Resolution
+### Name Resolution
 
 Network Manager or DHClient may have updated resolv.conf to reflect ifcfg's DNS1, DNS2, and DOMAIN settings. If not, `vi /etc/resolv.conf` and update appropriately. Mine is given below.
 
@@ -360,7 +360,7 @@ nameserver 8.8.8.8
 nameserver 8.8.4.4
 ```
 
-###Network Testing
+### Network Testing
 
 Use ping to verify basic interface, routing, and name resolution operation.
 
@@ -379,13 +379,13 @@ rtt min/avg/max/mdev = 8.256/9.808/13.490/1.924 ms
 ```
 
 
-##firewalld & iptables
+## firewalld & iptables
 
 As with NetworkManager, I see no compelling reason for firewalld. It sits on top of iptables and adds unnecessary complexity.
 
 My preference is to remove firewalld and use iptables directly.
 
-###Remove firewalld
+### Remove firewalld
 
 ```
 [root@myhost~]# systemctl stop firewalld
@@ -415,7 +415,7 @@ Installed size: 1.7 M
 Is this ok [y/N]:
 ```
 
-###Install iptables-services
+### Install iptables-services
 
 ```
 ================================================================================
@@ -460,7 +460,7 @@ If you receive error "Failed to execute operation: Access denied" when using sys
 
 ***
 
-##Firewall Policies
+## Firewall Policies
 
 Assuming the default policies are insufficient--they most assuredly are insufficient, create an iptables script to configure IPv4 policies. If IPv6 is enabled, need to create an ip6tables script as well. 
 
@@ -597,13 +597,13 @@ Chain OUTPUT (policy DROP 0 packets, 0 bytes)
 
 ```
 
-##SELinux
+## SELinux
 
 As much as I love the idea of SELinux, the reality is that developers as a whole have not adopted its use. As a consequence, I have lost far too many hours trouble shooting installation failures to identify SELinux as the culprit. I have not given up entirely on SELinux, but I would advise setting it to "permissive" when installing new services and testing. Once testing is complete, set SELinux to "enforcing" and test again.
 
 Update the SELinux config file `vi /etc/selinux/config` to `SELINUX=permissive`. Execute `setenforce 0` to set the current session to permissive or reboot to utilize the updated config. 
 
-##Time zone
+## Time zone
 
 After installation, the default time zone is America/New_York. CentOS 7 uses `timedatectl` to manage time and date related settings.
 
@@ -659,16 +659,16 @@ NTP synchronized: no
 
 References http://www.server-world.info/en/note?os=CentOS_7&p=timezone
 
-##Time & Date
+## Time & Date
 
 View the current date and time using `date`.
 
 Set the current local time and date using `timedatectl 2016-04-02 17:48:12`. The result is `Sat Apr  2 17:48:12 PDT 2016`.
 
-##Network Time
+## Network Time
 Time synchronization can play a big role in kerberos authentication and other services. By default "chrony" is installed instead of the "ntpd." To update chrony time sources, `# vi /etc/chrony.conf` and update or add "server" values.
 
-##EPEL (optional)
+## EPEL (optional)
 To install Extra Packages for Linux (EPEL), simply install the package from the CentOS base repository.
 
 ```
@@ -694,11 +694,11 @@ Installed size: 24 k
 Is this ok [y/d/N]:
 ```
 
-##oVirt 4 Guest (optional)
+## oVirt 4 Guest (optional)
 
 If using CentOS 7 as an oVirt Guest (virtual machine), install your version of the oVirt repository and guest agent. I am using oVirt 4.0.
 
-###oVirt Repository
+### oVirt Repository
 
 ```
 [root@myhost ~]# yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release40.rpm
@@ -722,7 +722,7 @@ Installed size: 6.0 k
 Is this ok [y/d/N]:
 ```
 
-###oVirt Guest
+### oVirt Guest
 
 ```
 [root@myhost ~]# yum install ovirt-guest-agent-common
@@ -785,7 +785,7 @@ Feb 18 15:47:56 myhost.mydomain.net userhelper[1411]: running '/usr/share/o...
 Hint: Some lines were ellipsized, use -l to show in full.
 ```
 
-##CloudInit (optional)
+## CloudInit (optional)
 
 CloudInit handles early initialization of virtual machines. I use the cloud-init service with oVirt to configure network settings, passwords, and other settings when initializing from virtual machines templates.
 
@@ -855,11 +855,11 @@ Reference
 
 * https://access.redhat.com/documentation/en-us/red_hat_virtualization/4.0/html/virtual_machine_management_guide/sect-using_cloud-init_to_automate_the_configuration_of_virtual_machines
 
-##Spacewalk 2.6 Client (optional)
+## Spacewalk 2.6 Client (optional)
 
 Spacewalk is the upstream project for Satellite 5 aka Satellite Classic. I use it for patch and configuration management and a guide to build the Spacewalk 2.6 Server can be found at [Spacewalk 2.6](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7.3.1611-Minimal).
 
-###Spacewalk Client Repository
+### Spacewalk Client Repository
 
 Install the repository's package matching the Spacewalk server.
 
@@ -886,7 +886,7 @@ Installed size: 426
 Is this ok [y/d/N]:
 ```
 
-###Spacewalk Client Packages
+### Spacewalk Client Packages
 
 Spacewalk client packages to register and utilize core Spacewalk features like registration.
 
@@ -931,7 +931,7 @@ To utilize Spacewalk, the host must be registered and additional functionality w
 * https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7.3.1611-Minimal#spacewalk-client
 
 
-##Update
+## Update
 
 If using the CentOS 7 Minimal installation media, update prior to building services. If using the CentOS 7 NetInstall media, there should be no updates needed.
 
@@ -939,7 +939,7 @@ If using the CentOS 7 Minimal installation media, update prior to building servi
 [root@myhost ~]# yum update
 ```
 
-##VM Template
+## VM Template
 
 If using the Linux host created using the instructions above as a virtual machine (VM) template, I use the following process to prepare the VM. 
 
@@ -1000,7 +1000,7 @@ Reference
 
 The build is complete. However, you may want to consider the following:
 
-##Disable Postfix
+## Disable Postfix
 
 Depending on the purpose of the system, postfix may not be needed.
 
@@ -1031,7 +1031,7 @@ Installed size: 12 M
 Is this ok [y/N]:
 ```
 
-##Additional Packages
+## Additional Packages
 
 I install a number of optional packages for my builds including:
 
