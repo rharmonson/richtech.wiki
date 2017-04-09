@@ -1,6 +1,7 @@
 # OSVDC: Configuration and Patch Management with Spacewalk 2.6 on CentOS 7.3.1611 Minimal
 
 ***
+Revised: April 9, 2017; add "rhn-satellite start/stop/restart"
 
 Revised: March 13, 2017; add "spacewalk-hostname-rename"
 
@@ -1489,11 +1490,11 @@ echo "Hit enter to reboot or CTRL-c to exit."
 read -p "Press enter to continue"
 reboot
 ```
-## Restart Spacewalk
+## Start/Stop/Restart Spacewalk
 
 Using the Spacewalk portal, select on the left menu Admin, Spacewalk Configuration, then in the center pane the Restart tab and button.
 
-Using the command line, execute as root `rhn-satellite restart`.
+Using the command line, execute as root `rhn-satellite [start/stop/restart]` where "[] is the desired argument.
 
 ## `spacewalk-hostname-rename`
 
