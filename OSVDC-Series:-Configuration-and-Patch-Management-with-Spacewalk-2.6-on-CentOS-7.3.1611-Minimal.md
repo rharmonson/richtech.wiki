@@ -1489,6 +1489,11 @@ echo "Hit enter to reboot or CTRL-c to exit."
 read -p "Press enter to continue"
 reboot
 ```
+## Restart Spacewalk
+
+Using the Spacewalk portal, select on the left menu Admin, Spacewalk Configuration, then in the center pane the Restart tab and button.
+
+Using the command line, execute as root `rhn-satellite restart`.
 
 ## `spacewalk-hostname-rename`
 
