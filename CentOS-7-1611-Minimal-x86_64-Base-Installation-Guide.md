@@ -476,6 +476,7 @@ copy+paste, save, then `./ip4-default.fw`
 
 ```
 #!/bin/bash
+# Default IPv4 Polcies
 
 #Flush current policies
 iptables -F
@@ -555,6 +556,7 @@ copy+paste, save, then `./ip6-default.fw`
 
 ```
 #!/bin/bash
+# Default IPv6 Policies
 
 #Flush current policies
 ip6tables -F
