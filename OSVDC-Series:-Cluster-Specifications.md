@@ -1,4 +1,4 @@
-#OSVDC: Cluster Specifications
+# OSVDC: Cluster Specifications
 
 Revised: April 7, 2016
 
@@ -6,9 +6,9 @@ Article 3 of the [Open Source Virtual Data Center Series](https://github.com/rha
 
 ![Platforms](https://cloud.githubusercontent.com/assets/7966126/13884165/07af53fa-ecea-11e5-8b75-6681dc126db4.jpg)
 
-##Storage Host Specifications
+## Storage Host Specifications
 
-###Hardware Requirements
+### Hardware Requirements
 
 * Low cost
 * Open source
@@ -29,7 +29,7 @@ Article 3 of the [Open Source Virtual Data Center Series](https://github.com/rha
 * <del>10 Gb redundant storage interfaces</del>
 * Storage network TOE
 
-###Additional Specifications
+### Additional Specifications
 
 * host-to-host network attached storage
 * Array of mirrors (similar to RAID 10)
@@ -41,16 +41,16 @@ Article 3 of the [Open Source Virtual Data Center Series](https://github.com/rha
 
 Due to the cost of a 10 Gb switch, redundant storage network requirement per host has been dropped. For production environment, I would advise spending the $5,000+ for an enterprise 10 GB switch supporting VLANs, LACP, etc.
 
-###References
+### References
 
 * [FreeNAS Requirements](http://www.freenas.org/hardware-requirements/)
 * [FreeNAS Hardware Recommendations](https://forums.freenas.org/index.php?threads/hardware-requirements.38929/)
 * [FreeNAS Hardware Recommendations 2](https://forums.freenas.org/index.php?threads/hardware-recommendations-read-this-first.23069/)
 * [oVirt Quick Start Guide, Storage](http://www.ovirt.org/documentation/quickstart/quickstart-guide/)
 
-##Compute Host Specifications
+## Compute Host Specifications
 
-###Hardware Requirements
+### Hardware Requirements
 
 * Low cost
 * Open source
@@ -76,11 +76,11 @@ Due to the cost of a 10 Gb switch, redundant storage network requirement per hos
 I am estimating 3 vCPU to each CPU thread and 1.5 GB RAM to each 1 GB of physical RAM. If your workloads require more processor cores and/or RAM, you will need to scale-out by increasing the number Compute hosts or scale-up by purchasing hardware that permits dual processor sockets and/or more installed RAM.
 ***
 
-###Additional Specifications
+### Additional Specifications
 
 * host-to-host network attached storage
 
-###References
+### References
 
 * [CentOS 7 Release Notes](https://wiki.centos.org/Manuals/ReleaseNotes/CentOS7)
 * [CentOS Product Specifications](https://wiki.centos.org/About/Product)
@@ -88,9 +88,9 @@ I am estimating 3 vCPU to each CPU thread and 1.5 GB RAM to each 1 GB of physica
 * [oVirt Quick Start Guide](http://www.ovirt.org/documentation/quickstart/quickstart-guide/)
 * [oVirt Administration Guide](http://www.ovirt.org/documentation/admin-guide/administration-guide/) 
 
-##Management Host Specifications
+## Management Host Specifications
 
-###Requirements
+### Requirements
 
 Initial testing will be to use a self-hosted (virtual machine) oVirt Engine Appliance.
 
@@ -102,14 +102,14 @@ Initial testing will be to use a self-hosted (virtual machine) oVirt Engine Appl
 * 10 GB disk space
 * 1 Gb NIC
 
-###References
+### References
 
 * [oVirt Quick Start Guide](http://www.ovirt.org/documentation/quickstart/quickstart-guide/)
 * [oVirt Administration Guide](http://www.ovirt.org/documentation/admin-guide/administration-guide/)
 
-##Network Services Specifications
+## Network Services Specifications
 
-###Hardware Requirements
+### Hardware Requirements
 
 **Switch & Router**
 
@@ -136,7 +136,7 @@ VM ports = 4 with 2 per Compute host
 If not using 10 Gb for *direct attached storage network*, then 6 storage ports = 2 Storage host + 4 from Compute hosts for a total of 20 ports.
 ***
 
-###Additional Specifications
+### Additional Specifications
 
 **Networks**
 
@@ -178,10 +178,10 @@ If not using 10 Gb for *direct attached storage network*, then 6 storage ports =
 | ifw | Router | infra | 192.168.69.1 | 1 | eth1 |
 | csw | Switch | infra | 192.168.69.2 | 1 | eth1 |
 
-###References
+### References
 
 * [oVirt Quick Start Guide, Network](http://www.ovirt.org/documentation/quickstart/quickstart-guide/)
 * [oVirt Administration Guide](http://www.ovirt.org/documentation/admin-guide/administration-guide/)
 
-##Next
+## Next
 Next article in the series is [Cluster Hardware](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Cluster-Hardware).
