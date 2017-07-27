@@ -1,4 +1,4 @@
-#OSVDC Series: How to Build an Open Source Virtual Data Center
+# OSVDC Series: How to Build an Open Source Virtual Data Center
 
 Build your own Open Source Virtual Data Center!
 
@@ -77,5 +77,5 @@ To demonstrate to the audience that open source virtualization is a viable alter
 
 Build an open source virtual data center that can be used for education, development and testing, and small to medium business production work loads.
 
-##Next
+## Next
 Next article in the series is [Virtualization Cluster](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Virtualization-Cluster). 
