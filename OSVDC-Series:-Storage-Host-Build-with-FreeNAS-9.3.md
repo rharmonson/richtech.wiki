@@ -1,20 +1,21 @@
-#OSVDC Series: Storage Host Build with FreeNAS 9.3
+# OSVDC Series: Storage Host Build with FreeNAS 9.3
 
+Revised: July 27, 2016; correct formatting uses with '#'
 Revised: April 4, 2016
 
 Article 6 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
-##Prerequisites
+## Prerequisites
 An internet connection and connectivity from a workstation to the Storage host is necessary to complete the steps in this article.
 
-##Assemble Hardware
+## Assemble Hardware
 
 If you have no or little experience in assembling computer components, please review the following for help. Youtube is an excellent resource, too. Prevention of ESD is *very* important!
 
 * [ElectroStatic Discharge](http://www.computerhope.com/esd.htm)
 * [Lifehacker's How to Build a Computer](http://lifehacker.com/5827491/how-to-build-a-computer-from-scratch-lesson-3-building-the-computer)
 
-##Update System Board BIOS (firmware)
+## Update System Board BIOS (firmware)
 
 Per Supermicro's website, flashing or upgrading the system board voids the warranty. Sounds like bull**** to me but consider yourself warned. If you do not have the most current BIOS, download the BIOS update here:
 
@@ -32,7 +33,7 @@ I updated with x10sl75.C17 which results with the BIOS displaying version 3.0 bu
 If using solid state drives, update the BIOS > Advance > SATA for each SSD from Hard Disk Drive to Solid State Drive. Is this important? No idea, but disclosing the settings I used.
 ***
 
-##Update "BMC/IPMI Firmware"
+## Update "BMC/IPMI Firmware"
 
 Update the BMC/IPMI firmware if you do not have the current by downloading the archive from here:
 
@@ -46,7 +47,7 @@ I am using IPMI version 1.92.
 
 While you are waiting for the firmware to be updated, consider reading [Best Practices BMC Security](http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pdf).
 
-##Update LSI (Avago) 2308 Storage Controller Firmware
+## Update LSI (Avago) 2308 Storage Controller Firmware
 
 With FreeNAS 9.3, you will want to flash the firmware from IR mode (RAID) to IT mode (JBOD). FreeNAS will complain if it is not version 20. Download the firmware and read the instructions within the archive found here:
 
@@ -58,7 +59,7 @@ http://www.supermicro.com/support/faqs/faq.cfm?faq=19429
 
 I am using Avago MPT2BIOS-7.39 which is dated 2014.09.18.
 
-##Update Chelsio
+## Update Chelsio
 
 Drivers, ROMs, and documentation can be found at [Chelsio Support website](http://service.chelsio.com/). 
 
@@ -135,11 +136,11 @@ i. Flash the default boot configuration file.
 j. Reboot the system for changes to take effect.
 ```
 
-##Burn-in
+## Burn-in
 
 It is a good idea to leave the assembled system running for a day or two to burn-in. You can, also, use software to stress test the system but I have not found a suitable solution that does not require installing an operating system first. At a later date I may explore [Phoronix Test Suite](http://www.phoronix-test-suite.com/). It looks to have potential.
 
-##Obtain FreeNAS
+## Obtain FreeNAS
 
 I am using the FreeNAS 9.3 Stable release dated 201602031011. The most recent installation packages and SHA256 checksums are found here:
 
@@ -147,16 +148,16 @@ http://download.freenas.org/latest/x64/
 
 FreeNAS has some of the better documentation for an Open Source project. The FreeNAS 9.3 User Guide is found here:
 
-http://doc.freenas.org/9.3/freenas.html#
+http://doc.freenas.org/9.3/freenas.html
 
-##Install FreeNAS
+## Install FreeNAS
 Installation (and upgrade) instructions and details can be found here:
 
 http://doc.freenas.org/9.3/freenas_install.html
 
 You can install FreeNAS using a CD, USB flash drive, or Supermicro's [BMC/IPMI](ftp://ftp.supermicro.com/CDR-0010_2.10_IPMI_Server_Managment/Manuals/Installation_20.pdf).
 
-###BMC/IPMI
+### BMC/IPMI
 
 Using the Intelligent Platform Management Interface (IPMI) is not the easiest nor fastest method to install an operating system. However, once it is setup and working, IPMI, provides out-of-band management via redirected consoles (KVM) and devices even when the operating system faults or services like SSH or RDP are unavailable.
 
@@ -211,9 +212,9 @@ Access to BMC/IPMI like all privileged services should be carefully restricted. 
 http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pdf
 ***
 
-##FreeNAS Configuration
+## FreeNAS Configuration
 
-###Connectivity
+### Connectivity
 
 **Using a Single Management Interface**
 
@@ -280,7 +281,7 @@ Reboot
 
 1. Enter 13 then y to reboot.
 
-###Upgrade
+### Upgrade
 
 Using a workstation and a browser
 
@@ -294,7 +295,7 @@ Using a workstation and a browser
 1. Select "Reboot" on the left-side menu to restart
 1. Complete!
 
-###General Configuration
+### General Configuration
 The headings below correlate to menu and submenu selections.
 
 **Account --> Group, User**
@@ -317,7 +318,7 @@ Update with the desired host name and domain then select "Save."
 "Host name data base" is where you enter an entry per row to add to /etc/hosts if name resolution is required without DNS.
 ***
 
-###SLOG Device Preparation
+### SLOG Device Preparation
 
 Using a SLOG device or resizing the SLOG device is optional. Search the FreeNAS forum if you are curious why resizing is a consideration.
 
@@ -335,7 +336,7 @@ Exit the shell then reboot for the changes to be picked up by FreeNAS.
 Results after reboot
 ![freenas-viewdisks](https://cloud.githubusercontent.com/assets/7966126/13370667/97e78c94-dcc3-11e5-867d-754113da441d.jpg)
 
-###Create Volume
+### Create Volume
 Time to create our array of mirrors (RAID10) with one log device. The general process is to create one mirror and save. Select the extent and add another mirror pair. Repeat until all disk pairs are added and the SLOG device.
 
 1. Select Storage, Volumes, then Volume Manager
@@ -366,7 +367,7 @@ Select the volume r10vol then in the lower-left of the Volumes pane select the i
 Results
 ![freenas-volumestatus](https://cloud.githubusercontent.com/assets/7966126/13370813/b6bdbabc-dcc8-11e5-8897-d50d47c59d42.jpg)
 
-###Create Datasets
+### Create Datasets
 To create separate filesystems, FreeNAS uses datasets. There are two required datasets for oVirt, data and iso, and eng. The storage domain data is used to store virtual machines, the iso storage domain is where installation media resides, and the eng dataset is for oVirt Appliance.
 
 1. Select Storage, Volumes, View Volumes
@@ -394,7 +395,7 @@ You may not have a jails dataset.
 
 You may select "Advance" or "Edit Options" to enable quotas, reservations, and deduplication. There is a potential performance penalty with the last.
 
-###File System Permissions
+### File System Permissions
 
 oVirt user vdsm and group kvm but have permissions for the file system and shares. To grant privileges, use the console or shell from the WebGUI to execute the following:
 
@@ -408,7 +409,7 @@ oVirt user vdsm and group kvm but have permissions for the file system and share
 
 The last step should be unnecessary since it is the default.
 
-###Create NFS Shares
+### Create NFS Shares
 
 Time to create NFS shares by executing:
 
@@ -448,7 +449,7 @@ Time to create NFS shares by executing:
 Results with
 ![freenas-nfsshares](https://cloud.githubusercontent.com/assets/7966126/14270706/9a0ec474-faa5-11e5-8c36-25c1e9009b9c.jpg)
 
-###NFS Service
+### NFS Service
 
 NFS version 4 has performance benefits over version 3 but does add complexity. Either version of the protocol are supported by oVirt. I will be using NFSv4.
 
@@ -471,7 +472,7 @@ An excellent resource for trouble shooting NFS shares used by oVirt can be found
 http://www.ovirt.org/documentation/how-to/troubleshooting/troubleshooting-nfs-storage-issues/
 ***
 
-##Backup FreeNAS Configuration
+## Backup FreeNAS Configuration
 
 Time to backup our current configuration.
 
@@ -481,7 +482,7 @@ Time to backup our current configuration.
 1. Provide a backup location
 1. Done!
 
-##Other Considerations
+## Other Considerations
 
 I have glossed over a number of useful FreeNAS settings and features that I would advise investigating. The FreeNAS forums and the Guide found in the WebGUI are excellent resources.
 
@@ -495,5 +496,5 @@ I have glossed over a number of useful FreeNAS settings and features that I woul
 * Directory Service --> Active Directory or LDAP or Kerberos*
 * Reporting
 
-##Next
+## Next
 Next article in the series is [Compute Host Build with CentOS 7 1511](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Compute-Host-Build-with-CentOS-7-1511). 
