@@ -1,20 +1,20 @@
-#OSVDC: Compute Host Build with CentOS 7 1511
+# OSVDC: Compute Host Build with CentOS 7 1511
 
 Revised: April 8, 2016
 
 Article 7 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
-##Prerequisites
+## Prerequisites
 Access to the internet for use by the Compute host. Also, the section titled <i>Install & Update CentOS</i> directs the use of my <i>CentOS 7 1511 Minimal x86_64 Base Installation Guide</i>. A workstation or laptop to use as a SSH client is very useful if not a requirement per se.
 
-##Assemble Hardware
+## Assemble Hardware
 
 If you have no or little experience in assembling computer components, please review the following for help. Youtube is an excellent resource, too. Prevention of ESD is *very* important!
 
 * [ElectroStatic Discharge](http://www.computerhope.com/esd.htm)
 * [Lifehacker's How to Build a Computer](http://lifehacker.com/5827491/how-to-build-a-computer-from-scratch-lesson-3-building-the-computer)
 
-##Update System Board BIOS (firmware)
+## Update System Board BIOS (firmware)
 
 Per Supermicro's website, flashing or upgrading the system board voids the warranty! If you do not have the most current BIOS, download the BIOS update here:
 
@@ -26,7 +26,7 @@ After download, open the archive and read and follow the instructions carefully.
 
 I updated with x10sllp5.424 which results with the BIOS displaying version 3.0 build date 04/24/2015.
 
-##Update "BMC/IPMI Firmware"
+## Update "BMC/IPMI Firmware"
 
 Update the BMC/IPMI firmware if you do not have the current by downloading the archive from here:
 
@@ -40,7 +40,7 @@ I updated with SMT_X10_192.bin which results with the BIOS displaying for IPMI v
 
 While you are waiting for the firmware to be updated, consider reading [Best Practices BMC Security](http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pdf).
 
-##Update Chelsio
+## Update Chelsio
 
 Drivers, ROMs, and documentation can be found at [Chelsio Support website](http://service.chelsio.com/). 
 
@@ -117,11 +117,11 @@ i. Flash the default boot configuration file.
 j. Reboot the system for changes to take effect.
 ```
 
-##Burn-in
+## Burn-in
 
 It is a good idea to leave the assembled system running for a day or two to burn-in. You can, also, use software to stress test the system but I have not found a suitable solution that does not require installing an operating system first. At a later date I may explore [Phoronix Test Suite](http://www.phoronix-test-suite.com/). It looks to have potential.
 
-##Obtain CentOS
+## Obtain CentOS
 
 I am using Centos 7 build 1511 which is equivalent to RHEL 7.2. The most current release and checksums can be found here:
 
@@ -137,7 +137,7 @@ Documentation and help are found on CentOS wiki and forums:
 
 **Forum:** https://www.centos.org/forums/
 
-##Install & Update CentOS
+## Install & Update CentOS
 
 Please use my guide found at the URL below for the initial installation and configuration of CentOS 7. Note the setup of the EPEL repository in the guide is not a prerequisite and can be disregarded.
 
@@ -145,7 +145,7 @@ https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-In
 
 You can install CentOS using a CD, USB flash drive, or Supermicro's [BMC/IPMI](ftp://ftp.supermicro.com/CDR-0010_2.10_IPMI_Server_Managment/Manuals/Installation_20.pdf). I will be using IPMI.
 
-###BMC/IPMI
+### BMC/IPMI
 
 Using the Intelligent Platform Management Interface (IPMI) is not the easiest nor fastest method to install an operating system. However, once it is setup and working, IPMI, provides out-of-band management via redirected consoles (KVM) and devices even when the operating system faults or services like SSH or RDP are unavailable.
 
@@ -200,11 +200,11 @@ Access to BMC/IPMI like all privileged services should be carefully restricted. 
 http://www.supermicro.com/products/nfo/files/IPMI/Best_Practices_BMC_Security.pdf
 ***
 
-##CentOS Configuration
+## CentOS Configuration
 
 After install and update of the base operating system, we have a number of tasks to complete prior to installation of oVirt.
 
-###Host Name
+### Host Name
 
 The first Compute host is named node1. Update and view the changes using the `hostnamectl` command.
 
@@ -222,7 +222,7 @@ The first Compute host is named node1. Update and view the changes using the `ho
       Architecture: x86-64
 ```
 
-###Networking
+### Networking
 
 Network interfaces are configured using `nmtui`, `nmcli`, or editing ifcfg files by hand. The use of `nmtui` and `nmcli` requires NetworkManager be enabled and started but `nmtui` is very intuitive and easy to use. However, I am not a fan of NetworkManager on minimal installations and question is usefulness in general. As such, I will be using `vi` to edit or <i>hand-craft</i> ifcfg files found `/etc/sysconfig/network-scripts/`.
 
@@ -263,7 +263,7 @@ PREFIX=30
 DEFROUTE=no
 ```
 
-###Name Resolution
+### Name Resolution
 
 Typically, if you have a DNS host that resides outside of the cluster, you need to add records for the Storage host, Compute hosts, and oVirt Management Engine. If not or if you intent is to run the DNS hosts within the cluster, a solution using a combination of `/etc/hosts` and `dnsmasq' due to a "Chicken and the Egg" scenario at initial boot of the cluster. I am, also, using the hosts file versus DNS to remedy not having a 10 Gb switch. Note the entry for the second node and engine in preparation for later.
 
@@ -312,7 +312,7 @@ nameserver 8.8.4.4
 If name resolution is not correctly working, NFSv4 should not function as desired. For example when testing a NFS export and creating a file, you may observer owner nobody:nobody instead of vdsm:kvm. If using NFSv3, there is no such requirement.
 ***
 
-##Compute Host #2
+## Compute Host #2
 
 At this point you may proceed to build either the second Compute host prior to oVirt installation or return later after completing the next article in the series. The second Compute host installation is a repeat and rinse of the above except that the interface configurations and `/etc/hosts` file will use these values given below.
 
@@ -367,13 +367,13 @@ blacklist {
 Reference:
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/DM_Multipath/config_file_blacklist.html
 
-##Additional References
+## Additional References
 
-###RHEL 7 General Storage Administration Guide
+### RHEL 7 General Storage Administration Guide
 
 * https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/pdf/Storage_Administration_Guide/Red_Hat_Enterprise_Linux-7-Storage_Administration_Guide-en-US.pdf
 
-###RHEL 7 Networking Guide
+### RHEL 7 Networking Guide
 
 * https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/pdf/Networking_Guide/Red_Hat_Enterprise_Linux-7-Networking_Guide-en-US.pdf
 * https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/sec-Configure_a_Network_Team_Using-the_Command_Line.html
@@ -382,5 +382,5 @@ https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/DM
 * http://vinzlinux.blogspot.com/2014/12/configuring-network-teaming-using-nmcli.html
 * http://linoxide.com/linux-command/interface-nics-bonding-linux/
 
-##Next
+## Next
 Next article in the series is [Virtualization Services with oVirt 3.6 and oVirt Engine Appliance](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Virtualization-Services-with-oVirt-3.6-and-oVirt-Engine-Appliance). 
