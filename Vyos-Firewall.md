@@ -6,7 +6,7 @@ This article's context is the use of Vyos as a virtual firewall. I will be utili
 
 ## Virtual Machine Creation
 After download of the installation ISO, create a new virtual machine specifying the following:
-* Linux BSD 6 64 bit
+* Linux Debian 64 bit
 * 1 CPU
 * 512 MB RAM
 * NAT or Bridge NIC
@@ -132,7 +132,7 @@ If you are new to SSH, I would advise using the venerable PuTTY for Windows. In 
 http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html
 ```
 
-###Create Interfaces
+### Create Interfaces
 
 Our network topology will consist of four networks.
 
