@@ -1,4 +1,4 @@
-#OSVDC: Cluster Hardware
+# OSVDC: Cluster Hardware
 
 Revised: March 24, 2016
 
@@ -10,13 +10,13 @@ My primary considerations in selecting hardware is **cost** and technical requir
 
 Pricing last updated February 2016
 
-##Storage Host
+## Storage Host
 
 **Total: $2,698 USD + tax**
 
 If you have access to enterprise servers like HP or Dell that meet the prerequisites, then by all means use them.
 
-###Case
+### Case
 
 * 1 unit, $110.00 USD depending on model, Fractal Design Define R4 or R5 Gaming Case Cases, e.g. FDCADEFR5TI or FDCADEFR5BKW.
 * 1 unit, $12.00 USD, Fractal Design Case Fan Cooling FD-FAN-DYN-GP14-WT; note: must be used for R5 Front drive fan, however, unnecessary if using R4 case.
@@ -25,7 +25,7 @@ If you have access to enterprise servers like HP or Dell that meet the prerequis
 
 **subtotal: $245 + tax**
 
-###System
+### System
 
 My preference is Supermicro system boards for they are designed for the intended purpose. A server!
 
@@ -35,13 +35,13 @@ My preference is Supermicro system boards for they are designed for the intended
 
 **subtotal: $626 + tax**
 
-###OS Storage
+### OS Storage
 
 * 1 unit, $10.00 USD, SanDisk Ultra Fit™ CZ43 16GB USB 3.0 Low-Profile Flash Drive Up To 130MB/s Read- SDCZ43-016G-G46
 
 **subtotal: $10.00 + tax**
 
-###Storage
+### Storage
 
 I sought a balance between cost, capacity, and performance, but I advise using "NAS" disks versus green or energy saving models. Also, my preference is WD Red and WD Red Pro drives.
 
@@ -50,7 +50,7 @@ I sought a balance between cost, capacity, and performance, but I advise using "
 
 **subtotal: $1,255 + tax**
 
-###Network Interface Card
+### Network Interface Card
 
 * 2 unit, $209 USD, Chelsio T4/T5 10 Gb models; selected T520-SO-CR (ebay)
 * 2 units, $30 USD, Chelsio SM10GSR 10 Gb Transceivers (ebay)
@@ -58,13 +58,13 @@ I sought a balance between cost, capacity, and performance, but I advise using "
 
 **subtotal: $562.00**
 
-##Compute Host
+## Compute Host
 
 **Total: $2196 USD + tax**
 
 **Cost per host: $1098 USD + tax**
 
-###Case
+### Case
 
 * 1 unit, $60.00 USD, Antec 300 Case
 * 2 units, $10.00 USD, Antec TrueQuiet 120 120mm Case Cooling Fan
@@ -72,7 +72,7 @@ I sought a balance between cost, capacity, and performance, but I advise using "
 
 **subtotal: $157.00 + tax**
 
-###System
+### System
 
 * 1 unit, $160.00 USD, Supermicro Motherboard Micro ATX DDR3 1600 LGA 1150 Motherboards X10SLL+-F-O
 * 1 unit, $257.00 USD, Intel Xeon E3-1230V3 Haswell, 3.3GHz, 8MB L3 Cache LGA 1150, 80W Quad-Core Server Processor BX80646E31230V3
@@ -80,13 +80,13 @@ I sought a balance between cost, capacity, and performance, but I advise using "
 
 **subtotal: $650 + tax**
 
-###OS Storage
+### OS Storage
 
 * 1 unit, $10.00 USD, SanDisk Ultra Fit™ CZ43 32GB USB 3.0 Low-Profile Flash Drive Up To 130MB/s Read- SDCZ43-032G-G46
 
 **subtotal: $10.00 + tax**
 
-###Network Interface Card
+### Network Interface Card
 
 * 1 unit, $209 USD, Chelsio T4/T5 10 Gb models; selected T520-SO-CR (ebay)
 * 1 units, $30 USD, Chelsio SM10GSR 10 Gb Transceiver (ebay)
@@ -94,17 +94,17 @@ I sought a balance between cost, capacity, and performance, but I advise using "
 
 **subtotal: $281.00**
 
-##Network
+## Network
 
 **Total: $590 USD + tax**
 
-###Switching
+### Switching
 
 Any of Ubiquiti Networks' EdgeSwitch products or a small business alternative.
 
 * 1 unit, $235.00 USD, Ubiquiti Networks EdgeSwitch Lite, model ES-24-LITE
 
-###Routing
+### Routing
 
 Any of Ubiquiti Networks' EdgeRouter products or a small business alternative.
 
@@ -116,9 +116,9 @@ Any of Ubiquiti Networks' EdgeRouter products or a small business alternative.
 The ERPro-8 has two 40 mm fans that run between 60 to 65 decibels. Loud! After paying $7 USD each for two Scythe Mini KAZE ULTRA 40mm Silent Mini Fans, model SY124020L, and replacing the stock fans, the ERPro-8 fan noise dropped approximately 15 decibels. I had hoped for more but it is a vast improvement. 
 ***
 
-##UPS
+## UPS
 
 * 1 unit, $205.00 USD, CyberPower PFC Sinewave UPS 1500VA 900W, model CP1500PFCLCD; research carefully for your location and PSU compatibility
 
-##Next
+## Next
 Next article in the series is [Network Services Build with Ubiquiti Networks](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Network-Services-Build-with-Ubiquiti-Networks). 
