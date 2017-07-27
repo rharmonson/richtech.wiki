@@ -1,4 +1,4 @@
-#OSVDC Series: Network Services Build with Ubiquiti Networks
+# OSVDC Series: Network Services Build with Ubiquiti Networks
 
 Revised: April 18, 2016
 
@@ -6,7 +6,7 @@ Article 5 of the [Open Source Virtual Data Center Series](https://github.com/rha
 
 ![Network Service with Ubiquiti Networks](https://cloud.githubusercontent.com/assets/7966126/13675962/b670b81e-e698-11e5-9e79-879b55500136.jpg)
 
-##EdgeSwitch
+## EdgeSwitch
 
 Before beginning, obtain the Quick Start Guide, Administrator Manual, and current firmware from here:
 
@@ -24,7 +24,7 @@ Next, open a browser to 192.168.1.2 and enter the credentials:
 * user: ubnt
 * password: ubnt
 
-###Firmware Upgrade
+### Firmware Upgrade
 
 After login, note the version of the installed firmware show in the upper-left corner next to the EdgeMAX logo. Assuming you don't have the most current firmware:
 
@@ -44,7 +44,7 @@ After login, note the version of the installed firmware show in the upper-left c
 1. Select "OK" to begin restart
 1. login and verify the firmware version
 
-###Create Admin User
+### Create Admin User
 
 1. Select "System" tab
 1. Select "Users"
@@ -60,7 +60,7 @@ After login, note the version of the installed firmware show in the upper-left c
 1. Select "OK"
 1. Select "Close"
 
-###System Connectivity
+### System Connectivity
 
 **HTTPS**
 
@@ -110,7 +110,7 @@ Assumption is you will be using SSH to manage the switch.
 1. Wait ten seconds, then
 1. Update the browser from HTTP to HTTPS and login using the new credentials you created
 
-###System IPv4
+### System IPv4
 
 1. Select "System" tab
 1. Select "Connectivity"
@@ -132,7 +132,7 @@ Assumption is you will be using SSH to manage the switch.
 * Subnet mask: 255.255.255.0
 * Gateway: 192.168.11.254
 
-###Switch Host Name
+### Switch Host Name
 
 1. Select "System" tab
 1. Select "Summary"
@@ -144,7 +144,7 @@ Assumption is you will be using SSH to manage the switch.
 1. Select "OK"
 1. Select "Close"
 
-###VLAN Wizard
+### VLAN Wizard
 
 **Create VLANs**
 
@@ -177,7 +177,7 @@ Results with
 To review or *see* the port and VLAN settings made using the "Wizard", select Switching > VLAN > Port Configuration to review.
 ***
 
-###VLAN Routing
+### VLAN Routing
 
 To avoid hair-pinning trusted traffic to a router interface, enable trusted VLANs for routing on the EdgeSwitch. Untrusted VLANS will be forwarded and filtered by the EdgeRouter.
 
@@ -193,7 +193,7 @@ Trusted VLANs are 101, 121, and 131 and untrusted VLANs are 201 and 211.
 1. Repeat the steps above for VLANs 121 and 131
 1. Done
 
-###PVID
+### PVID
 
 1. Select "Switching" tab
 1. Select "VLAN"
@@ -210,7 +210,7 @@ In addition, you may want to limit frames to tagged frames.
 1. Acceptable Frame Type: Only Tagged
 1. Select "Submit" button
 
-##Access VLAN ID
+## Access VLAN ID
 
 1. Select "Switching" tab
 1. Select "VLAN"
@@ -220,7 +220,7 @@ In addition, you may want to limit frames to tagged frames.
 1. Access VLAN ID: 101
 1. Select "Submit"
 
-##Routing IP Interface
+## Routing IP Interface
 
 Assign interface for connection to EdgeRouter
 
@@ -234,7 +234,7 @@ Assign interface for connection to EdgeRouter
 1. Subnet Mask: 255.255.255.252
 1. Select "Submit"
 
-##VLAN Routing IP Interfaces
+## VLAN Routing IP Interfaces
 
 1. Select "Routing"
 1. Select "IP"
@@ -248,7 +248,7 @@ Assign interface for connection to EdgeRouter
 1. Complete the above steps for VLAN-121 using 192.168.121.254/255.255.255.0
 1. Complete the above steps for VLAN-131 using 192.168.131.254/255.255.255.0
 
-##Set Routing Mode
+## Set Routing Mode
 
 1. Select "Routing"
 1. Select "IP"
@@ -258,7 +258,7 @@ Assign interface for connection to EdgeRouter
 
 ![VLAN Routes](https://cloud.githubusercontent.com/assets/7966126/13660705/580f90f8-e641-11e5-9c9d-80449954de45.jpg)
 
-###Test VLAN Routing
+### Test VLAN Routing
 
 **Test #1**
 
@@ -333,7 +333,7 @@ Results with
 
 ![ping test](https://cloud.githubusercontent.com/assets/7966126/13660746/a6db3f3e-e641-11e5-80da-01bfd9d7b906.jpg)
 
-###Default Route
+### Default Route
 
 In preparation for configuring the EdgeRouter, create a default route for the EdgeSwitch to the EdgeRouter.
 
@@ -345,7 +345,7 @@ In preparation for configuring the EdgeRouter, create a default route for the Ed
 1. Next Hop IP Address: 192.168.69.1
 1. Select "Submit" button
 
-###Port Channeling (LAG)
+### Port Channeling (LAG)
 
 The process to create a LAG for use with the Storage host and Compute hosts is a three step process.
 
@@ -396,14 +396,14 @@ Repeat the steps above to create:
 
 Testing the LAG interfaces will wait until creation of the first virtual machine.
 
-###Save Configuration
+### Save Configuration
 
 1. Select "Save Configuration"
 1. Select "Save"
 1. Select "OK"
 1. Select "Close"
 
-###Backup aka "Transfer"
+### Backup aka "Transfer"
 
 Advisable to export the configuration as a restore point.
 
@@ -414,7 +414,7 @@ Advisable to export the configuration as a restore point.
 1. Select "Begin Transfer"
 1. Specify save location then select "Close"
 
-##EdgeRouter
+## EdgeRouter
 
 Before beginning, obtain the Quick Start Guide and current firmware from here:
 
@@ -433,7 +433,7 @@ Next, open a browser to 192.168.1.1 and enter the credentials:
 * user: ubnt
 * password: ubnt
 
-###Firmware Upgrade
+### Firmware Upgrade
 
 After login, note the version of the installed firmware shown in the upper-left corner next to the EdgeMAX logo. Assuming you don't have the most current firmware:
 
@@ -445,7 +445,7 @@ After login, note the version of the installed firmware shown in the upper-left 
 1. Select reboot when prompted
 1. login and verify the firmware version
 
-###Wizard
+### Wizard
 
 To create a base configuration, lets use the Wizard. Select the Wizards tab found in the upper-right corner. Then select either "WAN+2LAN" or "WAN+2LAN2." I will be using the latter.
 
@@ -461,7 +461,7 @@ To create a base configuration, lets use the Wizard. Select the Wizards tab foun
 1. Move the workstation Ethernet cable to eth2
 1. Update the workstation interface to use DHCP
 
-###Basic Settings
+### Basic Settings
 
 1. Connected to interface eth2 and using DHCP
 1. Open a browser to 192.168.22.254 and enter credentials
@@ -469,7 +469,7 @@ To create a base configuration, lets use the Wizard. Select the Wizards tab foun
 1. Update Host "Name," "Doman Name," "Time Zone," and "Name Server"
 1. Scroll down and select "Save" button found in the lower left corner 
 
-###DMZ VLAN Interfaces
+### DMZ VLAN Interfaces
 
 1. Select "Dashboard" tab
 1. Select "Add Interface" button
@@ -488,7 +488,7 @@ To create a base configuration, lets use the Wizard. Select the Wizards tab foun
 1. Select "Save"
 1. Note the creation of eth1.211
 
-###Static Routes
+### Static Routes
 Create static routes for the EdgeSwitch VLAN gateways.
 
 1. Select "Routing" tab
@@ -503,13 +503,13 @@ Results with
 
 ![routes](https://cloud.githubusercontent.com/assets/7966126/13675915/8b94af1a-e698-11e5-8f55-cc115f8cf4d7.jpg)
 
-###Backup Configuration
+### Backup Configuration
 
 1. Select the "System" tab or button found in the lower-left corner
 1. Back up config: select Download button
 1. Backup done!
 
-##Testing
+## Testing
 Before testing, connect a cable from EdgeSwitch interface 1 to EdgeRouter interface 1. Next, I would recommend using a combination of the EdgeSwitch ping utility found at System > Utilities > Ping, the EdgeRouter's "Toolbox" found in the upper-right corner, and a workstation to test tagged and untagged traffic. One interesting characteristic of EdgeSwitch's is that pinging a VLAN interface, i.e. 4/0, will result in higher latency than crossing the interface to another VLAN. Here is an excerpt from one of my posts on the Ubiquiti's forums.
 
 > All traffic sent to a VLAN interface, e.g. 4/0, suffers a performance penalty for it is using CPU versus an ASIC due to being categorized as "management traffic." This is by design. This can be verified using ping or hping for listening ports on interface 4/0 which will result with 1+ ms times.
@@ -518,5 +518,5 @@ Before testing, connect a cable from EdgeSwitch interface 1 to EdgeRouter interf
 
 Remember! On the EdgeSwitch, VLAN interfaces 4/0, 4/1, and 4/2 will not be active or in an up state until you connect to a physical port that uses the interface.
 
-##Next
+## Next
 Next article in the series is [Storage Host Build with FreeNAS 9.3](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Storage-Host-Build-with-FreeNAS-9.3). 
