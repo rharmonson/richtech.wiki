@@ -2,7 +2,7 @@
 
 ***
 
-Revised: July 29, 2017; Updated oVirt Documentation is much improved and more complete then mine. See links below.
+Revised: July 29, 2017; Updated oVirt Documentation is much improved and more complete then mine. See link below.
 
 Revised: October 20, 2016; correction `yum update "ovirt-engine-setup*"`
 
