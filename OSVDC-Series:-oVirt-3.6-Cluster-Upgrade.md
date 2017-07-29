@@ -2,7 +2,7 @@
 
 ***
 
-Revised: July 29, 2017; Updated oVirt Documentation is much improved and more complete then mine. See link below.
+Revised: July 29, 2017; Updated oVirt Documentation is much improved and more complete then mine. See links below.
 
 Revised: October 20, 2016; correction `yum update "ovirt-engine-setup*"`
 
@@ -21,6 +21,8 @@ Purpose of the document is to describe the process to upgrade oVirt 3.6.x to 3.6
 July 2017
 
 Please see the updated oVirt documentation. It is much improved over their old documentation and has a number of key concepts and steps.
+
+http://www.ovirt.org/documentation/self-hosted/chap-Maintenance_and_Upgrading_Resources/
 
 http://www.ovirt.org/documentation/upgrade-guide/chap-Updating_the_oVirt_Environment/
 
