@@ -2,6 +2,8 @@
 
 ***
 
+Revised: July 29, 2017; Updated oVirt Documentation is much improved and more complete then mine. See links below.
+
 Revised: October 20, 2016; correction `yum update "ovirt-engine-setup*"`
 
 Published: July 1, 2016
@@ -13,6 +15,14 @@ Article 12 of the [Open Source Virtual Data Center Series](https://github.com/rh
 Please review the release notes for the upgrade release. I found their directions to be well written, but felt they could be improved upon. The results are below.
 
 Purpose of the document is to describe the process to upgrade oVirt 3.6.x to 3.6.x+n Engine and Hosts.
+
+***
+
+Please see the updated oVirt documentation. It is much improved over their old documentation and has a number of key concepts and steps.
+
+http://www.ovirt.org/documentation/upgrade-guide/chap-Updating_the_oVirt_Environment/
+
+***
 
 ## Engine
 
