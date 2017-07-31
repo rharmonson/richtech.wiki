@@ -849,7 +849,7 @@ Installed size: 31 M
 Is this ok [y/d/N]:
 ```
 
-After installation, the cloud-init service is already enabled and will be running after reboot. I find it constant complaining to be a nuisance, so I stop and disable the service until it is time to seal the virtual machine.
+After installation, the cloud-init service is already enabled and will be running after reboot. I find its constant complaining to be a nuisance, so I stop and disable the service until it is time to seal the virtual machine.
 
 ```
 [root@myhost~]# systemctl disable cloud-init
