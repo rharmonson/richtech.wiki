@@ -2,6 +2,8 @@
 
 ***
 
+Revision July 30, 2017; corrected typo in sealvm.sh as reported by a-roussos. Thank you!
+
 Revision March 13, 2017; change ifcfg from PREFIX to NETMASK to support cloud-ini
 
 Revision March 9, 2017; Small tweak of "Disable IPv6"
@@ -969,7 +971,8 @@ cut+paste
 yum clean all
 systemctl enable cloud-init
 > /etc/machine-id
-rm -f /etc/ssh/ssh_host_rm -rf /root/.ssh/
+rm -f /etc/ssh/ssh_host_*
+rm -rf /root/.ssh/
 rm -f /root/anaconda-ks.cfg
 rm -f /root/.bash_history
 unset HISTFILE
