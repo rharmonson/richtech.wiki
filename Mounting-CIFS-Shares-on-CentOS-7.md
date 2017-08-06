@@ -1,4 +1,4 @@
-#M ounting CIFS Shares on CentOS 7
+# Mounting CIFS Shares on CentOS 7
 
 ## Package
 `$ sudo yum install cifs-utils`
