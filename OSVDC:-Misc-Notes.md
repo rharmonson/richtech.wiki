@@ -1,12 +1,12 @@
-#OSVDC Series: Misc Notes
+# OSVDC Series: Misc Notes
 
-##Increase disk size (by 10 Gb)
+## Increase disk size (by 10 Gb)
 
 ```
 # qemu-img resize <name>.qcow2 +10G
 ```
 
-##Fedora & Predictable Network Names
+## Fedora & Predictable Network Names
 
 During installation, select <tab> and append kernel parameters net.ifnames and biosdevname.
 
@@ -14,7 +14,7 @@ During installation, select <tab> and append kernel parameters net.ifnames and b
 vmlinuz .. net.ifnames=0 biosdevname=0
 ```
 
-##SSH & Keys
+## SSH & Keys
 
 1. Use `ssh-keygen` to generate rsa (default) key pair in ~/.ssh for userX.
 
@@ -22,7 +22,7 @@ vmlinuz .. net.ifnames=0 biosdevname=0
 
 1. Use `ssh-keyscan hostname` to retrieve pubic keys of a host to ~/.ssh/known_hosts
 
-##Time
+## Time
 
 If local time is off, so will UTC and RTC. At this time, chrony is problematic, so
 
@@ -41,20 +41,20 @@ Also
 # reboot
 ```
 
-##SS 4 Nutters
+## SS 4 Nutters
 
 ```
 ss -4nutas
 ```
 
-##iptables -m multiport
+## iptables -m multiport
 
 ```
 iptables -I INPUT -p udp -m multiport --dports 88,464,53,123 -j ACCEPT
 iptables -I INPUT -p tcp -m multiport --dports 80,443,389,636,88,464,53 -j ACCEPT
 ```
 
-##FreeIPA Client Installation
+## FreeIPA Client Installation
 
 ***
 
@@ -62,7 +62,7 @@ KDM does not appear to support IPA, however, GDM does. Not a fan of Gnome 3, so.
 
 ***
 
-###Disable chronyd
+### Disable chronyd
 
 ```
 # systemctl stop chronyd
@@ -70,7 +70,7 @@ KDM does not appear to support IPA, however, GDM does. Not a fan of Gnome 3, so.
 # systemctl mask chronyd
 ```
 
-###Name Resolution
+### Name Resolution
 
 If assigning DNS via DHCP to use FreeIPA hosts, name resolution is ready. Otherwise, you will need to configure the client host to use FreeIPA hosts.
 
@@ -81,13 +81,13 @@ If assigning DNS via DHCP to use FreeIPA hosts, name resolution is ready. Otherw
 1. `echo "nameserver 192.168.10.1" >> /etc/resolv.conf`
 1. `echo "nameserver 192.168.10.2" >> /etc/resolv.conf`
 
-###Install IPA Client
+### Install IPA Client
 
 ```
 # ipa-client-install --force-ntpd --enable-dns-updates --mkhomedir
 ```
 
-##Certificates
+## Certificates
 
 Reference:
 
@@ -123,7 +123,7 @@ https://github.com/oVirt/ovirt-engine-extension-aaa-ldap
 >
 >$ openssl verify -CAfile myrootca.pem end.pem
 
-##KVM & Nested VT-d Guests
+## KVM & Nested VT-d Guests
 
 Enabled?
 
@@ -153,7 +153,7 @@ alternative, use vmWares CPUID utility from waaay-back
 
 http://download3.vmware.com/software/vi/VMware-CPU-Compatibility-e.x.p-160658.zip
 
-##Import OVA Using engine-image-uploader
+## Import OVA Using engine-image-uploader
 
 Reference: http://www.ovirt.org/develop/developer-guide/engine/engine-tools/
 
@@ -168,15 +168,15 @@ Reference: http://www.ovirt.org/develop/developer-guide/engine/engine-tools/
 1. Done
 Note that the OVA import may (will?) fail if not an oVirt OVA. Using virt-v2v is an option.
 
-##Misc Packages
+## Misc Packages
 
 `# yum install yum-utils deltarpm tmux bind-utils iptables-services`
 
-##SELinux 1-liner
+## SELinux 1-liner
 
 `sed -i 's/enforcing/disabled/g' /etc/selinux/config`
 
-##UID/GID
+## UID/GID
 
 Add user with specified UID and auto-create with GID of the same value.
 ```
@@ -189,6 +189,12 @@ Modify existing user with new UID / GID. User home updates with the correct UID 
 # groupmod -g 2000 userx
 ```
 
-##virtual Disk Management on oVirt 4 and CentOS 7
+## virtual Disk Management on oVirt 4 and CentOS 7
 
 https://github.com/rharmonson/richtech/wiki/OSVDC-Series:--Virtual-Disk-Management-on-oVirt-4-and-CentOS-7
+
+## SELinux & SED
+
+```
+sed -i 's/=enforcing/=permissive/g' /etc/selinux/config
+```
