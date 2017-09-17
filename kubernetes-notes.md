@@ -15,6 +15,7 @@ A very well written guide on an RHEL/CentOS All-in-One. Also, Chapter 2.
 ### OpenShift Origin
 
 * https://www.openshift.org/
+* https://docs.openshift.org/latest/getting_started/administrators.html#getting-started-administrators
 
 ### Apps
 
