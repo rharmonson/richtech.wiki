@@ -23,6 +23,11 @@ A very well written guide on an RHEL/CentOS All-in-One. Also, Chapter 2.
 * https://kubernetes.io/docs/tutorials/
 * http://containertutorials.com/get_started_kubernetes/index.html
 
+### Training
+
+Free training for Red Hat Kubernetes!!!
+* http://servicesblog.redhat.com/2017/08/17/red-hat-continues-partnership-with-edx-org-with-release-of-new-fundamentals-of-containers-kubernetes-and-red-hat-openshift-course/
+
 ### Videos
 
 Docker and/or Kubernetes
