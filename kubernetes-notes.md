@@ -20,7 +20,7 @@
 
 Docker and/or Kubernetes
 
-Older video that provides a great historical (2015) overview of the Kubernetes project and its relationship with Docker
+Older video that provides a great historical (2014) overview of the Kubernetes project and its relationship with Docker
 * https://www.youtube.com/watch?v=Fcb4aoSAZ98
 
 Docker tutorials
