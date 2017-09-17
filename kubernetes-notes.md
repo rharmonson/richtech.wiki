@@ -15,3 +15,13 @@
 
 * https://kubernetes.io/docs/tutorials/
 * http://containertutorials.com/get_started_kubernetes/index.html
+
+### Videos
+
+Docker and/or Kubernetes
+
+Older video that provides a great historical (2015) overview of the Kubernetes project and its relationship with Docker
+* https://www.youtube.com/watch?v=Fcb4aoSAZ98
+
+Docker tutorials
+* https://www.youtube.com/watch?v=pGYAg7TMmp0&list=PLoYCgNOIyGAAzevEST2qm2Xbe3aeLFvLc
