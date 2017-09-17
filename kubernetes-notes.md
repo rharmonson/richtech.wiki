@@ -1,5 +1,11 @@
 ## misc. notes
 
+### Installation References
+
+A very well written guide on an RHEL/CentOS All-in-One
+
+* https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux_atomic_host/7/html-single/getting_started_with_kubernetes/
+
 ### Docker
 
 * https://hub.docker.com/
