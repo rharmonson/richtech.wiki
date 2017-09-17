@@ -2,7 +2,8 @@
 
 ### Installation References
 
-A very well written guide on an RHEL/CentOS All-in-One
+A very well written guide on an RHEL/CentOS All-in-One. Also, Chapter 2. 
+"Get Started Provisioning Storage in Kubernetes" is a must read when using NFS or iSCSI. I spent hours looking for this stuff to just stumble upon it. Ugh!
 
 * https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux_atomic_host/7/html-single/getting_started_with_kubernetes/
 
