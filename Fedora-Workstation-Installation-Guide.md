@@ -1311,9 +1311,14 @@ After generating key pair, `$ cat /home/[userhome]/.ssh/is_rsa.pub` then add the
 
 Reference: https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/
 
+Example below is for my github.io repository.
+
+```
 $ git clone git@github.com:rharmonson/rharmonson.github.io.git
 Cloning into 'rharmonson.github.io'...
+```
 
+Use `bundle install` to install missing ruby gems and `bundle update` to periodically update gems.
 
 ## Spacewalk
 
