@@ -1318,7 +1318,7 @@ $ git clone git@github.com:rharmonson/rharmonson.github.io.git
 Cloning into 'rharmonson.github.io'...
 ```
 
-Use `bundle install` to install missing ruby gems and `bundle update` to periodically update gems.
+Use `$ bundle install` to install missing ruby gems and `$ bundle update` to periodically update gems.
 
 ## Spacewalk
 
