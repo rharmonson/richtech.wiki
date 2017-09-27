@@ -877,13 +877,6 @@ For example you can :add /path/to/folder_file to add music or :clear the current
 
 ## VirtualBox
 
-Prior to installing VirtualBox, install kernel-devel and dkms, otherwise vbox drivers may not compile.
-
-
-```
-$ sudo dnf install dkms kernel-devel
-```
-
 If using RPMFusion repositories:
 
 ```
@@ -920,8 +913,13 @@ If not use RPMFusion repositories, add the repo then `sudo dnf install VirtualBo
 ```
 $ sudo dnf config-manager --add-repo http://download.virtualbox.org/virtualbox/rpm/fedora/virtualbox.repo
 ```
+For VirtualBox virtual machines, install the following prior to installing VirtualBox Additions (drivers):
 
-If using VirtualBox's Shared Folders feature, add the users to the vboxsf group and create a symbolic link for ease of use.
+```
+$ sudo dnf install dkms kernel-devel
+```
+
+Also, if using VirtualBox's Shared Folders feature, add the users to the vboxsf group and create a symbolic link for ease of use.
 
 ```
 $ sudo usermod -a -G vboxsf [username]
