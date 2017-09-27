@@ -6,7 +6,7 @@
 
 I recently completed a `sudo dnf update -y && reboot` on my development laptop which resulted in a broken grub2 installation. After successfully recovering my encrypted data, I began hunting for my installation notes. <b>_I didn't find them_</b>
 
-The purpose of this article is to document and perserve my installation of Fedora 26 on Github. Hopefully, others will find it useful, too!
+The purpose of this article is to document and perserve my installation notes of Fedora 26 on Github. Hopefully, others will find it useful, too!
 
 ### Prerequisites
 
