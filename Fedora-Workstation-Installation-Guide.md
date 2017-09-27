@@ -1308,7 +1308,8 @@ Use an existing key or generate a new one.
 ```
 $ ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 ```
-After generating key pair, `$ cat /home/[userhome]/.ssh/is_rsa.pub` then add the key to your Github account under your profile, settings, .
+After generating key pair, `$ cat /home/[userhome]/.ssh/is_rsa.pub` then add the key to your Github account under your profile, settings, SSH & GPG Keys.
+
 Reference: https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/
 
 $ git clone git@github.com:rharmonson/rharmonson.github.io.git
