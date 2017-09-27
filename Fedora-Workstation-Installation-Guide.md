@@ -1115,16 +1115,191 @@ Installed size: 37 M
 Is this ok [y/N]: 
 ```
 
-Install missing gems needed by the theme by entering the theme's directory and executing:
+Install missing gems needed by the theme by entering the theme's directory, documentation-theme-jekyll-gh-pages, and executing:
 
-`$ bundle install`
+```
+$ bundle install
+```
 
-1.Build the site to review
+Results
 
-`$ bundle exec jekyll serve`
+```
+$ cd documentation-theme-jekyll-gh-pages/
+$ bundle install
+Fetching gem metadata from https://rubygems.org/...........
+Fetching version metadata from https://rubygems.org/...
+Fetching dependency metadata from https://rubygems.org/..
+Fetching i18n 0.7.0
+Installing i18n 0.7.0
+Fetching json 1.8.6
+Installing json 1.8.6 with native extensions
+Fetching minitest 5.10.1
+Installing minitest 5.10.1
+Fetching thread_safe 0.3.5
+Installing thread_safe 0.3.5
+Fetching public_suffix 2.0.5
+Installing public_suffix 2.0.5
+Using bundler 1.15.4
+Fetching coffee-script-source 1.12.2
+Installing coffee-script-source 1.12.2
+Fetching execjs 2.7.0
+Installing execjs 2.7.0
+Using colorator 1.1.0
+Fetching ffi 1.9.17
+Installing ffi 1.9.17 with native extensions
+Fetching multipart-post 2.0.0
+Installing multipart-post 2.0.0
+Using forwardable-extended 2.6.0
+Fetching gemoji 2.1.0
+Installing gemoji 2.1.0
+Fetching net-dns 0.8.0
+Installing net-dns 0.8.0
+Fetching sass 3.4.23
+Installing sass 3.4.23
+Fetching rb-fsevent 0.9.8
+Installing rb-fsevent 0.9.8
+Fetching kramdown 1.11.1
+Installing kramdown 1.11.1
+Fetching liquid 3.0.6
+Installing liquid 3.0.6
+Using mercenary 0.3.6
+Fetching rouge 1.11.1
+Installing rouge 1.11.1
+Using safe_yaml 1.0.4
+Fetching mini_portile2 2.1.0
+Installing mini_portile2 2.1.0
+Fetching jekyll-paginate 1.1.0
+Installing jekyll-paginate 1.1.0
+Fetching jekyll-swiss 0.4.0
+Installing jekyll-swiss 0.4.0
+Fetching minima 2.0.0
+Installing minima 2.0.0
+Fetching unicode-display_width 1.1.3
+Installing unicode-display_width 1.1.3
+Fetching tzinfo 1.2.2
+Installing tzinfo 1.2.2
+Fetching addressable 2.5.0
+Installing addressable 2.5.0
+Fetching coffee-script 2.4.1
+Installing coffee-script 2.4.1
+Fetching ethon 0.10.1
+Installing ethon 0.10.1
+Fetching rb-inotify 0.9.8
+Installing rb-inotify 0.9.8
+Fetching faraday 0.11.0
+Installing faraday 0.11.0
+Using pathutil 0.14.0
+Using jekyll-sass-converter 1.5.0
+Fetching nokogiri 1.6.8.1
+Installing nokogiri 1.6.8.1 with native extensions
+Fetching terminal-table 1.7.3
+Installing terminal-table 1.7.3
+Fetching activesupport 4.2.7
+Installing activesupport 4.2.7
+Fetching jekyll-coffeescript 1.0.1
+Installing jekyll-coffeescript 1.0.1
+Fetching typhoeus 0.8.0
+Installing typhoeus 0.8.0
+Fetching listen 3.0.6
+Installing listen 3.0.6
+Fetching sawyer 0.8.1
+Installing sawyer 0.8.1
+Fetching html-pipeline 2.5.0
+Installing html-pipeline 2.5.0
+Using jekyll-watch 1.5.0
+Fetching octokit 4.6.2
+Installing octokit 4.6.2
+Fetching jekyll 3.3.1
+Installing jekyll 3.3.1
+Fetching github-pages-health-check 1.3.0
+Installing github-pages-health-check 1.3.0
+Fetching jekyll-gist 1.4.0
+Installing jekyll-gist 1.4.0
+Fetching jekyll-avatar 0.4.2
+Installing jekyll-avatar 0.4.2
+Fetching jekyll-default-layout 0.1.4
+Installing jekyll-default-layout 0.1.4
+Fetching jekyll-feed 0.8.0
+Installing jekyll-feed 0.8.0
+Fetching jekyll-github-metadata 2.3.1
+Installing jekyll-github-metadata 2.3.1
+Fetching jekyll-mentions 1.2.0
+Installing jekyll-mentions 1.2.0
+Fetching jekyll-optional-front-matter 0.1.2
+Installing jekyll-optional-front-matter 0.1.2
+Fetching jekyll-readme-index 0.0.3
+Installing jekyll-readme-index 0.0.3
+Fetching jekyll-redirect-from 0.11.0
+Installing jekyll-redirect-from 0.11.0
+Fetching jekyll-relative-links 0.2.1
+Installing jekyll-relative-links 0.2.1
+Fetching jekyll-seo-tag 2.1.0
+Installing jekyll-seo-tag 2.1.0
+Fetching jekyll-sitemap 0.12.0
+Installing jekyll-sitemap 0.12.0
+Fetching jekyll-theme-architect 0.0.3
+Installing jekyll-theme-architect 0.0.3
+Fetching jekyll-theme-cayman 0.0.3
+Installing jekyll-theme-cayman 0.0.3
+Fetching jekyll-theme-dinky 0.0.3
+Installing jekyll-theme-dinky 0.0.3
+Fetching jekyll-theme-hacker 0.0.3
+Installing jekyll-theme-hacker 0.0.3
+Fetching jekyll-theme-leap-day 0.0.3
+Installing jekyll-theme-leap-day 0.0.3
+Fetching jekyll-theme-merlot 0.0.3
+Installing jekyll-theme-merlot 0.0.3
+Fetching jekyll-theme-midnight 0.0.3
+Installing jekyll-theme-midnight 0.0.3
+Fetching jekyll-theme-minimal 0.0.3
+Installing jekyll-theme-minimal 0.0.3
+Fetching jekyll-theme-modernist 0.0.3
+Installing jekyll-theme-modernist 0.0.3
+Fetching jekyll-theme-primer 0.1.7
+Installing jekyll-theme-primer 0.1.7
+Fetching jekyll-theme-slate 0.0.3
+Installing jekyll-theme-slate 0.0.3
+Fetching jekyll-theme-tactile 0.0.3
+Installing jekyll-theme-tactile 0.0.3
+Fetching jekyll-theme-time-machine 0.0.3
+Installing jekyll-theme-time-machine 0.0.3
+Fetching jekyll-titles-from-headings 0.1.4
+Installing jekyll-titles-from-headings 0.1.4
+Fetching jemoji 0.7.0
+Installing jemoji 0.7.0
+Fetching github-pages 117
+Installing github-pages 117
+Bundle complete! 1 Gemfile dependency, 74 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+Post-install message from html-pipeline:
+-------------------------------------------------
+Thank you for installing html-pipeline!
+You must bundle Filter gem dependencies.
+See html-pipeline README.md for more details.
+https://github.com/jch/html-pipeline#dependencies
+-------------------------------------------------
+Post-install message from minima:
 
-1. Browse to http://localhost:4000
+----------------------------------------------
+Thank you for installing minima 2.0!
 
+Minima 2.0 comes with a breaking change that
+renders '<your-site>/css/main.scss' redundant.
+That file is now bundled with this gem as
+'<minima>/assets/main.scss'.
+
+More Information:
+https://github.com/jekyll/minima#customization
+----------------------------------------------
+```
+
+Build the site to review
+
+```
+$ bundle exec jekyll serve
+```
+
+Open a web browser to http://localhost:4000 to review the static website.
 
 ## Spacewalk
 
