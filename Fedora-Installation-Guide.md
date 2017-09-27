@@ -18,7 +18,7 @@ You will need 60 to 120 minutes to complete installation.
 
 ### Assumptions
 
-I am using Fedora 26 Workstation with the Gnome Desktop (default) and Developer Tools installation groups. I will, also, be using the RPMFusion repositories.
+I am using Fedora 26 Workstation with the Gnome Desktop (default) and Developer Tools installation groups. I will, also, be using RPMFusion repositories.
 
 ## Install Fedora
 
