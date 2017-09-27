@@ -844,13 +844,13 @@ Reference: https://github.com/cmus/cmus/tree/master
 
 C*MUS views are changed by selecting 1 through 7. The available views are:
 
-'1': Library
-'2': Sorted Library
-'3': Playlist
-'4': Play Queue
-'5': Browser (file system)
-'6': Filters
-'7': Settings
+* '1': Library
+* '2': Sorted Library
+* '3': Playlist
+* '4': Play Queue
+* '5': Browser (file system)
+* '6': Filters
+* '7': Settings
 
 To add music, enter file system browser by selecting '5' then browse and highlight folders with music to add by selecting 'a'. Note at the bottom left sum of hours:minutes:seconds will grow until complete.
 
