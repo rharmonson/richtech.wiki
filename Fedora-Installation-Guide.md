@@ -858,14 +858,14 @@ To add music, enter file system browser by selecting '5' then browse and highlig
 
 Return to music browser by selecting '1' then use the following keys:
 
-'y' & 'e': add artist, album, or song to playlist or queue
-'m': change play mode
-'r': repeat
-'s': shuffle
-'ctrl+c': continuous
-'/[$]': search
-'c': pause
-'v': stop
+* 'y' & 'e': add artist, album, or song to playlist or queue
+* 'm': change play mode
+* 'r': repeat
+* 's': shuffle
+* 'ctrl+c': continuous
+* '/[$]': search
+* 'c': pause
+* 'v': stop
 
 ## VirtualBox
 
@@ -880,7 +880,6 @@ If using RPMFusion repositories:
 
 ```
 $ sudo dnf install VirtualBox
-
 ```
 
 Results
@@ -906,6 +905,7 @@ Install  7 Packages
 Total download size: 23 M
 Installed size: 65 M
 Is this ok [y/N]: 
+```
 
 If not use RPMFusion repositories, add the repo then `sudo dnf install VirtualBox`.
 
