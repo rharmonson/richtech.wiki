@@ -926,6 +926,206 @@ $ sudo usermod -a -G vboxsf [username]
 $ sudo ln -s /media/sf_Share /home/[userhome]/Share
 ```
 
+## Jekyll
+
+Jekyll is a static page generator that I use for rharmonson.github.io. It is pretty darn nifty.
+
+```
+$ sudo dnf install ruby ruby-devel redhat-rpm-config
+```
+
+Results
+
+```
+```
+================================================================================
+ Package                   Arch        Version                Repository   Size
+================================================================================
+Installing:
+ redhat-rpm-config         noarch      63-1.fc26              fedora       61 k
+ ruby                      x86_64      2.4.1-79.fc26          fedora       78 k
+ ruby-devel                x86_64      2.4.1-79.fc26          fedora      118 k
+Installing dependencies:
+ dwz                       x86_64      0.12-3.fc26            fedora      105 k
+ fedora-rpm-macros         noarch      26-2.fc26              fedora      6.5 k
+ fpc-srpm-macros           noarch      1.1-2.fc26             fedora      7.0 k
+ ghc-srpm-macros           noarch      1.4.2-5.fc26           fedora      7.7 k
+ gnat-srpm-macros          noarch      4-2.fc26               fedora      8.1 k
+ go-srpm-macros            noarch      2-8.fc26               fedora      7.7 k
+ libyaml                   x86_64      0.1.7-2.fc26           fedora       57 k
+ ocaml-srpm-macros         noarch      4-2.fc26               fedora      7.5 k
+ perl-srpm-macros          noarch      1-21.fc26              fedora      9.0 k
+ python-srpm-macros        noarch      3-20.fc26              fedora      9.2 k
+ qt5-srpm-macros           noarch      5.8.0-2.fc26           fedora      8.2 k
+ ruby-irb                  noarch      2.4.1-79.fc26          fedora       95 k
+ ruby-libs                 x86_64      2.4.1-79.fc26          fedora      2.8 M
+ rubygem-io-console        x86_64      0.4.6-79.fc26          fedora       59 k
+ rubygem-openssl           x86_64      2.0.3-79.fc26          fedora      176 k
+ rubygem-psych             x86_64      2.2.2-79.fc26          fedora       88 k
+ rubygems                  noarch      2.6.11-79.fc26         fedora      291 k
+ rubypick                  noarch      1.1.1-6.fc26           fedora       10 k
+Installing weak dependencies:
+ rubygem-bigdecimal        x86_64      1.3.0-79.fc26          fedora       89 k
+ rubygem-did_you_mean      x86_64      1.1.0-79.fc26          fedora       81 k
+ rubygem-rdoc              noarch      5.1.0-1.fc26           fedora      447 k
+
+Transaction Summary
+================================================================================
+Install  24 Packages
+
+Total download size: 4.6 M
+Installed size: 14 M
+Is this ok [y/N]:
+```
+
+Install jekyll, bundler, and json_pure gems.
+
+```
+$ sudo gem install jekyll bundler json_pure
+```
+Results
+
+```
+Fetching: public_suffix-3.0.0.gem (100%)
+Successfully installed public_suffix-3.0.0
+Fetching: addressable-2.5.2.gem (100%)
+Successfully installed addressable-2.5.2
+Fetching: colorator-1.1.0.gem (100%)
+Successfully installed colorator-1.1.0
+Fetching: rb-fsevent-0.10.2.gem (100%)
+Successfully installed rb-fsevent-0.10.2
+Fetching: ffi-1.9.18.gem (100%)
+Building native extensions.  This could take a while...
+Successfully installed ffi-1.9.18
+Fetching: rb-inotify-0.9.10.gem (100%)
+Successfully installed rb-inotify-0.9.10
+Fetching: sass-listen-4.0.0.gem (100%)
+Successfully installed sass-listen-4.0.0
+Fetching: sass-3.5.1.gem (100%)
+Successfully installed sass-3.5.1
+Fetching: jekyll-sass-converter-1.5.0.gem (100%)
+Successfully installed jekyll-sass-converter-1.5.0
+Fetching: listen-3.0.8.gem (100%)
+Successfully installed listen-3.0.8
+Fetching: jekyll-watch-1.5.0.gem (100%)
+Successfully installed jekyll-watch-1.5.0
+Fetching: kramdown-1.15.0.gem (100%)
+Successfully installed kramdown-1.15.0
+Fetching: liquid-4.0.0.gem (100%)
+Successfully installed liquid-4.0.0
+Fetching: mercenary-0.3.6.gem (100%)
+Successfully installed mercenary-0.3.6
+Fetching: forwardable-extended-2.6.0.gem (100%)
+Successfully installed forwardable-extended-2.6.0
+Fetching: pathutil-0.14.0.gem (100%)
+Successfully installed pathutil-0.14.0
+Fetching: rouge-2.2.1.gem (100%)
+Successfully installed rouge-2.2.1
+Fetching: safe_yaml-1.0.4.gem (100%)
+Successfully installed safe_yaml-1.0.4
+Fetching: jekyll-3.6.0.gem (100%)
+Successfully installed jekyll-3.6.0
+Parsing documentation for public_suffix-3.0.0
+Installing ri documentation for public_suffix-3.0.0
+Parsing documentation for addressable-2.5.2
+Installing ri documentation for addressable-2.5.2
+Parsing documentation for colorator-1.1.0
+Installing ri documentation for colorator-1.1.0
+Parsing documentation for rb-fsevent-0.10.2
+Installing ri documentation for rb-fsevent-0.10.2
+Parsing documentation for ffi-1.9.18
+Installing ri documentation for ffi-1.9.18
+Parsing documentation for rb-inotify-0.9.10
+Installing ri documentation for rb-inotify-0.9.10
+Parsing documentation for sass-listen-4.0.0
+Installing ri documentation for sass-listen-4.0.0
+Parsing documentation for sass-3.5.1
+Installing ri documentation for sass-3.5.1
+Parsing documentation for jekyll-sass-converter-1.5.0
+Installing ri documentation for jekyll-sass-converter-1.5.0
+Parsing documentation for listen-3.0.8
+Installing ri documentation for listen-3.0.8
+Parsing documentation for jekyll-watch-1.5.0
+Installing ri documentation for jekyll-watch-1.5.0
+Parsing documentation for kramdown-1.15.0
+Installing ri documentation for kramdown-1.15.0
+Parsing documentation for liquid-4.0.0
+Installing ri documentation for liquid-4.0.0
+Parsing documentation for mercenary-0.3.6
+Installing ri documentation for mercenary-0.3.6
+Parsing documentation for forwardable-extended-2.6.0
+Installing ri documentation for forwardable-extended-2.6.0
+Parsing documentation for pathutil-0.14.0
+Installing ri documentation for pathutil-0.14.0
+Parsing documentation for rouge-2.2.1
+Installing ri documentation for rouge-2.2.1
+Parsing documentation for safe_yaml-1.0.4
+Installing ri documentation for safe_yaml-1.0.4
+Parsing documentation for jekyll-3.6.0
+Installing ri documentation for jekyll-3.6.0
+Done installing documentation for public_suffix, addressable, colorator, rb-fsevent, ffi, rb-inotify, sass-listen, sass, jekyll-sass-converter, listen, jekyll-watch, kramdown, liquid, mercenary, forwardable-extended, pathutil, rouge, safe_yaml, jekyll after 20 seconds
+Fetching: bundler-1.15.4.gem (100%)
+Successfully installed bundler-1.15.4
+Parsing documentation for bundler-1.15.4
+Installing ri documentation for bundler-1.15.4
+Done installing documentation for bundler after 4 seconds
+Fetching: json_pure-2.1.0.gem (100%)
+Successfully installed json_pure-2.1.0
+Parsing documentation for json_pure-2.1.0
+Installing ri documentation for json_pure-2.1.0
+Done installing documentation for json_pure after 0 seconds
+21 gems installed
+```
+
+### Documentation Theme
+
+Download theme: https://github.com/tomjohnson1492/documentation-theme-jekyll
+unzip the file to a working directory; ~/gitcode.
+
+The Documentation theme has the following additional package dependencies:
+
+``` 
+$ sudo dnf install libxml2-devel libxslt-devel nodejs
+```
+
+Results
+
+```
+================================================================================
+ Package               Arch      Version                       Repository  Size
+================================================================================
+Installing:
+ libxml2-devel         x86_64    2.9.4-2.fc26                  fedora     1.1 M
+ libxslt-devel         x86_64    1.1.29-1.fc26                 fedora     316 k
+ nodejs                x86_64    1:6.11.2-1.fc26               updates    4.6 M
+Installing dependencies:
+ libgcrypt-devel       x86_64    1.7.8-1.fc26                  updates    140 k
+ libgpg-error-devel    x86_64    1.25-2.fc26                   fedora      44 k
+ libuv                 x86_64    1:1.11.0-1.fc26               fedora     112 k
+ xz-devel              x86_64    5.2.3-2.fc26                  fedora      60 k
+Installing weak dependencies:
+ npm                   x86_64    1:3.10.10-1.6.11.2.1.fc26     updates    2.5 M
+
+Transaction Summary
+================================================================================
+Install  8 Packages
+
+Total download size: 8.8 M
+Installed size: 37 M
+Is this ok [y/N]: 
+```
+
+Install missing gems needed by the theme by entering the theme's directory and executing:
+
+`$ bundle install`
+
+1.Build the site to review
+
+`$ bundle exec jekyll serve`
+
+1. Browse to http://localhost:4000
+
+
 ## Spacewalk
 
 Spacewalk if the upstream project for Satellite 5 also known as Satellite Classic.
