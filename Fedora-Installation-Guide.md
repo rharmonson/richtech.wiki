@@ -108,7 +108,7 @@ checking whether make supports nested variables... yes
 checking that generated files are newer than configure... done
 configure: creating ./config.status
 config.status: creating Makefile
-```libcddb-devel systemd-devel libmp4v2-devel libsamplerate-devel alsa-lib-devel libao-devel jack-audio-connection-kit-devel
+```
 
 Install icons using `sudo make install` into `/usr/share/icons/Arc` then reboot.
 
