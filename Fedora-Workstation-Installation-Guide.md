@@ -937,7 +937,6 @@ $ sudo dnf install ruby ruby-devel redhat-rpm-config
 Results
 
 ```
-```
 ================================================================================
  Package                   Arch        Version                Repository   Size
 ================================================================================
