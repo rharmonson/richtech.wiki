@@ -1301,6 +1301,20 @@ $ bundle exec jekyll serve
 
 Open a web browser to http://localhost:4000 to review the static website.
 
+### Cloning Your Repository
+
+Use an existing key or generate a new one.
+
+```
+$ ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
+```
+After generating key pair, `$ cat /home/[userhome]/.ssh/is_rsa.pub` then add the key to your Github account under your profile, settings, .
+Reference: https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/
+
+$ git clone git@github.com:rharmonson/rharmonson.github.io.git
+Cloning into 'rharmonson.github.io'...
+
+
 ## Spacewalk
 
 Spacewalk if the upstream project for Satellite 5 also known as Satellite Classic.
