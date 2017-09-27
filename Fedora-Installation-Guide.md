@@ -127,12 +127,12 @@ Alternatively,
 
 After launching, I set these items:
 
-Appearance --> GTK+ = Arc-Dark
-Appearance --> Icons = Arc (alternatively, Moka)
-Extensions --> Application menu
-Fonts --> Scaling Factor = 1.20
-Keyboard and Mouse --> Show All Input Sources = enabled; I use multiple input devices
-Top Bar --> Clock = enable date
+1. Appearance --> GTK+ = Arc-Dark
+2. Appearance --> Icons = Arc (alternatively, Moka)
+3. Extensions --> Application menu
+4. Fonts --> Scaling Factor = 1.20
+5. Keyboard and Mouse --> Show All Input Sources = enabled; I use multiple input devices
+6. Top Bar --> Clock = enable date
 
 ## Adobe Flash
 
