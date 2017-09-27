@@ -1375,10 +1375,10 @@ Is this ok [y/N]:
 
 I use this for virtual machines for VirtualBox and oVirt (RHEV) to have a consistent naming, eth0, convention for scripting and cloud-init.
 
-During installation, select <tab> and append kernel parameters net.ifnames and biosdevname. This can be done after installation of Fedora, but the procedure is much more complex and can be found at http://unix.stackexchange.com/questions/81834/how-can-i-change-the-default-ens33-network-device-to-old-eth0-on-fedora-19.
+During installation, select [tab] and append kernel parameters net.ifnames and biosdevname. This can be done after installation of Fedora, but the procedure is much more complex and can be found at http://unix.stackexchange.com/questions/81834/how-can-i-change-the-default-ens33-network-device-to-old-eth0-on-fedora-19.
 
 ```
-vmlinuz <.stuff.> net.ifnames=0 biosdevname=0
+vmlinuz .. net.ifnames=0 biosdevname=0
 ```
 
 ## Additional Packages
