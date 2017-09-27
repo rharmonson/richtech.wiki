@@ -867,6 +867,14 @@ Return to music browser by selecting '1' then use the following keys:
 * 'c': pause
 * 'v': stop
 
+Also, cmus like vi can drop to a command mod using ":" for actions like:
+
+* add
+* delete
+* clear
+
+For example you can :add /path/to/folder_file to add music or :clear the current playlist.
+
 ## VirtualBox
 
 Prior to installing VirtualBox, install kernel-devel and dkms, otherwise vbox drivers may not compile.
