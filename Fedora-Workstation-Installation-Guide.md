@@ -4,9 +4,9 @@
 
 ### Purpose
 
-I recently completed a `sudo dnf update -y && reboot` on my development laptop which resulted in a broken grub2 installation. After successfully recovering my encrypted data, I began hunting for my installation notes. <b>_I didn't find them_</b>
+I recently completed a `sudo dnf update -y && reboot` on my development laptop which resulted in a broken grub2 installation. After successfully recovering my encrypted data, I began hunting for my installation notes. <b>I didn't find them.</b>
 
-The purpose of this article is to document and perserve my installation notes of Fedora 26 on Github. Hopefully, others will find it useful, too!
+The purpose of this article is to document and preserve my installation notes of Fedora 26 Workstation on Github. Hopefully, others will find it useful, too!
 
 ### Prerequisites
 
@@ -22,7 +22,7 @@ I am using Fedora 26 Workstation with the Gnome Desktop (default) and Developer 
 
 ## Install Fedora
 
-Complete the installation of Fedora using CD/DVD or USB drive with the NetInstall or Live media. Select additional software as desired. I, generally, select to install developer tools which can be installed later using `sudo dnf groupinstall 'Development Tools'`. If using a laptop, it is advisable to select "Encryption" during the installation in the "Installation Destination" dialogue. If using the Live media, `dnf update -y && reboot` before continuing.
+Complete the installation of Fedora using CD/DVD or USB drive with the NetInstall or Live media. Select additional software as desired. I, generally, install developer tools which can be installed later using `sudo dnf groupinstall 'Development Tools'`. If using a laptop, it is advisable to select "Encryption" during the installation in the "Installation Destination" dialogue. If using the Live media, `dnf update -y && reboot` before continuing.
 
 ## Touchpad
 
