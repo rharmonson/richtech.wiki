@@ -323,13 +323,11 @@ Reference: https://rpmfusion.org/Configuration/
 
 ## Video Playback
 
-I install the following common codecs:
+I install the following common codecs from Fedora and RPMFusion repositories:
 
 ```
 $ sudo dnf install -y gstreamer1-libav gstreamer1-plugins-bad-free-extras gstreamer1-plugins-bad-freeworld gstreamer1-plugins-good-extras gstreamer1-plugins-ugly ffmpeg libmpg123 lame-libs
 ```
-
-*** NOTE: many are from RPMFusion ***
 
 Results
 
@@ -408,7 +406,7 @@ Is this ok [y/N]:
 
 ## Kodi
 
-I am an avid movie watcher and use Kodi. 
+I am an avid movie watcher and use Kodi from RPMFusion. 
 
 ```
 $ sudo dnf install kodi
@@ -448,13 +446,11 @@ Reference: http://kodi.wiki/view/HOW-TO:Install_Kodi_on_Fedora_26_using_RPMFusio
 
 ## CMUS
 
-For music playing, I use cmus. However, there is no package, so you must install dependencies and build it. Optional and required dependencies are found here:
+For music playing, I use cmus. However, there is no package available from Fedora nor RPMFusion, so install dependencies and build it. Optional and required dependencies are found here:
 
 * https://www.archlinux.org/packages/community/x86_64/cmus/
 
 ### Packages
-
-Many of these dependencies are found in the RPMFusion repositories.
 
 Install configure dependencies.
 
@@ -908,11 +904,13 @@ Installed size: 65 M
 Is this ok [y/N]: 
 ```
 
-If not use RPMFusion repositories, add the repo then `sudo dnf install VirtualBox`.
+If not use RPMFusion repositories, add the VirtualBox repository then install.
 
 ```
 $ sudo dnf config-manager --add-repo http://download.virtualbox.org/virtualbox/rpm/fedora/virtualbox.repo
+$ sudo dnf install VirtualBox
 ```
+
 For VirtualBox virtual machines, install the following prior to installing VirtualBox Additions (drivers):
 
 ```
@@ -1307,6 +1305,7 @@ Use an existing key or generate a new one.
 ```
 $ ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 ```
+
 After generating key pair, `$ cat /home/[userhome]/.ssh/is_rsa.pub` then add the key to your Github account under your profile, settings, SSH & GPG Keys.
 
 Reference: https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/
