@@ -37,7 +37,7 @@ Enable tap to click.
 
 ## Automatic Brightness
 
-Disable Automatic bright feature for its broken; flickering.
+Disable Automatic brightness feature for its broken; flickering.
 
 1. Select 'Super' key
 2. Type "Settings" and select Settings
