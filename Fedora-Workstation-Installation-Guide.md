@@ -22,7 +22,7 @@ I am using Fedora 26 Workstation with the Gnome Desktop (default) and Developer 
 
 ## Install Fedora
 
-Complete the installation of Fedora using CD/DVD or USB drive with the NetInstall or Live media. Select additional software as desired. I, generally, install developer tools which can be installed later using `sudo dnf groupinstall 'Development Tools'`. If using a laptop, it is advisable to select "Encryption" during the installation in the "Installation Destination" dialogue. If using the Live media, `dnf update -y && reboot` before continuing.
+Complete the installation of Fedora using CD/DVD or USB drive with the NetInstall or Live media. Select additional software as desired. I, generally, install developer tools which can be installed later using `sudo dnf groupinstall 'Development Tools'`. If using a laptop, it is advisable to select "Encryption" during the installation in the "Installation Destination" dialogue. If using the Live media, `sudo dnf update -y && sudo reboot` before continuing.
 
 ## Touchpad
 
