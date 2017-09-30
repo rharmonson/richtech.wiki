@@ -1080,8 +1080,11 @@ Done installing documentation for json_pure after 0 seconds
 
 ### Documentation Theme
 
-Download theme: https://github.com/tomjohnson1492/documentation-theme-jekyll
-unzip the file to a working directory; ~/gitcode.
+I use "documentation-theme-jekyll" by Tom Johnson. If you like to use it to explore jekyll or as the basis of building your own static website, download and unzip the them from:
+
+* https://github.com/tomjohnson1492/documentation-theme-jekyll
+
+Unzip the file to a working directory. My convention is to use a directory called gitcode for code from github.com.
 
 The Documentation theme has the following additional package dependencies:
 
@@ -1304,13 +1307,13 @@ Open a web browser to http://localhost:4000 to review the static website.
 
 ### Cloning Your Repository
 
-Use an existing key or generate a new one.
+To clone your Github repository, use an existing SSH key or generate a new one.
 
 ```
 $ ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 ```
 
-After generating key pair, `$ cat /home/[userhome]/.ssh/is_rsa.pub` then add the key to your Github account under your profile, settings, SSH & GPG Keys.
+After generating a key pair, `$ cat /home/[userhome]/.ssh/is_rsa.pub` then add the key to your Github account under your profile, settings, SSH & GPG Keys.
 
 Reference: https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/
 
