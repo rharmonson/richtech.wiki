@@ -1396,30 +1396,12 @@ vmlinuz .. net.ifnames=0 biosdevname=0
 
 Additional packages I install are:
 
+* gnucash is a double-entry accounting program
 * tmux which provides similiar functionality to screen
 * virt-viewer which is a remote desktop viewer that supports vnc and spice protocols
 
 ```
-$ sudo dnf install tmux virt-viewer
+$ sudo dnf install gnucash tmux virt-viewer
 ```
-
-Results
-
-```
-================================================================================
- Package             Arch           Version               Repository       Size
-================================================================================
-Installing:
- tmux                x86_64         2.5-4.fc26            updates         297 k
- virt-viewer         x86_64         5.0-2.fc26            fedora          374 k
-
-Transaction Summary
-================================================================================
-Install  2 Packages
-
-Total download size: 671 k
-Installed size: 2.1 M
-Is this ok [y/N]:
-``` 
 
 ## Done?!
