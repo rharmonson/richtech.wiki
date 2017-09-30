@@ -1323,59 +1323,6 @@ Cloning into 'rharmonson.github.io'...
 
 Use `$ bundle install` to install missing ruby gems and `$ bundle update` to periodically update gems.
 
-### Jekyll-admin
-
-Jekyll-admin provides a wysiwyg for creating and editing posts for your Jekyll theme. Begin by entering your theme's directory and execute the following:
-
-```
-$ gem install jekyll-admin
-```
-
-Results
-
-```
-Fetching: rack-1.6.8.gem (100%)
-Successfully installed rack-1.6.8
-Fetching: tilt-2.0.8.gem (100%)
-Successfully installed tilt-2.0.8
-Fetching: rack-protection-1.5.3.gem (100%)
-Successfully installed rack-protection-1.5.3
-Fetching: sinatra-1.4.8.gem (100%)
-Successfully installed sinatra-1.4.8
-Fetching: backports-3.8.0.gem (100%)
-Successfully installed backports-3.8.0
-Fetching: rack-test-0.7.0.gem (100%)
-Successfully installed rack-test-0.7.0
-Fetching: multi_json-1.12.2.gem (100%)
-Successfully installed multi_json-1.12.2
-Fetching: sinatra-contrib-1.4.7.gem (100%)
-Successfully installed sinatra-contrib-1.4.7
-Fetching: jekyll-admin-0.7.0.gem (100%)
-Successfully installed jekyll-admin-0.7.0
-Parsing documentation for rack-1.6.8
-Installing ri documentation for rack-1.6.8
-Parsing documentation for tilt-2.0.8
-Installing ri documentation for tilt-2.0.8
-Parsing documentation for rack-protection-1.5.3
-Installing ri documentation for rack-protection-1.5.3
-Parsing documentation for sinatra-1.4.8
-Installing ri documentation for sinatra-1.4.8
-Parsing documentation for backports-3.8.0
-Installing ri documentation for backports-3.8.0
-Parsing documentation for rack-test-0.7.0
-Installing ri documentation for rack-test-0.7.0
-Parsing documentation for multi_json-1.12.2
-Installing ri documentation for multi_json-1.12.2
-Parsing documentation for sinatra-contrib-1.4.7
-Installing ri documentation for sinatra-contrib-1.4.7
-Parsing documentation for jekyll-admin-0.7.0
-Installing ri documentation for jekyll-admin-0.7.0
-Done installing documentation for rack, tilt, rack-protection, sinatra, backports, rack-test, multi_json, sinatra-contrib, jekyll-admin after 223 seconds
-9 gems installed
-```
-
-Reference: https://jekyll.github.io/jekyll-admin/
-
 ## Spacewalk
 
 Spacewalk if the upstream project for Satellite 5 also known as Satellite Classic.
