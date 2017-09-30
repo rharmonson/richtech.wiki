@@ -452,7 +452,7 @@ For music playing, I use cmus. However, there is no package available from Fedor
 
 ### Packages
 
-Install configure dependencies.
+cmus uses ncurses and `./configure` will exit abruptly citing ncurses. In my experience, `ncurses-devel` is not installed even with selecting the Developer Tools installation group. 
 
 ```
 $ sudo dnf install ncurses ncurses-base ncurses-libs ncurses-devel
