@@ -162,7 +162,7 @@ Installed size: 20 M
 Is this ok [y/N]: 
 ```
 
-Alternatively, you use a web browser and specifiy 'yum' to download from:
+Alternatively, use a web browser and specifiy 'yum' to download from:
 
 * https://get.adobe.com/flashplayer/
 
