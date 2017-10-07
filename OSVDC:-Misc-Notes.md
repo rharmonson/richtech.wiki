@@ -174,7 +174,7 @@ Note that the OVA import may (will?) fail if not an oVirt OVA. Using virt-v2v is
 
 ## SELinux 1-liner
 
-`sed -i 's/enforcing/disabled/g' /etc/selinux/config`
+`sed -i 's/=enforcing/=permissive/g' /etc/selinux/config`
 
 ## UID/GID
 
