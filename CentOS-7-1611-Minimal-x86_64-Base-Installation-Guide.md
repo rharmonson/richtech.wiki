@@ -6,7 +6,7 @@ Revision October 7, 2017; yum-plugin-versionlock due to breaking cloud-init pack
 
 Revision July 30, 2017; corrected typo in sealvm.sh as reported by a-roussos. Thank you!
 
-Revision March 13, 2017; change ifcfg from PREFIX to NETMASK to support cloud-ini
+Revision March 13, 2017; change ifcfg from PREFIX to NETMASK to support cloud-init
 
 Revision March 9, 2017; Small tweak of "Disable IPv6"
 
