@@ -1404,4 +1404,8 @@ Additional packages I install are:
 $ sudo dnf install gnucash tmux virt-viewer
 ```
 
+***
+"To do" for author: verify dnf-plugin-versionlock and dnf-plugin-priorities is installed by default, otherwise, update above.
+***
+
 ## Done?!
