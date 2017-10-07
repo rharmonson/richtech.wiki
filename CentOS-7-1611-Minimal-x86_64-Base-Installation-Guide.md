@@ -2,7 +2,7 @@
 
 ***
 
-Revision October 7, 2017; yum-plugin-versionlock due to breaking cloud-init package.
+Revision October 7, 2017; yum-plugin-versionlock and yum-plugin-priorities to optional packages
 
 Revision July 30, 2017; corrected typo in sealvm.sh as reported by a-roussos. Thank you!
 
