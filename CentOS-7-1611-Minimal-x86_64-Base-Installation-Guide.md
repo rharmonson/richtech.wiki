@@ -1043,7 +1043,7 @@ Is this ok [y/N]:
 I install a number of optional packages for my builds including:
 
 ```
-[root@myhost ~]# yum install deltarpm yum-utils yum-plugin-versionlock tmux
+[root@myhost ~]# yum install deltarpm yum-utils yum-plugin-versionlock yum-plugin-priorities tmux
 ```
 
 Results
