@@ -2,6 +2,8 @@
 
 ***
 
+Revision October 7, 2017; yum-plugin-versionlock due to breaking cloud-init package.
+
 Revision July 30, 2017; corrected typo in sealvm.sh as reported by a-roussos. Thank you!
 
 Revision March 13, 2017; change ifcfg from PREFIX to NETMASK to support cloud-ini
@@ -1041,7 +1043,7 @@ Is this ok [y/N]:
 I install a number of optional packages for my builds including:
 
 ```
-[root@myhost ~]# yum install deltarpm yum-utils tmux
+[root@myhost ~]# yum install deltarpm yum-utils yum-plugin-versionlock tmux
 ```
 
 Results
