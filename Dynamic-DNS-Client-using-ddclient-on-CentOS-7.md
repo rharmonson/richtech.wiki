@@ -66,18 +66,22 @@ Is this ok [y/d/N]:
 
 ## Configuration
 
-Default configuration file is found /etc/ddclient.conf. Backup then edit the file to identify the external IP address and update your records with your DNS provider.
+Default configuration file is found /etc/ddclient.conf. Backup then edit the file to identify the external IP address and update your records with your DDNS provider.
+
+### External IP Address
 
 ```
 $ sudo cp /etc/ddclient.conf /etc/ddclient.conf.bak
 $ sudo vi /etc/ddclient.conf
 ```
 
-Select the method to obtain external IP address. In my case, my firewall does not have a status page, so I remove the "#" before the provided use=web option for checkip.
+Select the method to obtain external IP address. In my case, my firewall does not have a status page, so I remove the "#" before the provided use=web option for checkip. If your firewall does have a status page with the external IP address, I would advise using it. See the configuration file the list of currently supported firewalls.
 
 ```
 use=web, web=checkip.dyndns.org/, web-skip='IP Address' # found after IP Address
 ```
+
+## DDNS Provider
 
 ddclient supports:
 
@@ -90,7 +94,7 @@ ddclient supports:
 * DNSPark (dnspark.com)
 * NameCheap (namecheap.com)
 
-## Example Configuration
+## NameCheap Example
 
 Using NameCheap, update its stanza as follows:
 
