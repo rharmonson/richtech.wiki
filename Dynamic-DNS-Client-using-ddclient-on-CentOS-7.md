@@ -1,5 +1,9 @@
 ## Dynamic DNS Client using ddclient on CentOS 7
 
+***
+Published: October 8, 2017
+***
+
 ## Repository & Packages
 
 The ddclient package is foun in the EPEL repository; `yum install -y epel-release`.
