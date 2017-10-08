@@ -81,6 +81,12 @@ Select the method to obtain external IP address. In my case, my firewall does no
 use=web, web=checkip.dyndns.org/, web-skip='IP Address' # found after IP Address
 ```
 
+Also, update the frequency from 300 to 600 seconds due to threat of being banned by dyndns.org.
+
+```
+daemon=600
+```
+
 ## DDNS Provider
 
 ddclient supports:
