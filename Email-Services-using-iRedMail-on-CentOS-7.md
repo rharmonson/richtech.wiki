@@ -5,14 +5,7 @@
 Pubished: Octobr 10, 2017
 
 ***
-
-## CentOS 7
-
-Complete a clean Minimal installation of CentOS 7. My CentOS 7 build guide is found here:
-
-* https://rharmonson.github.io/cos7inst.html
-
-## iRedMail Prerequisites
+iRedMail is an All-in-One secure email solution with a community version and a paid Pro version with commercial support. The primary difference between the two is commericial support and user interface for many advance tasks. the community verison supports the same functionality, but may require command line or manual editing of configuration files.
 
 iRedMail may use the following components:
 
@@ -26,6 +19,14 @@ iRedMail may use the following components:
 * Roundcubemail
 * Awstats
 * iRedAPD & iRedAdmin
+
+## CentOS 7
+
+Complete a clean Minimal installation of CentOS 7. My CentOS 7 build guide is found here:
+
+* https://rharmonson.github.io/cos7inst.html
+
+## iRedMail Prerequisites
 
 ### Repositories
 
