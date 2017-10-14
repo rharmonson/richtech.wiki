@@ -1,4 +1,4 @@
-#OSVDC: Virtual Disk Management on oVirt 4 and CentOS 7
+# OSVDC: Virtual Disk Management on oVirt 4 and CentOS 7
 
 *Scenario*
 
@@ -79,7 +79,7 @@ Use `pvdisplay`, `vgdisplay`, and `lvdisplay` to review current storage configur
 
 ```
 
-##Extend Disk
+## Extend Disk
 
 Using the oVirt administrator portal, extend the virtual disk.
 
@@ -93,7 +93,7 @@ Using the oVirt administrator portal, extend the virtual disk.
 1. Select "OK"
 1. Poweron VM
 
-##Repartition Disk
+## Repartition Disk
 
 Using `fdisk` recreate and increase capacity of the desired primary partition.
 
@@ -175,7 +175,7 @@ Syncing disks.
 [root@sw ~]# reboot
 ```
 
-##Resize Physical Volume
+## Resize Physical Volume
 
 Use `pvresize` to utilize the additional storage.
 
@@ -205,7 +205,7 @@ Results
   centos   1   2   0 wz--n- 49.51g 30.04g
   ```
 
-##Resize Logical Volume
+## Resize Logical Volume
 
 Use `lvextend` extend the logical volume extents and file system.
 
@@ -277,7 +277,7 @@ Filesystem               Size  Used Avail Use% Mounted on
 
 Shutdown and backup or snap the virtual host.
 
-##Common storage commands:
+## Common storage commands:
 
 * fdisk
 * lsblk
