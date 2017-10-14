@@ -36,7 +36,7 @@ Installed size: 21 M
 
 ## mount.cifs
 
-`sudo mount.cifs //hostname-or-ip_address:/sharename /mnt/testmnt -o ro,guest`
+`sudo mount.cifs //hostname-or-ip_address/sharename /mnt/testmnt -o ro,guest`
 
 ## fstab
 Does not mount at boot even if using _netdev option. See section below titled *systemd*.
