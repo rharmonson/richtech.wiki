@@ -286,3 +286,4 @@ Shutdown and backup or snap the virtual host.
 * lvdisplay
 * vgs
 * df
+* du; `du  -x  <dirname> | sort -nr |more`
