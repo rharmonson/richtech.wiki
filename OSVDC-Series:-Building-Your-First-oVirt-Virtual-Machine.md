@@ -25,7 +25,7 @@ Connect to either node1 or node2, then install `ovirt-iso-uploader`.
 
 Results with
 
-````
+```
 ================================================================================
  Package                Arch       Version                  Repository     Size
 ================================================================================
