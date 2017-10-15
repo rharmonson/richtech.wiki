@@ -1,4 +1,4 @@
-#OSVDC: Building oVirt Virtual Machines and Templates
+# OSVDC: Building oVirt Virtual Machines and Templates
 
 ***
 
@@ -11,7 +11,7 @@ Article 11 of the [Open Source Virtual Data Center Series](https://github.com/rh
 
 The purpose of this guide is to provide the basics of building your first virtual machine using oVirt.
 
-##ISO Images
+## ISO Images
 
 oVirt's <i>Quick Start Guide</i> provides guidance on `engine-iso-uploader.` If using the oVirt Manager appliance, I would advise using the `ovirt-iso-uploader` from a Compute host.
 
@@ -93,6 +93,7 @@ scp root@[IP Address or Host Name]:/path/to/file.iso .
 ```
 
 Otherwise, obtain the media using `curl`. Many web sites use redirects, so use the `-L` option to permit redirects. The `-O` uses the remote file name or you can use `-o` to specify a different file name as the output.
+
 ```
 [root@node1 ~]# cd /tmp
 [root@node1 tmp]# curl -L -O https://download.fedoraproject.org/pub/fedora/linux/releases/23/Workstation/x86_64/iso/Fedora-Live-Workstation-x86_64-23-10.iso
@@ -120,19 +121,22 @@ Reviewing the changes in oVirt, select "Storage," the ISO domain "isodom," then 
 ![isodom images](https://cloud.githubusercontent.com/assets/7966126/14402346/c7539352-fde7-11e5-8242-4d16d9b52b6f.jpg)
 
 ***
+
 **Note**
 
 You could mount the NFS export for the ISO Storage domain using an administrator workstation and copy ISO images. However, you will need to `chown vdsm:kvm` and `chmod 640` the files. The directory path will look something like the example given below. Right now, my thought is I will be using the ovirt-iso-uploader for new ISO images, but for my existing repository of ISO images, it is simpler to copy the entire contents, chown, then chmod.
 
 Example to oVirt's ISO Storage Domain Path
+
 ```
 /mnt/r10vol/iso/14f43d67-883d-424d-b194-dbbf3abbaaaa/images/11111111-1111-1111-1111-111111111111/<file.iso>
 ```
+
 ***
 
-##Virtual Machine
+## Virtual Machine
 
-###Create
+### Create
 
 Creating a Fedora 23 Workstation, I used the following settings:
 
@@ -164,23 +168,25 @@ Creating a Fedora 23 Workstation, I used the following settings:
 1. Select Fedora-Live-Workstation-x86_64-23-10.iso
 1. Select "OK"
 
-##Install OS
+## Install OS
 
 1. Select and right-mouse click "wsadmin" virtual machine then select "Run"
 1. Right-mouse click and select "Console"
 1. Once connected to wsadmin, complete the Fedora installation.
 
 ***
+
 **Note**
 
 Due to the absence of DNS on the cluster, the "console.vv" file that is used to provide the console connection parameters will not work without editing. Simply replace the Compute host's host name with its IP address then launch.
 
 If using Windows as a client, I would advise download the "VirtView" installer from https://www.virt-manager.org/download/.
+
 ***
 
-##Templates
+## Templates
 
-###CentOS
+### CentOS
 
 Complete a base build as described here:
 
@@ -190,9 +196,9 @@ Complete the sealing process and convert to template:
 
 * https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-oVirt-Template
 
-##Anything Else?
+## Anything Else?
 
 At this point, I would advise building one or two DNS hosts that can resolve Compute and Storage hosts and the oVirt Manager. It will simplify management of the cluster and services provided by your future virtual machines. Once built, I would continue to use /etc/hosts for resolving cluster hosts and the appliance, but update our use of 8.8.8.8 to the new DNS virtual machine's IP address.
 
-##Next
+## Next
 Next article in the series is [oVirt 3.6 Cluster Upgrade](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-oVirt-3.6-Cluster-Upgrade). 
