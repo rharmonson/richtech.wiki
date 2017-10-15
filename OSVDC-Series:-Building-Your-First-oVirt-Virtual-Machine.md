@@ -2,6 +2,7 @@
 
 ***
 
+Revised: October 15, 2017; added details on virtio-win
 Revised: September 7, 2016; added references to CentOS 7.2.1511 build and template articles
 Revised: June 25, 2016; added `scp` example
 
@@ -195,6 +196,19 @@ Complete a base build as described here:
 Complete the sealing process and convert to template:
 
 * https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-oVirt-Template
+
+### Microsoft Windows
+
+Building Windows differ in that you must supply drivers at installation time. This is how I do it.
+
+Connect to the oVirt Engine via SSH, then
+
+```
+# yum install virtio-win
+# engine-iso-uploader --iso-domain=[YourISODomain] upload /usr/share/virtio-win/virtio-win_amd64.vfd
+```
+
+Create your virtual machine, then select "Run Once" using the virtio-win_am64.vfd floppy and Windows installation DVDROM. This will provide all the necessary drivers to complete the installation.
 
 ## Anything Else?
 
