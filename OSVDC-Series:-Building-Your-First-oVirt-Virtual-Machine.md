@@ -2,7 +2,7 @@
 
 ***
 
-Revised: October 15, 2017; added details on virtio-win
+Revised: October 15, 2017; added details on virtio-win & guest tools
 Revised: September 7, 2016; added references to CentOS 7.2.1511 build and template articles
 Revised: June 25, 2016; added `scp` example
 
@@ -209,6 +209,13 @@ Connect to the oVirt Engine via SSH, then
 ```
 
 Create your virtual machine, then select "Run Once" using the virtio-win_am64.vfd floppy and Windows installation DVDROM. This will provide all the necessary drivers to complete the installation.
+
+In addition, you may want to install the oVirt Guest Tools.
+
+```
+# yum install ovirt-guest-tools-iso
+# engine-iso-uploader --iso-domain=[YourISODomain] upload /usr/share/ovirt-guest-tools-iso/ovirt-tools-setup.iso
+```
 
 ## Anything Else?
 
