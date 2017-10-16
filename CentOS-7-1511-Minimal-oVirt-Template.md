@@ -1,4 +1,4 @@
-#CentOS 7 1511 Minimal oVirt Template
+# CentOS 7 1511 Minimal oVirt Template
 
 ***
 Revised: November 16, 2016; add 'yum clean all' to sealvm.sh
@@ -16,7 +16,7 @@ Complete you base installation and configuration before moving completing the ta
 
 [https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide](https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide)
 
-##Process
+## Process
 
 1. Update hostname
 1. Clear machine-id; deletion is problematic next boot
@@ -31,9 +31,9 @@ Complete you base installation and configuration before moving completing the ta
 1. Convert virtual machine to template
 1. Deploy virtual machine using template
 
-##Execute
+## Execute
 
-###Update the hostname to something generic (optional)
+### Update the hostname to something generic (optional)
 
 ```
 [root@centos7 ~]# hostnamectl set-hostname localhost.localdomain
@@ -50,13 +50,13 @@ Complete you base installation and configuration before moving completing the ta
       Architecture: x86-64
 ```
 
-###Clear the machine-id.
+### Clear the machine-id.
 
 ```
 [root@centos7 ~]# > /etc/machine-id
 ```
 
-###Clear host SSH keys and /root/.
+### Clear host SSH keys and /root/.
 
 ```
 [root@centos7 ~]# rm -f /etc/ssh/ssh_host_*
@@ -77,7 +77,7 @@ ONBOOT=yes
 BOOTPROTO=dhcp
 ```
 
-###Clear logs
+### Clear logs
 
 ```
 rm -f /var/log/boot.log
@@ -98,7 +98,7 @@ rm -f /var/log/ovirt-guest-agent/ovirt-guest-agent.log
 rm -f /var/log/tuned/tuned.log
 ```
 
-###Install oVirt repository, install ovirt agent, and enable it.
+### Install oVirt repository, install ovirt agent, and enable it.
 ```
 [root@centos7 ~]# yum install -y http://resources.ovirt.org/pub/yum-repo/ovirt-release36.rpm
 [root@centos7 ~]# yum install ovirt-guest-agent-common
@@ -107,7 +107,7 @@ rm -f /var/log/tuned/tuned.log
 
 
 
-###Cloud Init (OPTIONAL)
+### Cloud Init (OPTIONAL)
 Install cloud-init package if desired. I experimented with cloud-init. I had mixed results for Fedora but for CentOS 7.2.1511, it worked beautifully. Remember to enable the service as shown below. Also, I suspect DHCP is a dependency but not taken the time to test.
 
 ```
@@ -123,7 +123,7 @@ Install cloud-init package if desired. I experimented with cloud-init. I had mix
 Ready to create template!
 
 
-##Seal Script
+## Seal Script
 
 Peridocially, I update the templates with updates and configuration changes. I use a script to reseal the virtual machine, sealvm.sh.
 
@@ -153,7 +153,7 @@ rm -f /var/log/tuned/tuned.log
 sys-unconfig
 ```
 
-##References
+## References
 
 * http://www.ovirt.org/documentation/how-to/virtual-machines/sealing-linux-vm/
 * https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Virtualization/3.5/html/User_Guide/sect-Templates.html#sect-Sealing_Templates_in_Preparation_for_Deployment
