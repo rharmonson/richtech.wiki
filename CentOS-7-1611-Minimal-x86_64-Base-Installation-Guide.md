@@ -2,6 +2,8 @@
 
 ***
 
+Revision October 19, 2017; Note regarding the removal of ::1 from /etc/hosts
+
 Revision October 7, 2017; yum-plugin-versionlock and yum-plugin-priorities to optional packages
 
 Revision July 30, 2017; corrected typo in sealvm.sh as reported by a-roussos. Thank you!
@@ -345,6 +347,14 @@ net.ipv6.conf.all.disable_ipv6=1
 net.ipv6.conf.default.disable_ipv6=1
 ```
 ***
+
+***
+
+**Interface ::1**
+
+Recently had a nasty experience with upgrading IPA server from 4.3 to 4.5. Apparently the new ipa-server-upgrade does a check and if ::1 exists in the /etc/hosts file, the upgrade implodes. Stupid!
+
+I am going to remove ::1 in my builds and see what breaks. I have seen evidence that a minority of developers assume IPv6 interfaces exist and don't bother to support IPv4. For $%@#*& sakes why?
 
 ### NOZEROCONF
 
