@@ -137,11 +137,11 @@ Altnernatively, use the URL below to obtain the Root CA certificate:
 
 * http://ds1.intranet.mydomain.com/ipa/config/ca.crt
 
-On the DC, use the "Certificates" plugin for MMC, import both the ca.crt and ad.crt into the local machine (not user) certificate store.
+On the AD server, use the "Certificates" plugin for MMC, import both the ca.crt and ad.crt into the local machine (not user) certificate store.
 
 Retain the ad.crt for later use on the IPA server.
 
-Reboot DC after the above change and before proceeding.
+Reboot AD server after the above change and before proceeding.
 
 ### Account Replication
 
@@ -297,7 +297,7 @@ certutil.exe -d . -A -n "DS CA cert" -t CT,, -a -i ds1.cert
 certutil.exe -d . -L -n "DS CA cert"
 ```
 
-Reboot the host or restart the "Password Synchronization" service.
+Reboot the AD host or restart the "Password Synchronization" service.
 
 ### Troubleshooting
 
