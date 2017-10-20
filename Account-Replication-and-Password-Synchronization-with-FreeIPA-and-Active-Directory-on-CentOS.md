@@ -91,7 +91,7 @@ certreq.exe -new request.inf request.csr
 Submit request to CA as a Server Certificate using `pki` CLI or the user self-service portal; https://ca.intranet.mydomain.com:8443. The portal is easiest, but make sure to specify "Manaual Server Certificate 
 Enrollment."
 
-Once submitted, you will be provided the submission number. In the example below, it is number 8. Not the use of the argument --file. It creates a file to review and edit in a 2nd shell. If satisfied, enter 
+Once submitted, you will be provided the submission number. In the example below, it is number 8. Note the use of the argument --file. It creates a file to review and edit in a 2nd shell. If satisfied, enter 
 "approve" to approve the certificate request.
 
 ```
