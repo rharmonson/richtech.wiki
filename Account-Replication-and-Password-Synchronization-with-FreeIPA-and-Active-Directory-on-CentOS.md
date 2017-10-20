@@ -273,20 +273,14 @@ Obtain 389 PassSynch from the website given below and place the installation pac
 
 Execute the installer which will then prompt you to provide the IPA connection information.
 
-* 389 Directory Server Hostname
-* 389 Directory Server TLS/SSL Port number
-* 389 Directory Server Bind DN [ It is recommended that you create a special user and provide them appropriate access ]
-* 389 Directory Server Bind DN password
-* (Optional) PassSync Cert DB password (CertToken)
+* Host Name: ds1.intranet.mydomain.com
+* Port Number: 636
+* User Name: uid=passsync,cn=sysaccounts,cn=etc,dc=intranet,dc=mydomain,dc=net
+* Password: (password as configured in the Synch Agreement `--passsync`)
+* Cert Token: [not used]
+* Search Base: cn=users,cn=accounts,dc=intranet,dc=mydomain,dc=net
 
 Enter the values for your environment, however, the user account and search base values will work for most installations for they are the defaults.
-
-Host Name: ds1.intranet.mydomain.com
-Port Number: 636
-User Name: uid=passsync,cn=sysaccounts,cn=etc,dc=intranet,dc=mydomain,dc=net
-Password: (password as configured in the Synch Agreement `--passsync`)
-Cert Token: [not used]
-Search Base: cn=users,cn=accounts,dc=intranet,dc=mydomain,dc=net
 
 ### Certificate
 
