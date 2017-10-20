@@ -284,7 +284,7 @@ Enter the values for your environment, however, the user account and search base
 
 ### Certificate
 
-PassSynch will not function until you install the certificate of the IPA server. Import the FreeIPA DS certificate (public) by executing the follwowing within the PassSynch installation folder `C:\Program Files\389 Directory Password Synchronization`.
+PassSynch will not function until you install the certificate of the IPA server <b>in its own certificate store; cert8.db</b>. Import the FreeIPA DS certificate (public) by executing the following within the PassSynch installation folder `C:\Program Files\389 Directory Password Synchronization`.
 
 ```
 # Create New cert8 and key databases
