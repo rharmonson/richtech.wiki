@@ -49,7 +49,7 @@ Use the dsa.msc or Active Directory Users and Computer Microsoft Management Cons
 
 A server certificate on the AD DC selected to replicate accounts is required to provide secure LDAP or LDAPS. IPA will not synchronize with LDAP.
 
-If LDAPS is already setup, export the DC public key for use later in this guide. If LDAPS is not setup, a certificate request will be created using a "request.inf" file on the DC. Using notepad, copy and past the example below and revise for your environment. Note the "Extensions" section is optional, but it provides the Subject Alternative Name (SAN) attribute to the certificate.
+If LDAPS is already setup, export the DC public key for use later in this guide. If LDAPS is not setup, a certificate request will be created using a "request.inf" file on the DC. Using notepad, copy and paste the example below and revise for your environment. Note the "Extensions" section is optional, but it provides the Subject Alternative Name (SAN) attribute to the certificate.
 
 ```
 [Version]
