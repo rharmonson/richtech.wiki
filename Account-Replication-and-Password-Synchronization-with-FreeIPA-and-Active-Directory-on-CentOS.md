@@ -8,7 +8,7 @@ Published: October 20, 2017
 
 FreeIPA is the upstream project for Red Hat Identity Manager (IdM). It provides similiar functionality as Microsoft Active Directory but for Fedora, CentOS, and RHEL servers and workstations. There are two distinct process to integrate the two products. First, replicate user accounts. Second, detect password changes in Active Directory and synchronize with FreeIPA. This article discribes the installation procedures for both.
 
-Note that Red Hat's states that the best practice, today, is to integrate using Forest Trusts between IPA/IdM. In large or complex environments, I agree. However, environments with one Active Directory Domain and one FreeIPA Realm, password replication is appropriate. Red Hat provides excellent documentation on how to migrate from the account and password synchronization model to the Forest Trust model. The document, "Windows Integration Guide," and other useful referenceare are provided under the section titled <i>References</i>.
+Note that Red Hat's states that the best practice, today, is to integrate using Forest Trusts between directory seravices; IPA, IdM, or AD. In large or complex environments, I agree. However, environments with one Active Directory Domain and one FreeIPA Realm, password replication is appropriate. Red Hat provides excellent documentation on how to migrate from the account and password synchronization model to the Forest Trust model. The document, "Windows Integration Guide," and other useful referenceare are provided under the section titled <i>References</i>.
 
 
 ## Assumptions
