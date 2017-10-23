@@ -3,7 +3,9 @@
 ***
 
 Revised: October 15, 2017; added details on virtio-win & guest tools
+
 Revised: September 7, 2016; added references to CentOS 7.2.1511 build and template articles
+
 Revised: June 25, 2016; added `scp` example
 
 ***
