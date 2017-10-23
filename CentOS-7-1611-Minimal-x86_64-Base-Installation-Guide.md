@@ -2,6 +2,8 @@
 
 ***
 
+Revision October 23, 2017; Revised IPv6 section due to being broken after last revision; Thank you, Botsmack!
+
 Revision October 19, 2017; Note regarding the removal of ::1 from /etc/hosts
 
 Revision October 7, 2017; yum-plugin-versionlock and yum-plugin-priorities to optional packages
