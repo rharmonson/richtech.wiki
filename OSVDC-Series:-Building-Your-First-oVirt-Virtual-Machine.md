@@ -208,14 +208,16 @@ Connect to the oVirt Engine via SSH, then
 # engine-iso-uploader --iso-domain=[YourISODomain] upload /usr/share/virtio-win/virtio-win_amd64.vfd
 ```
 
-Create your virtual machine, then select "Run Once" using the virtio-win_am64.vfd floppy and Windows installation DVDROM. This will provide all the necessary drivers to complete the installation.
+Create your virtual machine, then select "Run Once" using the virtio-win_am64.vfd floppy and Windows installation DVD ROM. This will provide all the necessary drivers to complete the installation.
 
-In addition, you may want to install the oVirt Guest Tools.
+Once the installation is complete, reboot, then install the oVirt Guest Tools.
 
 ```
 # yum install ovirt-guest-tools-iso
 # engine-iso-uploader --iso-domain=[YourISODomain] upload /usr/share/ovirt-guest-tools-iso/ovirt-tools-setup.iso
 ```
+
+The oVirt Guest Tools, also, contains additional virtio-win drivers. The primary symptom of not having the Guest Tools installed is mouse pointer not being correctly grabbed and released.
 
 ## Anything Else?
 
