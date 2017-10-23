@@ -309,9 +309,9 @@ Prior to installing the IPA certificate
 Incorrect user credentials
 * 49: Invalid credentials
 
-To modify PassSync's setting, you must execute the installation MSI and select modify.
-
 ### Modification
+
+To modify PassSync's settings, you must execute the installation MSI and select modify.
 
 ## Done!?
 
