@@ -302,7 +302,6 @@ Results
 # To override those settings, enter new settings here, or in an /etc/sysctl.d/<name>.conf file
 #
 # For more information, see sysctl.conf(5) and sysctl.d(5).
-net.ipv6.conf.all.disable_ipv6 = 1
 net.ipv6.conf.eth0.disable_ipv6=1
 ```
 
@@ -310,7 +309,6 @@ At this point, you can reboot or use `sysctl` to load /etc/sysctl.conf.
 
 ```
 [root@myhost~]# sysctl --load=/etc/sysctl.conf
-net.ipv6.conf.all.disable_ipv6 = 1
 net.ipv6.conf.eth0.disable_ipv6 = 1
 ```
 
@@ -346,6 +344,13 @@ To disable the use of IPv6 for everything on the Linux host, enable "all" and "d
 net.ipv6.conf.all.disable_ipv6=1
 net.ipv6.conf.default.disable_ipv6=1
 ```
+
+However, you can enable a specific interface by adding it to sysctl.conf with a value of 0 to override the "all" and "default."
+
+```
+net.ipv6.conf.lo.disable_ipv6 = 0
+```
+
 ***
 
 ***
