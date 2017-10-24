@@ -347,7 +347,7 @@ net.ipv6.conf.all.disable_ipv6=1
 net.ipv6.conf.default.disable_ipv6=1
 ```
 
-However, you can enable IPv6 for a specific interface by adding it to sysctl.conf with a value of 0 to override the "all" and "default."
+You can enable IPv6 for a specific interface by adding it to sysctl.conf with a value of 0 to override the "all" and "default." For example, to enable the IPv6 loopback interface or `::1`:
 
 ```
 net.ipv6.conf.lo.disable_ipv6 = 0
