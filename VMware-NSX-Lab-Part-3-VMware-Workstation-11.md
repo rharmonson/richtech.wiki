@@ -55,4 +55,4 @@ netsh int ipv4 set int 21 mtu=1600 store=persistent
 Done!
 
 
-## Next: [Part 4 Vyos](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-4:-Vyos)
+## Next: [Part 4 Vyos](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-4-Vyos)
