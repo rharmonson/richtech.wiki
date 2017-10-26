@@ -27,20 +27,20 @@ I obtained all hardware from Amazon including G750 Asus laptop, Corsair RAM, and
 
 ## Software
 
-###VMware
+### VMware
 VMware provides evaluations of all of their products. It is advisable to purchase VMware Workstation since you will probably find other uses for it. Their downloads are found here:
 ```
 https://my.vmware.com/group/vmware/downloads
 
 ```
 
-###Microsoft Server 2008 R2
+### Microsoft Server 2008 R2
 ```
 http://www.microsoft.com/en-us/download/details.aspx?id=11093
 
 ```
 
-###Windows 7
+### Windows 7
 Windows 7 installation media is no longer available from Microsoft's partner, Digital River, bummer. However, you can obtain Windows 7 Enterprise directly from Microsft. In addion, you can try the instructions at the second URL below. Unverified.
 ```
 http://www.microsoft.com/en-us/evalcenter/evaluate-windows-7-enterprise
@@ -48,7 +48,7 @@ http://best-windows.vlaurie.com/boot-disks.html#full
 
 ```
 
-###Server 2012 R2 & Windows 8.1
+### Server 2012 R2 & Windows 8.1
 Alternatively, you could use Server 2012 R2 and Windows 8.1, but in my opinion the Metro interface sucks so use "Classic Shell" to remedy the interface. 
 ```
 http://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2012-r2
@@ -56,14 +56,14 @@ http://www.microsoft.com/en-us/evalcenter/evaluate-windows-8-1-enterprise
 
 ```
 
-###Vyos
+### Vyos
 Regarding Vyos, there is no requirement to use Vyos, specifically, but you do need a router to emulate a physical network. Download the 64 bit ISO from the URL below:
 ```
 http://vyos.net
 
 ```
 
-###Linux
+### Linux
 You can use a Linux hosts instead of Windows 7 as virtual machines for testing. My two favourites are CentOS and Mint. I would advise using CentOS minimal installation to conserve resources but the CentOS with a GUI or Mint are better if you have little to no Linux experience.
 ```
 http://www.centos.org/download/
