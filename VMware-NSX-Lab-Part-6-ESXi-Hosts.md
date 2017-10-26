@@ -118,7 +118,7 @@ If you are using a hard disk versus a SSD, you need to tell ESXi that the hard d
 http://www.virtuallyghetto.com/2013/07/emulating-ssd-virtual-disk-in-vmware.html
 ```
 
-## Next: [Part 7 vCenter Server Appliance](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-7:-vCenter-Server-Appliance)
+## Next: [Part 7 vCenter Server Appliance](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-7-vCenter-Server-Appliance)
 
 ## Additional Reading
 
