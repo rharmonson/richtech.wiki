@@ -73,4 +73,4 @@ Unless specified as a "nested" component, the component is built as a VMware Wor
 * Three (3) ESXi Hosts
 * Three (3) or more Windows 7 or Linux Guests
 
-## Next: [Part 2 List of Building Materials](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-2:-List-of-Building-Materials)
+## Next: [Part 2 List of Building Materials](https://github.com/rharmonson/richtech/wiki/VMware-NSX-Lab-Part-2-List-of-Building-Materials)
