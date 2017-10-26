@@ -23,7 +23,7 @@ You must have installed CentOS FreeIPA (IPA) and Microsoft Active Directory Dire
 
 IPA and AD directory services will need to have seperate DNS name spaces. For example the domains ad.mydomain.com and ipa.mydomain.com. In addition, all participants must be able to resolve each other. Use conditional forwarders, stub or slave zones, or whatever, but each synchronization and replication host must be able to resolve the other participants.
 
-My Active Directory uses IPA as its forwarder, however, I created a DNS Forwarder Zone on each IPA server using its IPA admin portal; winauth.mydomain.com and 192.168.1.13. If using a domain without delegation from SOA, you may, also, need to disable DNSSEC validation.
+My Active Directory uses IPA as its forwarder, however, I created a DNS Forwarder Zone on each IPA server using its IPA admin portal; winauth.mydomain.com and 192.168.1.13. If using a domain without delegation from SOA, disable DNSSEC validation.
 
 ### Certificates
 
