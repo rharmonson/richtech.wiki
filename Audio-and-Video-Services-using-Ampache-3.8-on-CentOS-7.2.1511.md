@@ -1,6 +1,7 @@
 #Audio and Video Services using Ampache 3.8 on CentOS 7.2.1511
  
 ***
+Revised October 28, 2017; fixed broken/unsupported markup
 
 Published December 3, 2016
 
@@ -8,7 +9,7 @@ Published December 3, 2016
 
 The purpose of this article is to provide guidance in building a steaming audio and video service for PC and mobile devices. For several years, I have been using Ampache, primarily, for streaming my music library using a browser and laptop.
 
-##Hardware Requirements
+## Hardware Requirements
 
 Recommended Configuration:
 
@@ -19,13 +20,13 @@ Recommended Configuration:
 
 I have successfully used 1 CPU and 1 GB of RAM for streaming media using Ampache, but if you have it, go for 2 CPU and 2 GB of RAM if streaming HD video.
 
-##CentOS 7 Minimal Installation
+## CentOS 7 Minimal Installation
 
 Complete an operating system installation. My CentOS 7 install guide, given below, is not a requirements, but you may need to adjust for components like NetworkManager or firewalld.
 
 https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide
 
-##Yum Repositories
+## Yum Repositories
 
 The NUX repository provides FFMPEG which will be used for transcoding codecs. The EPEL repository is a dependency for NUX, so it will be installed as well. 
 
@@ -148,7 +149,7 @@ Notes:
 1. php-common provides many of the requirements including but not limited to php-hash and php-session
 1. Many of the packages below are inter-dependent but for clarity, I specify them
 
-##Install Requirements
+## Install Requirements
 
 Execute the following:
 ```
@@ -304,7 +305,7 @@ Total download size: 67 M
 Installed size: 265 M
 ```
 
-###Composer
+### Composer
 
 A not well documented requirement as of 3.8 is "Composer." A PHP package manager.
 
@@ -384,7 +385,7 @@ Set composer as executable.
 $ sudo chmod +x /usr/local/bin/composer
 ```
 
-##Database Configuration
+## Database Configuration
 
 Enable MariaDB
 
@@ -423,7 +424,7 @@ Run the script below and, generally, accept the defaults.
 $ sudo mysql_secure_installation  
 ```
 
-##PHP Configuration
+## PHP Configuration
 
 Increase your max upload, upload_max_filesize, size in /etc/php.ini to 20MB or more. The max post, post_max_size, must be more than the upload_max_filesize. These values can be adjusted to your preference but larger the files, e.g. video, the larger you will need to increase the value. Remember to `sudo systemctl restart httpd` after changing the values. The values 20M and 40M should be sufficient for lossless audio.
 
@@ -435,7 +436,7 @@ post_max_size = 40M
 
 ```
 
-##Apache Configuration
+## Apache Configuration
 
 Per Ampache's Github wiki, mod_rewrite needs to be enabled. For CentOS 7.2.1511 it is enabled by default as you can verify by reviewing conf.modules.d.
 
@@ -485,7 +486,7 @@ $ sudo systemctl status httpd
            └─1880 /usr/sbin/httpd -DFOREGROUND  
 ```
 
-##Firewall
+## Firewall
 
 If using firewalld, skip to the section titled "firewalld."
 
@@ -535,7 +536,7 @@ systemctl restart iptables
 systemctl status iptables
 ```
 
-###firewalld
+### firewalld
 
 To permit HTTP/HTTPS traffic using firewalld.
 
@@ -544,7 +545,7 @@ $ sudo firewall-cmd --permanent --zone=public --add-service=http --add-service=h
 $ sudo firewall-cmd --reload
 ```
 
-##SELinux
+## SELinux
 
 Update selinux's configuration file from enforcing to permissive or disabled. If selinux is set for enforcing, ampache.cfg.php will not be writeable. Setting selinux to permissive will permit writing to ampache.cfg.php during initial setup via Ampache's portal.
 
@@ -562,9 +563,9 @@ After installation and testing of Ampache, update your SELinux configuration to 
 
 ***
 
-##Ampache Installation
+## Ampache Installation
 
-###Ampache Github
+### Ampache Github
 
 Enter the web server root directory
 ```
@@ -597,7 +598,7 @@ Grant the web server privileges to the ampache directory.
 $ sudo chown -R apache. ampache/
 ```
 
-###Ampache Composer
+### Ampache Composer
 
 Enter the ampache installation directory and execute composer.
 
@@ -641,4 +642,4 @@ Ampache should be ready to configure and create your initial catalog. Select the
 
 If you run into challenges, check your work!
 
-##Done!?
+## Done!?
