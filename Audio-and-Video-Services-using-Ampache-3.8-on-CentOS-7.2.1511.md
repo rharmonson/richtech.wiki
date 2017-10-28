@@ -375,11 +375,13 @@ Download composer.phar and save as `/usr/local/bin/composer` then set as an exec
 
 ***
 
-As of Ampache 3.8.4dev, setup Remi Repository (rpms.remirepo.net) to meet PHP 5.5+ requirements.
+As of Ampache 3.8.4dev, setup Remi Repository (rpms.remirepo.net) to meet PHP 5.6 requirements.
 
 ```
 # yum install https://rpms.remirepo.net/enterprise/remi-release-7.rpm
-# yum install php56 php56-php-gd php56-php-intl php56-php-mbstring php56-php-mcrypt php56-php-mysql php56-php-pdo
+# yum-config-manager --enable remi-php56
+# yum clean all
+# yum update
 ```
 
 ***
