@@ -2,7 +2,7 @@
  
 ***
 
-Revised October 28, 2017; 3.8.4develop PHP requirements / Remi Repo
+Revised October 28, 2017; 3.8.4develop PHP 5.6 requirements / Remi Repo
 
 Published December 3, 2016
 
