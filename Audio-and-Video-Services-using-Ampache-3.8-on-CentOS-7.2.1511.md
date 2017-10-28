@@ -379,6 +379,7 @@ As of Ampache 3.8.4dev, setup Remi Repository (rpms.remirepo.net) to meet PHP 5.
 
 ```
 # yum install https://rpms.remirepo.net/enterprise/remi-release-7.rpm
+# yum-config-manager --enable remi-php70.repo
 ```
 
 ***
