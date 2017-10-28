@@ -1,7 +1,9 @@
 #Audio and Video Services using Ampache 3.8 on CentOS 7.2.1511
  
 ***
+
 Revised October 28, 2017; 3.8.3dev PHP requirements and Remi Repo
+
 Published December 3, 2016
 
 ***
