@@ -372,6 +372,16 @@ Alernatively,
 
 Download composer.phar and save as `/usr/local/bin/composer` then set as an executable.
 
+***
+
+As of Ampache 3.8.4dev, setup Remi Repository (rpms.remirepo.net) to meet PHP 5.5+ requirements.
+
+```
+# yum install https://rpms.remirepo.net/enterprise/remi-release-7.rpm
+```
+
+***
+
 ```
 $ sudo curl -o /usr/local/bin/composer https://getcomposer.org/composer.phar
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
