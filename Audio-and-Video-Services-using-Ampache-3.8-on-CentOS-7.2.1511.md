@@ -656,4 +656,14 @@ Ampache should be ready to configure and create your initial catalog. Select the
 
 If you run into challenges, check your work!
 
-## Done!?
+## Upgrade Notes
+
+```
+[root@amp html]# mv ampache ampache383dev
+[root@amp html]# git clone -b develop https://github.com/ampache/ampache.git
+[root@amp html]# cp ampache.383dev/config/ampache.cfg.php ./ampache/config/
+[root@amp html]# cp ampache.383dev/rest/.htaccess ./ampache/rest/
+[root@amp html]# cp ampache.383dev/play/.htaccess ./ampache/play/
+[root@amp html]# chown -R apache:apache ampache
+[root@amp html]# composer install --prefer-source --no-interaction
+```
