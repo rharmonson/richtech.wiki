@@ -87,6 +87,18 @@ If assigning DNS via DHCP to use FreeIPA hosts, name resolution is ready. Otherw
 # ipa-client-install --force-ntpd --enable-dns-updates --mkhomedir
 ```
 
+## FreeIPA Replication
+
+```
+# ipa-replica-manage list -v $HOSTNAME
+```
+
+log: (/var/log/dirsrv/slapd-YOUR-REALM/errors
+
+```
+# ipa-replica-manage re-initialize --from [FQDN]
+```
+
 ## Certificates
 
 Reference:
