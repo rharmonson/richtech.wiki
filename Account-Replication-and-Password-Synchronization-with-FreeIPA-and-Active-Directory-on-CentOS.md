@@ -150,7 +150,7 @@ In theory, IPA will create a default account, passsync, and you will specify its
 ## Synchronization Agreement
 
 ```
-# ipa-replica-manage connect --winsync --passsync=yourpassword1 --cacert=ad.crt --binddn "cn=svcpasssync,ou=serviceaccounts,dc=winauth,dc=mydomain,dc=net" --bindpw yourpassword2 --win-subtree="ou=replicateaccounts,dc=winauth,dc=mydomain,dc=net" -v ad.winauth.mydomain.com
+# ipa-replica-manage connect --winsync --passsync=passwd4IPApasssync --cacert=ad.crt --binddn "cn=svcpasssync,ou=serviceaccounts,dc=winauth,dc=mydomain,dc=net" --bindpw passwd4ADsvcpasssync --win-subtree="ou=replicateaccounts,dc=winauth,dc=mydomain,dc=net" -v ad.winauth.mydomain.com
 Directory Manager password:
 
 Added CA certificate ad.crt to certificate database for ds1.intranet.mydomain.com
