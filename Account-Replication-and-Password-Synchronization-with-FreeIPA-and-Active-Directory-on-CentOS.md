@@ -291,10 +291,10 @@ PassSynch will not function until you install the certificate of the IPA server 
 certutil.exe -d . -N
 
 # Import into databases
-certutil.exe -d . -A -n "DS CA cert" -t CT,, -a -i ds1.cert
+certutil.exe -d . -A -n "DS1 CA cert" -t CT,, -a -i ds1.cert
 
 # Verify it was imported
-certutil.exe -d . -L -n "DS CA cert"
+certutil.exe -d . -L -n "DS1 CA cert"
 ```
 
 Reboot the AD host or restart the "Password Synchronization" service.
