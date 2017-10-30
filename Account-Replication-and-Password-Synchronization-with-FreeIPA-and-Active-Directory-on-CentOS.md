@@ -21,9 +21,9 @@ You must have installed CentOS FreeIPA (IPA) and Microsoft Active Directory Dire
 
 ### Name Resolution
 
-IPA and AD directory services will need to have seperate DNS name spaces. For example the domains ad.mydomain.com and ipa.mydomain.com. In addition, all participants must be able to resolve each other. Use conditional forwarders, stub or slave zones, or whatever, but each synchronization and replication host must be able to resolve the other participants.
+IPA and AD directory services will need to have seperate DNS name spaces. For example the domains ad.mydomain.net and ipa.mydomain.net. In addition, all participants must be able to resolve each other. Use conditional forwarders, stub or slave zones, or whatever, but each synchronization and replication host must be able to resolve the other participants.
 
-My Active Directory uses IPA as its forwarder, however, I created a DNS Forwarder Zone on each IPA server using its IPA admin portal; winauth.mydomain.com and 192.168.1.13. If using a domain without delegation from SOA, disable DNSSEC validation.
+My Active Directory uses IPA as its forwarder, however, I created a DNS Forwarder Zone on each IPA server using its IPA admin portal; winauth.mydomain.net and 192.168.1.13. If using a domain without delegation from SOA, disable DNSSEC validation.
 
 ### Certificates
 
@@ -57,7 +57,7 @@ If LDAPS is already setup, export the DC public key for use later in this guide.
 Signature="$Windows NT$
 
 [NewRequest]
-Subject = "CN=ad.winauth.mydomain.com"
+Subject = "CN=ad.winauth.mydomain.net"
 KeySpec = 1
 KeyLength = 2048
 Exportable = TRUE
@@ -73,7 +73,7 @@ KeyUsage = 0xa0
 
 [Extensions]
 2.5.29.17 = "{text}"
-_continue_ = "dns=ad.winauth.mydomain.com&"
+_continue_ = "dns=ad.winauth.mydomain.net&"
 _continue_ = "dn=CN=AD,OU=Domain Controllers,DC=winauth,dc=mydomain,DC=net&"
 _continue_ = "ipaddress=192.168.1.13&"
 _continue_ = "guid=3b0f95e7-e8c2-6446-b4F8-11869d6c32d7"
@@ -88,14 +88,14 @@ Using `certreq.exe`
 certreq.exe -new request.inf request.csr
 ```
 
-Submit request to CA as a Server Certificate using `pki` CLI or the user self-service portal; https://ca.intranet.mydomain.com:8443. The portal is easiest, but make sure to specify "Manaual Server Certificate 
+Submit request to CA as a Server Certificate using `pki` CLI or the user self-service portal; https://ca.intranet.mydomain.net:8443. The portal is easiest, but make sure to specify "Manaual Server Certificate 
 Enrollment."
 
 Once submitted, you will be provided the submission number. In the example below, it is number 8. Note the use of the argument --file. It creates a file to review and edit in a 2nd shell. If satisfied, enter 
 "approve" to approve the certificate request.
 
 ```
-# pki -c 'Password1' -d ~/.dogtag/nssdb/ -n "PKI Administrator for intranet.mydomain.com" cert-request-review 8 --file /tmp/csr8request
+# pki -c 'Password1' -d ~/.dogtag/nssdb/ -n "PKI Administrator for intranet.mydomain.net" cert-request-review 8 --file /tmp/csr8request
 ```
 
 Results
@@ -124,7 +124,7 @@ Approved certificate request 8
 Export the approved certificate.
 
 ```
-# pki -c 'Password1' -d ~/.dogtag/nssdb/ -n "PKI Administrator for intranet.mydomain.com"  cert-show 8 --encoded --output ad.crt
+# pki -c 'Password1' -d ~/.dogtag/nssdb/ -n "PKI Administrator for intranet.mydomain.net"  cert-show 8 --encoded --output ad.crt
 ```
 
 Also, export the Root CA
@@ -135,7 +135,7 @@ Also, export the Root CA
 
 Altnernatively, use the URL below to obtain the Root CA certificate:
 
-* http://ds1.intranet.mydomain.com/ipa/config/ca.crt
+* http://ds1.intranet.mydomain.net/ipa/config/ca.crt
 
 On the AD server, use the "Certificates" plugin for MMC, import both the ca.crt and ad.crt into the local machine (not user) certificate store.
 
@@ -150,10 +150,10 @@ In theory, IPA will create a default account, passsync, and you will specify its
 ## Synchronization Agreement
 
 ```
-# ipa-replica-manage connect --winsync --passsync=passwd4IPApasssync --cacert=ad.crt --binddn "cn=svcpasssync,ou=serviceaccounts,dc=winauth,dc=mydomain,dc=net" --bindpw passwd4ADsvcpasssync --win-subtree="ou=replicateaccounts,dc=winauth,dc=mydomain,dc=net" -v ad.winauth.mydomain.com
+# ipa-replica-manage connect --winsync --passsync=passwd4IPApasssync --cacert=ad.crt --binddn "cn=svcpasssync,ou=serviceaccounts,dc=winauth,dc=mydomain,dc=net" --bindpw passwd4ADsvcpasssync --win-subtree="ou=replicateaccounts,dc=winauth,dc=mydomain,dc=net" -v ad.winauth.mydomain.net
 Directory Manager password:
 
-Added CA certificate ad.crt to certificate database for ds1.intranet.mydomain.com
+Added CA certificate ad.crt to certificate database for ds1.intranet.mydomain.net
 ipa: INFO: AD Suffix is: DC=winauth,dc=mydomain,DC=net
 The user for the Windows PassSync service is uid=passsync,cn=sysaccounts,cn=etc,dc=intranet,dc=mydomain,dc=net
 Adding Windows PassSync system account
@@ -164,14 +164,14 @@ Starting replication, please wait until this has completed.
 
 Update succeeded
 
-Connected 'ds1.intranet.mydomain.com' to 'ad.winauth.mydomain.com'
+Connected 'ds1.intranet.mydomain.net' to 'ad.winauth.mydomain.net'
 ```
 
 ***
 
 **ipa-replica-manage**
 
-If the creation of the Synchronization Agreement completes successfully, but you are not seeing accounts populate, review the arguments provided. Oddly enough, it does not validate the distinguished name (DN) of the AD subtree or organization unit. Use `ipa-replica-manage re-initialize --from ad.winauth.mydomain.com` to test your changes.
+If the creation of the Synchronization Agreement completes successfully, but you are not seeing accounts populate, review the arguments provided. Oddly enough, it does not validate the distinguished name (DN) of the AD subtree or organization unit. Use `ipa-replica-manage re-initialize --from ad.winauth.mydomain.net` to test your changes.
 
 ***
 
@@ -181,25 +181,25 @@ Example
 
 ```
 # ipa-replica-manage list
-ad.winauth.mydomain.com
+ad.winauth.mydomain.net
 ``` 
 
 Also, delete
 
 ```
-# ipa-replica-manage del ad.winauth.mydomain.com
+# ipa-replica-manage del ad.winauth.mydomain.net
 ```
 
 or, force replication
 
 ```
-# ipa-replica-manage force-sync --from ad.winauth.mydomain.com
+# ipa-replica-manage force-sync --from ad.winauth.mydomain.net
 ```
 
 or, copy the entire database or identity store
 
 ```
-[root@server ~]# ipa-replica-manage re-initialize --from ad.winauth.mydomain.com
+[root@server ~]# ipa-replica-manage re-initialize --from ad.winauth.mydomain.net
 ```
 
 ## Password Synchronization
@@ -227,7 +227,7 @@ Enter LDAP Password:
 # requesting: ALL
 #
 
-# passsync, sysaccounts, etc, intranet.mydomain.com
+# passsync, sysaccounts, etc, intranet.mydomain.net
 dn: uid=passsync,cn=sysaccounts,cn=etc,dc=intranet,dc=mydomain,dc=net
 memberOf: cn=PassSync Service,cn=privileges,cn=pbac,dc=intranet,dc=mydomain,d
  c=net
@@ -273,7 +273,7 @@ Obtain 389 PassSynch from the website given below and place the installation pac
 
 Execute the installer which will then prompt you to provide the IPA connection information.
 
-* Host Name: ds1.intranet.mydomain.com
+* Host Name: ds1.intranet.mydomain.net
 * Port Number: 636
 * User Name: uid=passsync,cn=sysaccounts,cn=etc,dc=intranet,dc=mydomain,dc=net
 * Password: (password as configured in the Synch Agreement `--passsync`)
