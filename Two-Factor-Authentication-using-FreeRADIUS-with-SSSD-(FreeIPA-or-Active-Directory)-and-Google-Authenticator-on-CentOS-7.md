@@ -145,7 +145,7 @@ systemctl restart iptables
 systemctl status iptables
 ```
 
-If using firewalld, use the section below titled "firewalld" to to permit access for RADIUS.
+If using firewalld, use the section below to permit access for RADIUS.
 
 ```
 [randomusr@radsvc ~]$ sudo firewall-cmd --list-service --zone=public
