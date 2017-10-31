@@ -858,11 +858,9 @@ The Network Access Server (NAS) can be any network device that supports the RADI
 
 If all goes well, you should successfully login.
 
-## Done?!
+## Tidy Up!
 
 At this point, we have completed the basic build. The next section "Tidy Up!" provides a number of additional suggestions, but are not requirements.
-
-## Tidy Up!
 
 ### Delete local test user, raduser
 
@@ -939,3 +937,5 @@ Login via your NAS and verify logs are generated.
 [randomusr@radsvc ~]$ sudo ls /var/log/radius/radacct/192.168.21.1/
 auth-detail-20171020  reply-detail-20171020
 ```
+
+## Done!
