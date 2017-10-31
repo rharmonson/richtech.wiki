@@ -656,14 +656,14 @@ Open another shell and use the `radtest` utility and use an Active Directory use
 Results should containt `Access-Accept` otherwise, backup and check your work.
 
 ```
-[randomusr@radsvc ~]$ sudo radtest john 'Li$anadv' localhost 0 testing123
+[randomusr@radsvc ~]$ sudo radtest john 'Password1' localhost 0 testing123
 Sent Access-Request Id 205 from 0.0.0.0:39112 to 127.0.0.1:1812 length 77
         User-Name = "john"
-        User-Password = "Li$anadv"
+        User-Password = "Password1"
         NAS-IP-Address = 192.168.21.1
         NAS-Port = 0
         Message-Authenticator = 0x00
-        Cleartext-Password = "Li$anadv"
+        Cleartext-Password = "Password1"
 Received Access-Accept Id 205 from 127.0.0.1:1812 to 0.0.0.0:0 length 20
 ```
 
