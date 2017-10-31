@@ -1,5 +1,13 @@
 # CentOS 6.6 Minimal & Google Authenticator
 
+***
+
+*Updated article as of October 2017* and using the open source FreeIPA the upstream project for Red Hat Identity Manager (IdM) instead of Microsoft Active Directory can be at the URL below. 
+
+https://github.com/rharmonson/richtech/wiki/Two-Factor-Authentication-using-FreeRADIUS-with-FreeIPA-(SSSD)-and-Google-Authenticator-on-CentOS-7
+
+***
+
 Google Authenticator provides a reasonably effective and free multi-factor solution. The purpose of this document is to provide brief and concise installation instructions for Google Authenticator, user setup, and a demonstration using PAM and SSHD to test functionality.
 
 ## Prerequisites
