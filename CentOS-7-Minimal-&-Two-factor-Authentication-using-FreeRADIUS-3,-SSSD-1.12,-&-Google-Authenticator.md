@@ -2,6 +2,10 @@
 
 ***
 
+Updated article as of October 2017 and using FreeIPA the upstream project for Red Hat Identity Manager (IdM) can be at the URL below. 
+
+https://github.com/rharmonson/richtech/wiki/Two-Factor-Authentication-using-FreeRADIUS-with-FreeIPA-(SSSD)-and-Google-Authenticator-on-CentOS-7
+
 Last revised July 2016
 
 ***
