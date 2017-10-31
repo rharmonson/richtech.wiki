@@ -453,8 +453,8 @@ Ready to process requests
 
 IPA provides many services including DNS and NTP services. Configure the RADIUS host to use DNS and NTP from the IPA Master and Replicas.
 
-Master: 	ipa1.subdomain.mydomain.net;	192.168.3.1
-Replica:	ipa2.subdomain.mydomain.net;	192.168.3.2
+* Master: 	ipa1.subdomain.mydomain.net;	192.168.3.1
+* Replica:	ipa2.subdomain.mydomain.net;	192.168.3.2
 
 ### DNS
 
