@@ -805,6 +805,14 @@ session    include      password-auth
 
 Alternative configuration is to remove 'pam_sss.so' and set 'auth required pam_google_authenticator.so' (no forward_pass or use_first_pass) as required. This results in being prompted for the token only. When integrating with applications, you would chain authentication for different authentication sources. For example, a VPN solution could query Active Directory (AD) for user credentials, pass forward the user account and prompt for the token.
 
+```
+#%PAM-1.0
+auth       required     pam_google_authenticator.so
+account    required     pam_nologin.so
+account    include      password-auth
+session    include      password-auth
+```
+
 ***
 
 ## Test FreeRADIUS with SSSD & Google Authenticator
