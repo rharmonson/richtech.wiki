@@ -85,7 +85,7 @@ https://rharmonson.github.io/cos7inst.html
 
 ### FreeIPA (IPA)
 
-IPA is utilized by FreeRADIUS to authenticate users. This article does not describe the installation and configuration of IPA, however, my guide in installating an IPA Master and Replica can be found here:
+IPA is utilized by FreeRADIUS to authenticate users. This article does not describe the installation and configuration of IPA, however, my guide for installing an IPA Master and Replica can be found here:
 
 
 https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Identity-Management-with-FreeIPA-Server-4.4-on-CentOS-7.3.1611
