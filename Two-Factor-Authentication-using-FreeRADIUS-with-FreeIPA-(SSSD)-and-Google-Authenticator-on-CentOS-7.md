@@ -12,6 +12,12 @@ The primary objective of this article is to provide an open source (free) two-fa
 
 ## Architecture Overview
 
+`[Place new system diagram and data flow HERE]`
+
+*old system diagram*
+
+![Architecture Diagram](https://cloud.githubusercontent.com/assets/7966126/7761484/365419ae-ffdb-11e4-9bad-4aa043d2c427.jpg)
+
 ## Solution Components
 
 * CentOS 7 or Red Hat Enterprise Linux 7.4.1708
@@ -21,12 +27,6 @@ The primary objective of this article is to provide an open source (free) two-fa
 * Google Authenticator 1.04
 * Google Authenticator App
 * Network Access Server (NAS) [RADIUS client, e.g. VPN service]
-
-`[Place new system diagram and data flow HERE]`
-
-*old system diagram*
-
-![Architecture Diagram](https://cloud.githubusercontent.com/assets/7966126/7761484/365419ae-ffdb-11e4-9bad-4aa043d2c427.jpg)
 
 I will be using SSSD against FreeIPA (IPA) where IPA is "Identity, Policy, and Audit" which is the upstream project for Red Hat Identity Manager (IdM).
 
