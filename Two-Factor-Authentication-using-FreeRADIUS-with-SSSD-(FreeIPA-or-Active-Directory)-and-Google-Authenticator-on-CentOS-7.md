@@ -492,13 +492,13 @@ Remove chrony
 
 ```
 [randomusr@radsvc ~]$ sudo systemctl stop chronyd && sudo systemctl disable chronyd
-[randomusr@radsvc ~]$ sudo yum remove chrony
+[randomusr@radsvc ~]$ sudo yum -y remove chrony
 ```
 
 Install ntp
 
 ```
-[randomusr@radsvc ~]$ sudo yum install ntp
+[randomusr@radsvc ~]$ sudo yum -y install ntp
 ```
 
 Update `ntp.conf`
@@ -559,7 +559,7 @@ synchronised to NTP server (192.168.3.1) at stratum 4
 To use IPA, first install the `ipa-client` and its dependencies.
 
 ```
-[randomusr@radsvc ~]$ sudo yum install ipa-client
+[randomusr@radsvc ~]$ sudo yum -y install ipa-client
 ```
 
 ### Join
@@ -694,7 +694,7 @@ Use 'ctrl+c' to kill the radiusd daemon.
 Install the Google Authenticator package.
 
 ```
-[randomusr@radsvc ~]$ sudo yum install google-authenticator
+[randomusr@radsvc ~]$ sudo yum -y install google-authenticator
 ```
 
 Results
