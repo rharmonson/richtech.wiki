@@ -62,7 +62,7 @@ RADIUS to IPA
 1. Prerequisites
 1. FreeRADIUS Installation
 1. Test FreeRADIUS local Unix account
-1. SSSD (IPA or ADDS)
+1. SSSD (IPA or AD)
 1. Test FreeRADIUS using SSSD account
 1. Google Authenticator
 1. Configure PAM
@@ -451,7 +451,7 @@ Waking up in 4.9 seconds.
 Ready to process requests
 ```
 
-## SSSD (IPA or ADDS)
+## SSSD (IPA or AD)
 
 IPA provides many services including DNS and NTP services. Configure the RADIUS host to use DNS and NTP from the IPA Master and Replicas.
 
