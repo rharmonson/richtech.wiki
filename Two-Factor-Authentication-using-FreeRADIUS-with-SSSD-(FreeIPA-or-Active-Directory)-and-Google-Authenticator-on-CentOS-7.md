@@ -105,7 +105,7 @@ Use `getenforce` to check the current SELinux setting. Use `sudo setenforce 0` t
 
 ### Firewall
 
-If using iptables-services as describe in my CentOS 7 Install Guide, create or update the existing firewall script to UDP:1812 (authentication). RADIUS may use UDP or TCP protocols. The NAS may assume UDP since it was the original protcol. Port 1813 is used by RADIUS for accounting. Enable if applicable to your implementation.
+If using iptables-services as describe in my CentOS 7 Install Guide, create or update the existing firewall script to include UDP:1812 (authentication). RADIUS may use UDP or TCP protocols, but since UDP was the original protocol, most NAS will use it. Port 1813 is used by RADIUS for accounting. Enable it if applicable for your implementation.
 
 ```
 #!/bin/bash
