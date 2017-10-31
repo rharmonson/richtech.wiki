@@ -62,7 +62,7 @@ RADIUS to IPA
 1. Prerequisites
 1. FreeRADIUS Installation
 1. Test FreeRADIUS local Unix account
-1. SSSD Installation
+1. IPA (SSSD)
 1. Test FreeRADIUS using SSSD account
 1. Google Authenticator
 1. Configure PAM
