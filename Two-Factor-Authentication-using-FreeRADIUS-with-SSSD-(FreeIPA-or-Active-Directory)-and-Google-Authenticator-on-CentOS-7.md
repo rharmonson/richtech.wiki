@@ -1,4 +1,4 @@
-# [DRAFT]Two Factor Authentication using FreeRADIUS with FreeIPA (SSSD) and Google Authenticator on CentOS 7
+# [DRAFT]Two Factor Authentication using FreeRADIUS with SSSD (FreeIPA or Active Directory) and Google Authenticator on CentOS 7
 
 ***
 
