@@ -14,11 +14,11 @@ The primary objective of this article is to provide an open source (free) two-fa
 
 ## Solution Components
 
-* CentOS 7 or Red Hat Enterprise Linux
+* CentOS 7 or Red Hat Enterprise Linux 7.4.1708
 * Pluggable Authentication Module (PAM)
-* FreeRADIUS
+* FreeRADIUS 3.0.13
 * System Security Services Daemon (SSSD)
-* Google Authenticator Pam Library
+* Google Authenticator 1.04
 * Google Authenticator App
 * Network Access Server (NAS) [RADIUS client, e.g. VPN service]
 
@@ -40,6 +40,8 @@ Previously, I documented the use of SSSD against Microsoft Active Directory and 
 ```
 https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-&-Two-factor-Authentication-using-FreeRADIUS-3,-SSSD-1.12,-&-Google-Authenticator
 ```
+
+I will link the appropriate section in the article above for Active Directory administrators using this article to install.
 
 ***
 
@@ -455,6 +457,16 @@ IPA provides many services including DNS and NTP services. Configure the RADIUS 
 
 * Master: 	ipa1.subdomain.mydomain.net;	192.168.3.1
 * Replica:	ipa2.subdomain.mydomain.net;	192.168.3.2
+
+***
+
+*Active Directory*
+
+If using Microsoft Active Directory, use the link below to jump to my prior article describing its integration.
+
+https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-&-Two-factor-Authentication-using-FreeRADIUS-3,-SSSD-1.12,-&-Google-Authenticator#sssd
+
+***
 
 ### DNS
 
