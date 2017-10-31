@@ -91,7 +91,7 @@ https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Identity-Management-wi
 
 ### Time
 
-*Consistent and accurate time* is a key requirement for operations of the proposed solution. The FreeRADIUS host will be utilizing SSSD integration with FreeIPA and as such both must have the correct time. In addition, Google Authenticator service and the device with the Google Authenticator App must have consistent time as well if using time based One Time Passwords (OTP). If problems occur during this tutorial with either SSSD or Google Authenticator, verify the time is correct.
+*Consistent and accurate time* is a key requirement for operations of the proposed solution. The FreeRADIUS host will be utilizing SSSD integration with IPA and as such both must have the correct time. In addition, Google Authenticator service and the device with the Google Authenticator App must have consistent time as well if using time based One Time Passwords (OTP). If problems occur during this tutorial with either SSSD or Google Authenticator, verify the time is correct.
 
 ### SELinux
 
@@ -449,7 +449,7 @@ Waking up in 4.9 seconds.
 Ready to process requests
 ```
 
-## FreeIPA (IPA)
+## IPA
 
 IPA provides many services including DNS and NTP services. Configure the RADIUS host to use DNS and NTP from the IPA Master and Replicas.
 
@@ -613,9 +613,9 @@ The ipa-client-install command was successful
 
 After the successful installation, reboot the host.
 
-### FreeIPA Group & HBAC
+### IPA Group & HBAC
 
-Login to the FreeIPA portal and verify the FreeRADIUS host is found under Identity --> Hosts. Complete the following:
+Login to the IPA portal and verify the FreeRADIUS host is found under Identity --> Hosts. Complete the following:
 
 1. Create group "vpnusers" using Identity --> Groups
 1. Select "vpnuser" and the desired users to the group
@@ -625,7 +625,7 @@ Login to the FreeIPA portal and verify the FreeRADIUS host is found under Identi
 1. Select Via Service --> Services and add "login"
 1. Save
 
-### Test FreeIPA
+### Test IPA
 
 Using FreeRADIUS, login via terminal or SSH using an account in vpnusers. Note there is no need to specify the IPA realm.
 
@@ -800,7 +800,7 @@ Alternative configuration is to remove 'pam_sss.so' and set 'auth required pam_g
 Lauch `sudo radiusd -X` and connect to another shell. In the other shell, use the radtest utility by providing a user within the vpnusers group and the account password followed by an Google Authenticator emergency scratch code. If your password has special characters, use `'`password`'`.
 
 ```
-[randomusr@radsvc ~]$ sudo radtest <username> `[<freeipa_account_password>+<google_authenticator_otp_token>]` localhost 0 testing123
+[randomusr@radsvc ~]$ sudo radtest <username> `[<ipa_account_password>+<google_authenticator_otp_token>]` localhost 0 testing123
 ```
 
 Example
@@ -854,7 +854,7 @@ The Network Access Server (NAS) can be any network device that supports the RADI
 ### Log-in process
 
 1. For user, enter `john`
-1. For password, enter `[<freeipa_account_password>+<google_authenticator_otp_token>]` or `Password1437247`
+1. For password, enter `[<ipa_account_password>+<google_authenticator_otp_token>]` or `Password1437247`
 
 If all goes well, you should successfully login.
 
