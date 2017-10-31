@@ -37,9 +37,9 @@ I will be using SSSD against FreeIPA (IPA) where IPA is "Identity, Policy, and A
 
 Previously, I documented the use of SSSD against Microsoft Active Directory and you can find it at the URL given below.
 
-```
+
 https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-&-Two-factor-Authentication-using-FreeRADIUS-3,-SSSD-1.12,-&-Google-Authenticator
-```
+
 
 I will link the appropriate section in the article above for Active Directory administrators using this article to install.
 
@@ -79,17 +79,17 @@ Complete an installation of CentOS 7.4.1708 for building the FreeRADIUS service.
 
 Note the instructions to configure Extra Packages for Enterprise Linux (EPEL) repository is optional.
 
-```
+
 https://rharmonson.github.io/cos7inst.html
-```
+
 
 ### FreeIPA (IPA)
 
 IPA is utilized by FreeRADIUS to authenticate users. This article does not describe the installation and configuration of IPA, however, my guide in installating an IPA Master and Replica can be found here:
 
-```
+
 https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Identity-Management-with-FreeIPA-Server-4.4-on-CentOS-7.3.1611
-```
+
 
 ### Time
 
