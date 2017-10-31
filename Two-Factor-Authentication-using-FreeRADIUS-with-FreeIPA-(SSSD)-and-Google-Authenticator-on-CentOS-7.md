@@ -37,7 +37,9 @@ I will be using SSSD against FreeIPA (IPA) where IPA is "Identity, Policy, and A
 
 Previously, I documented the use of SSSD against Microsoft Active Directory and you can find it at the URL given below.
 
-* `https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-&-Two-factor-Authentication-using-FreeRADIUS-3,-SSSD-1.12,-&-Google-Authenticator`
+```
+https://github.com/rharmonson/richtech/wiki/CentOS-7-Minimal-&-Two-factor-Authentication-using-FreeRADIUS-3,-SSSD-1.12,-&-Google-Authenticator
+```
 
 ***
 
@@ -75,13 +77,17 @@ Complete an installation of CentOS 7.4.1708 for building the FreeRADIUS service.
 
 Note the instructions to configure Extra Packages for Enterprise Linux (EPEL) repository is optional.
 
-* `https://rharmonson.github.io/cos7inst.html`
+```
+https://rharmonson.github.io/cos7inst.html
+```
 
 ### FreeIPA (IPA)
 
 IPA is utilized by FreeRADIUS to authenticate users. This article does not describe the installation and configuration of IPA, however, my guide in installating an IPA Master and Replica can be found here:
 
-* `https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Identity-Management-with-FreeIPA-Server-4.4-on-CentOS-7.3.1611`
+```
+https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Identity-Management-with-FreeIPA-Server-4.4-on-CentOS-7.3.1611
+```
 
 ### Time
 
@@ -149,6 +155,7 @@ If using firewalld, use the section below titled "firewalld" to to permit access
 ## FreeRADIUS
 
 ### Install FreeRADIUS
+
 ```
 [randomusr@radsvc ~]$ sudo yum -y install freeradius freeradius-utils
 ```
@@ -315,7 +322,7 @@ DEFAULT Auth-Type := PAM
 Start radiusd in debug mode--use `ctrl+c` to end the radiusd sesssion when done.
 
 ```
-[root@2fcosrad7 ~]# radiusd -X
+[root@radsvc~]# radiusd -X
 ```
 
 Results
@@ -643,7 +650,7 @@ Start FreeRADIUS in debug mode
 Open another shell and use the `radtest` utility and use an Active Directory user that is a member of the group vpnusers.
 
 ```
-[root@2fcosrad7 ~]# radtest john@2factor.net Password1 localhost 0 testing123
+[root@radsvc~]# radtest john Password1 localhost 0 testing123
 ```
 
 Results should containt `Access-Accept` otherwise, backup and check your work.
@@ -700,9 +707,9 @@ Is this ok [y/d/N]:
 On-board the user using su and google-authenticator command.
 
 ```
-[root@2fcosrad7 ~]# su - john@2factor.net
+[root@radsvc~]# su - john
 Last login: Tue May 12 20:27:41 EDT 2015 from 172.16.1.1 on pts/1
-[john@2factor.net@2fcosrad7 ~]$ google-authenticator
+[john@radsvc~]$ google-authenticator
 ```
 
 Responding with `y` to queries results with
