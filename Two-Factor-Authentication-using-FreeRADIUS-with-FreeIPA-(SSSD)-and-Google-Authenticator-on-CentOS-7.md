@@ -271,7 +271,7 @@ Enable the pam module
 [randomusr@radsvc ~]$ sudo ln -s /etc/raddb/mods-available/pam /etc/raddb/mods-enabled/pam
 ```
 
-Results with
+Results
 ```
 [randomusr@radsvc ~]$ sudo ls -l /etc/raddb/mods-enabled/pam
 lrwxrwxrwx. 1 root root 29 Oct 28 21:17 /etc/raddb/mods-enabled/pam -> /etc/raddb/mods-available/pam
