@@ -659,7 +659,7 @@ Start FreeRADIUS in debug mode
 [randomusr@radsvc ~]$ sudo radiusd -X
 ```
 
-Open another shell and use the `radtest` utility and use an Active Directory user that is a member of the group vpnusers.
+Open another shell and use the `radtest` utility and use a user that is a member of the group vpnusers.
 
 ```
 [root@radsvc~]# radtest john Password1 localhost 0 testing123
@@ -803,7 +803,7 @@ session    include      password-auth
 
 **Note**
 
-Alternative configuration is to remove 'pam_sss.so' and set 'auth required pam_google_authenticator.so' (no forward_pass or use_first_pass) as required. This results in being prompted for the token only. When integrating with applications, you would chain authentication for different authentication sources. For example, a VPN solution could query Active Directory (AD) for user credentials, pass forward the user account and prompt for the token.
+Alternative configuration is to remove 'pam_sss.so' and set 'auth required pam_google_authenticator.so' (no forward_pass or use_first_pass) as required. This results in being prompted for the token only. When integrating with applications, you would chain authentication for different authentication sources. For example, a VPN solution could query IPA or AD for user credentials, pass forward the user account and prompt for the token.
 
 ```
 #%PAM-1.0
