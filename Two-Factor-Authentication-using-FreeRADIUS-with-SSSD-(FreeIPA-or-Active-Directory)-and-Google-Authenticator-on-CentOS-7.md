@@ -4,6 +4,8 @@
 
 Published October 30, 2017
 
+Revisions and updates will be found at https://rharmonson.github.io/2factorcos7.html
+
 ***
 
 ## Objective
