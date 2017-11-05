@@ -2,6 +2,10 @@
 
 ***
 
+**Updated article as of November 2017** at the URL below.
+
+* https://rharmonson.github.io/cos7inst.html
+
 Revision October 23, 2017; Revised IPv6 section due to being broken after last revision; Thank you, Botsmack!
 
 Revision October 19, 2017; Note regarding the removal of ::1 from /etc/hosts
