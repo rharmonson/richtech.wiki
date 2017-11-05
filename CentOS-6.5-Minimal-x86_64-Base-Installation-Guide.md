@@ -1,5 +1,13 @@
 #CentOS 6.5 Minimal x86_64 Base Installation Guide
 
+***
+
+**Updated article as of November 2017** at the URL below.
+
+* https://rharmonson.github.io/cos7inst.html
+
+***
+
 The purpose of this guide is provide the steps to build a standardized CentOS 6.5 Minimal x86_64 base operating system.
 
 ##Base CentOS Installation Task Overview
