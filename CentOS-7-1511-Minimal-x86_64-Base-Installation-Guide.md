@@ -2,6 +2,10 @@
 
 ***
 
+**Updated article as of November 2017** at the URL below.
+
+* https://rharmonson.github.io/cos7inst.html
+
 Revised November 12, 2016; netinstall, eth#, & default firewall revision
 
 Revised October 29, 2016; using `ss` and disabling ipv6 listeners
