@@ -1,19 +1,19 @@
-#CentOS 7 and Cockpit
+# CentOS 7 and Cockpit
 
-##Extras Repo
+## Extras Repo
 Cockpit packages reside in the Extras repository
 
 ```
 $ sudo subscription-manager repos --enable rhel-7-server-extras-rpms
 ```
 
-##Install
+## Install
 Install cockpit
 ```
 $ sudo yum install cockpit
 ```
 
-##Service
+## Service
 
 Enable (necessary?) and start cockpit
 
