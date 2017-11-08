@@ -815,7 +815,7 @@ Resolution By Name
 
 If you have one of those fancy firewalls that can apply rules by using a host name, we got you covered. We publish a list of our active IP addresses under the name servers.ik2.com.
 
-Click this link to learn more about [MXGuardDog](https://mxguarddog.com/).
+Click this link to learn more about MXGuardDog's <a href="http://www.mxguarddog.com/exchange">free spam filter</a>.
 
 ## Additional Reading & Tools
 
