@@ -815,11 +815,7 @@ Resolution By Name
 
 If you have one of those fancy firewalls that can apply rules by using a host name, we got you covered. We publish a list of our active IP addresses under the name servers.ik2.com.
 
-*** note this somewhere
-
-Password Generator
-
-
+Click this link to learn more about [MXGuardDog](https://mxguarddog.com/).
 
 ## Additional Reading & Tools
 
@@ -832,6 +828,8 @@ Password Generator
 * https://support.duocircle.com/support/solutions/articles/5000734647-postfix-configuration
 * https://identitysafe.norton.com/password-generator/
 * http://www.postfix.org/postconf.5.html#smtpd_sasl_authenticated_header
+* https://mxguarddog.com/dc.mxservers/tab=2
+* https://mxguarddog.com/faq.ip_list/#start
 
 ## 2Do
 
