@@ -482,8 +482,8 @@ $TTL 86400
 @       IN      NS      ns1.mydomain.net.
 @       IN      NS      ns2.mydomain.net.
 252     IN      PTR     ns1.mydomain.net.
-253     IN      PTR     ns2.harmonson.net.
-1       IN      PTR     www.harmonson.net.
+253     IN      PTR     ns2.mydomain.net.
+1       IN      PTR     www.mydomain.net.
 ```
 
 ## Done!
