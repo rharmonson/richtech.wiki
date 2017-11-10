@@ -124,7 +124,7 @@ Dependency Installed:
 Complete!
 ```
 
-###Configure NTP
+### Configure NTP
 
 Update `vi /etc/ntp.conf` for each host with values such as:
 
@@ -185,7 +185,7 @@ Hint: Some lines were ellipsized, use -l to show in full.
 
 Reference: https://www.unixmen.com/setting-dns-server-centos-7/
 
-###Install Bind
+### Install Bind
 
 For each host.
 
