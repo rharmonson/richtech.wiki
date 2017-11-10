@@ -322,14 +322,14 @@ zone "." IN {
 
 zone "mydomain.net" IN {
         type master;
-        file "mydomain.fwd";
+        file "master/db.mydomain.net";
         allow-update { none; };
 };
 
 zone "1.168.192.in-addr.arpa" IN {
         type master;
-        file "mydomain.rev";
-		allow-update { none; };
+        file "master/db.192.168.1";
+	allow-update { none; };
 };
 
 include "/etc/named.rfc1912.zones";
@@ -400,13 +400,13 @@ zone "." IN {
 
 zone "mydomain.net" IN {
         type slave;
-        file "slaves/mydomain.fwd";
+        file "slaves/db.mydomain.net";
         masters { 192.168.1.252; };
 };
 
 zone "1.168.192.in-addr.arpa" IN {
         type slave;
-        file "slaves/mydomain.rev";
+        file "slaves/db.192.168.1";
         masters { 192.168.1.252; };
 };
 
@@ -447,18 +447,43 @@ Hint: Some lines were ellipsized, use -l to show in full.
 
 ## Zone Files
 
-In the named.conf we configure the zones `mydomain.net` and `1.168.192.in-addr.arpa` so the files `forward.mydomain` and `reverse.mydomain` but be created prior to starting the service.
+In the named.conf we configure the zones `mydomain.net` and `1.168.192.in-addr.arpa` so the files `master/db.mydomain.net` and `slaves/db.192.168.1` but be created in `/var/named` prior to starting the service.
 
-Forward zone example
-
-```
+/var/named/master/db.mydomain.net
 
 ```
-
-Reverse zone example
-
+$ORIGIN harmonson.net.
+$TTL 86400
+@       IN      SOA     ns1.mydomain.net. root.mydomain.net. (
+        2017041401      ;Serial
+        3600    ;Refresh
+        1800    ;Retry
+        604800  ;Expire
+        86400   ;Minimum TTL
+)
+@       IN      NS      ns1.mydomain.net.
+@       IN      NS      ns2.mydomain.net.
+ns1     IN      A       192.168.1.252
+ns2     IN      A       192.168.1.253
+www     IN      A       192.168.1.1
 ```
 
+/var/named/slaves/db.192.168.1
+
+```
+$TTL 86400
+@       IN      SOA     ns1.mydomain.net. root.mydomain.net. (
+        2017040701      ;Serial
+        3600    ;Refresh
+        1800    ;Retry
+        604800  ;Expire
+        86400   ;Minimum TTL
+)
+@       IN      NS      ns1.mydomain.net.
+@       IN      NS      ns2.mydomain.net.
+252     IN      PTR     ns1.mydomain.net.
+253     IN      PTR     ns2.harmonson.net.
+1       IN      PTR     www.harmonson.net.
 ```
 
 ## Done!
