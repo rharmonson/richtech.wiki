@@ -1,4 +1,4 @@
-#Time and DNS services using NTP 4.2 and BIND 9.9 on CentOS 7.2.1511
+# Time and DNS services using NTP 4.2 and BIND 9.9 on CentOS 7.2.1511
 
 ***
 
@@ -6,13 +6,13 @@ Published October 28, 2016
 
 ***
 
-##Purpose
+## Purpose
 
 The purpose of this article is to provide a guide on building time and DNS services for internal use only. NO PUBLIC QUERIES. My specific use-case is the development of virtualization clusters where both DNS and time are perquisites. The use of /etc/hosts and rtc will work but are not an ideal replacement for a DNS and NTP services.
 
-##Time
+## Time
 
-###Remove chrony
+### Remove chrony
 
 For each host.
 
@@ -62,7 +62,7 @@ rm: remove regular file '/etc/chrony.keys.rpmsave'? y
 [root@ns1 ~]#
 ```
 
-###Install NTP
+### Install NTP
 
 For each host.
 
@@ -150,7 +150,7 @@ server 3.us.pool.ntp.org iburst
 ..
 ```
 
-###Enable NTP
+### Enable NTP
 
 For each host.
 
@@ -181,7 +181,7 @@ Hint: Some lines were ellipsized, use -l to show in full.
 
 ```
 
-##DNS
+## DNS
 
 Reference: https://www.unixmen.com/setting-dns-server-centos-7/
 
@@ -252,7 +252,7 @@ Dependency Installed:
 Complete!
 ```
 
-###Configure Bind
+### Configure Bind
 
 **Master**
 
@@ -322,13 +322,13 @@ zone "." IN {
 
 zone "mydomain.net" IN {
         type master;
-        file "forward.cluster";
+        file "mydomain.fwd";
         allow-update { none; };
 };
 
 zone "1.168.192.in-addr.arpa" IN {
         type master;
-        file "reverse.cluster";
+        file "mydomain.rev";
 		allow-update { none; };
 };
 
@@ -400,13 +400,13 @@ zone "." IN {
 
 zone "mydomain.net" IN {
         type slave;
-        file "slaves/cluster.fwd";
+        file "slaves/mydomain.fwd";
         masters { 192.168.1.252; };
 };
 
 zone "1.168.192.in-addr.arpa" IN {
         type slave;
-        file "slaves/cluster.rev";
+        file "slaves/mydomain.rev";
         masters { 192.168.1.252; };
 };
 
@@ -414,7 +414,7 @@ include "/etc/named.rfc1912.zones";
 include "/etc/named.root.key";
 ```
 
-###Enable DNS
+### Enable DNS
 
 Enable named for each DNS host.
 
@@ -445,4 +445,20 @@ Oct 28 22:30:09 ns1.mydomain.net systemd[1]: Started Berkeley Inter...
 Hint: Some lines were ellipsized, use -l to show in full.
 ```
 
-##Done!?
+## Zone Files
+
+In the named.conf we configure the zones `mydomain.net` and `1.168.192.in-addr.arpa` so the files `forward.mydomain` and `reverse.mydomain` but be created prior to starting the service.
+
+Forward zone example
+
+```
+
+```
+
+Reverse zone example
+
+```
+
+```
+
+## Done!
