@@ -42,7 +42,7 @@ ssh-copy-id 192.168.1.2
 Return to the managed host to update sshd_config.
 
 ```
-vi /etc/sshd_config
+vi /etc/ssh/sshd_config
 ```
 
 Update the following values, but update PasswordAuthentication to permit or deny authentication as desired. Setting all items below with a value of no, password authentication will not be permitted.
