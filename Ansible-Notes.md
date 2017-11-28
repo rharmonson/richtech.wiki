@@ -124,7 +124,7 @@ When using ssh-copy-id, it will create .ssh and authorized_hosts. The resulting 
 Install compile requirements.
 
 ```
-[root@osh ~]# yum install make git make gcc python-devel libffi-devel openssl-devel epel-release python-sphinx which
+[root@osh ~]# yum install make git make gcc python-devel libffi-devel openssl-devel epel-release python-sphinx which libyaml libyaml-devel
 ```
 
 Results
