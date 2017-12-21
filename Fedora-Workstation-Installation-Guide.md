@@ -1409,3 +1409,8 @@ $ sudo dnf install gnucash tmux virt-viewer
 ***
 
 ## Done?!
+
+If installing VirtualBox from RPM from Oracl's website, you will need the following packages (and maybe others):
+
+* SDL
+* qt5-qtx11extras
