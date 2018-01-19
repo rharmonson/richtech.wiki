@@ -4,6 +4,8 @@ Article 20 of the [Open Source Virtual Data Center Series](https://github.com/rh
 
 ***
 
+Revised: January 18, 2018: added "Upgrade" regarding ipa-server-upgrade & ::1
+
 Revised: March 14, 2017; added "Default Shell"
 
 Published: March 10, 2017
@@ -1627,6 +1629,10 @@ To update the default shell for existing users, execute the following:
 ```
 ipa user-mod <user> --shell=/bin/bash
 ```
+
+### Upgrades
+
+FreeIPA upgrades may fail when executing `ipa-server-upgrade` without a local IPv6 interface (::1). The command `ipa-server-upgrade` is executed as part of an upgrade using `yum upgrade` or after a failed upgrade by you.
 
 ## Next
 
