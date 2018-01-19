@@ -4,7 +4,7 @@ Article 20 of the [Open Source Virtual Data Center Series](https://github.com/rh
 
 ***
 
-Revised: January 18, 2018: added "Upgrade" regarding ipa-server-upgrade & ::1
+Revised: January 18, 2018: added "Upgrades" regarding ipa-server-upgrade & ::1
 
 Revised: March 14, 2017; added "Default Shell"
 
