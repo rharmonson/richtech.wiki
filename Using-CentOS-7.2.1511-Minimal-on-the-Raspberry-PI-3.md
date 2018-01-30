@@ -440,6 +440,102 @@ Update the system. `tmux` is an alternative to `screen`. It allows reconnecting 
 [root@myhost ~]# yum update -y && reboot
 ```
 
+## Real Time Clock (RTC)
+
+** Need to update github.io page **
+
+Raspberry PI does not have a hardware clock. Mine show year 1969 on every boot if NTP is unavailable. To correct this behavior, purchase a hardware clock or RTC. I have experimented with both DS1307 and DC3231. Both work well, so buy whatever is cheapest.
+
+My notes on the installation are:
+
+```
+# echo -e "dtparam=i2c_arm=on\ndtoverlay=i2c-rtc,ds3231" >> /boot/config.txt
+# echo -e "i2c-dev" >> /etc/modules-load.d/i2c.conf
+```
+
+```
+# yum -y install i2c-tools && reboot
+```
+
+Results
+
+```
+================================================================================
+ Package                     Arch         Version               Repository
+                                                                           Size
+================================================================================
+Installing:
+ i2c-tools                   armv7hl      3.1.0-13.el7          base       69 k
+Installing for dependencies:
+ perl                        armv7hl      4:5.16.3-292.el7      base      7.9 M
+ perl-Carp                   noarch       1.26-244.el7          base       19 k
+ perl-Encode                 armv7hl      2.51-7.el7            base      1.1 M
+ perl-Exporter               noarch       5.68-3.el7            base       28 k
+ perl-File-Path              noarch       2.09-2.el7            base       26 k
+ perl-File-Temp              noarch       0.23.01-3.el7         base       56 k
+ perl-Filter                 armv7hl      1.49-3.el7            base       75 k
+ perl-Getopt-Long            noarch       2.40-2.el7            base       55 k
+ perl-HTTP-Tiny              noarch       0.033-3.el7           base       38 k
+ perl-PathTools              armv7hl      3.40-5.el7            base       82 k
+ perl-Pod-Escapes            noarch       1:1.04-292.el7        base       50 k
+ perl-Pod-Perldoc            noarch       3.20-4.el7            base       86 k
+ perl-Pod-Simple             noarch       1:3.28-4.el7          base      216 k
+ perl-Pod-Usage              noarch       1.63-3.el7            base       26 k
+ perl-Scalar-List-Utils      armv7hl      1.27-248.el7          base       34 k
+ perl-Socket                 armv7hl      2.010-4.el7           base       47 k
+ perl-Storable               armv7hl      2.45-3.el7            base       72 k
+ perl-Text-ParseWords        noarch       3.29-4.el7            base       13 k
+ perl-Time-HiRes             armv7hl      4:1.9725-3.el7        base       44 k
+ perl-Time-Local             noarch       1.2300-2.el7          base       24 k
+ perl-constant               noarch       1.27-2.el7            base       18 k
+ perl-libs                   armv7hl      4:5.16.3-292.el7      base      596 k
+ perl-macros                 armv7hl      4:5.16.3-292.el7      base       43 k
+ perl-parent                 noarch       1:0.225-244.el7       base       12 k
+ perl-podlators              noarch       2.5.1-3.el7           base      111 k
+ perl-threads                armv7hl      1.87-4.el7            base       48 k
+ perl-threads-shared         armv7hl      1.43-6.el7            base       37 k
+
+Transaction Summary
+================================================================================
+Install  1 Package (+27 Dependent packages)
+
+Total download size: 11 M
+Installed size: 30 M
+Is this ok [y/d/N]:
+```
+
+```
+# i2cdetect -y 1
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:          -- -- -- -- -- -- -- -- -- -- -- -- --
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+60: -- -- -- -- -- -- -- -- UU -- -- -- -- -- -- --
+70: -- -- -- -- -- -- -- --
+```
+
+Also,
+
+```
+# ll /sys/class/i2c-dev/
+total 0
+lrwxrwxrwx. 1 root root 0 Jan 29 22:18 i2c-1 -> ../../devices/platform/soc/3f804000.i2c/i2c-1/i2c-dev/i2c-1
+```
+
+w = write
+r = read
+c = compare
+
+```
+# date
+# hwclock -w
+# hwclock -r
+# hwclock -c
+```
+
 ## Done!?
 
 At this point, you are ready to add repositories and install packages.
