@@ -444,9 +444,9 @@ Update the system. `tmux` is an alternative to `screen`. It allows reconnecting 
 
 ** Need to update github.io page **
 
-Raspberry PI does not have a hardware clock. Mine show year 1969 on every boot if NTP is unavailable. To correct this behavior, purchase a hardware clock or RTC. I have experimented with both DS1307 and DC3231. Both work well, so buy whatever is cheapest.
+Raspberry PI does not have a hardware clock. Mine showed year 1969 on every boot if NTP was unavailable. To correct this behavior, purchase a hardware clock or RTC. I have experimented with both DS1307 and DC3231. Both work well, so buy whatever is cheapest.
 
-My notes on the installation are:
+My notes on the installation after the hardware installation bit are:
 
 ```
 # echo -e "dtparam=i2c_arm=on\ndtoverlay=i2c-rtc,ds3231" >> /boot/config.txt
