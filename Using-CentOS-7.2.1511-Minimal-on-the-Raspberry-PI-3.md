@@ -2,6 +2,8 @@
 
 ***
 
+Revised: January 29, 2018; Real Time Clock (RTC).. and I lied about not updating but it is late and I am tired :)
+
 Revised: November 25, 2017; There will be no further updates to this article! Please visit https://rharmonson.github.io/cos7instpi.html for the most current version.
 
 Revised: April 2, 2017; Guide is tested with CentOS 7.3.1611 / fixed `#` format issues with recent Github changes :(
