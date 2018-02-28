@@ -1,5 +1,11 @@
 # Fedora Workstation Installation Guide
 
+***
+
+Update: February 27, 2018; gnome-initial-setup
+
+***
+
 ## Project Details
 
 ### Purpose
@@ -1414,3 +1420,9 @@ If installing VirtualBox from RPM from Oracl's website, you will need the follow
 
 * SDL
 * qt5-qtx11extras
+
+Hate the Gnome initial setup wizard? I do!
+
+```
+# dnf remove gnome-initial-setup
+```
