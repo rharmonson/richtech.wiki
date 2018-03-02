@@ -1440,10 +1440,11 @@ Additional packages I install are:
 * virt-viewer which is a remote desktop viewer that supports vnc and spice protocols
 * shutter is a screenshot tool like Windows Snipping tool
 * vlc to check video files prior to adding to Kodi
-* 
+* youtube-dl - video snatch and grab
+* rtmpdump to support youtube-dl
 
 ```
-$ sudo dnf install gnucash tmux virt-viewer shutter vlc
+$ sudo dnf install gnucash tmux virt-viewer shutter vlc youtube-dl rtmpdump
 ```
 
 ***
