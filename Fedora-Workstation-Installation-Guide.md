@@ -1438,9 +1438,11 @@ Additional packages I install are:
 * gnucash is a double-entry accounting program
 * tmux which provides similiar functionality to screen
 * virt-viewer which is a remote desktop viewer that supports vnc and spice protocols
+* shutter is a screenshot tool like Windows Snipping tool
+* vlc to check video files prior to adding to Kodi
 
 ```
-$ sudo dnf install gnucash tmux virt-viewer
+$ sudo dnf install gnucash tmux virt-viewer shutter vlc
 ```
 
 ***
