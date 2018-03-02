@@ -2,6 +2,8 @@
 
 ***
 
+Update: March 1, 2018; Google Chrome Repo
+
 Update: February 27, 2018; gnome-initial-setup
 
 ***
@@ -317,6 +319,22 @@ Installed size: 261 M
 Is this ok [y/N]: 
 ```
 
+Alternatively, create a Google Chrome repository and install.
+
+```
+# vi /etc/yum.repos.d/google-chrome.repo
+
+[google-chrome]
+name=google-chrome
+baseurl=http://dl.google.com/linux/chrome/rpm/stable/$basearch
+enabled=1
+gpgcheck=1
+gpgkey=https://dl-ssl.google.com/linux/linux_signing_key.pub
+```
+
+```
+
+```
 ## RPMFusion Repositories
 
 Red Hat, thus Fedora does not ship with any software that is not Open Source. As a consequence, many audio and video codecs are not included. A nuisance but RPMFusion's Non-free repository provides the missing biniaries and libraries. RPMFusions's Free repository is a dependency so setup both.
