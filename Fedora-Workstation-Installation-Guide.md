@@ -333,8 +333,23 @@ gpgkey=https://dl-ssl.google.com/linux/linux_signing_key.pub
 ```
 
 ```
+================================================================================
+ Package                 Arch      Version               Repository        Size
+================================================================================
+Installing:
+ google-chrome-stable    x86_64    64.0.3282.186-1       google-chrome     49 M
+Installing dependencies:
+ libXScrnSaver           x86_64    1.2.2-13.fc27         fedora            28 k
 
+Transaction Summary
+================================================================================
+Install  2 Packages
+
+Total download size: 49 M
+Installed size: 178 M
+Is this ok [y/N]: 
 ```
+
 ## RPMFusion Repositories
 
 Red Hat, thus Fedora does not ship with any software that is not Open Source. As a consequence, many audio and video codecs are not included. A nuisance but RPMFusion's Non-free repository provides the missing biniaries and libraries. RPMFusions's Free repository is a dependency so setup both.
