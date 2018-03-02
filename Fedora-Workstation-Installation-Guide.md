@@ -2,7 +2,7 @@
 
 ***
 
-Update: March 1, 2018; Google Chrome Repo
+Update: March 1, 2018; Google Chrome Repo & additional programs
 
 Update: February 27, 2018; gnome-initial-setup
 
@@ -1440,6 +1440,7 @@ Additional packages I install are:
 * virt-viewer which is a remote desktop viewer that supports vnc and spice protocols
 * shutter is a screenshot tool like Windows Snipping tool
 * vlc to check video files prior to adding to Kodi
+* 
 
 ```
 $ sudo dnf install gnucash tmux virt-viewer shutter vlc
