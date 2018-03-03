@@ -25,6 +25,18 @@ if [[ $ATOM_INSTALLED_VERSION < $ATOM_LATEST_VERSION ]]; then
   sudo dnf install -y https://github.com/atom/atom/releases/download/v${ATOM_LATEST_VERSION}/atom.x86_64.rpm
 ```
 
-### Customize Atom
+## Customize Atom
 
-Using "Settings" install package "script" by rgbkrk, then install Theme "predawn-syntax." To enable the theme, select "Themes" and change syntax theme to "Predawn."
+### Script
+
+Using "Settings" install package "script" by rgbkrk.
+
+### Syntax
+
+Using "Settings" install Theme "predawn-syntax." To enable the theme, select "Themes" and change syntax theme to "Predawn."
+
+### Editor
+
+Use "Source Code Pro" for font and size 20. Scroll ..down.. and enable "Scroll Past End."
+
+Set Tab Length from 2 to 4.
