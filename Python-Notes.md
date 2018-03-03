@@ -40,3 +40,18 @@ Using "Settings" install Theme "predawn-syntax." To enable the theme, select "Th
 Use "Source Code Pro" for font and size 20. Scroll ..down.. and enable "Scroll Past End."
 
 Set Tab Length from 2 to 4.
+
+### Auto-complete
+
+To disable the default auto-complete, select packages and remove "autocomplete-plus" and "autocomplete-snippets."
+
+Add Python autocomplete by installing package "autocomplete-python."
+
+### Additional Packages
+
+* file-icons
+* minimap
+* auto-pep8; also, dnf install python3-autopep8
+
+
+
