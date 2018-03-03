@@ -59,5 +59,5 @@ Add Python autocomplete by installing package "autocomplete-python."
 1. ctrl+shift+p
 1. Enter script and select script: run options
 1. Enter command value as /usr/bin/python2 or python3 then save as a profile
-1. ctrl+shift+p, script, select script: run and select the desired profile
+1. ctrl+shift+b and how do I select profile?
 
