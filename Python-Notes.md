@@ -54,5 +54,10 @@ Add Python autocomplete by installing package "autocomplete-python."
 * auto-pep8; also, dnf install python3-autopep8
 * linter-flake8; dnf install python3-flake8
 
+### Python Profiles
 
+1. ctrl+shift+p
+1. Enter script and select script: run options
+1. Enter command value as /usr/bin/python2 or python3 then save as a profile
+1. ctrl+shift+p, script, select script: run and select the desired profile
 
