@@ -1,0 +1,1 @@
+Update ~/.bashrc with alias python=python3
