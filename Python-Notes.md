@@ -52,7 +52,7 @@ Add Python autocomplete by installing package "autocomplete-python."
 * file-icons
 * minimap
 * auto-pep8; also, dnf install python3-autopep8
-* linter-flake8; dnf install python3-flake8
+* linter-flake8; dnf install python3-flake8 <-- need to revisit for error due to missing deps
 
 ### Python Profiles
 
