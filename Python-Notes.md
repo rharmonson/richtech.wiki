@@ -1,7 +1,15 @@
+# Python
+
+## .bashrc
+
 Update ~/.bashrc with alias python=python3 and alias idle=idle3
 dnf install python3-tools for idle3
 
-o install Atom from the official RPM package provide by the Atom team (which is only suitable for 64-bit systems!) for the latest stable (as opposed to beta releases which are also packaged at RPMs) Atom release, run:
+## Atom
+
+Alternative to idle3 is to use Atom.
+
+To install Atom from the official RPM package provide by the Atom team (which is only suitable for 64-bit systems!) for the latest stable (as opposed to beta releases which are also packaged at RPMs) Atom release, run:
 
 ```
 sudo dnf install $(curl -sL "https://api.github.com/repos/atom/atom/releases/latest" | grep "https.*atom.x86_64.rpm" | cut -d '"' -f 4)
@@ -16,3 +24,7 @@ ATOM_LATEST_VERSION=$(curl -sL "https://api.github.com/repos/atom/atom/releases/
 if [[ $ATOM_INSTALLED_VERSION < $ATOM_LATEST_VERSION ]]; then
   sudo dnf install -y https://github.com/atom/atom/releases/download/v${ATOM_LATEST_VERSION}/atom.x86_64.rpm
 ```
+
+### Customize Atom
+
+Using "Settings" install package "script" by rgbkrk, then install Theme "predawn-syntax." To enable the theme, select "Themes" and change syntax theme to "Predawn."
