@@ -56,3 +56,5 @@ Add Python autocomplete by installing package "autocomplete-python."
 1. Enter command value as /usr/bin/python2 or python3 then save as a profile
 1. ctrl+shift+b and how do I select profile?
 
+Alternatively, use virtualenv and run Atom. For example, create a project using python3 then execute Atom from it. No need to fuss with Atom or other settings.
+
