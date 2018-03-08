@@ -58,3 +58,23 @@ Add Python autocomplete by installing package "autocomplete-python."
 
 Alternatively, use virtualenv and run Atom. For example, create a project using python3 then execute Atom from it. No need to fuss with Atom or other settings.
 
+
+## virtualenv
+
+Python 3.4+ only
+
+Recent versions of Python include the venv module, which can create virtual environments.
+
+```
+$ python3.5 -m venv env  # create the virtualenv
+$ . env/bin/activate  # activate it
+(env)$ python -m pip install requests  # install a package with pip
+...
+(env)$ python  # run python from that virtualenv
+Python 3.5.2 (default, Aug 16 2016, 21:50:46) 
+[GCC 5.3.1 20160406 (Red Hat 5.3.1-6)] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import requests
+>>> ...
+(env)$ deactivate  # go back to "normal"
+```
