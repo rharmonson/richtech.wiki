@@ -118,4 +118,4 @@ An alternative to virtual environments is to use the `script` package profile fe
 1. ctrl+shift+p
 1. Enter script and select script: run options
 1. Enter command value as /usr/bin/python2 or python3 then save as a profile
-1. ctrl+shift+b and how do I select profile?
+1. ctrl+shift+p to select profile
