@@ -111,11 +111,6 @@ Install package `linter-flake8` by AtomLinter, then install within venv `pip ins
 * file-icons
 * minimap
 
-### Script Profiles
+### Delete Changes
 
-An alternative to virtual environments is to use the `script` package profile feature.
-
-1. ctrl+shift+p
-1. Enter script and select script: run options
-1. Enter command value as /usr/bin/python2 or python3 then save as a profile
-1. ctrl+shift+p to select profile
+If things go wrong or you just want a fresh start, execute `rm -rf ~/.atom`.
