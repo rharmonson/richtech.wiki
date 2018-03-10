@@ -1435,6 +1435,8 @@ vmlinuz .. net.ifnames=0 biosdevname=0
 
 ## Gnome Sceensaver Settings
 
+If using a home office, the default limit of 15 minutes idle lockout may be undesirable and cannot be set higher than 15 minutes using the GUI. Instead use `gsettings`.
+
 Timeout for blanking the screen (seconds; 0 = never):
 
 ```
@@ -1444,7 +1446,7 @@ gsettings set org.gnome.desktop.session idle-delay 3600
 Timeout for locking the screen after blanking (seconds; 0 = instant):
 
 ```
-gsettings set org.gnome.desktop.screensaver lock-delay 0
+gsettings set org.gnome.desktop.screensaver lock-delay 10
 ```
 
 ## Additional Packages
