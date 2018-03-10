@@ -20,61 +20,102 @@ if [[ $ATOM_INSTALLED_VERSION < $ATOM_LATEST_VERSION ]]; then
   sudo dnf install -y https://github.com/atom/atom/releases/download/v${ATOM_LATEST_VERSION}/atom.x86_64.rpm
 ```
 
-## Customize Atom
+# Create Python3 Virtual Environment
+
+Create a top-level directory to maintain your projects.
+
+```
+$ mkdir /home/username/pyvenvs
+```
+
+Create a project folder then a virtual environment.
+
+```
+$ mkdir project1
+$ cd project1
+$ python3 -m venv env
+$ ls env
+bin  include  lib  lib64  pyvenv.cfg
+```
+
+## Start Virtual Environment and Atom
+
+Activate the project1 virtual environment then launch Atom--use of python3 versus the system wide or non-virtual environment default, python2.
+
+```
+$ pwd
+/home/username/pyvenvs/project1
+$ . env/bin/activate  <-- space after the "."
+(env) $
+$ atom
+```
+
+When done execute `deactivate` to exit the virtual environment.
+
+## Atom Initial Configuration
+
+On opening, Atom will display tabs:
+
+1. Welcome Guide: select "Open a Project" then browse, select, and click the OK button for the project1 folder.
+1. Welcome: remove the check to Show Welcome Guide on opening Atom
+1. Telemetrics: Disable or permit
+
+
+## Atom Preferences
+
+Open Atom Settings pane by selecting "Edit" from the menu then Preferences. 
 
 ### Script
 
-Using "Settings" install package "script" by rgbkrk.
+Using "Settings" select "Install" then install "script" by rgbkrk.
 
-### Syntax
+### Predawn
 
-Using "Settings" install Theme "predawn-syntax." To enable the theme, select "Themes" and change syntax theme to "Predawn."
+Change selection from Packagesto Themes then install "predawn-syntax" by jamiewilson. Next, select "Themes" and select Predawn under Syntax Theme.
 
 ### Editor
 
-Use "Source Code Pro" for font and size 20. Scroll ..down.. and enable "Scroll Past End."
+Using "Settings" select "Editor"
 
-Set Tab Length from 2 to 4.
+1. Font Family: Source Code Pro
+1. Font Size: 20
+1. Scroll Past End: enable
+1. Tab Length: 4
 
 ### Auto-complete
 
-To disable the default auto-complete, select packages and remove "autocomplete-plus" and "autocomplete-snippets."
+Not a fan of auto-complete so disable it.
 
-Add Python autocomplete by installing package "autocomplete-python."
+Using "Settings" select "Packages" then disable "autocomplete-plus" and "autocomplete-snippets."
+
+If you desire auto-complete, consider using the Python specific one. You can install it, disable, then Enable as needed.
+
+Using "Settings" select "Install" then install package "autocomplete-python."
+
+### python-autopep8
+
+Install package `python-autopep8` then
+
+1. Format On Save: enable
+1. Install within venv `pip install autopep8`
+1. Also, use `ctrl-alt-s` to reformat code
+
+### linter
+
+Install package `linter` by steelbrain. After installation, it will prompt you to install `linter-ui-default` which in turns prompts you to install `intentions` and busy-signal`.
+
+Install package `linter-flake8` by AtomLinter, then install within venv `pip install flake8`.
 
 ### Additional Packages
 
 * file-icons
 * minimap
-* auto-pep8; also, dnf install python3-autopep8
-* linter-flake8; dnf install python3-flake8 or python-flake8 or both or what? <-- need to revisit for error due to missing deps
 
-### Python Profiles
+### Script Profiles
+
+An alternative to virtual environments is to use the `script` package profile feature.
 
 1. ctrl+shift+p
 1. Enter script and select script: run options
 1. Enter command value as /usr/bin/python2 or python3 then save as a profile
 1. ctrl+shift+b and how do I select profile?
-
-Alternatively, use virtualenv and run Atom. For example, create a project using python3 then execute Atom from it. No need to fuss with Atom or other settings.
-
-
-## virtualenv
-
-Python 3.4+ only
-
-Recent versions of Python include the venv module, which can create virtual environments.
-
-```
-$ python3.5 -m venv env  # create the virtualenv
-$ . env/bin/activate  # activate it
-(env)$ python -m pip install requests  # install a package with pip
-...
-(env)$ python  # run python from that virtualenv
-Python 3.5.2 (default, Aug 16 2016, 21:50:46) 
-[GCC 5.3.1 20160406 (Red Hat 5.3.1-6)] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import requests
->>> ...
-(env)$ deactivate  # go back to "normal"
-```
