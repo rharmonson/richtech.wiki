@@ -77,7 +77,7 @@ Change selection from Packagesto Themes then install "predawn-syntax" by jamiewi
 
 Using "Settings" select "Editor"
 
-1. Font Family: Source Code Pro
+1. Font Family: Source Code Pro; sudo dnf install adobe-source-code-pro-fonts
 1. Font Size: 20
 1. Scroll Past End: enable
 1. Tab Length: 4
