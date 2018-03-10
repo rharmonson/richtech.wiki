@@ -71,7 +71,7 @@ Using "Settings" select "Install" then install "script" by rgbkrk.
 
 ### Predawn
 
-Change selection from Packagesto Themes then install "predawn-syntax" by jamiewilson. Next, select "Themes" and select Predawn under Syntax Theme.
+Change selection from Packages to Themes then install "predawn-syntax" by jamiewilson. Next, select "Themes" and select Predawn under Syntax Theme.
 
 ### Editor
 
