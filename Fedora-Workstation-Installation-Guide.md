@@ -2,6 +2,8 @@
 
 ***
 
+Update: March 9, 2018; Gnome Screensaver settins
+
 Update: March 1, 2018; Google Chrome Repo & additional programs
 
 Update: February 27, 2018; gnome-initial-setup
@@ -1429,6 +1431,20 @@ During installation, select [tab] and append kernel parameters net.ifnames and b
 
 ```
 vmlinuz .. net.ifnames=0 biosdevname=0
+```
+
+## Gnome Sceensaver Settings
+
+Timeout for blanking the screen (seconds; 0 = never):
+
+```
+gsettings set org.gnome.desktop.session idle-delay 3600
+```
+
+Timeout for locking the screen after blanking (seconds; 0 = instant):
+
+```
+gsettings set org.gnome.desktop.screensaver lock-delay 0
 ```
 
 ## Additional Packages
