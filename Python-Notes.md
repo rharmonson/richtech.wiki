@@ -18,6 +18,7 @@ ATOM_LATEST_VERSION=$(curl -sL "https://api.github.com/repos/atom/atom/releases/
 
 if [[ $ATOM_INSTALLED_VERSION < $ATOM_LATEST_VERSION ]]; then
   sudo dnf install -y https://github.com/atom/atom/releases/download/v${ATOM_LATEST_VERSION}/atom.x86_64.rpm
+fi
 ```
 
 # Create Python3 Virtual Environment
