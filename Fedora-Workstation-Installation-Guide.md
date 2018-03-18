@@ -2,7 +2,7 @@
 
 ***
 
-Update: March 9, 2018; Gnome Screensaver settins
+Update: March 9, 2018; Gnome Screensaver settings
 
 Update: March 1, 2018; Google Chrome Repo & additional programs
 
