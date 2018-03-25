@@ -2,6 +2,8 @@
 
 ***
 
+Update: March 24,2018; TigerVNC Service
+
 Update: March 9, 2018; Gnome Screensaver settings
 
 Update: March 1, 2018; Google Chrome Repo & additional programs
@@ -1448,6 +1450,16 @@ Timeout for locking the screen after blanking (seconds; 0 = instant):
 ```
 gsettings set org.gnome.desktop.screensaver lock-delay 10
 ```
+
+## TigerVNC Server
+
+Use the following documentation to setup:
+
+```
+https://docs.fedoraproject.org/f27/system-administrators-guide/infrastructure-services/TigerVNC.html
+```
+
+Start up of the service will fail if SELinux is enforcing so either set to permissive or disabled.
 
 ## Additional Packages
 
