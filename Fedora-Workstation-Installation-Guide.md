@@ -2,7 +2,7 @@
 
 ***
 
-Update: March 24,2018; TigerVNC Service
+Update: March 28,2018; Remote Desktop (& Wayland)
 
 Update: March 9, 2018; Gnome Screensaver settings
 
@@ -1451,15 +1451,9 @@ Timeout for locking the screen after blanking (seconds; 0 = instant):
 gsettings set org.gnome.desktop.screensaver lock-delay 10
 ```
 
-## TigerVNC Server
+## Remote Desktop
 
-Use the following documentation to setup:
-
-```
-https://docs.fedoraproject.org/f27/system-administrators-guide/infrastructure-services/TigerVNC.html
-```
-
-Start up of the service will fail if SELinux is enforcing so either set to permissive or disabled.
+Fedora defaults to Wayland and it does not support remote desktop at this time. However, xorg does. Edit `/etc/gdm/custom.conf` and remove the `#` to result with `WaylandEnable=false`. Reboot and on logon, xorg is in use. To enable remote desktop or "Screen Sharing" open Gnome "Settings" application, select Sharing, and enable Screen Sharing.
 
 ## Additional Packages
 
