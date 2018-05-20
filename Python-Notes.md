@@ -29,13 +29,13 @@ Create a top-level directory to maintain your projects.
 $ mkdir /home/username/pyvenvs
 ```
 
-Create a project folder then a virtual environment.
+Create a project folder, e.g. project1,  then a virtual environment.
 
 ```
 $ mkdir project1
 $ cd project1
-$ python3 -m venv env
-$ ls env
+$ python3 -m venv project1
+$ ls project1
 bin  include  lib  lib64  pyvenv.cfg
 ```
 
@@ -46,8 +46,8 @@ Activate the project1 virtual environment then launch Atom--use of python3 versu
 ```
 $ pwd
 /home/username/pyvenvs/project1
-$ . env/bin/activate  <-- space after the "."
-(env) $
+$ . /bin/activate  <-- space after the "."
+(project1) $
 $ atom
 ```
 
