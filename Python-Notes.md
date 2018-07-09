@@ -109,7 +109,7 @@ Install package `python-autopep8` then
 
 ### linter
 
-Install package `linter` by steelbrain. After installation, it will prompt you to install `linter-ui-default` which in turns prompts you to install `intentions` and busy-signal`.
+Install package `linter` by steelbrain. After installation, it will prompt you to install `linter-ui-default` which in turns prompts you to install `intentions` and `busy-signal`.
 
 Install package `linter-flake8` by AtomLinter, then install within venv `pip install flake8`.
 
