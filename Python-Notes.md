@@ -84,7 +84,7 @@ Change selection from Packages to Themes then install "predawn-syntax" by jamiew
 
 Using "Settings" select "Editor"
 
-1. Font Family: Source Code Pro or Source Code Variable
+1. Font Family: Source Code Pro or Source Code Variable; the font displayed by Atom will change to Times Roman(?) then update if you type the correct Source Code Pro/Variable font name
 1. Font Size: 20
 1. Scroll Past End: enable
 1. Tab Length: 4
