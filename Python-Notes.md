@@ -53,6 +53,12 @@ $ atom
 
 When done execute `deactivate` to exit the virtual environment.
 
+## Source Code Pro Font
+
+Download and install before starting Atom. For Windows download and right-mouse click to install. For Linux, install the appropriate package, i.e. Fedora is adobe-source-code-pro-fonts. Note as of July 2018, it appears the name of the fonts are "Source Code Variable." Download using the URI given below.
+
+https://github.com/adobe-fonts/source-code-pro/releases/tag/variable-fonts
+
 ## Atom Initial Configuration
 
 On opening, Atom will display tabs:
@@ -78,7 +84,7 @@ Change selection from Packages to Themes then install "predawn-syntax" by jamiew
 
 Using "Settings" select "Editor"
 
-1. Font Family: Source Code Pro; sudo dnf install adobe-source-code-pro-fonts
+1. Font Family: Source Code Pro or Source Code Variable
 1. Font Size: 20
 1. Scroll Past End: enable
 1. Tab Length: 4
