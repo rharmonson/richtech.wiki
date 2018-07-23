@@ -162,4 +162,4 @@ If things go wrong or you just want a fresh start, execute `rm -rf ~/.atom`.
 
 ## Miscellaneous
 
-On Fedora, tkinter is not install by default. If using Python 3, install using `sudo dnf python3-tkinter` which also install `tk`.
+On Fedora, tkinter is not install by default. If using Python 3, install using `sudo dnf python3-tkinter` which also installs `tk`.
