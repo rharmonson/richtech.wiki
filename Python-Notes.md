@@ -1,7 +1,7 @@
 # Python
 
 
-## Atom
+## Install Atom
 
 Alternative to idle3 is to use Atom.
 
@@ -84,13 +84,21 @@ $ atom
 
 When done execute `deactivate` to exit the virtual environment.
 
+## Configure Atom
+
 ## Source Code Pro Font
 
-Download and install before starting Atom. For Windows download and right-mouse click to install. For Linux, install the appropriate package, i.e. Fedora is adobe-source-code-pro-fonts. Note as of July 2018, it appears the name of the fonts are "Source Code Variable." Download using the URI given below.
+Download and install before starting Atom. For Windows download and right-mouse click to install. For Linux, install the appropriate package, i.e. Fedora is `adobe-source-code-pro-fonts`.
+
+Note as of July 2018, it appears the name of the fonts are "Source Code Variable."
+
+For Microsoft Windows, download using the URI given below.
 
 https://github.com/adobe-fonts/source-code-pro/releases/tag/variable-fonts
 
-## Atom Initial Configuration
+## Atom Configuraiton
+
+### On Startup
 
 On opening, Atom will display tabs:
 
@@ -98,12 +106,9 @@ On opening, Atom will display tabs:
 1. Welcome: remove the check to Show Welcome Guide on opening Atom
 1. Telemetrics: Disable or permit
 
-
-## Atom Preferences
-
-Open Atom Settings pane by selecting "Edit" from the menu then Preferences. 
-
 ### Script
+
+Open Atom Settings pane by selecting "Edit" from the menu then Preferences.
 
 Using "Settings" select "Install" then install "script" by rgbkrk.
 
