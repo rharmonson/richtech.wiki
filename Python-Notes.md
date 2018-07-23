@@ -1,5 +1,6 @@
 # Python
 
+
 ## Atom
 
 Alternative to idle3 is to use Atom.
@@ -29,7 +30,7 @@ if [[ $ATOM_INSTALLED_VERSION < $ATOM_LATEST_VERSION ]]; then
 fi
 ```
 
-# Create Python3 Virtual Environment
+## Create Python3 Virtual Environment
 
 Create a top-level directory to maintain your projects.
 
@@ -46,6 +47,12 @@ $ python3 -m venv project1
 $ ls project1
 bin  include  lib  lib64  pyvenv.cfg
 ```
+
+## Clone your repository (optional)
+
+I will be cloning my misc-python repository using git.
+
+
 
 ## Start Virtual Environment and Atom
 
