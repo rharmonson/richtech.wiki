@@ -40,7 +40,8 @@ $ mkdir /home/username/pyvenvs
 Create a project folder, e.g. project1,  then a virtual environment.
 
 ```
-$ pwd /home/username/pyvenvs
+$ pwd
+/home/username/pyvenvs
 $ python3 -m venv project1
 $ ls project1
 bin  include  lib  lib64  pyvenv.cfg
