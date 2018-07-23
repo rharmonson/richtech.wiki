@@ -151,8 +151,10 @@ Install package `linter-flake8` by AtomLinter, then install within venv `pip ins
 
 ### Additional Packages
 
-* file-icons
-* minimap
+* file-icons by file=icons
+* minimap by atom-minimap
+* git-plus by akonwi
+* atom-beautify by Glabin001
 
 ### Delete Changes
 
