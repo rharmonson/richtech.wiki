@@ -54,7 +54,7 @@ Activate the project1 virtual environment then launch Atom--use of python3 versu
 ```
 $ pwd
 /home/username/pyvenvs/project1
-$ . /bin/activate  <-- space after the "."
+$ . bin/activate  <-- space after the "."
 (project1) $
 $ atom
 ```
