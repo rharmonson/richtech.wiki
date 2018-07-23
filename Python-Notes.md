@@ -10,6 +10,14 @@ To install Atom from the official RPM package provide by the Atom team (which is
 sudo dnf install $(curl -sL "https://api.github.com/repos/atom/atom/releases/latest" | grep "https.*atom.x86_64.rpm" | cut -d '"' -f 4)
 ```
 
+Alternatively, if the above does not work due to s3.amazon.com issues, i.e. July 23, 2018.
+
+```
+wget https://atom.io/download/rpm -O atom.x86_64.rpm
+```
+
+For 32 bit use atom.rpm.
+
 While there is no official way to auto-update these binaries here is a ~/.bashrc (also compatible with the Zsh shell's ~/.zshrc file) snippet that will automatically check for available Atom updates and install them whenever one opens a terminal:
 
 ```
