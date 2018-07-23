@@ -50,9 +50,25 @@ bin  include  lib  lib64  pyvenv.cfg
 
 ## Clone your repository (optional)
 
-I will be cloning my misc-python repository using git.
+I will be cloning my misc-python repository using git. Before cloning you need to complete initial setup.
 
+Generate a key pair for use or use an existing key pair.
 
+```
+$ ssh-keygen -t rsa -b 4096 -C "your@email.com"
+```
+
+Visit your account settings on github.com, SSH and GPG Keys, then New SSH Key. `cat` then copy and paste the results.
+
+```
+cat ~/.ssh/id_rsa.pub
+```
+
+Clone the github repository by visiting the repository and copying the link found in the upper-left corner titled "Clone or Download."
+
+```
+git clone git@github.com:rharmonson/misc-python3.git
+```
 
 ## Start Virtual Environment and Atom
 
