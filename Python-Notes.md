@@ -101,7 +101,7 @@ Using "Settings" select "Install" then install package "autocomplete-python."
 
 ### python-autopep8
 
-Install package `python-autopep8` then
+Install package `python-autopep8` by markbaas then
 
 1. Format On Save: enable
 1. Install within venv `pip install autopep8`
