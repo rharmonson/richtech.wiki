@@ -163,3 +163,15 @@ If things go wrong or you just want a fresh start, execute `rm -rf ~/.atom`.
 ## Miscellaneous
 
 On Fedora, tkinter is not install by default. If using Python 3, install using `sudo dnf python3-tkinter` which also installs `tk`.
+
+On Windows, I experienced the following flake8 error.
+
+```
+flake8 Error: c:\program files\python37\lib\site-packages\pycodestyle.py:113:
+```
+
+Fix is found here:
+
+```
+https://github.com/PyCQA/pycodestyle/issues/728
+```
