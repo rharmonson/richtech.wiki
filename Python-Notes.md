@@ -127,11 +127,7 @@ Using "Settings" select "Editor"
 
 ### Auto-complete
 
-Not a fan of auto-complete so disable it.
-
-Using "Settings" select "Packages" then disable "autocomplete-plus" and "autocomplete-snippets."
-
-If you desire auto-complete, consider using the Python specific one. You can install it, disable, then Enable as needed.
+Core packages "autocomplete-plus" and "autocomplete-snippets" found under "Settings" select "Packages" are enabled by default.
 
 Using "Settings" select "Install" then install package "autocomplete-python."
 
