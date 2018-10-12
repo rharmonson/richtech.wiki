@@ -1,4 +1,4 @@
-#OSVDC: Asset Management with Open-AudIT 1.12 on CentOS 7.2.1511
+# OSVDC: Asset Management with Open-AudIT 1.12 on CentOS 7.2.1511
 
 ***
 
@@ -8,17 +8,17 @@ Published: November 22, 2016
 
 ***
 
-##CentOS 7.2.1511 Minimal
+## CentOS 7.2.1511 Minimal
 Complete a minimal installation of CentOS 7.2.1511. My build can be found here:
 
 https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide
 
-##Disable SELinux.
+## Disable SELinux.
 During the installation of Open-AudIT, the installer advises that SELinux's "default configuration is known to interfere with Open-AudIT, and we do therefore recommend that you disable SELinux." Unfortunate and warrants investigation.. later.
 
 `$ sudo sed -i 's/enforcing/disabled/g' /etc/selinux/config`
 
-##Firewall
+## Firewall
 
 Make sure to permit HTTP & HTTPS using firewalld or iptables.
 
@@ -29,7 +29,7 @@ iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 80 -j ACCEPT
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 443 -j ACCEPT
 ```
 
-##Download
+## Download
 
 Download the Linux package found here:
 
@@ -48,7 +48,7 @@ $ sudo curl -O http://dl-openaudit.opmantek.com/OAE-Linux-x86_64-release_1.12.8.
 100 34.5M  100 34.5M    0     0  2524k      0  0:00:14  0:00:14 --:--:-- 2804k
 ````
 
-##Perl
+## Perl
 
 The Open-AudIT installer uses Perl, so it needs to be installed.
 
@@ -177,7 +177,7 @@ Installed size: 65 M
 Is this ok [y/d/N]:
 ```
 
-##Package Dependencies
+## Package Dependencies
 
 The Open-AudIT installer will install packages on your behalf. If you prefer, install the EPEL repository then install the packages prior to executing the Open-AudIT installer.
 
@@ -264,7 +264,7 @@ Total download size: 43 M
 Installed size: 184 M
 ```
 
-##Apache & MariaDB
+## Apache & MariaDB
 
 Enable Apache and MariaDB services.
 
@@ -342,7 +342,7 @@ installation should now be secure.
 Thanks for using MariaDB!
 ```
 
-##Open-Audit Install
+## Open-Audit Install
 
 If using SSH, it is advisable to use screen or tmux before beginning the installer. It is optional, however.
 
@@ -702,14 +702,14 @@ installation complete.
 
 ```
 
-##Done!?
+## Done!?
 
 At this point, you should be able to connect using the URL above and the default user and password, admin and password. I did identify a bug which the developer is patching. Essentially, with Open-AudIT 1.12.8.2.1, you cannot delete items. Also, Microsoft IE is just broken, but both bugs will be fixed shortly with a release of a patch in the next week with today's date being November 22, 2016. UPDATE: As of December 3, 2016, no patched version has been released. I hope to speak with someone from Opmantek regarding licensing and will make an inquiry as to when the "delete" bug will be fixed.
 
-##References
+## References
 
-##Subnet Discovery
+## Subnet Discovery
 https://community.opmantek.com/display/OA/How+to+use+Open-AudIT+Enterprise+Discovery+on+a+Subnet
 
-###Client Configuration
+### Client Configuration
 https://community.opmantek.com/display/OA/Target+Client+Configuration
