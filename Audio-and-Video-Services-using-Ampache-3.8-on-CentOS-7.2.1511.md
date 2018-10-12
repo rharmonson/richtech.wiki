@@ -1,4 +1,4 @@
-#Audio and Video Services using Ampache 3.8 on CentOS 7.2.1511
+# Audio and Video Services using Ampache 3.8 on CentOS 7.2.1511
  
 ***
 
@@ -379,7 +379,7 @@ As of Ampache 3.8.4dev, setup Remi Repository (rpms.remirepo.net) to meet PHP 5.
 
 ```
 # yum install https://rpms.remirepo.net/enterprise/remi-release-7.rpm
-# yum-config-manager --enable remi-php56
+# yum config-manager --enable remi-php56
 # yum clean all
 # yum update
 ```
@@ -398,6 +398,12 @@ Set composer as executable.
 ```
 $ sudo chmod +x /usr/local/bin/composer
 ```
+
+Please note as of October 2018 and user *wagnered* shared the following:
+
+<i>
+If the Ampache release is installed, installation of Composer isn't necessary. Also .htaccess has already been created.
+</i>
 
 ## Database Configuration
 
