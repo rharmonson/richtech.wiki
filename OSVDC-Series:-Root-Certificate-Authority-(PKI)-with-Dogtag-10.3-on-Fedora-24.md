@@ -1,4 +1,4 @@
-#OSVDC: Root Certificate Authority (PKI) with Dogtag 10.3 on Fedora 24
+# OSVDC: Root Certificate Authority (PKI) with Dogtag 10.3 on Fedora 24
 
 Article 14 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
@@ -20,17 +20,17 @@ The reason I originally used Fedora was due to the fact FreeIPA 4.3 on CentOS 7.
 
 ***
 
-##Purpose
+## Purpose
 
 The purpose of this guide is to provide instructions on building an off-line Root Certificate Authority (CA) to issue Subordinate CA certificates. My specific use case is for use with FreeIPA, but it is applicable, generally, for any internal PKI implementation.
 
 Why off-line? A Root CA should not be accessible and should be a carefully guarded asset. If an unauthorized individual obtained the Root CA private key, the entire PKI system is compromised. Best case, the PKI will need to be demolished, a new one built, and all certificates replaced. Depending on the size of your organization and the prevalence of certificates, recovery could be a lengthy and costly endeavor.
 
-##Fedora 24 Base Installation
+## Fedora 24 Base Installation
 
 Using the Fedora 24 Server installation media, select custom and do not select any package groups. This will result with an installation similar to CentOS or RHEL Minimal
 
-##Remove NetworkManager
+## Remove NetworkManager
 
 ```
 # systemctl stop NetworkManager
@@ -43,12 +43,12 @@ Using the Fedora 24 Server installation media, select custom and do not select a
 # chkconfig network on
 ```
 
-##Firewall
+## Firewall
 Unless you will be permitting access to Dogtag web services or other management services, block all access except SSH.
 
 Below outlines one strategy, but it is my personal preference.
 
-###Remove firewalld
+### Remove firewalld
 
 Begin by disabling and removing firewalld, then install iptables-services to save your work.
 
@@ -225,7 +225,7 @@ Chain OUTPUT (policy ACCEPT 32 packets, 5120 bytes)
     0     0 ACCEPT     all  --  *      lo      0.0.0.0/0            0.0.0.0/0              
 ```
 
-##Name Resolution
+## Name Resolution
 
 DNS in my environment will be FreeIPA, but the Dogtag CA is a dependency to build FreeIPA. As such, configure the host with a static IP address and update `/etc/hosts` to meet the requirement for name resolution of the 389-ds-base directory service. Using host name ca.mydomain.net and IP address 192.168.10.11/24 results with:
 
@@ -237,7 +237,7 @@ DNS in my environment will be FreeIPA, but the Dogtag CA is a dependency to buil
 192.168.10.11 ca.mydomain.net ca
 ```
 
-##Entropy (optional)
+## Entropy (optional)
 
 Entropy in virtual machines can be a bit of a challenge. At this time, I am using "haveged" but I am hoping the oVirt project will resolve the issues with a better implementation of their `/dev/random`. Please research and understand the pros/cons of haveged for yourself.
 
@@ -307,7 +307,7 @@ Sep 06 06:15:06 ca.mydomain.net haveged[29730]: haveged: tot tests(BA8
 Sep 06 06:15:06 ca.mydomain.net haveged[29730]: haveged: fills: 0, gen
 ```
 
-##Components
+## Components
 
 The solution components are:
 
@@ -317,7 +317,7 @@ The solution components are:
 
 389 is a dependency for Dogtag CA.
 
-##389 & Dogtag Packages
+## 389 & Dogtag Packages
 
 Install 389 and Dogtag PKI-CA. Package dogtag-server-theme is optional, however, if you want to explore the web UI, you need the theme package installed prior to configuration of the Dogtag CA instance.
 
@@ -490,7 +490,7 @@ Installed size: 232 M
 Is this ok [y/N]:
 ```
 
-##Setup 389 Directory Service
+## Setup 389 Directory Service
 
 Begin setup by executing `setup-ds.pl` to setup 389. See "Results" for details and note account names and passwords.
 
@@ -623,7 +623,7 @@ Exiting . . .
 Log file is '/tmp/setuph_WZPa.log'
 ```
 
-###Enable & Start 389
+### Enable & Start 389
 
 ```
 [root@ca ~]# systemctl enable dirsrv.target
@@ -637,7 +637,7 @@ Created symlink from /etc/systemd/system/multi-user.target.wants/dirsrv.target t
 Sep 07 05:49:00 ca.mydomain.net systemd[1]: Reached target 389 Directory Server.
 ```
 
-##Setup Dogtag CA
+## Setup Dogtag CA
 Dogtag uses `pkispawn` for component setup where `-s` specifies the component to configure.
 
 ```
@@ -717,7 +717,7 @@ Created symlink from /etc/systemd/system/multi-user.target.wants/pki-tomcatd.tar
 
 ```
 
-##CAAdmin & Dogtab Web UI (optional)
+## CAAdmin & Dogtab Web UI (optional)
 
 If you want to use the Dogtab web UI, import the user authentication certificate for caadmin. Using Fedora 24 Workstation (or CentOS 7 Workstation), copy the caadmin certificate to the workstation then add it to Firefox's user certificates. If you receive an authentication error or "You did not provide a valid certificate for this operation" when browsing to "https://host.domain.net:8443/ca" then have not used caadmin's authentication certificate for privileged access.
 
@@ -725,5 +725,5 @@ The caadmin certificate can be found in `~/.dogtag/pki-tomcat/ca_admin_cert.p12`
 
 Import the certificate into Firefox by selecting menu, Preferences, Advanced, View Certificates, Your Certificates, then Import. Once complete, you will find "PKI Administrator" under "Your Certificates."
 
-##Next
+## Next
 Next article in the series is [Identity Management with FreeIPA Server 4.3 on Fedora 24](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Identity-Management-with-FreeIPA-Server-4.3-on-Fedora-24). 
