@@ -1,4 +1,4 @@
-#OSVDC: IdM Integration of oVirt 3.6 and FreeIPA 4.3
+# OSVDC: IdM Integration of oVirt 3.6 and FreeIPA 4.3
 
 Published: DRAFT
 
@@ -10,7 +10,7 @@ Published September 28, 2016
 
 ***
 
-##Prerequisites
+## Prerequisites
 
 The primary components needed prior to proceeding through this article are:
 
@@ -21,7 +21,7 @@ The primary components needed prior to proceeding through this article are:
 
 Note that a FreeIPA Master used as the Root CA would work as well.
 
-##Process
+## Process
 
 1. Obtain Kerberos token
 1. Validate LDAP service records
@@ -34,7 +34,7 @@ Note that a FreeIPA Master used as the Root CA would work as well.
 1. Install and setup ovirt-engine-extension-aaa-ldap
 1. Restart the Hosted-engine
 
-##Kerberos Token
+## Kerberos Token
 
 Begin by using a terminal or SSH to FreeIPA client, then obtain a Kerberos token for "admin."
 
@@ -56,7 +56,7 @@ Valid starting       Expires              Service principal
 [john@wsai ~]$ 
 ```
 
-##LDAP Service Records
+## LDAP Service Records
 
 Verify DNS and service records are resolving.
 
@@ -98,7 +98,7 @@ ds2.mydomain.net. 1200 IN     A       192.168.10.12
 [john@wsai ~]$ 
 ```
 
-##Group svcaccounts
+## Group svcaccounts
 
 Create a new group "svcaccounts" for use by service accounts.
 
@@ -113,7 +113,7 @@ Added group "svcaccounts"
 [john@wsai ~]$ 
 ```
 
-##Password Policy
+## Password Policy
 
 Create a new password policy for group "svcaccounts" using a password life of 365 days, password history of five, password length of 16 charactars, permit only 10 failures within one hour then lock the account for fifteen minutes. The 365 days is too long, really, so set it to meet your organization's password requirements.
 
@@ -134,7 +134,7 @@ Create a new password policy for group "svcaccounts" using a password life of 36
 
 You can upate the pasword policy settings using `pwpolicy-mod`.
 
-##Create user account
+## Create user account
 
 Create the user account aka service account "svcldapbind."
 
@@ -201,7 +201,7 @@ Obtain user distinguished name (DN) using user-show and note the first value for
                posixaccount
 ```
 
-##Add to Group
+## Add to Group
 
 To apply the password policy, add user svcldapbind to group svcaccounts.
 
@@ -215,7 +215,7 @@ To apply the password policy, add user svcldapbind to group svcaccounts.
 Number of members added 1
 ```
 
-##Set Password
+## Set Password
 
 ```
 [john@wsai ~]$ kinit svcldapbind
@@ -234,7 +234,7 @@ http://passwordsgenerator.net/
 ***
 
 
-##Root CA Certificate
+## Root CA Certificate
 
 Obtain the public certificate file for your Root CA. You may find the ovirt-engine-extension-aaa-ldap README to be very helpful.
 
@@ -549,27 +549,27 @@ Restart ovirt-engine service:
 
 Refresh your browser and the "mydomain.net" profile is now available for use.
 
-##References
+## References
 
-###Create Groups
+### Create Groups
 
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Linux_Domain_Identity_Authentication_and_Policy_Guide/user-groups.html#Configuring_IPA_Groups-Creating_IPA_Groups
 
-###Password Policy
+### Password Policy
 
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Linux_Domain_Identity_Authentication_and_Policy_Guide/Setting_Different_Password_Policies_for_Different_User_Groups.html
 
-###Create User
+### Create User
 
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Linux_Domain_Identity_Authentication_and_Policy_Guide/managing-users-lifecycle.html
 
-###SSL & TLS
+### SSL & TLS
 
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Virtualization/3.6/html/Administration_Guide/Setting_Up_SSL_or_TLS_Connections_between_the_Manager_and_an_LDAP_Server.html
 
-###External LDAP Provider
+### External LDAP Provider
 
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Virtualization/3.6/html/Administration_Guide/sect-Configuring_an_External_LDAP_Provider.html#Configuring_an_External_LDAP_Provider
 
-##Next
+## Next
 Next article in the series is [Secure Remote Access with SoftEther VPN Server and Client 4.2](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Secure-Remote-Access-with-SoftEther-VPN-Server-and-Client-4.2). 
