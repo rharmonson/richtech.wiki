@@ -44,7 +44,7 @@ Due to the cost of a 10 Gb switch, redundant storage network requirement per hos
 ---
 10 GB switch is now available at from Ubiquiti at a very reasonable price. An upgrde for me at a later date and alternative to directly connecting from host-to-host network attached storage.
 
-https://www.ubnt.com/edgemax/edgeswitch-16-xg/
+[Edgeswitch 16 XG](https://www.ubnt.com/edgemax/edgeswitch-16-xg/)
 ---
 
 
