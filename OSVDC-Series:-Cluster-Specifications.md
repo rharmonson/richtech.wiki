@@ -42,7 +42,7 @@ Article 3 of the [Open Source Virtual Data Center Series](https://github.com/rha
 Due to the cost of a 10 Gb switch, redundant storage network requirement per host has been dropped. For production environment, I would advise spending the $5,000+ for an enterprise 10 GB switch supporting VLANs, LACP, etc.
 
 ---
-10 GB switch is now available at from Ubiquiti at a very reasonable price. An upgrde for me at a later date and alternative to directly connecting from host-to-host network attached storage.
+10 GB switch is now available from Ubiquiti at a very reasonable price. An upgrade for me at a later date and alternative to using *host-to-host* network attached storage.
 
 [Edgeswitch 16 XG](https://www.ubnt.com/edgemax/edgeswitch-16-xg/)
 ---
