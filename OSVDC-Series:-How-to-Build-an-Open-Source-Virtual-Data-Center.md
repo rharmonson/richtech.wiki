@@ -5,7 +5,7 @@ Build your own Open Source Virtual Data Center!
 ***
 Originally Published April 2016
 
-Revised: March 10, 2017; added 'Root CA on CentOS 7.6.1611' & 'FreeIPA 4.4 on CentOS 7.6.1611'
+Revised: March 10, 2017; added 'Root CA on CentOS 7.3.1611' & 'FreeIPA 4.4 on CentOS 7.3.1611'
 
 Revised: February 4, 2017: added 'Configuration and Patch Management ..'
 
