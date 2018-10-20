@@ -4,7 +4,7 @@ A wiki for technology articles ranging from brief howtos to in depth build guide
 
 Enjoy!
 
-Currently authoring ["How to Build an Open Source Virtual Data Center"](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center) aka OSVDC Series.
+Looking for ["How to Build an Open Source Virtual Data Center"](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center) aka OSVDC Series?
 
 Most recent articles as of October 2018
 
