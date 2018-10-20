@@ -6,8 +6,9 @@ Enjoy!
 
 Currently authoring ["How to Build an Open Source Virtual Data Center"](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center) aka OSVDC Series.
 
-Most recent articles as of March 2017
+Most recent articles as of October 201
 
+* [Task Management with Kanboard on CentOS 7](https://github.com/rharmonson/richtech/wiki/Task-Management-using-Kanboard-on-CentOS-7)
 * [Identity Management with FreeIPA Server 4.4 on CentOS 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Identity-Management-with-FreeIPA-Server-4.4-on-CentOS-7.3.1611)
 * [Root Certificate Authority (PKI) with Dogtag 10.3 on CentOS 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Root-Certificate-Authority-%28PKI%29-with-Dogtag-10.3-on-CentOS-7.3.1611)
 * [Configuration and Patch Management with Spacewalk 2.6 on Centos 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Configuration-and-Patch-Management-with-Spacewalk-2.6-on-CentOS-7.3.1611-Minimal)
