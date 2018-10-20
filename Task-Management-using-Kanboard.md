@@ -553,9 +553,11 @@ $ sudo cp iskb.key /etc/opt/rh/rh-nginx112/nginx/ssl/
 
 Create a public chain certificate. This is accomplished by using “cat” to write the public certificates to a single file. Assuming we have kanboard.crt, subordinate_ca.crt, and root_ca.crt, the process is as follows:
 
+```
 $ sudo cp kanboard.crt /etc/opt/rh/rh-nginx112/nginx/ssl/chain.crt
 $ sudo cat subordinate_ca.crt >> /etc/opt/rh/rh-nginx112/nginx/ssl/chain.crt
 $ sudo cat root_ca.crt >> /etc/opt/rh/rh-nginx112/nginx/ssl/chain.crt
+```
 
 Using  `sudo cat /etc/nginx/ssl/chain.crt` will show three stanzas beginning with “-----BEGIN CERTIFICATE-----“ and ending with “-----END CERTIFICATE-----.”
 
@@ -668,4 +670,6 @@ http {
 
 ## Done!?
 
+* Use opcache to enhance performance
+* Use Secure LDAP with Active Directory
 
