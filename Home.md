@@ -6,7 +6,7 @@ Enjoy!
 
 Currently authoring ["How to Build an Open Source Virtual Data Center"](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center) aka OSVDC Series.
 
-Most recent articles as of October 201
+Most recent articles as of October 2018
 
 * [Task Management with Kanboard on CentOS 7](https://github.com/rharmonson/richtech/wiki/Task-Management-using-Kanboard-on-CentOS-7)
 * [Identity Management with FreeIPA Server 4.4 on CentOS 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Identity-Management-with-FreeIPA-Server-4.4-on-CentOS-7.3.1611)
