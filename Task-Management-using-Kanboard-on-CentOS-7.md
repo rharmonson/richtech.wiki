@@ -74,7 +74,7 @@ To apply changes, start a new bash session. If you opted to use different versio
 ### Install Packages
 
 ```
-sudo yum install -y iptables-services wget unzip git rh-mariadb102 rh-nginx112 rh-php71 rh-php71-php-fpm rh-php71-php-mbstring rh-php71-php-pdo rh-php71-php-gd rh-php71-php-opcache rh-php71-php-mysqlnd rh-php71-php-ldap
+sudo yum install -y iptables-services wget unzip git rh-mariadb102-server rh-nginx112 rh-php71 rh-php71-php-fpm rh-php71-php-mbstring rh-php71-php-pdo rh-php71-php-gd rh-php71-php-opcache rh-php71-php-mysqlnd rh-php71-php-ldap
 ```
 
 Results
