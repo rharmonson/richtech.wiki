@@ -8,6 +8,7 @@ Looking for ["How to Build an Open Source Virtual Data Center"](https://github.c
 
 Most recent articles as of October 2018
 
+* [Content Management System using Liferay Portal 7 on CentOS 7](https://github.com/rharmonson/richtech/wiki/Content-Management-System-using-Liferay-Portal-7-on-CentOS-7)
 * [Task Management with Kanboard on CentOS 7](https://github.com/rharmonson/richtech/wiki/Task-Management-using-Kanboard-on-CentOS-7)
 * [Identity Management with FreeIPA Server 4.4 on CentOS 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Identity-Management-with-FreeIPA-Server-4.4-on-CentOS-7.3.1611)
 * [Root Certificate Authority (PKI) with Dogtag 10.3 on CentOS 7.3.1611](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-Root-Certificate-Authority-%28PKI%29-with-Dogtag-10.3-on-CentOS-7.3.1611)
