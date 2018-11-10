@@ -75,7 +75,7 @@ If you want to use a serial console cable on Raspberry Pi 3 B for initial setup/
 
 1. After loading the CentOS image to the SD card, edit or create`/boot/config.txt`. You may need mount FAT32 partition on the SD card to edit `config.txt`
 1. Add or edit the following entry to enable UART/serial functionality: `enable_uart=1`
-1. Connect Ground, TX, RX. Typically black, white, and green, respectively. [Adafruit Reference](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-5-using-a-console-cable/connect-the-lead)
+1. Connect Ground, TX, RX. Typically black, white, and green, respectively. [Adafruit Referrence](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-5-using-a-console-cable/connect-the-lead)
 1. Connect USB to PC and ensure the Prolific USB-to-Serial driver is installed. A reboot may be necessary if installing for the first time.
 1. Locate the active COM port with Device Manager -> Ports (COM & LPT)
 1. Use PuTTy on "Serial" setting and set the COM port and rate to 115200.
