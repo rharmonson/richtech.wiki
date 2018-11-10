@@ -855,8 +855,8 @@ Results with the following in the catalina.out log.
 
 Elasticsearch host is comprised of the following components:
 
-• Elasticsearch 6.1
-• OpenJDK 8
+* Elasticsearch 6.1
+* OpenJDK 8
 
 ### OpenJDK
 
