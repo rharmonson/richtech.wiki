@@ -1,4 +1,4 @@
-# [DRAFT]Content Management System using Liferay 7 on CentOS 7
+# [DRAFT]Content Management System using Liferay Portal 7 on CentOS 7
 
 Content Management Systems (CMS) are used to create and manage digital content. Liferay Portal can be used as CMS as well as a Document Management or Web Content Management system. Liferay is available in two versions. Liferay Portal CE or Communitiy Edition that is freely available and open source. Liferay Portal DXP or Digital Experience Platform must be purchased but comes with commercial support.
 
