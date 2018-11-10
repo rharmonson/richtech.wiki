@@ -2,6 +2,8 @@
 
 ***
 
+Revised: November 10, 2018; serial console contribution by seans11
+
 Revised: January 29, 2018; Real Time Clock (RTC).. and I lied about not updating but it is late and I am too tired for Jekyll :)
 
 Revised: November 25, 2017; There will be no further updates to this article! Please visit https://rharmonson.github.io/cos7instpi.html for the most current version.
@@ -66,6 +68,18 @@ http://mirror.centos.org/altarch/7/isos/armhfp/CentOS-Userland-7-armv7hl-Minimal
 There are number of methods, and I found this website on xmodulo.com to be very good.
 
 http://xmodulo.com/write-raspberry-pi-image-sd-card.html
+
+### Serial Console
+
+If you want to use a serial console cable on Raspberry Pi 3 B for initial setup/configuration:
+
+1. After loading the CentOS image to the SD card, edit or create`/boot/config.txt`. You may need mount FAT32 partition on the SD card to edit `config.txt`
+1. Add or edit the following entry to enable UART/serial functionality: `enable_uart=1`
+1. Connect Ground, TX, RX. Typically black, white, and green, respectively. [Adafruit Reference](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-5-using-a-console-cable/connect-the-lead)
+1. Connect USB to PC and ensure the Prolific USB-to-Serial driver is installed. A reboot may be necessary if installing for the first time.
+1. Locate the active COM port with Device Manager -> Ports (COM & LPT)
+1. Use PuTTy on "Serial" setting and set the COM port and rate to 115200.
+1. On boot, the Raspberry PI 3 console will display output
 
 ## README
 
