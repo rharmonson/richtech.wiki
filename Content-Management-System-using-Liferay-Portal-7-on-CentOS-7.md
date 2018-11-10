@@ -362,7 +362,7 @@ echo "*** Done! ***"
 Set the file as an executable using `chmod +x firewall_test.sh` then execute `sudo ./firewall_test.sh` which should result with:
 
 ```
-$ sudo ./firewall_test.sh
+sudo ./firewall_test.sh
 ```
 
 Results
@@ -855,8 +855,8 @@ Results with the following in the catalina.out log.
 
 Elasticsearch host is comprised of the following components:
 
-    • Elasticsearch 6.1
-    • OpenJDK 8
+• Elasticsearch 6.1
+• OpenJDK 8
 
 ### OpenJDK
 
