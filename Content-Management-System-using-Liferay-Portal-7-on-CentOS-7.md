@@ -16,21 +16,21 @@ Adjust this article's instructions to meet your requirements or personal prefere
 
 The solution is comprised of three hosts.
 
-    #. MariaDB Database at IP address 192.168.1.12
-    #. Liferay Portal CMS at IP address 192.168.1.11
-    #. Elasticsearch Search at IP address 192.168.1.13
+    1. MariaDB Database at IP address 192.168.1.12
+    1. Liferay Portal CMS at IP address 192.168.1.11
+    1. Elasticsearch Search at IP address 192.168.1.13
 
 Host system requirements will differ based on a number of factors including number of sites and  consumers. It is feasible to start with 2 CPUs and 2 GB RAM per host, however, advise increasing the resources to 4 CPUs and 4 GB RAM then scaling down or up after monitoring system resource loads. Storage will be determined primarily based on type or size and quantity of content.
 
 The CMS solution is comprised of the following components:
 
-    #. Liferay Portal CE 7.1 GA2
-    #. CentOS 7.5
-    #. MariaDB 10.2
-    #. OpenJDK 8
-    #. Tomcat 9
-    #. Elasticsearch 6.1.3
-    #. Nginx 1.12
+    1. Liferay Portal CE 7.1 GA2
+    1. CentOS 7.5
+    1. MariaDB 10.2
+    1. OpenJDK 8
+    1. Tomcat 9
+    1. Elasticsearch 6.1.3
+    1. Nginx 1.12
 
 Versions of products exceeding the main CentOS repository will be installed and maintained from the CentOS Software Collection Repository (SCL).
 
@@ -952,8 +952,8 @@ sudo vi /etc/elasticsearch/elasticsearch.yml
 
 Update the following entries:
     1. cluster.name: LiferayPortalCluster
-    2. node.name: node-1
-    3. network.host: 192.168.1.13
+    1. node.name: node-1
+    1. network.host: 192.168.1.13
 
 ```
 sudo vi /etc/elasticsearch/jvm.options
@@ -961,8 +961,8 @@ sudo vi /etc/elasticsearch/jvm.options
 
 Update the following entries as appropriate for you system. I am using the default of 1 GB, but if the host had 8 GB of RAM, I would allocate between 2 to 4 GB.
 
-    #. -Xms4g
-    #. -Xmx4g
+    1. -Xms4g
+    1. -Xmx4g
 
 Install Elasticsearch plugins.
 
@@ -984,7 +984,7 @@ Results
 
 ```
 -> Downloading analysis-icu from elastic
-[=================================================] 100%  
+[=================================================] 100%  
 -> Installed analysis-icu
 ```
 
@@ -995,7 +995,7 @@ Results
 
 ```
 -> Downloading analysis-kuromoji from elastic
-[=================================================] 100%  
+[=================================================] 100%  
 -> Installed analysis-kuromoji
 ```
 
@@ -1006,7 +1006,7 @@ Results
 
 ```
 -> Downloading analysis-stempel from elastic
-[=================================================] 100%  
+[=================================================] 100%  
 -> Installed analysis-stempel
 ```
 
@@ -1163,9 +1163,9 @@ Control Panel --> Configuration --> System Settings --> Platform: Search --> Ela
 Verify or update the following values:
 
     1. Cluster Name: “LiferayPortalCluster”
-    2. Operation Mode: “Remote”
-    3. Transport Address: “192.168.1.13:9300”
-    4. Select the Update button
+    1. Operation Mode: “Remote”
+    1. Transport Address: “192.168.1.13:9300”
+    1. Select the Update button
 
 After successful configuration, stop and start Liferay, then logon to complete the Elasticsearch installation by initiating a reindex.
 
