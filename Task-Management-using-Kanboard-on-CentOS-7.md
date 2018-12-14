@@ -1,5 +1,9 @@
 # Task Management using Kanboard on CentOS 7
 
+---
+2018-Dec-13: revised firewall scripts to not specify interface, i.e. `-i ens32`
+---
+
 Kanboard is a Kan-ban. Kan-ban is used to manage tasks for an individual or groups. Kan-bans are commonly found in software development or project management software, e.g. Jira, with a bunch of other crud packaged with it. Kanboard is strictly a Kan-ban but extensible with plugins.
 
 More information about Kanboard can be found at
@@ -239,8 +243,8 @@ iptables -A INPUT -j REJECT --reject-with icmp-host-prohibited
 
 # Accept incoming SSH
 iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 22 -j ACCEPT
-iptables -I INPUT -i ens32 -p tcp -m conntrack --ctstate NEW -m tcp --dport 80 -j ACCEPT
-iptables -I INPUT -i ens32 -p tcp -m conntrack --ctstate NEW -m tcp --dport 443 -j ACCEPT
+iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 80 -j ACCEPT
+iptables -I INPUT -p tcp -m conntrack --ctstate NEW -m tcp --dport 443 -j ACCEPT
 
 # Save Changes
 service iptables save
