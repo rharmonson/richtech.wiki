@@ -1,8 +1,10 @@
 # Task Management using Kanboard on CentOS 7
 
----
+***
+
 2018-Dec-13: revised firewall scripts to not specify interface, i.e. `-i ens32`
----
+
+***
 
 Kanboard is a Kan-ban. Kan-ban is used to manage tasks for an individual or groups. Kan-bans are commonly found in software development or project management software, e.g. Jira, with a bunch of other crud packaged with it. Kanboard is strictly a Kan-ban but extensible with plugins.
 
