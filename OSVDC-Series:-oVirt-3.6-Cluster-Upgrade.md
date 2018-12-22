@@ -2,6 +2,8 @@
 
 ***
 
+Revised: Refer readers to Ovirt Release notes for cluster upgrade.
+
 Revised: July 29, 2017; Updated oVirt Documentation is much improved and more complete then mine. See links below.
 
 Revised: October 20, 2016; correction `yum update "ovirt-engine-setup*"`
@@ -9,6 +11,14 @@ Revised: October 20, 2016; correction `yum update "ovirt-engine-setup*"`
 Published: July 1, 2016
 
 ***
+
+---
+
+_**This information is depreciated. Since authoring this article, the oVirt project has provided excellent instructions on upgrading self-hosted engine and clusters. Please use their documentation. Example of the 4.1 to 4.2 upgrade is found here:**_
+
+**[https://ovirt.org/documentation/self-hosted/chap-upgrading_the_self-hosted_engine.html](https://ovirt.org/documentation/self-hosted/chap-upgrading_the_self-hosted_engine.html)**
+
+---
 
 Article 12 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
 
