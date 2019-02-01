@@ -4,6 +4,8 @@ Article 20 of the [Open Source Virtual Data Center Series](https://github.com/rh
 
 ***
 
+Revised: February 1, 2019: added forced replication `ipa-replica-manage`
+
 Revised: January 18, 2018: added "Upgrades" regarding ipa-server-upgrade & ::1
 
 Revised: March 14, 2017; added "Default Shell"
@@ -1633,6 +1635,15 @@ ipa user-mod <user> --shell=/bin/bash
 ### Upgrades
 
 FreeIPA upgrades may fail when executing `ipa-server-upgrade` without a local IPv6 interface (::1). The command `ipa-server-upgrade` is executed as part of an upgrade using `yum upgrade` or after a failed upgrade by you.
+
+## Notes
+
+DNS replication failing due to *unknown* reason can be forced using  `ipa-replica-manage`. If the problem reoccurs, obviously, root cause will need to be identified and corrected.
+
+```
+kinit admin
+ipa-replica-manage re-initialize --from [Master]
+```
 
 ## Next
 
