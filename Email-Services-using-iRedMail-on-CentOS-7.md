@@ -30,7 +30,7 @@ Complete a clean Minimal installation of CentOS 7. My CentOS 7 build guide is fo
 
 ### Repositories
 
-Use only the CentOS and EPEL repositories to avoid package conflicts. If additional repositories are needed for other features such as SpaceWalk, oVirt, etc. Use `yum-plugin-priorities` package or `yum-config-manager --disable [repository]`.
+Use only the CentOS and EPEL repositories to avoid package conflicts. If additional repositories are needed for other features such as SpaceWalk or oVirt, use `yum-plugin-priorities` package to reduce the occurrence of breaking package updates.
 
 ### Host Name
 
