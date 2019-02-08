@@ -140,7 +140,7 @@ Reference: http://www.iredmail.org/docs/network.ports.html
 
 ## iRedMail Installation
 
-CentOS 7 Minimal installations do not isntall `wget` nor `bzip2`. You may use `curl` as an alternative to download iRedMail.
+CentOS 7 Minimal installations do not install `wget` nor `bzip2`. You may use `curl` as an alternative to download iRedMail.
 
 ```
 # yum install wget bzip2
