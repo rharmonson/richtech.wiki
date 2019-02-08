@@ -223,7 +223,7 @@ Begin the installer
 # bash iRedMail.sh
 ```
 
-Respond to the installer questions which will result with a summary screen prior to packages installation and configuration. I choose to use nginx and mariadb.
+Respond to the installer questions which will result with a summary screen prior to package installation and configuration. I choose to use nginx and mariadb.
 
 Summary
 
