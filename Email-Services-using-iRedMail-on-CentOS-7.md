@@ -1,4 +1,4 @@
-# [DRAFT]Email Services using iRedMail on CentOS 7
+# Email Services using iRedMail on CentOS 7
 
 ***
 
