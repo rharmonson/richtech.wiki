@@ -7,7 +7,7 @@ Example:
 Log on to the engine and execute
 
 ```
-[root@engine ~]# engine-backup --mode=backup --file=engine2019feb20 --log=engine2019feb20.log
+[root@engine ~]# engine-backup --mode=backup --scope=all --file=engine2019feb20.tar.bz2 --log=engine2019feb20.log
 ```
 
 Copy the files to a safe location.
