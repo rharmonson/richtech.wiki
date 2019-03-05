@@ -6,7 +6,7 @@ Published: October 8, 2017
 
 ## Repository & Packages
 
-The ddclient package is foun in the EPEL repository; `yum install -y epel-release`.
+The ddclient package is found in the EPEL repository; `yum install -y epel-release`.
 
 ```
 $ sudo yum install ddclient
