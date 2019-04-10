@@ -1,17 +1,17 @@
-#CentOS & Package Groups
+# CentOS & Package Groups
 
-##List Package Groups (default)
+## List Package Groups (default)
 ```
 # yum grouplist | less
 ```
 
 
-##List Package Groups (all)
+## List Package Groups (all)
 ```
 # yum grouplist hidden | less
 ```
 
-##Package Group Install Examples
+## Package Group Install Examples
 
 Install Gnome Desktop:
 ```
@@ -33,7 +33,7 @@ Install LAMP stack
 # yum -y groupinstall "Web Server" "MySQL Database client" "MySQL Database server" "PHP Support"
 ```
 
-##Additional Package Groups
+## Additional Package Groups
 ```
 # yum -y groupinstall "Graphical Administration Tools"
 
