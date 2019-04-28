@@ -62,3 +62,22 @@ $ cat /usr/lib/systemd/system/mnt-nas.mount
 [Install]
   WantedBy=multi-user.target
 ```
+
+Mounting with a username and password with read-write privileges.
+
+```
+$ sudo cat /usr/lib/systemd/system/mnt-media.mount 
+[Unit]
+  Description=Media Mount Script
+  Requires=network.target
+  After=network.service
+
+[Mount]
+  What=//192.168.2.1/media
+  Where=/mnt/media
+  Options=username=User1,password=Password1,rw
+  Type=cifs
+
+[Install]
+  WantedBy=multi-user.target
+```
