@@ -2,8 +2,6 @@
 
 ***
 
-This article has approximately seventy (70) viewers a day. Wow! and Thank you!
-
 **Updated article as of October 2017** and using the open source FreeIPA the upstream project for Red Hat Identity Manager (IdM) instead of Microsoft Active Directory can be at the URL below. 
 
 https://rharmonson.github.io/2factorcos7.html
