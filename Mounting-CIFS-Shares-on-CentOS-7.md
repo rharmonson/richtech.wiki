@@ -81,3 +81,40 @@ $ sudo cat /usr/lib/systemd/system/mnt-media.mount
 [Install]
   WantedBy=multi-user.target
 ```
+
+Instead of storing the user credentials in the systemd unit file, replace the username and password options with `credentials` and create a credential file.
+
+```
+[Mount]
+  What=//192.168.2.1/media
+  Where=/mnt/media
+  Options=credentials=/root/.smbcredentials,rw
+  Type=cifs
+```
+
+then
+
+```
+touch /root/.smbcredentials
+chmod 600 /root/.smbcredentials
+vi /root/.smbcredentials
+```
+
+Enter
+
+```
+username=User1
+password=Password1
+```
+
+Do not forget to enable the new systemd unit.
+
+```
+systemctl enable mnt-media.mount
+```
+
+Update systemd unit after edits.
+
+```
+systemctl daemon-reload
+```
