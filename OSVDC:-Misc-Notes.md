@@ -210,3 +210,17 @@ https://github.com/rharmonson/richtech/wiki/OSVDC-Series:--Virtual-Disk-Manageme
 ```
 sed -i 's/=enforcing/=permissive/g' /etc/selinux/config
 ```
+
+## Backup USB Flash Drive
+
+Identify the device
+
+```
+lsblk
+```
+
+Create image for device sdc with one or more partitions.
+
+```
+sudo dd if=/dev/sdc of=/path/to/file.img bs=4M status=progress
+```
