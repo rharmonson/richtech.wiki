@@ -224,3 +224,9 @@ Create image for device sdc with one or more partitions.
 ```
 sudo dd if=/dev/sdc of=/path/to/file.img bs=4M status=progress
 ```
+
+Review the results
+
+```
+ls -i ~/*.img
+```
