@@ -230,3 +230,9 @@ Review the results
 ```
 ls -i ~/*.img
 ```
+
+## Fedora Media Writer
+
+```
+sudo dnf install mediawriter
+```
