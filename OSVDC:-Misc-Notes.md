@@ -236,3 +236,9 @@ ls -i ~/*.img
 ```
 sudo dnf install mediawriter
 ```
+
+## Create User directroy after useradd
+
+```
+cp -ar /etc/skel/ /home/$user && chown -R $user:$user /home/$user 
+```
