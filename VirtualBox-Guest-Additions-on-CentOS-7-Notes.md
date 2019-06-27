@@ -11,7 +11,7 @@
 # yum install -y dkms kernel-devel bzip2
 ```
 
-### Install VirtualBox Additions
+### Install Guest Additions
 
 Within VirtualBox select "Devices" menu then "Insert Guest Additions CD Image..."
 
