@@ -1,4 +1,4 @@
-# Virtualbox on Centos Notes
+# Virtualbox Guest Additions on Centos Notes
 
 ## Virtual Machines
 
