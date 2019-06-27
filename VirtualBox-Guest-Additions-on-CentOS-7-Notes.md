@@ -1,4 +1,4 @@
-# Virtualbox Guest Additions on Centos Notes
+# Virtualbox Guest Additions on CentOS 7 Notes
 
 ## Virtual Machines
 
