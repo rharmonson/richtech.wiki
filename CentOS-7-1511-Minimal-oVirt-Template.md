@@ -115,7 +115,7 @@ Install cloud-init package if desired. I experimented with cloud-init. I had mix
 [root@centos7 ~]# systemctl enable cloud-init
 ```
 
-###Flag as unconfigured (and poweroff).
+### Flag as unconfigured (and poweroff).
 ```
 [root@centos7 ~]# sys-unconfig
 ```
