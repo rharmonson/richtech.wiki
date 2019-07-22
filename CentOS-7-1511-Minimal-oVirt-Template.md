@@ -66,7 +66,7 @@ Complete you base installation and configuration before moving completing the ta
 [root@centos7 ~]# unset HISTFILE
 ```
 
-###Network Interface
+### Network Interface
 
 Remove the `HWADDR=` line from `/etc/sysconfig/network-scripts/ifcfg-eth0`. Note that oVirt using cloud-init does not support PREFIX so update the ifcfg to use the equivalent NETMASK. If using static, I remove all items except, TYPE, BOOTPROTO, DEVICE, ONBOOT, IPADDR, NETMASK, and GATEWAY. Altenatively, use DHCP which result with:
 
