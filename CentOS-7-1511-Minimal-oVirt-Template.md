@@ -130,7 +130,8 @@ Peridocially, I update the templates with updates and configuration changes. I u
 ```
 yum clean all
 > /etc/machine-id
-rm -f /etc/ssh/ssh_host_rm -rf /root/.ssh/
+rm -f /etc/ssh/ssh_host
+rm -rf /root/.ssh/
 rm -f /root/anaconda-ks.cfg
 rm -f /root/.bash_history
 unset HISTFILE
