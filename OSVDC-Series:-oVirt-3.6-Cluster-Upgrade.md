@@ -16,11 +16,11 @@ Published: July 1, 2016
 
 ---
 
-_**This information is depreciated. Since authoring this article, the oVirt project has provided a new 'updates between minor releases' that is well written. <-- I used this one last upgrade and it was easy to follow and painless.**
+**This information is depreciated. Since authoring this article, the oVirt project has provided a new 'updates between minor releases' that is well written. <-- I used this one last upgrade and it was easy to follow and painless.**
 
 **[https://ovirt.org/documentation/upgrade-guide/chap-Updates_between_Minor_Releases.html](https://ovirt.org/documentation/upgrade-guide/chap-Updates_between_Minor_Releases.html)**
 
-The previous instructions given below do have merit and I would advise reviewing them as well.
+The earlier instructions given at the URL below do have merit and I would advise reviewing them as well.
 
 [https://ovirt.org/documentation/self-hosted/chap-upgrading_the_self-hosted_engine.html](https://ovirt.org/documentation/self-hosted/chap-upgrading_the_self-hosted_engine.html)
 
