@@ -2,6 +2,8 @@
 
 ***
 
+Revised: August 17, 2019; Provided new document describing updates between minor releases
+
 Revised: Refer readers to Ovirt Release notes for cluster upgrade.
 
 Revised: July 29, 2017; Updated oVirt Documentation is much improved and more complete then mine. See links below.
@@ -17,6 +19,10 @@ Published: July 1, 2016
 _**This information is depreciated. Since authoring this article, the oVirt project has provided excellent instructions on upgrading self-hosted engine and clusters. Please use their documentation. Example of the 4.1 to 4.2 upgrade is found here:**_
 
 **[https://ovirt.org/documentation/self-hosted/chap-upgrading_the_self-hosted_engine.html](https://ovirt.org/documentation/self-hosted/chap-upgrading_the_self-hosted_engine.html)**
+
+Identified a new 'updates between minor releases' that is well written. <-- I used this one last upgrade and it was easy to follow and painless.
+
+**[https://ovirt.org/documentation/upgrade-guide/chap-Updates_between_Minor_Releases.html](https://ovirt.org/documentation/upgrade-guide/chap-Updates_between_Minor_Releases.html)**
 
 ---
 
