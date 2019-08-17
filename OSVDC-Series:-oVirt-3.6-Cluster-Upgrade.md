@@ -4,7 +4,7 @@
 
 Revised: August 17, 2019; Provided new document describing updates between minor releases
 
-Revised: Refer readers to Ovirt Release notes for cluster upgrade.
+Revised: 2018; Refer readers to Ovirt Release notes for cluster upgrade.
 
 Revised: July 29, 2017; Updated oVirt Documentation is much improved and more complete then mine. See links below.
 
@@ -16,33 +16,16 @@ Published: July 1, 2016
 
 ---
 
-_**This information is depreciated. Since authoring this article, the oVirt project has provided excellent instructions on upgrading self-hosted engine and clusters. Please use their documentation. Example of the 4.1 to 4.2 upgrade is found here:**_
-
-**[https://ovirt.org/documentation/self-hosted/chap-upgrading_the_self-hosted_engine.html](https://ovirt.org/documentation/self-hosted/chap-upgrading_the_self-hosted_engine.html)**
-
-Identified a new 'updates between minor releases' that is well written. <-- I used this one last upgrade and it was easy to follow and painless.
+_**This information is depreciated. Since authoring this article, the oVirt project has provided a new 'updates between minor releases' that is well written. <-- I used this one last upgrade and it was easy to follow and painless.**
 
 **[https://ovirt.org/documentation/upgrade-guide/chap-Updates_between_Minor_Releases.html](https://ovirt.org/documentation/upgrade-guide/chap-Updates_between_Minor_Releases.html)**
 
+The previous instructions given below do have merit and I would advise reviewing them as well.
+
+[https://ovirt.org/documentation/self-hosted/chap-upgrading_the_self-hosted_engine.html](https://ovirt.org/documentation/self-hosted/chap-upgrading_the_self-hosted_engine.html)
+
+
 ---
-
-Article 12 of the [Open Source Virtual Data Center Series](https://github.com/rharmonson/richtech/wiki/OSVDC-Series:-How-to-Build-an-Open-Source-Virtual-Data-Center)
-
-Please review the release notes for the upgrade release. I found their directions to be well written, but felt they could be improved upon. The results are below.
-
-Purpose of the document is to describe the process to upgrade oVirt 3.6.x to 3.6.x+n Engine and Hosts.
-
-***
-
-July 2017
-
-Please see the updated oVirt documentation. It is much improved over their old documentation and has a number of key concepts and steps.
-
-http://www.ovirt.org/documentation/self-hosted/chap-Maintenance_and_Upgrading_Resources/
-
-http://www.ovirt.org/documentation/upgrade-guide/chap-Updating_the_oVirt_Environment/
-
-***
 
 ## Engine
 
