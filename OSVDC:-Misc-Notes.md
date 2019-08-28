@@ -242,3 +242,17 @@ sudo dnf install mediawriter
 ```
 cp -ar /etc/skel/ /home/$user && chown -R $user:$user /home/$user 
 ```
+
+## yum and excludes
+
+Edit /etc/yum.conf to exclude packages.
+
+```
+exclude=kernel*
+```
+
+Update and ignore excludes.
+
+```
+yum --disableexcludes=all update
+``
