@@ -32,6 +32,17 @@ $ cd ~/gitcode
 $ jekyll new test
 $ cd test
 $ bundle exec jekyll serve
-$ 
 ```
-Browse to http://localhost:4000.
+Browse to http://localhost:4000. Use ctrl-c to close.
+
+## Theme
+
+Clone a Jekyll theme for use locally.
+
+```
+$ cd ~/gitcode
+$ git clone git@github.com:mmistakes/minimal-mistakes.git
+$ cd minimal-mistake
+$ bundle install
+$ bundle exec jekyll server
+```
