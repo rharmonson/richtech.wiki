@@ -25,3 +25,15 @@ $ sudo apt install ruby bundler
 ```
 $ gem install jekyll
 ```
+
+```
+$ mkdir ~/gitcode
+$ cd ~/gitcode
+$ jekyll new test
+$ cd test
+$ 
+```
+
+```
+
+```
