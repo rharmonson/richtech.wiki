@@ -31,9 +31,7 @@ $ mkdir ~/gitcode
 $ cd ~/gitcode
 $ jekyll new test
 $ cd test
+$ bundle exec jekyll serve
 $ 
 ```
-
-```
-
-```
+Browse to http://localhost:4000.
