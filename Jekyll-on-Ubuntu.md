@@ -31,8 +31,11 @@ $ mkdir ~/gitcode
 $ cd ~/gitcode
 $ jekyll new test
 $ cd test
-$ bundle exec jekyll serve
+$ bundle exec jekyll serve --verbose
 ```
+
+The verbose flag is optional but very useful for troubleshooting
+
 Browse to http://localhost:4000. Use ctrl-c to close.
 
 ## Theme
