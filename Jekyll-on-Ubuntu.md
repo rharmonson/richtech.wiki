@@ -49,3 +49,11 @@ $ cd minimal-mistake
 $ bundle install
 $ bundle exec jekyll server
 ```
+
+## Remove all gems
+
+Remove all gems, their dependencies, and without user interaction.
+
+```
+gem uninstall -Iax
+```
