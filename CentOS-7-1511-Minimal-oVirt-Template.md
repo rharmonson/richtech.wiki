@@ -12,7 +12,7 @@ Revised: August 15, 2016
 
 The purpose of this article is to describe the process to create a CentOS 7 1511 Minimal oVirt virtual machine for cloning to a template.
 
-Complete you base installation and configuration before moving completing the tasks described in this article. My base installation guide for CentOS 7 1511 can be found here:
+Complete you base installation and configuration before completing the tasks described in this article. My base installation guide for CentOS 7 1511 can be found here:
 
 [https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide](https://github.com/rharmonson/richtech/wiki/CentOS-7-1511-Minimal-x86_64-Base-Installation-Guide)
 
