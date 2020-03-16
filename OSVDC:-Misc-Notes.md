@@ -256,3 +256,9 @@ Update and ignore excludes.
 ```
 yum --disableexcludes=all update
 ```
+
+## dd with progress
+
+```
+sudo dd if=CentOS-7-x86_64-DVD-1908.iso of=/dev/sdc status=progress
+```
