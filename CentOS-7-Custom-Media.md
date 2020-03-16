@@ -51,14 +51,15 @@ sudo xorriso -as mkisofs -o test.iso -V "CentOS 7 x86_64" -c isolinux/boot.cat -
 ```
 
 ```
-isohybrid test.iso
+sudo isohybrid test.iso
 ```
 
 ```
-implantisomd5 test.iso
+sudo implantisomd5 test.iso
 ```
 
 ```
 sudo dd if=test.iso of=/dev/sdc status=progress
 ```
+
 Reference: https://forums.centos.org/viewtopic.php?t=71030
