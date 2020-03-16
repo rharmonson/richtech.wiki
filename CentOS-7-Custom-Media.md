@@ -50,4 +50,7 @@ sudo umount /mnt/iso
 sudo xorriso -as mkisofs -o test.iso -V "CentOS 7 x86_64" -c isolinux/boot.cat -b isolinux/isolinux.bin -no-emul-boot -boot-load-size 4 -boot-info-table -eltorito-alt-boot -e images/efiboot.img -no-emul-boot -R -J isobuild/
 ```
 
+```
+sudo dd if=test.iso of=/dev/sdc status=progress
+```
 Reference: https://forums.centos.org/viewtopic.php?t=71030
