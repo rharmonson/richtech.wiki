@@ -92,12 +92,12 @@ If using an old USB flash drive or testing, writing to it may have unexpected re
 ```
 
 1. Use `lsblk` to list block devices and identify the USB flash drive, e.g. sdc
-1. Use `unmount` to unmount existing partitions, e.g. /dev/sdc1
-#. Use `fdisk /dev/sdc` to select the device
-#. Use command `print` to display device information including partitions
-#. Use command `d` to delete each partition
-#. Use command `o` to create empty dos partition table
-#. Use command `w` to write changes
+2. Use `unmount` to unmount existing partitions, e.g. /dev/sdc1
+3. Use `fdisk /dev/sdc` to select the device
+4. Use command `print` to display device information including partitions
+5. Use command `d` to delete each partition
+6. Use command `o` to create empty dos partition table
+7. Use command `w` to write changes
 
 ```
 
