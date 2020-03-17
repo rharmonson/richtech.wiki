@@ -59,7 +59,7 @@ sudo implantisomd5 test.iso
 ```
 
 ```
-sudo dd if=test.iso of=/dev/sdc status=progress
+sudo dd if=test.iso of=/dev/sdc bs=1m status=progress
 ```
 
 Reference: https://forums.centos.org/viewtopic.php?t=71030
