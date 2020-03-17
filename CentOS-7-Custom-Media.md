@@ -82,3 +82,23 @@ dd if=/root/custom.iso of=/dev/sdc bs=1M status=progress
 ```
 
 Reference: https://forums.centos.org/viewtopic.php?t=71030
+
+
+---
+# Clean USB Flash
+
+If using an old USB flash drive or testing, writing to it may have unexpected results. Clean it first using the following procedure.
+
+```
+
+1. Use `lsblk` to list block devices and identify the USB flash drive, e.g. sdc
+1. Use `unmount` to unmount existing partitions, e.g. /dev/sdc1
+#. Use `fdisk /dev/sdc` to select the device
+#. Use command `print` to display device information including partitions
+#. Use command `d` to delete each partition
+#. Use command `o` to create empty dos partition table
+#. Use command `w` to write changes
+
+```
+
+---
