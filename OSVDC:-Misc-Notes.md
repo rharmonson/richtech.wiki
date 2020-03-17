@@ -262,3 +262,9 @@ yum --disableexcludes=all update
 ```
 sudo dd if=CentOS-7-x86_64-DVD-1908.iso of=/dev/sdc status=progress
 ```
+
+## Create terminal transcript
+
+```
+script ~/file.log
+```
