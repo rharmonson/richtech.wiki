@@ -102,5 +102,6 @@ In addition, it may be necessary to write a new dos or gpt partition table.
 2. Use command `o` to create empty dos partition table
 3. Use command `w` to write change
 
+Make sure you do the above as a two step process, otherwise in my experience, it does not work.
 ```
 ---
