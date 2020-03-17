@@ -90,7 +90,6 @@ Reference: https://forums.centos.org/viewtopic.php?t=71030
 If using an old USB flash drive or testing, writing to it may have unexpected results. Clean it first using the following procedure.
 
 ```
-
 1. Use `lsblk` to list block devices and identify the USB flash drive, e.g. sdc
 2. Use `unmount` to unmount existing partitions, e.g. /dev/sdc1
 3. Use `fdisk /dev/sdc` to select the device
@@ -100,5 +99,4 @@ If using an old USB flash drive or testing, writing to it may have unexpected re
 7. Use command `w` to write changes
 
 ```
-
 ---
