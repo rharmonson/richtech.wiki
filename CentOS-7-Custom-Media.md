@@ -1,7 +1,7 @@
 [DRAFT]CentOS 7 Custom Media
 
 ```
-sudo yum install xorriso
+sudo yum install syslinux xorriso
 ```
 
 ```
