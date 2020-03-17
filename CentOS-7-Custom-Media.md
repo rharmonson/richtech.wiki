@@ -95,8 +95,12 @@ If using an old USB flash drive or testing, writing to it may have unexpected re
 3. Use `fdisk /dev/sdc` to select the device
 4. Use command `print` to display device information including partitions
 5. Use command `d` to delete each partition
-6. Use command `o` to create empty dos partition table
-7. Use command `w` to write changes
+6. Use command `w` to write changes
+
+In addition, it may be necessary to write a new dos or gpt partition table.
+1. Use `fdisk /dev/sdc` to select the device
+2. Use command `o` to create empty dos partition table
+3. Use command `w` to write change
 
 ```
 ---
