@@ -1,11 +1,11 @@
 [DRAFT]CentOS 7 Custom Media
 
 ```
-sudo yum install syslinux xorriso
+yum install syslinux xorriso
 ```
 
 ```
-sudo mount -t iso9660 -o loop ~/instmedia/CentOS-7-x86_64-Minmal-1908.iso /mnt
+mount -t iso9660 -o loop CentOS-7-x86_64-Minimal-1908.iso /mnt
 ```
 
 results
@@ -17,13 +17,13 @@ mount: /dev/loop14 is write-protected, mounting read-only
 ```
 cd ~/
 mkdir isobuild
-shopt -s
+shopt -s dotglob
 cp -avRpf /mnt/. isobuild/
 cd isobuild/
 ```
 
 ```
-sudo umount /mnt/iso
+mount /mnt
 ```
 
 ```
@@ -58,25 +58,27 @@ CentOS-7-x86_64-Minimal-1908.iso: UUID="2019-09-11-19-02-53-00" LABEL="CentOS 7 
 ```
 
 ```
-cd isobuild
+pwd
+/root/isobuild
 mkisofs -o /root/custom.iso -b isolinux/isolinux.bin -J -R -l -c isolinux/boot.cat -no-emul-boot -boot-load-size 4 -boot-info-table -eltorito-alt-boot -e images/efiboot.img -no-emul-boot -graft-points -V "CentOS 7 x86_64"  .
 ```
 
 ```
-cd isobuild
+pwd
+/root/isobuild
 sudo xorriso -as mkisofs -o /root/custom.iso -V "CentOS 7 x86_64" -c isolinux/boot.cat -b isolinux/isolinux.bin -no-emul-boot -boot-load-size 4 -boot-info-table -eltorito-alt-boot -e images/efiboot.img -no-emul-boot -R -J .
 ```
 
 ```
-sudo isohybrid /root/custom.iso
+isohybrid /root/custom.iso
 ```
 
 ```
-sudo implantisomd5 /root/custom.iso
+implantisomd5 /root/custom.iso
 ```
 
 ```
-sudo dd if=custom.iso of=/dev/sdc bs=1M status=progress
+dd if=/root/custom.iso of=/dev/sdc bs=1M status=progress
 ```
 
 Reference: https://forums.centos.org/viewtopic.php?t=71030
