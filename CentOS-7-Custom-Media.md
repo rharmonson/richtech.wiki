@@ -5,8 +5,7 @@ sudo yum install syslinux xorriso
 ```
 
 ```
-sudo mkdir /mnt/iso
-sudo mount -t iso9660 -o loop ~/instmedia/CentOS-7-x86_64-DVD-1908.iso /mnt/iso
+sudo mount -t iso9660 -o loop ~/instmedia/CentOS-7-x86_64-Minmal-1908.iso /mnt
 ```
 
 results
@@ -18,7 +17,9 @@ mount: /dev/loop14 is write-protected, mounting read-only
 ```
 cd ~/
 mkdir isobuild
-sudo cp -r /mnt/iso/. ~/isobuild
+shopt -s
+cp -avRpf /mnt/. isobuild/
+cd isobuild/
 ```
 
 ```
@@ -47,19 +48,35 @@ sudo umount /mnt/iso
 ```
 
 ```
-sudo xorriso -as mkisofs -o test.iso -V "CentOS 7 x86_64" -c isolinux/boot.cat -b isolinux/isolinux.bin -no-emul-boot -boot-load-size 4 -boot-info-table -eltorito-alt-boot -e images/efiboot.img -no-emul-boot -R -J isobuild/
+blkid /root/CentOS-7-x86_64-Minmal-1908.iso
+```
+Results
+
+```
+blkid CentOS-7-x86_64-Minimal-1908.iso 
+CentOS-7-x86_64-Minimal-1908.iso: UUID="2019-09-11-19-02-53-00" LABEL="CentOS 7 x86_64" TYPE="iso9660" PTTYPE="dos"
 ```
 
 ```
-sudo isohybrid test.iso
+cd isobuild
+mkisofs -o /root/custom.iso -b isolinux/isolinux.bin -J -R -l -c isolinux/boot.cat -no-emul-boot -boot-load-size 4 -boot-info-table -eltorito-alt-boot -e images/efiboot.img -no-emul-boot -graft-points -V "CentOS 7 x86_64"  .
 ```
 
 ```
-sudo implantisomd5 test.iso
+cd isobuild
+sudo xorriso -as mkisofs -o /root/custom.iso -V "CentOS 7 x86_64" -c isolinux/boot.cat -b isolinux/isolinux.bin -no-emul-boot -boot-load-size 4 -boot-info-table -eltorito-alt-boot -e images/efiboot.img -no-emul-boot -R -J .
 ```
 
 ```
-sudo dd if=test.iso of=/dev/sdc bs=1M status=progress
+sudo isohybrid /root/custom.iso
+```
+
+```
+sudo implantisomd5 /root/custom.iso
+```
+
+```
+sudo dd if=custom.iso of=/dev/sdc bs=1M status=progress
 ```
 
 Reference: https://forums.centos.org/viewtopic.php?t=71030
