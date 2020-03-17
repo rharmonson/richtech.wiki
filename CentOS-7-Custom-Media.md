@@ -5,7 +5,7 @@ yum install syslinux xorriso
 ```
 
 ```
-mount -t iso9660 -o loop CentOS-7-x86_64-Minimal-1908.iso /mnt
+mount -o loop CentOS-7-x86_64-Minimal-1908.iso /mnt
 ```
 
 results
