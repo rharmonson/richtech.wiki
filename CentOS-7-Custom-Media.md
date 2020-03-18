@@ -85,7 +85,7 @@ Reference: https://forums.centos.org/viewtopic.php?t=71030
 
 
 ---
-# Clean USB Flash
+# USB flash drive
 
 If using an old USB flash drive or testing, writing to it may have unexpected results. Clean it first using the following procedure.
 
