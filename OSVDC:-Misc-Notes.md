@@ -268,3 +268,21 @@ sudo dd if=CentOS-7-x86_64-DVD-1908.iso of=/dev/sdc status=progress
 ```
 script ~/file.log
 ```
+
+## Module Reset
+
+During `dnf system-upgrade reboot` you may receive an error and abort.
+
+Error:
+
+```
+terminate called after throwing an instance of 'libdnf::ModulePackageContainer::EnableMultipleStreamsException'
+  what():  Cannot enable multiple streams for module 'gimp'
+Aborted (core dumped)
+```
+
+Fix:
+
+```
+dnf module reset gimp
+```
