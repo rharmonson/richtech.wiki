@@ -3,10 +3,14 @@
 ## Installation
 
 1. Install Sublime Text 3
-2. Help --> Add License
-3. Tools --> Command Palette or ctrl+shft+p, type install, then select Install Package Control
-4. ctrl+shft+p --> Install Package <enter> --> enter search string to location package
-	a. Anaconda
+2. Install `dnf install python3-flake8` which also results with python3-pccodestyle and other packages
+3. Install `dnf install ansible python3-ansible-lint` 
+4. Help --> Add License
+5. Tools --> Command Palette or ctrl+shft+p, type install, then select Install Package Control
+6. ctrl+shft+p --> Install Package <enter> --> enter search string to location package
+	a. SublimeLinter
+	b. SublimeLinter-flake8
+	c. SublimeLinter-contrib-ansible-lint
 	b. SublimeGit
 	c. GitGutter
 	e. Souce Code Pro Font; from adobe-source-pro-fonts rpm.
@@ -19,11 +23,10 @@
 {
 	"bold_folder_labels": true,
 	"caret_extra_bottom": 2,
- 	"caret_extra_top": 2,
- 	"caret_extra_width": 3,
+	"caret_extra_top": 2,
+	"caret_extra_width": 3,
 	"caret_style": "phase",
 	"color_scheme": "Packages/Theme - Cobalt2/cobalt2.tmTheme",
-	"theme": "Cobalt2.sublime-theme",
 	"fade_fold_buttons": false,
 	"font_face": "Source Code Pro",
 	"font_options":
@@ -33,14 +36,20 @@
 	"font_size": 14,
 	"highlight_line": true,
 	"highlight_modified_tabs": true,
-	"indent_guide_options": [ "draw_normal", "draw_active" ],
 	"ignored_packages":
 	[
 		"Vintage"
 	],
+	"indent_guide_options":
+	[
+		"draw_normal",
+		"draw_active"
+	],
 	"installed_packages":
 	[
-		"Anaconda",
+		"SublimeLinter",
+		"SublimeLinter-flake8",
+		"SublimeLinter-contrib-ansible-lint",
 		"BracketHighlighter",
 		"SublimeGit",
 		"GitGutter",
@@ -56,9 +65,10 @@
 	"sidebar_default": true,
 	"sidebar_font_big": true,
 	"sidebar_font_small": false,
-	"sidebar_medium": false,
 	"sidebar_large": true,
+	"sidebar_medium": false,
 	"sidebar_xlarge": false,
+	"theme": "Cobalt2.sublime-theme",
 	"translate_tabs_to_spaces": true,
 	"trim_trailing_white_space_on_save": true,
 	"wide_caret": true,
