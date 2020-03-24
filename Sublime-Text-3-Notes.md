@@ -9,14 +9,14 @@
 5. Tools --> Command Palette or ctrl+shft+p, type install, then select Install Package Control
 6. ctrl+shft+p --> Install Package <enter> --> enter search string to location package
 
-	a. SublimeLinter
-	b. SublimeLinter-flake8
-	c. SublimeLinter-contrib-ansible-lint
-	b. SublimeGit
-	c. GitGutter
-	e. Souce Code Pro Font; from adobe-source-pro-fonts rpm.
-	f. BracketHighlighter
-	g. SideBarEnhancement
+* SublimeLinter
+* SublimeLinter-flake8
+* SublimeLinter-contrib-ansible-lint
+* SublimeGit
+* GitGutter
+* Souce Code Pro Font; from adobe-source-pro-fonts rpm.
+* BracketHighlighter
+* SideBarEnhancement
 
 ## User Preferences.sublime-settings
 
