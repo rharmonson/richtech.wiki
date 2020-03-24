@@ -49,6 +49,7 @@
 	],
 	"installed_packages":
 	[
+		"Anaconda",
 		"SublimeLinter",
 		"SublimeLinter-flake8",
 		"SublimeLinter-contrib-ansible-lint",
