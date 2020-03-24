@@ -8,6 +8,7 @@
 4. Help --> Add License
 5. Tools --> Command Palette or ctrl+shft+p, type install, then select Install Package Control
 6. ctrl+shft+p --> Install Package <enter> --> enter search string to location package
+
 	a. SublimeLinter
 	b. SublimeLinter-flake8
 	c. SublimeLinter-contrib-ansible-lint
