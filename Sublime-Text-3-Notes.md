@@ -2,7 +2,14 @@
 
 ## Installation
 
-1. Install Sublime Text 3
+### Setup Sublime Repository
+
+```
+sudo rpm -v --import https://download.sublimetext.com/sublimehq-rpm-pub.gpg
+sudo dnf config-manager --add-repo https://download.sublimetext.com/rpm/stable/x86_64/sublime-text.repo
+```
+
+1. Install `dnf install sublime-text sublime-merge`
 2. Install `dnf install python3-flake8` which also results with python3-pccodestyle and other packages
 3. Install `dnf install ansible python3-ansible-lint` 
 4. Help --> Add License
