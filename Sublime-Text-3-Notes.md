@@ -9,6 +9,7 @@
 5. Tools --> Command Palette or ctrl+shft+p, type install, then select Install Package Control
 6. ctrl+shft+p --> Install Package <enter> --> enter search string to location package
 
+* Anaconda
 * SublimeLinter
 * SublimeLinter-flake8
 * SublimeLinter-contrib-ansible-lint
