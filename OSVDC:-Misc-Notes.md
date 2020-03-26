@@ -286,3 +286,12 @@ Fix:
 ```
 dnf module reset gimp
 ```
+
+## Search files for string and print filename
+
+`grep -H [searchstring] [path/file]`
+
+for the `file` wildcards can be used to search some or all files in a directory and `-r` supports recursive greps.
+
+`grep -H test *`
+
