@@ -295,3 +295,5 @@ for the `file` wildcards can be used to search some or all files in a directory 
 
 `grep -H test *`
 
+Use `-r` do do recursive searches, e.g. `grep -rH test *`.
+
