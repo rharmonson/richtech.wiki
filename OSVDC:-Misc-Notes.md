@@ -297,3 +297,8 @@ for the `file` wildcards can be used to search some or all files in a directory 
 
 Use `-r` do do recursive searches, e.g. `grep -rH test *`.
 
+## Remove duplicate lines
+
+The following one-liner will delete all duplicate lines in a file but not `!NF` blank lines.
+
+`gawk -i inplace '!NF || !a[$0]++' /path/to/file`
