@@ -30,6 +30,7 @@ sudo dnf config-manager --add-repo https://download.sublimetext.com/rpm/stable/x
 
 ```
 {
+	"auto_complete_commit_on_tab": true,
 	"bold_folder_labels": true,
 	"caret_extra_bottom": 2,
 	"caret_extra_top": 2,
@@ -70,6 +71,7 @@ sudo dnf config-manager --add-repo https://download.sublimetext.com/rpm/stable/x
 	"match_brackets_content": false,
 	"match_selection": false,
 	"match_tags": false,
+	"rulers": [80],
 	"scroll_past_end": true,
 	"show_encoding": false,
 	"sidebar_default": true,
