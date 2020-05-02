@@ -14,7 +14,7 @@ sudo dnf config-manager --add-repo https://download.sublimetext.com/rpm/stable/x
 3. Install `dnf install ansible python3-ansible-lint` 
 4. Help --> Add License
 5. Tools --> Command Palette or ctrl+shft+p, type install, then select Install Package Control
-6. ctrl+shft+p --> Install Package <enter> --> enter search string to location package
+6. ctrl+shft+p --> Package Control: Install Package <enter> --> enter search string to location package
 
 * Anaconda
 * SublimeLinter
