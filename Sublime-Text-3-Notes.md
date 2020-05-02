@@ -25,6 +25,7 @@ sudo dnf config-manager --add-repo https://download.sublimetext.com/rpm/stable/x
 * GitGutter
 * BracketHighlighter
 * SideBarEnhancements
+* Theme - Cobalt2
 
 Manual install of Source Code Prod
 1. Go to Google Fonts; https://www.google.com/fonts
