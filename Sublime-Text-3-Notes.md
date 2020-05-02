@@ -12,9 +12,10 @@ sudo dnf config-manager --add-repo https://download.sublimetext.com/rpm/stable/x
 1. Install `dnf install sublime-text sublime-merge`
 2. Install `dnf install python3-flake8` which also results with python3-pccodestyle and other packages
 3. Install `dnf install ansible python3-ansible-lint` 
-4. Help --> Add License
-5. Tools --> Command Palette or ctrl+shft+p, type install, then select Install Package Control
-6. ctrl+shft+p --> Package Control: Install Package <enter> --> enter search string to location package
+4. Install `dnf install adobe-source-pro-fonts`
+5. Help --> Add License
+6. Tools --> Command Palette or ctrl+shft+p, type install, then select Install Package Control
+7. ctrl+shft+p --> Package Control: Install Package <enter> --> enter search string to location package
 
 * Anaconda
 * SublimeLinter
@@ -22,9 +23,8 @@ sudo dnf config-manager --add-repo https://download.sublimetext.com/rpm/stable/x
 * SublimeLinter-contrib-ansible-lint
 * SublimeGit
 * GitGutter
-* Souce Code Pro Font; from adobe-source-pro-fonts rpm.
 * BracketHighlighter
-* SideBarEnhancement
+* SideBarEnhancements
 
 ## User Preferences.sublime-settings
 
