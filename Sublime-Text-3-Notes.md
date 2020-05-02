@@ -12,7 +12,7 @@ sudo dnf config-manager --add-repo https://download.sublimetext.com/rpm/stable/x
 1. Install `dnf install sublime-text sublime-merge`
 2. Install `dnf install python3-flake8` which also results with python3-pccodestyle and other packages
 3. Install `dnf install ansible python3-ansible-lint` 
-4. Install `dnf install adobe-source-pro-fonts`
+4. Install `dnf install adobe-source-pro-fonts` or see note below
 5. Help --> Add License
 6. Tools --> Command Palette or ctrl+shft+p, type install, then select Install Package Control
 7. ctrl+shft+p --> Package Control: Install Package <enter> --> enter search string to location package
@@ -25,6 +25,20 @@ sudo dnf config-manager --add-repo https://download.sublimetext.com/rpm/stable/x
 * GitGutter
 * BracketHighlighter
 * SideBarEnhancements
+
+Manual install of Source Code Prod
+1. Go to Google Fonts; https://www.google.com/fonts
+2. Type source code in the search box and match Source Code Pro by Paul D. Hunt
+3. Select the "Source Code Pro" tile to add collection
+4. Select "+ Select this style" for each font style
+5. On the right, scroll down and select "Download family"
+6. `mkdir -p ~/.fonts/Source_Code_Pro`
+7. `unzip Source_Code_Pro.zip -d ~/.fonts/Source_Code_Pro`h
+8. `fc-cache -f`
+
+Alternatively, install `/usr/local/share/fonts/Source_Code_Pro`
+
+
 
 ## User Preferences.sublime-settings
 
