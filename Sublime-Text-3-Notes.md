@@ -35,7 +35,7 @@ Manual install of Source Code Prod
 5. On the right, scroll down and select "Download family"
 6. `sudo mkdir -p /usr/share/fonts/truetype/source-code-pro`
 7. `sudo unzip Source_Code_Pro.zip -d /usr/share/fonts/truetype/source-code-pro`
-8. `sudo fc-cache -f -v /usr/share/fonts/truetype/source-code-pro`
+8. `sudo fc-cache -f -v`
 
 Alternatively, install `~/.fonts/source-code-pro` or `/usr/local/share/fonts/source-code-pro`.
 
