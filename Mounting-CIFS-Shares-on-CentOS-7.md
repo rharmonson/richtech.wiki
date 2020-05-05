@@ -40,7 +40,7 @@ Installed size: 21 M
 
 ## fstab
 Does not mount at boot even if using _netdev option. See section below titled *systemd*.
-`\\hostname-or-ip_address\music /mnt/testmnt cifs ro,guest 0 0`
+`//hostname-or-ip_address/music /mnt/testmnt cifs ro,guest 0 0`
 
 ## systemd
 
