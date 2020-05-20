@@ -40,7 +40,8 @@ Manual install of Source Code Prod
 
 Alternatively, install `~/.fonts/source-code-pro` or `/usr/local/share/fonts/source-code-pro`.
 
-
+View --> Side Bar --> Show Side Bar
+View --> Layout --> Single
 
 ## User Preferences.sublime-settings
 
