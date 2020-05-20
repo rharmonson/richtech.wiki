@@ -18,14 +18,15 @@ sudo dnf config-manager --add-repo https://download.sublimetext.com/rpm/stable/x
 7. ctrl+shft+p --> Package Control: Install Package <enter> --> enter search string to location package
 
 * Anaconda
-* SublimeLinter
+* SublimeLinter (and restart Sublime Text before next)
 * SublimeLinter-flake8
 * SublimeLinter-contrib-ansible-lint
 * SublimeGit
 * GitGutter
 * BracketHighlighter
 * SideBarEnhancements
-* Theme - Cobalt2
+* Skins
+* Theme - Agila
 
 Manual install of Source Code Prod
 1. Go to Google Fonts; https://www.google.com/fonts
