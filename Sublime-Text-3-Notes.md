@@ -53,7 +53,7 @@ View --> Layout --> Single
 	"caret_extra_top": 2,
 	"caret_extra_width": 3,
 	"caret_style": "phase",
-	"color_scheme": "Packages/Theme - Cobalt2/cobalt2.tmTheme",
+	"color_scheme": "Packages/Agila Theme/Agila Oceanic Next.tmTheme",
 	"fade_fold_buttons": false,
 	"font_face": "Source Code Pro",
 	"font_options":
@@ -81,14 +81,18 @@ View --> Layout --> Single
 		"BracketHighlighter",
 		"SublimeGit",
 		"GitGutter",
-		"SideBarEnhancements"
+		"SideBarEnhancements",
+        "Skins"
 	],
 	"line_padding_bottom": 1,
 	"line_padding_top": 1,
 	"match_brackets_content": false,
 	"match_selection": false,
 	"match_tags": false,
-	"rulers": [80],
+	"rulers":
+	[
+		80
+	],
 	"scroll_past_end": true,
 	"show_encoding": false,
 	"sidebar_default": true,
@@ -97,7 +101,8 @@ View --> Layout --> Single
 	"sidebar_large": true,
 	"sidebar_medium": false,
 	"sidebar_xlarge": false,
-	"theme": "Cobalt2.sublime-theme",
+	"skin": "Agila Theme/Agila - Default",
+	"theme": "Agila.sublime-theme",
 	"translate_tabs_to_spaces": true,
 	"trim_trailing_white_space_on_save": true,
 	"wide_caret": true,
