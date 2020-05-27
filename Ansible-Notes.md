@@ -13,7 +13,7 @@ passwd ansuser
 ```
 
 ### Create Keys
-Either su or logon on as the new user.
+Either `su` or logon on as the new user.
 ```
 ssh-keygen
 ```
