@@ -14,6 +14,7 @@ passwd ansuser
 
 ### Create Keys
 Either `su` or logon on as the new user.
+
 ```
 ssh-keygen
 ```
@@ -22,6 +23,7 @@ Backup the keys to a safe location.
 
 
 ## Managed Host
+
 Connect to the host to be managed by Ansible.
 
 ### Create User
