@@ -302,3 +302,9 @@ Use `-r` do do recursive searches, e.g. `grep -rH test *`.
 The following one-liner will delete all duplicate lines in a file but not `!NF` blank lines.
 
 `gawk -i inplace '!NF || !a[$0]++' /path/to/file`
+
+## Generate certificate and signing request with subjectAltName
+
+```
+openssl req -new -nodes -sha256 -out myserver.csr -newkey rsa:2048 -keyout myserver.key -extensions v3_req -subj "/C=US/ST=myState/L=myCity/O=myCompany/OU=IT/CN=myserver.domain.dom" -reqexts SAN -config <(cat /etc/pki/tls/openssl.cnf <(printf "[SAN]\nsubjectAltName=DNS:myserver.domain.dom,DNS:altmyserver.domain.dom,IP:###.###.###.###"))
+```
