@@ -60,7 +60,7 @@ View --> Layout --> Single
 	[
 		"no_round"
 	],
-	"font_size": 14,
+	"font_size": 15,
 	"highlight_line": true,
 	"highlight_modified_tabs": true,
 	"ignored_packages":
@@ -82,7 +82,7 @@ View --> Layout --> Single
 		"SublimeGit",
 		"GitGutter",
 		"SideBarEnhancements",
-        "Skins"
+		"Skins"
 	],
 	"line_padding_bottom": 1,
 	"line_padding_top": 1,
