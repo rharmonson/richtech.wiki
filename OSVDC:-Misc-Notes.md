@@ -289,13 +289,15 @@ dnf module reset gimp
 
 ## Search files for string and print filename
 
-`grep -H [searchstring] [path/file]`
+`grep -l [searchstring] [path/file]`
 
-for the `file` wildcards can be used to search some or all files in a directory and `-r` supports recursive greps.
+for `file` wildcards can be used to search files in a directory and `-r` supports recursive greps.
 
-`grep -H test *`
+`grep -rl test/*.json`.
 
-Use `-r` do do recursive searches, e.g. `grep -rH test *`.
+If you want to display the matching line as well as the file, use `-H` instead of `-l`.
+
+`grep -Hr test`
 
 ## Remove duplicate lines
 
